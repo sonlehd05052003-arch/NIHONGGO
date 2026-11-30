@@ -79,6 +79,11 @@ function romajiSyllable(s, i) {
 const tables = html.split('<table>').slice(1).map((t) => t.split('</table>')[0])
 if (tables.length < CATEGORIES.length) throw new Error(`Chỉ tìm thấy ${tables.length} bảng`)
 
+// Sửa nghĩa nguồn chưa đủ (giữ lại khi chạy lại script)
+const MEANING_FIX = {
+  '背|せ': 'chiều cao (vóc dáng), lưng', // 背が高い = cao; "cái lưng" thường nói 背中
+}
+
 const words = []
 const seen = new Set()
 tables.slice(0, CATEGORIES.length).forEach((table, ti) => {
@@ -93,6 +98,7 @@ tables.slice(0, CATEGORIES.length).forEach((table, ti) => {
     kana = kana.replace(/\s*[,、，/／]\s*/g, '、')
     meaning = meaning.replace(/（/g, '(').replace(/）/g, ')').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s*\(/g, ' (').trim()
     meaning = meaning.charAt(0).toLowerCase() === meaning.charAt(0) ? meaning : meaning.charAt(0).toLowerCase() + meaning.slice(1)
+    meaning = MEANING_FIX[`${kanji}|${kana}`] ?? meaning
     const key = `${kanji}|${kana}|${ti}`
     if (seen.has(key)) continue
     seen.add(key)

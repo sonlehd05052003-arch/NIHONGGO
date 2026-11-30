@@ -23,10 +23,10 @@ export interface VocabularyItem {
 
 export interface WordImage {
   src: string
-  /** Trang mô tả ảnh trên Wikimedia Commons */
-  page: string
-  credit: string
-  license: string
+  /** Chỉ ảnh Wikimedia Commons mới có: trang mô tả, tác giả, giấy phép */
+  page?: string
+  credit?: string
+  license?: string
 }
 
 export interface WordProgress {

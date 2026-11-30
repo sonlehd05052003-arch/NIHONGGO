@@ -45,7 +45,7 @@ export const WordImage: React.FC<Props> = ({ word, size = 'card', credit = false
         draggable={false}
         onError={() => setFailed(true)}
       />
-      {credit && (
+      {credit && img.credit && (
         <a
           className="word-img-credit"
           href={img.page}

@@ -1,6 +1,7 @@
 import type { DeckFilter, ProgressState, VocabularyItem, WordCategory, WordImage } from '@/types'
 import n5Data from '@/data/n5.json'
 import n5Images from '@/data/n5-images.json'
+import aiImages from '@/data/word-images.json'
 import acceptVi from '@/data/accept-vi.json'
 
 /** Các cách nói khác được chấm đúng khi gõ nghĩa (không hiển thị) */
@@ -17,9 +18,18 @@ function toImage([path, credit, license]: [string, string, string]): WordImage {
   return { src: COMMONS + path, page: `https://commons.wikimedia.org/wiki/File:${file}`, credit, license }
 }
 
+// Ảnh AI (scripts/gen-ai-images.mjs): public/words/<id>.webp, giá trị là mã phiên bản để tránh cache ảnh cũ
+const AI_IMAGES = aiImages as Record<string, string | undefined>
+
+function aiImage(id: string): WordImage | undefined {
+  const v = AI_IMAGES[id]
+  return v ? { src: `${import.meta.env.BASE_URL}words/${id}.webp?v=${v}` } : undefined
+}
+
 export const N5_VOCABULARY: VocabularyItem[] = (n5Data as VocabularyItem[]).map((w) => {
-  const img = IMAGES[w.kanji || w.kana]
-  return img ? { ...w, image: toImage(img) } : w
+  const old = IMAGES[w.kanji || w.kana]
+  const image = aiImage(w.id) ?? (old ? toImage(old) : undefined)
+  return image ? { ...w, image } : w
 })
 
 /** Tải trước ảnh để lúc chuyển thẻ hiện ngay */

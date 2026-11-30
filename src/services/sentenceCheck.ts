@@ -200,6 +200,8 @@ const expandVi = (s: string) =>
     .replace(/(^|\s)v\.?\s*v\.?(?=\s|$|[,;])/g, '$1vân vân')
     // "hàng tuần" / "hằng tuần" = "mỗi tuần" (cả "hàng buổi sáng"…)
     .replace(/(^|[^\p{L}])(?:hàng|hằng|hang)\s+(?=(?:buổi\s+|buoi\s+)?(?:ngày|tuần|tháng|năm|sáng|trưa|chiều|tối|đêm|ngay|tuan|thang|nam|sang|trua|chieu|toi|dem)(?![\p{L}]))/gu, '$1mỗi ')
+    // 風邪: "cảm cúm" / "cảm lạnh" = "cảm"
+    .replace(/(^|[^\p{L}])(cảm|cam)\s+(?:cúm|cum|lạnh|lanh)(?![\p{L}])/gu, '$1$2')
     // "mỗi buổi sáng" = "mỗi sáng"
     .replace(/(^|[^\p{L}])(mỗi|moi)\s+(?:buổi|buoi)\s+/gu, '$1$2 ')
     // Số viết bằng chữ số (≤ 99) → chữ: "thứ 2" = "thứ hai", "3 giờ" = "ba giờ"

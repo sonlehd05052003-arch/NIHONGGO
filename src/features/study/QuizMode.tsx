@@ -38,6 +38,7 @@ function makeQuestions(deck: VocabularyItem[], direction: QuizDirection): Questi
 
 export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
   deck,
+  fullDeck,
   direction,
   onExit,
   onRestart,
@@ -110,7 +111,7 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
             Đúng <b className="hl">{score}</b> / {questions.length} câu ({Math.round((score / questions.length) * 100)}%)
           </>
         }
-        deck={deck}
+        deck={fullDeck}
         wrong={wrong}
         onExit={onExit}
         onRestart={onRestart}

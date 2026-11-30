@@ -29,7 +29,7 @@ function makeTiles(words: VocabularyItem[]): Tile[] {
 
 const fmt = (ms: number) => `${(ms / 1000).toFixed(1)}s`
 
-export const MatchMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) => {
+export const MatchMode: React.FC<ModeProps> = ({ deck, fullDeck, onExit, onRestart }) => {
   const { recordAnswer } = useProgress()
   const game = useSessionGame()
   const rounds = useMemo(() => {
@@ -115,7 +115,7 @@ export const MatchMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) => {
             Thời gian <b className="hl">{fmt(endTime - start)}</b> · {wrong.length} từ ghép nhầm
           </>
         }
-        deck={deck}
+        deck={fullDeck}
         wrong={wrong}
         onExit={onExit}
         onRestart={onRestart}

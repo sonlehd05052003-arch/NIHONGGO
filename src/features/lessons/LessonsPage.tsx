@@ -60,9 +60,14 @@ export const LessonsPage: React.FC = () => {
     ).length
   }, [progress.words, reachedIds])
 
-  const start = (mode: StudyMode, deck: VocabularyItem[], direction: QuizDirection = 'jp-vi') => {
+  const start = (
+    mode: StudyMode,
+    deck: VocabularyItem[],
+    direction: QuizDirection = 'jp-vi',
+    fullDeck?: VocabularyItem[],
+  ) => {
     if (deck.length < (mode === 'match' ? 2 : 1)) return
-    setSession({ mode, deck, direction, key: Date.now() })
+    setSession({ mode, deck, fullDeck, direction, key: Date.now() })
     window.scrollTo({ top: 0 })
   }
 
@@ -79,7 +84,7 @@ export const LessonsPage: React.FC = () => {
       session={session}
       direction={session.direction}
       onExit={() => setSession(null)}
-      onRestart={(deck) => start(session.mode, shuffle(deck), session.direction)}
+      onRestart={(deck, fullDeck) => start(session.mode, shuffle(deck), session.direction, fullDeck)}
     />
   )
 

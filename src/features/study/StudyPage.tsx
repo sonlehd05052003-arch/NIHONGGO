@@ -50,10 +50,10 @@ export const StudyPage: React.FC = () => {
     patch({ categories: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] })
   }
 
-  const start = (deck?: VocabularyItem[]) => {
+  const start = (deck?: VocabularyItem[], fullDeck?: VocabularyItem[]) => {
     const d = deck ?? shuffle(pool).slice(0, settings.count || undefined)
     if (d.length === 0) return
-    setSession({ mode, deck: d, key: Date.now() })
+    setSession({ mode, deck: d, fullDeck, key: Date.now() })
   }
 
   if (session) {
@@ -62,7 +62,7 @@ export const StudyPage: React.FC = () => {
         session={session}
         direction={settings.direction}
         onExit={() => setSession(null)}
-        onRestart={(deck) => start(shuffle(deck))}
+        onRestart={(deck, fullDeck) => start(shuffle(deck), fullDeck)}
       />
     )
   }

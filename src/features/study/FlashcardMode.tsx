@@ -12,7 +12,7 @@ import { ResultView, SessionHeader, type ModeProps } from './shared'
 import { isFromControl } from './keys'
 import { useSessionGame } from './useSessionGame'
 
-export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) => {
+export const FlashcardMode: React.FC<ModeProps> = ({ deck, fullDeck, onExit, onRestart }) => {
   const { get, setKnown, toggleStar, recordAnswer } = useProgress()
   const game = useSessionGame()
   const content = useContent()
@@ -88,7 +88,7 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) 
         }
         accuracy={knownCount / deck.length}
         game={game}
-        deck={deck}
+        deck={fullDeck}
         wrong={unknown}
         wrongLabel="Từ chưa thuộc"
         onExit={onExit}

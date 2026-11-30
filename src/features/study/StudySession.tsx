@@ -10,6 +10,8 @@ import './StudyPage.css'
 export interface Session {
   mode: StudyMode
   deck: VocabularyItem[]
+  /** Bộ ban đầu của lượt học; giữ nguyên khi "Học lại từ sai" để "Làm lại cả bộ" vẫn làm đủ bộ */
+  fullDeck?: VocabularyItem[]
   key: number
 }
 
@@ -18,9 +20,16 @@ export const StudySession: React.FC<{
   session: Session
   direction: QuizDirection
   onExit: () => void
-  onRestart: (deck: VocabularyItem[]) => void
+  /** deck: bộ của lượt mới; fullDeck: bộ ban đầu, cần lưu vào Session mới */
+  onRestart: (deck: VocabularyItem[], fullDeck: VocabularyItem[]) => void
 }> = ({ session, direction, onExit, onRestart }) => {
-  const common: ModeProps = { deck: session.deck, onExit, onRestart }
+  const fullDeck = session.fullDeck ?? session.deck
+  const common: ModeProps = {
+    deck: session.deck,
+    fullDeck,
+    onExit,
+    onRestart: (deck) => onRestart(deck, fullDeck),
+  }
   const k = session.key
   return (
     <div className="study-container">

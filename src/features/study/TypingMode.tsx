@@ -16,6 +16,7 @@ type Dir = 'jp-vi' | 'vi-jp'
 
 export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
   deck,
+  fullDeck,
   direction,
   onExit,
   onRestart,
@@ -67,7 +68,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
             Đúng <b className="hl">{score}</b> / {deck.length} từ
           </>
         }
-        deck={deck}
+        deck={fullDeck}
         wrong={wrong}
         onExit={onExit}
         onRestart={onRestart}

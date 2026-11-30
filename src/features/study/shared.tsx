@@ -13,6 +13,8 @@ import type { VocabularyItem } from '@/types'
 
 export interface ModeProps {
   deck: VocabularyItem[]
+  /** Bộ ban đầu (khác deck khi đang "Học lại từ sai") — dùng cho nút "Làm lại cả bộ" */
+  fullDeck: VocabularyItem[]
   onExit: () => void
   onRestart: (deck: VocabularyItem[]) => void
 }

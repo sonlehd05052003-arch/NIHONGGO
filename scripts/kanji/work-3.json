@@ -1,0 +1,951 @@
+[
+ {
+  "c": "学",
+  "lesson": 26,
+  "n5": true,
+  "en": "Study; Learning; Science",
+  "words": [
+   "学生（がくせい）học sinh, sinh viên",
+   "学校（がっこう）trường học",
+   "大学（だいがく）đại học",
+   "留学生（りゅうがくせい）du học sinh"
+  ]
+ },
+ {
+  "c": "校",
+  "lesson": 26,
+  "n5": true,
+  "en": "Exam; School; Printing",
+  "words": [
+   "学校（がっこう）trường học"
+  ]
+ },
+ {
+  "c": "教",
+  "lesson": 26,
+  "n5": false,
+  "en": "Teach; Faith; Doctrine",
+  "words": [
+   "教室（きょうしつ）phòng học, lớp học",
+   "教える（おしえる）dạy, chỉ cho biết"
+  ]
+ },
+ {
+  "c": "室",
+  "lesson": 26,
+  "n5": false,
+  "en": "Room; Apartment; Chamber",
+  "words": [
+   "教室（きょうしつ）phòng học, lớp học"
+  ]
+ },
+ {
+  "c": "徒",
+  "lesson": 26,
+  "n5": false,
+  "en": "On Foot; Junior; Emptiness",
+  "words": [
+   "生徒（せいと）học sinh"
+  ]
+ },
+ {
+  "c": "授",
+  "lesson": 26,
+  "n5": false,
+  "en": "Impart; Instruct; Grant",
+  "words": [
+   "授業（じゅぎょう）giờ học"
+  ]
+ },
+ {
+  "c": "業",
+  "lesson": 26,
+  "n5": false,
+  "en": "Business; Vocation; Arts",
+  "words": [
+   "授業（じゅぎょう）giờ học"
+  ]
+ },
+ {
+  "c": "宿",
+  "lesson": 26,
+  "n5": false,
+  "en": "Inn; Lodging; Relay Station",
+  "words": [
+   "宿題（しゅくだい）bài tập về nhà"
+  ]
+ },
+ {
+  "c": "題",
+  "lesson": 26,
+  "n5": false,
+  "en": "Topic; Subject",
+  "words": [
+   "宿題（しゅくだい）bài tập về nhà",
+   "問題（もんだい）vấn đề"
+  ]
+ },
+ {
+  "c": "質",
+  "lesson": 26,
+  "n5": false,
+  "en": "Substance; Quality; Matter",
+  "words": [
+   "質問（しつもん）câu hỏi"
+  ]
+ },
+ {
+  "c": "問",
+  "lesson": 26,
+  "n5": false,
+  "en": "Question; Ask; Problem",
+  "words": [
+   "質問（しつもん）câu hỏi",
+   "問題（もんだい）vấn đề"
+  ]
+ },
+ {
+  "c": "作",
+  "lesson": 26,
+  "n5": false,
+  "en": "Make; Production; Prepare",
+  "words": [
+   "作文（さくぶん）làm văn",
+   "作る（つくる）làm, chế tạo, nấu ăn"
+  ]
+ },
+ {
+  "c": "文",
+  "lesson": 26,
+  "n5": false,
+  "en": "Sentence; Literature; Style",
+  "words": [
+   "作文（さくぶん）làm văn",
+   "文章（ぶんしょう）câu văn, đoạn văn"
+  ]
+ },
+ {
+  "c": "留",
+  "lesson": 26,
+  "n5": false,
+  "en": "Detain; Fasten; Halt",
+  "words": [
+   "留学生（りゅうがくせい）du học sinh"
+  ]
+ },
+ {
+  "c": "英",
+  "lesson": 27,
+  "n5": false,
+  "en": "England; English; Hero",
+  "words": [
+   "英語（えいご）tiếng Anh"
+  ]
+ },
+ {
+  "c": "語",
+  "lesson": 27,
+  "n5": true,
+  "en": "Word; Speech; Language",
+  "words": [
+   "英語（えいご）tiếng Anh"
+  ]
+ },
+ {
+  "c": "漢",
+  "lesson": 27,
+  "n5": false,
+  "en": "Sino-; China",
+  "words": [
+   "漢字（かんじ）chữ hán"
+  ]
+ },
+ {
+  "c": "字",
+  "lesson": 27,
+  "n5": false,
+  "en": "Character; Letter; Word",
+  "words": [
+   "漢字（かんじ）chữ hán"
+  ]
+ },
+ {
+  "c": "言",
+  "lesson": 27,
+  "n5": false,
+  "en": "Say; Word",
+  "words": [
+   "言葉（ことば）từ, từ vựng"
+  ]
+ },
+ {
+  "c": "意",
+  "lesson": 27,
+  "n5": false,
+  "en": "Idea; Mind; Heart",
+  "words": [
+   "意味（いみ）ý nghĩa"
+  ]
+ },
+ {
+  "c": "味",
+  "lesson": 27,
+  "n5": false,
+  "en": "Flavor; Taste",
+  "words": [
+   "意味（いみ）ý nghĩa",
+   "美味しい（おいしい）ngon"
+  ]
+ },
+ {
+  "c": "章",
+  "lesson": 27,
+  "n5": false,
+  "en": "Badge; Chapter; Composition",
+  "words": [
+   "文章（ぶんしょう）câu văn, đoạn văn"
+  ]
+ },
+ {
+  "c": "練",
+  "lesson": 27,
+  "n5": false,
+  "en": "Practice; Gloss; Train",
+  "words": [
+   "練習（れんしゅう）thực hành, luyện tập"
+  ]
+ },
+ {
+  "c": "習",
+  "lesson": 27,
+  "n5": false,
+  "en": "Learn",
+  "words": [
+   "習う（ならう）học",
+   "練習（れんしゅう）thực hành, luyện tập"
+  ]
+ },
+ {
+  "c": "勉",
+  "lesson": 27,
+  "n5": false,
+  "en": "Exertion; Endeavour; Encourage",
+  "words": [
+   "勉強する（べんきょうする）học"
+  ]
+ },
+ {
+  "c": "強",
+  "lesson": 27,
+  "n5": false,
+  "en": "Strong",
+  "words": [
+   "勉強する（べんきょうする）học",
+   "強い（つよい）mạnh"
+  ]
+ },
+ {
+  "c": "覚",
+  "lesson": 27,
+  "n5": false,
+  "en": "Memorize; Learn; Remember",
+  "words": [
+   "覚える（おぼえる）nhớ"
+  ]
+ },
+ {
+  "c": "忘",
+  "lesson": 27,
+  "n5": false,
+  "en": "Forget",
+  "words": [
+   "忘れる（わすれる）quên"
+  ]
+ },
+ {
+  "c": "駅",
+  "lesson": 28,
+  "n5": false,
+  "en": "Station",
+  "words": [
+   "駅（えき）nhà ga"
+  ]
+ },
+ {
+  "c": "銀",
+  "lesson": 28,
+  "n5": false,
+  "en": "Silver",
+  "words": [
+   "銀行（ぎんこう）ngân hàng"
+  ]
+ },
+ {
+  "c": "行",
+  "lesson": 28,
+  "n5": true,
+  "en": "Going; Journey; Carry Out",
+  "words": [
+   "銀行（ぎんこう）ngân hàng",
+   "飛行機（ひこうき）máy bay",
+   "旅行（りょこう）du lịch"
+  ]
+ },
+ {
+  "c": "公",
+  "lesson": 28,
+  "n5": false,
+  "en": "Public; Prince; Official",
+  "words": [
+   "公園（こうえん）công viên"
+  ]
+ },
+ {
+  "c": "園",
+  "lesson": 28,
+  "n5": false,
+  "en": "Park; Garden; Yard",
+  "words": [
+   "公園（こうえん）công viên"
+  ]
+ },
+ {
+  "c": "図",
+  "lesson": 28,
+  "n5": false,
+  "en": "Map; Drawing; Plan",
+  "words": [
+   "地図（ちず）bản đồ",
+   "図書館（としょかん）thư viện"
+  ]
+ },
+ {
+  "c": "郵",
+  "lesson": 28,
+  "n5": false,
+  "en": "Mail; Stagecoach Stop",
+  "words": [
+   "郵便局（ゆうびんきょく）bưu điện"
+  ]
+ },
+ {
+  "c": "便",
+  "lesson": 28,
+  "n5": false,
+  "en": "Convenience; Facility; Excrement",
+  "words": [
+   "郵便局（ゆうびんきょく）bưu điện",
+   "便利（べんり）tiện lợi",
+   "不便（ふべん）bất tiện"
+  ]
+ },
+ {
+  "c": "局",
+  "lesson": 28,
+  "n5": false,
+  "en": "Bureau; Board; Office",
+  "words": [
+   "郵便局（ゆうびんきょく）bưu điện"
+  ]
+ },
+ {
+  "c": "映",
+  "lesson": 28,
+  "n5": false,
+  "en": "Reflect; Reflection; Projection",
+  "words": [
+   "映画（えいが）phim (điện ảnh)",
+   "映画館（えいがかん）rạp chiếu phim"
+  ]
+ },
+ {
+  "c": "画",
+  "lesson": 28,
+  "n5": false,
+  "en": "Brush-stroke; Picture",
+  "words": [
+   "映画（えいが）phim (điện ảnh)",
+   "映画館（えいがかん）rạp chiếu phim"
+  ]
+ },
+ {
+  "c": "町",
+  "lesson": 28,
+  "n5": false,
+  "en": "Town; Village; Block",
+  "words": [
+   "町（まち）thị xã, thành phố"
+  ]
+ },
+ {
+  "c": "村",
+  "lesson": 28,
+  "n5": false,
+  "en": "Village; Town",
+  "words": [
+   "村（むら）làng"
+  ]
+ },
+ {
+  "c": "建",
+  "lesson": 28,
+  "n5": false,
+  "en": "Build",
+  "words": [
+   "建物（たてもの）tòa nhà"
+  ]
+ },
+ {
+  "c": "入",
+  "lesson": 28,
+  "n5": true,
+  "en": "Enter; Insert",
+  "words": [
+   "入口（いりぐち）lối vào",
+   "入れる（いれる）cho vào, đưa vào",
+   "入る（はいる）vào, đi vào"
+  ]
+ },
+ {
+  "c": "出",
+  "lesson": 28,
+  "n5": true,
+  "en": "Exit; Leave; Go Out",
+  "words": [
+   "出口（でぐち）cửa ra, lối ra",
+   "出す（だす）lấy ra, nộp, gửi (thư)",
+   "出かける（でかける）đi ra ngoài",
+   "出る（でる）ra, rời khỏi, xuất hiện"
+  ]
+ },
+ {
+  "c": "車",
+  "lesson": 29,
+  "n5": true,
+  "en": "Car",
+  "words": [
+   "車（くるま）xe hơi, xe",
+   "自転車（じてんしゃ）xe đạp",
+   "自動車（じどうしゃ）ô tô, xe hơi",
+   "電車（でんしゃ）tàu điện"
+  ]
+ },
+ {
+  "c": "動",
+  "lesson": 29,
+  "n5": false,
+  "en": "Move; Motion; Change",
+  "words": [
+   "自動車（じどうしゃ）ô tô, xe hơi",
+   "動物（どうぶつ）động vật"
+  ]
+ },
+ {
+  "c": "転",
+  "lesson": 29,
+  "n5": false,
+  "en": "Revolve; Turn Around; Change",
+  "words": [
+   "自転車（じてんしゃ）xe đạp"
+  ]
+ },
+ {
+  "c": "地",
+  "lesson": 29,
+  "n5": false,
+  "en": "Ground; Earth",
+  "words": [
+   "地下鉄（ちかてつ）tàu điện ngầm",
+   "地図（ちず）bản đồ"
+  ]
+ },
+ {
+  "c": "鉄",
+  "lesson": 29,
+  "n5": false,
+  "en": "Iron",
+  "words": [
+   "地下鉄（ちかてつ）tàu điện ngầm"
+  ]
+ },
+ {
+  "c": "飛",
+  "lesson": 29,
+  "n5": false,
+  "en": "Fly; Skip (pages); Scatter",
+  "words": [
+   "飛行機（ひこうき）máy bay",
+   "飛ぶ（とぶ）bay, nhảy"
+  ]
+ },
+ {
+  "c": "機",
+  "lesson": 29,
+  "n5": false,
+  "en": "Loom; Mechanism; Machine",
+  "words": [
+   "飛行機（ひこうき）máy bay"
+  ]
+ },
+ {
+  "c": "符",
+  "lesson": 29,
+  "n5": false,
+  "en": "Token; Sign; Mark",
+  "words": [
+   "切符（きっぷ）vé (tàu, xe)"
+  ]
+ },
+ {
+  "c": "橋",
+  "lesson": 29,
+  "n5": false,
+  "en": "Bridge",
+  "words": [
+   "橋（はし）cầu"
+  ]
+ },
+ {
+  "c": "差",
+  "lesson": 29,
+  "n5": false,
+  "en": "Distinction; Difference; Variation",
+  "words": [
+   "交差点（こうさてん）ngã tư"
+  ]
+ },
+ {
+  "c": "点",
+  "lesson": 29,
+  "n5": false,
+  "en": "Spot; Point; Mark",
+  "words": [
+   "交差点（こうさてん）ngã tư"
+  ]
+ },
+ {
+  "c": "道",
+  "lesson": 29,
+  "n5": false,
+  "en": "Road-way; Street; District",
+  "words": [
+   "道（みち）đường phố"
+  ]
+ },
+ {
+  "c": "隣",
+  "lesson": 30,
+  "n5": false,
+  "en": "Neighboring",
+  "words": [
+   "隣（となり）bên cạnh"
+  ]
+ },
+ {
+  "c": "横",
+  "lesson": 30,
+  "n5": false,
+  "en": "Sideways; Side; Horizontal",
+  "words": [
+   "横（よこ）bên cạnh, bên, chiều rộng"
+  ]
+ },
+ {
+  "c": "左",
+  "lesson": 30,
+  "n5": true,
+  "en": "Left",
+  "words": [
+   "左（ひだり）phía bên tay trái"
+  ]
+ },
+ {
+  "c": "右",
+  "lesson": 30,
+  "n5": true,
+  "en": "Right",
+  "words": [
+   "右（みぎ）bên phải",
+   "右（みぎ）bên phải"
+  ]
+ },
+ {
+  "c": "中",
+  "lesson": 30,
+  "n5": true,
+  "en": "In; Inside; Middle",
+  "words": [
+   "中（なか）trong"
+  ]
+ },
+ {
+  "c": "向",
+  "lesson": 30,
+  "n5": false,
+  "en": "Yonder; Facing; Beyond",
+  "words": [
+   "向こう（むこう）phía bên kia"
+  ]
+ },
+ {
+  "c": "辺",
+  "lesson": 30,
+  "n5": false,
+  "en": "Environs; Boundary; Border",
+  "words": [
+   "辺（へん）khu vực"
+  ]
+ },
+ {
+  "c": "東",
+  "lesson": 31,
+  "n5": true,
+  "en": "East",
+  "words": [
+   "東（ひがし）phía Đông"
+  ]
+ },
+ {
+  "c": "南",
+  "lesson": 31,
+  "n5": true,
+  "en": "South",
+  "words": [
+   "南（みなみ）phía Nam"
+  ]
+ },
+ {
+  "c": "北",
+  "lesson": 31,
+  "n5": true,
+  "en": "North",
+  "words": [
+   "北（きた）phía Bắc"
+  ]
+ },
+ {
+  "c": "西",
+  "lesson": 31,
+  "n5": true,
+  "en": "West; Spain",
+  "words": [
+   "西（にし）phía Tây"
+  ]
+ },
+ {
+  "c": "角",
+  "lesson": 31,
+  "n5": false,
+  "en": "Angle; Corner; Square",
+  "words": [
+   "角（かど）góc (bàn,cua, quẹo)"
+  ]
+ },
+ {
+  "c": "海",
+  "lesson": 32,
+  "n5": false,
+  "en": "Sea; Ocean",
+  "words": [
+   "海（うみ）biển"
+  ]
+ },
+ {
+  "c": "川",
+  "lesson": 32,
+  "n5": true,
+  "en": "Stream; River; River Or Three-stroke River Radical (no. 47)",
+  "words": [
+   "川（かわ）sông"
+  ]
+ },
+ {
+  "c": "山",
+  "lesson": 32,
+  "n5": true,
+  "en": "Mountain",
+  "words": [
+   "山（やま）núi"
+  ]
+ },
+ {
+  "c": "池",
+  "lesson": 32,
+  "n5": false,
+  "en": "Pond; Cistern; Pool",
+  "words": [
+   "池（いけ）cái ao"
+  ]
+ },
+ {
+  "c": "空",
+  "lesson": 32,
+  "n5": false,
+  "en": "Empty; Sky; Void",
+  "words": [
+   "空（そら）bầu trời"
+  ]
+ },
+ {
+  "c": "鳥",
+  "lesson": 32,
+  "n5": false,
+  "en": "Bird; Chicken",
+  "words": [
+   "鳥（とり）con chim"
+  ]
+ },
+ {
+  "c": "犬",
+  "lesson": 32,
+  "n5": false,
+  "en": "Dog",
+  "words": [
+   "犬（いぬ）con chó"
+  ]
+ },
+ {
+  "c": "猫",
+  "lesson": 32,
+  "n5": false,
+  "en": "Cat",
+  "words": [
+   "猫（ねこ）mèo"
+  ]
+ },
+ {
+  "c": "雨",
+  "lesson": 33,
+  "n5": true,
+  "en": "Rain",
+  "words": [
+   "雨（あめ）mưa"
+  ]
+ },
+ {
+  "c": "曇",
+  "lesson": 33,
+  "n5": false,
+  "en": "Cloudy Weather; Cloud Up",
+  "words": [
+   "曇り（くもり）có mây, nhiều mây",
+   "曇る（くもる）có mây, nhiều mây"
+  ]
+ },
+ {
+  "c": "天",
+  "lesson": 33,
+  "n5": true,
+  "en": "Heavens; Sky; Imperial",
+  "words": [
+   "天気（てんき）thời tiết"
+  ]
+ },
+ {
+  "c": "晴",
+  "lesson": 33,
+  "n5": false,
+  "en": "Clear Up",
+  "words": [
+   "晴れる（はれる）có nắng, thời tiết đẹp"
+  ]
+ },
+ {
+  "c": "降",
+  "lesson": 33,
+  "n5": false,
+  "en": "Descend; Precipitate; Fall",
+  "words": [
+   "降りる（おりる）xuống",
+   "降る（ふる）rơi (mưa, tuyết)"
+  ]
+ },
+ {
+  "c": "吹",
+  "lesson": 33,
+  "n5": false,
+  "en": "Blow; Breathe; Puff",
+  "words": [
+   "吹く（ふく）thổi"
+  ]
+ },
+ {
+  "c": "暑",
+  "lesson": 33,
+  "n5": false,
+  "en": "Sultry; Hot; Summer Heat",
+  "words": [
+   "暑い（あつい）nóng (thời tiết)"
+  ]
+ },
+ {
+  "c": "寒",
+  "lesson": 33,
+  "n5": false,
+  "en": "Cold",
+  "words": [
+   "寒い（さむい）lạnh"
+  ]
+ },
+ {
+  "c": "涼",
+  "lesson": 33,
+  "n5": false,
+  "en": "Refreshing; Nice And Cool",
+  "words": [
+   "涼しい（すずしい）mát"
+  ]
+ },
+ {
+  "c": "暖",
+  "lesson": 33,
+  "n5": false,
+  "en": "Warmth",
+  "words": [
+   "暖かい（あたたかい）ấm áp"
+  ]
+ },
+ {
+  "c": "歌",
+  "lesson": 34,
+  "n5": false,
+  "en": "Song; Sing",
+  "words": [
+   "歌（うた）bài hát",
+   "歌う（うたう）hát"
+  ]
+ },
+ {
+  "c": "音",
+  "lesson": 34,
+  "n5": false,
+  "en": "Sound; Noise",
+  "words": [
+   "音楽（おんがく）âm nhạc"
+  ]
+ },
+ {
+  "c": "楽",
+  "lesson": 34,
+  "n5": false,
+  "en": "Music; Comfort; Ease",
+  "words": [
+   "音楽（おんがく）âm nhạc",
+   "楽しい（たのしい）vui"
+  ]
+ },
+ {
+  "c": "絵",
+  "lesson": 34,
+  "n5": false,
+  "en": "Picture; Drawing; Painting",
+  "words": [
+   "絵（え）bức tranh"
+  ]
+ },
+ {
+  "c": "旅",
+  "lesson": 34,
+  "n5": false,
+  "en": "Trip; Travel",
+  "words": [
+   "旅行（りょこう）du lịch"
+  ]
+ },
+ {
+  "c": "買",
+  "lesson": 34,
+  "n5": false,
+  "en": "Buy",
+  "words": [
+   "買い物（かいもの）mua sắm",
+   "買う（かう）mua"
+  ]
+ },
+ {
+  "c": "写",
+  "lesson": 34,
+  "n5": false,
+  "en": "Copy; Be Photographed; Describe",
+  "words": [
+   "写真（しゃしん）ảnh"
+  ]
+ },
+ {
+  "c": "真",
+  "lesson": 34,
+  "n5": false,
+  "en": "True; Reality; Buddhist Sect",
+  "words": [
+   "写真（しゃしん）ảnh"
+  ]
+ },
+ {
+  "c": "散",
+  "lesson": 34,
+  "n5": false,
+  "en": "Scatter; Disperse; Spend",
+  "words": [
+   "散歩（さんぽする）đi dạo"
+  ]
+ },
+ {
+  "c": "歩",
+  "lesson": 34,
+  "n5": false,
+  "en": "Walk; Counter For Steps",
+  "words": [
+   "歩く（あるく）đi bộ",
+   "散歩（さんぽする）đi dạo"
+  ]
+ },
+ {
+  "c": "色",
+  "lesson": 35,
+  "n5": false,
+  "en": "Color",
+  "words": [
+   "色（いろ）màu",
+   "黄色（きいろ）màu vàng",
+   "茶色（ちゃいろ）màu nâu (màu trà)",
+   "黄色い（きいろい）màu vàng"
+  ]
+ },
+ {
+  "c": "黒",
+  "lesson": 35,
+  "n5": false,
+  "en": "Black",
+  "words": [
+   "黒（くろ）đen, màu đen"
+  ]
+ },
+ {
+  "c": "黄",
+  "lesson": 35,
+  "n5": false,
+  "en": "Yellow",
+  "words": [
+   "黄色（きいろ）màu vàng",
+   "黄色い（きいろい）màu vàng"
+  ]
+ },
+ {
+  "c": "緑",
+  "lesson": 35,
+  "n5": false,
+  "en": "Green",
+  "words": [
+   "緑（みどり）màu xanh lá cây"
+  ]
+ },
+ {
+  "c": "青",
+  "lesson": 35,
+  "n5": false,
+  "en": "Blue; Green",
+  "words": [
+   "青い（あおい）xanh da trời"
+  ]
+ }
+]

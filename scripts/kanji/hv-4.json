@@ -1,0 +1,471 @@
+{
+  "赤": {
+    "hv": "XÍCH",
+    "vi": "đỏ"
+  },
+  "白": {
+    "hv": "BẠCH",
+    "vi": "trắng",
+    "tip": "Mặt trời 日 có thêm một tia sáng chĩa lên trên — nắng rọi vào thì mọi thứ trắng bừng.",
+    "ex": [
+      {
+        "jp": "{白|しろ}",
+        "vi": "màu trắng"
+      },
+      {
+        "jp": "{真|ま}っ{白|しろ}",
+        "vi": "trắng tinh"
+      }
+    ]
+  },
+  "寝": {
+    "hv": "TẨM",
+    "vi": "ngủ, nằm"
+  },
+  "浴": {
+    "hv": "DỤC",
+    "vi": "tắm"
+  },
+  "濯": {
+    "hv": "TRẠC",
+    "vi": "giặt, rửa"
+  },
+  "掃": {
+    "hv": "TẢO",
+    "vi": "quét"
+  },
+  "除": {
+    "hv": "TRỪ",
+    "vi": "trừ bỏ, loại bỏ"
+  },
+  "消": {
+    "hv": "TIÊU",
+    "vi": "tắt, biến mất, xoá"
+  },
+  "疲": {
+    "hv": "BÌ",
+    "vi": "mệt mỏi"
+  },
+  "走": {
+    "hv": "TẨU",
+    "vi": "chạy"
+  },
+  "帰": {
+    "hv": "QUY",
+    "vi": "về, trở về"
+  },
+  "乗": {
+    "hv": "THỪA",
+    "vi": "lên (xe), cưỡi"
+  },
+  "止": {
+    "hv": "CHỈ",
+    "vi": "dừng lại"
+  },
+  "渡": {
+    "hv": "ĐỘ",
+    "vi": "băng qua, đưa cho"
+  },
+  "曲": {
+    "hv": "KHÚC",
+    "vi": "cong, rẽ, bản nhạc"
+  },
+  "売": {
+    "hv": "MẠI",
+    "vi": "bán"
+  },
+  "貸": {
+    "hv": "THẢI",
+    "vi": "cho vay, cho mượn"
+  },
+  "借": {
+    "hv": "TÁ",
+    "vi": "vay, mượn"
+  },
+  "返": {
+    "hv": "PHẢN",
+    "vi": "trả lại, quay lại"
+  },
+  "見": {
+    "hv": "KIẾN",
+    "vi": "nhìn, xem",
+    "tip": "Con mắt 目 đặt trên đôi chân 儿 — vừa đi vừa ngó nghiêng khắp nơi, tức là nhìn.",
+    "ex": [
+      {
+        "jp": "{花見|はなみ}",
+        "vi": "ngắm hoa anh đào"
+      }
+    ]
+  },
+  "取": {
+    "hv": "THỦ",
+    "vi": "lấy"
+  },
+  "持": {
+    "hv": "TRÌ",
+    "vi": "cầm, mang, có"
+  },
+  "要": {
+    "hv": "YẾU",
+    "vi": "cần, quan trọng"
+  },
+  "円": {
+    "hv": "VIÊN",
+    "vi": "tròn, yên (tiền Nhật)",
+    "tip": "Cái khung có vạch ngang ở giữa trông như đồng xu — tiền xu tròn, đơn vị yên của Nhật.",
+    "ex": [
+      {
+        "jp": "{百円|ひゃくえん}",
+        "vi": "một trăm yên"
+      },
+      {
+        "jp": "{千円|せんえん}",
+        "vi": "một nghìn yên"
+      }
+    ]
+  },
+  "読": {
+    "hv": "ĐỘC",
+    "vi": "đọc",
+    "tip": "Bộ ngôn 言 (lời nói) cạnh chữ 売 (bán) — người bán hàng rong đọc to giá từng món hàng.",
+    "ex": [
+      {
+        "jp": "{読書|どくしょ}",
+        "vi": "việc đọc sách"
+      }
+    ]
+  },
+  "答": {
+    "hv": "ĐÁP",
+    "vi": "trả lời, đáp án"
+  },
+  "頼": {
+    "hv": "LẠI",
+    "vi": "nhờ, tin cậy"
+  },
+  "呼": {
+    "hv": "HÔ",
+    "vi": "gọi"
+  },
+  "住": {
+    "hv": "TRÚ",
+    "vi": "sống, cư trú"
+  },
+  "知": {
+    "hv": "TRI",
+    "vi": "biết"
+  },
+  "困": {
+    "hv": "KHỐN",
+    "vi": "khó khăn, bối rối"
+  },
+  "終": {
+    "hv": "CHUNG",
+    "vi": "kết thúc"
+  },
+  "始": {
+    "hv": "THỦY",
+    "vi": "bắt đầu"
+  },
+  "開": {
+    "hv": "KHAI",
+    "vi": "mở"
+  },
+  "閉": {
+    "hv": "BẾ",
+    "vi": "đóng"
+  },
+  "履": {
+    "hv": "LÝ",
+    "vi": "đi (giày), mặc (quần)"
+  },
+  "脱": {
+    "hv": "THOÁT",
+    "vi": "cởi, thoát ra"
+  },
+  "吸": {
+    "hv": "HẤP",
+    "vi": "hút, hít"
+  },
+  "貼": {
+    "hv": "THIẾP",
+    "vi": "dán"
+  },
+  "引": {
+    "hv": "DẪN",
+    "vi": "kéo"
+  },
+  "弾": {
+    "hv": "ĐÀN, ĐẠN",
+    "vi": "chơi (nhạc cụ), viên đạn"
+  },
+  "撮": {
+    "hv": "TOÁT",
+    "vi": "chụp (ảnh), quay (phim)"
+  },
+  "立": {
+    "hv": "LẬP",
+    "vi": "đứng"
+  },
+  "座": {
+    "hv": "TỌA",
+    "vi": "ngồi, chỗ ngồi"
+  },
+  "鳴": {
+    "hv": "MINH",
+    "vi": "kêu, hót"
+  },
+  "登": {
+    "hv": "ĐĂNG",
+    "vi": "leo, trèo lên"
+  },
+  "並": {
+    "hv": "TỊNH",
+    "vi": "xếp hàng, sắp xếp"
+  },
+  "無": {
+    "hv": "VÔ",
+    "vi": "không có"
+  },
+  "遊": {
+    "hv": "DU",
+    "vi": "chơi"
+  },
+  "待": {
+    "hv": "ĐÃI",
+    "vi": "chờ đợi"
+  },
+  "小": {
+    "hv": "TIỂU",
+    "vi": "nhỏ",
+    "tip": "Một nét sổ ở giữa, hai chấm nhỏ hai bên — như bẻ vụn một vật thành những mẩu nhỏ.",
+    "ex": [
+      {
+        "jp": "{小鳥|ことり}",
+        "vi": "chim nhỏ"
+      },
+      {
+        "jp": "{小学生|しょうがくせい}",
+        "vi": "học sinh tiểu học"
+      }
+    ]
+  },
+  "古": {
+    "hv": "CỔ",
+    "vi": "cũ, cổ"
+  },
+  "長": {
+    "hv": "TRƯỜNG, TRƯỞNG",
+    "vi": "dài, người đứng đầu",
+    "tip": "Trông như ông lão tóc dài bay phấp phới — tóc dài, lại là bậc trưởng bối trong nhà.",
+    "ex": [
+      {
+        "jp": "{社長|しゃちょう}",
+        "vi": "giám đốc"
+      },
+      {
+        "jp": "{校長|こうちょう}",
+        "vi": "hiệu trưởng"
+      }
+    ]
+  },
+  "短": {
+    "hv": "ĐOẢN",
+    "vi": "ngắn"
+  },
+  "重": {
+    "hv": "TRỌNG, TRÙNG",
+    "vi": "nặng, chồng chất"
+  },
+  "軽": {
+    "hv": "KHINH",
+    "vi": "nhẹ"
+  },
+  "多": {
+    "hv": "ĐA",
+    "vi": "nhiều"
+  },
+  "少": {
+    "hv": "THIỂU",
+    "vi": "ít"
+  },
+  "高": {
+    "hv": "CAO",
+    "vi": "cao, đắt",
+    "tip": "Hình toà tháp nhiều tầng: mái nhọn trên cùng, ô cửa 口 ở giữa, cổng lớn bên dưới — cao vút.",
+    "ex": [
+      {
+        "jp": "{高|たか}い",
+        "vi": "cao, đắt"
+      },
+      {
+        "jp": "{高校|こうこう}",
+        "vi": "trường cấp ba"
+      }
+    ]
+  },
+  "近": {
+    "hv": "CẬN",
+    "vi": "gần"
+  },
+  "遠": {
+    "hv": "VIỄN",
+    "vi": "xa"
+  },
+  "早": {
+    "hv": "TẢO",
+    "vi": "sớm"
+  },
+  "遅": {
+    "hv": "TRÌ",
+    "vi": "muộn, chậm"
+  },
+  "速": {
+    "hv": "TỐC",
+    "vi": "nhanh"
+  },
+  "広": {
+    "hv": "QUẢNG",
+    "vi": "rộng"
+  },
+  "狭": {
+    "hv": "HIỆP",
+    "vi": "hẹp"
+  },
+  "厚": {
+    "hv": "HẬU",
+    "vi": "dày"
+  },
+  "太": {
+    "hv": "THÁI",
+    "vi": "to, béo"
+  },
+  "細": {
+    "hv": "TẾ",
+    "vi": "nhỏ, mảnh, thon"
+  },
+  "弱": {
+    "hv": "NHƯỢC",
+    "vi": "yếu"
+  },
+  "美": {
+    "hv": "MỸ",
+    "vi": "đẹp"
+  },
+  "甘": {
+    "hv": "CAM",
+    "vi": "ngọt"
+  },
+  "辛": {
+    "hv": "TÂN",
+    "vi": "cay"
+  },
+  "若": {
+    "hv": "NHƯỢC",
+    "vi": "trẻ"
+  },
+  "悪": {
+    "hv": "ÁC, Ố",
+    "vi": "xấu, ác, ghét"
+  },
+  "安": {
+    "hv": "AN",
+    "vi": "rẻ, yên ổn"
+  },
+  "暗": {
+    "hv": "ÁM",
+    "vi": "tối"
+  },
+  "痛": {
+    "hv": "THỐNG",
+    "vi": "đau"
+  },
+  "危": {
+    "hv": "NGUY",
+    "vi": "nguy hiểm"
+  },
+  "忙": {
+    "hv": "MANG",
+    "vi": "bận rộn"
+  },
+  "難": {
+    "hv": "NAN, NẠN",
+    "vi": "khó, tai nạn"
+  },
+  "欲": {
+    "hv": "DỤC",
+    "vi": "muốn, ham muốn"
+  },
+  "熱": {
+    "hv": "NHIỆT",
+    "vi": "nóng, sốt"
+  },
+  "丸": {
+    "hv": "HOÀN",
+    "vi": "tròn"
+  },
+  "汚": {
+    "hv": "Ô",
+    "vi": "bẩn"
+  },
+  "好": {
+    "hv": "HẢO, HIẾU",
+    "vi": "thích, tốt"
+  },
+  "嫌": {
+    "hv": "HIỀM",
+    "vi": "ghét"
+  },
+  "静": {
+    "hv": "TĨNH",
+    "vi": "yên tĩnh"
+  },
+  "賑": {
+    "hv": "CHẨN",
+    "vi": "náo nhiệt, đông vui"
+  },
+  "元": {
+    "hv": "NGUYÊN",
+    "vi": "gốc, ban đầu"
+  },
+  "丈": {
+    "hv": "TRƯỢNG",
+    "vi": "chiều dài, vững chắc"
+  },
+  "夫": {
+    "hv": "PHU",
+    "vi": "chồng, đàn ông"
+  },
+  "利": {
+    "hv": "LỢI",
+    "vi": "lợi ích, tiện"
+  },
+  "不": {
+    "hv": "BẤT",
+    "vi": "không"
+  },
+  "簡": {
+    "hv": "GIẢN",
+    "vi": "đơn giản"
+  },
+  "単": {
+    "hv": "ĐƠN",
+    "vi": "đơn, một"
+  },
+  "変": {
+    "hv": "BIẾN",
+    "vi": "thay đổi, lạ"
+  },
+  "暇": {
+    "hv": "HẠ",
+    "vi": "rảnh rỗi"
+  },
+  "構": {
+    "hv": "CẤU",
+    "vi": "cấu trúc, dựng"
+  },
+  "同": {
+    "hv": "ĐỒNG",
+    "vi": "giống nhau, cùng"
+  }
+}

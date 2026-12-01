@@ -1,0 +1,912 @@
+[
+ {
+  "c": "赤",
+  "lesson": 35,
+  "n5": false,
+  "en": "Red",
+  "words": [
+   "赤い（あかい）màu đỏ"
+  ]
+ },
+ {
+  "c": "白",
+  "lesson": 35,
+  "n5": true,
+  "en": "White",
+  "words": [
+   "白い（しろい）trắng"
+  ]
+ },
+ {
+  "c": "寝",
+  "lesson": 36,
+  "n5": false,
+  "en": "Lie Down; Sleep; Rest",
+  "words": [
+   "寝る（ねる）đi ngủ, ngủ"
+  ]
+ },
+ {
+  "c": "浴",
+  "lesson": 36,
+  "n5": false,
+  "en": "Bathe; Be Favored With; Bask In",
+  "words": [
+   "浴びる（あびる）tắm (vòi hoa sen)"
+  ]
+ },
+ {
+  "c": "濯",
+  "lesson": 36,
+  "n5": false,
+  "en": "Laundry; Wash; Pour On",
+  "words": [
+   "洗濯（せんたく）việc giặt giũ"
+  ]
+ },
+ {
+  "c": "掃",
+  "lesson": 36,
+  "n5": false,
+  "en": "Sweep; Brush",
+  "words": [
+   "掃除（そうじ）dọn dẹp",
+   "掃除する（そうじする）dọn dẹp"
+  ]
+ },
+ {
+  "c": "除",
+  "lesson": 36,
+  "n5": false,
+  "en": "Exclude; Division (x/3); Remove",
+  "words": [
+   "掃除（そうじ）dọn dẹp",
+   "掃除する（そうじする）dọn dẹp"
+  ]
+ },
+ {
+  "c": "消",
+  "lesson": 36,
+  "n5": false,
+  "en": "Extinguish; Blow Out; Turn Off",
+  "words": [
+   "消える（きえる）biến mất, tắt (điện)"
+  ]
+ },
+ {
+  "c": "疲",
+  "lesson": 36,
+  "n5": false,
+  "en": "Exhausted; Tire; Weary",
+  "words": [
+   "疲れる（つかれる）mệt mỏi"
+  ]
+ },
+ {
+  "c": "走",
+  "lesson": 37,
+  "n5": false,
+  "en": "Run",
+  "words": [
+   "走る（はしる）chạy"
+  ]
+ },
+ {
+  "c": "帰",
+  "lesson": 37,
+  "n5": false,
+  "en": "Homecoming; Arrive At; Lead To",
+  "words": [
+   "帰る（かえる）về"
+  ]
+ },
+ {
+  "c": "乗",
+  "lesson": 37,
+  "n5": false,
+  "en": "Ride; Power; Multiplication",
+  "words": [
+   "乗る（のる）lên (tàu, xe…), cưỡi (ngựa)"
+  ]
+ },
+ {
+  "c": "止",
+  "lesson": 37,
+  "n5": false,
+  "en": "Stop; Halt",
+  "words": [
+   "止まる（とまる）dừng lại (tự động từ)",
+   "止める（とめる）đỗ, đậu (xe, đài..) (Tha động từ)"
+  ]
+ },
+ {
+  "c": "渡",
+  "lesson": 37,
+  "n5": false,
+  "en": "Transit; Ford; Ferry",
+  "words": [
+   "渡す（わたす）đưa cho",
+   "渡る（わたる）đi qua, băng qua"
+  ]
+ },
+ {
+  "c": "曲",
+  "lesson": 37,
+  "n5": false,
+  "en": "Bend; Music; Melody",
+  "words": [
+   "曲がる（まがる）rẽ, cong"
+  ]
+ },
+ {
+  "c": "売",
+  "lesson": 38,
+  "n5": false,
+  "en": "Sell",
+  "words": [
+   "売る（うる）bán"
+  ]
+ },
+ {
+  "c": "貸",
+  "lesson": 38,
+  "n5": false,
+  "en": "Lend",
+  "words": [
+   "貸す（かす）cho vay, cho mượn"
+  ]
+ },
+ {
+  "c": "借",
+  "lesson": 38,
+  "n5": false,
+  "en": "Borrow; Rent",
+  "words": [
+   "借りる（かりる）vay, mượn"
+  ]
+ },
+ {
+  "c": "返",
+  "lesson": 38,
+  "n5": false,
+  "en": "Return; Answer; Fade",
+  "words": [
+   "返す（かえす）trả lại"
+  ]
+ },
+ {
+  "c": "見",
+  "lesson": 38,
+  "n5": true,
+  "en": "See; Hopes; Chances",
+  "words": [
+   "見せる（みせる）cho xem",
+   "見る（みる）xem, nhìn, trông"
+  ]
+ },
+ {
+  "c": "取",
+  "lesson": 38,
+  "n5": false,
+  "en": "Take; Fetch; Take Up",
+  "words": [
+   "取る（とる）lấy (muối…)"
+  ]
+ },
+ {
+  "c": "持",
+  "lesson": 38,
+  "n5": false,
+  "en": "Hold; Have",
+  "words": [
+   "持つ（もつ）mang, cầm"
+  ]
+ },
+ {
+  "c": "要",
+  "lesson": 38,
+  "n5": false,
+  "en": "Need; Main Point; Essence",
+  "words": [
+   "要る（いる）cần"
+  ]
+ },
+ {
+  "c": "円",
+  "lesson": 38,
+  "n5": true,
+  "en": "Circle; Yen; Round",
+  "words": []
+ },
+ {
+  "c": "読",
+  "lesson": 39,
+  "n5": true,
+  "en": "Read",
+  "words": [
+   "読む（よむ）đọc"
+  ]
+ },
+ {
+  "c": "答",
+  "lesson": 39,
+  "n5": false,
+  "en": "Solution; Answer",
+  "words": [
+   "答える（こたえる）trả lời"
+  ]
+ },
+ {
+  "c": "頼",
+  "lesson": 39,
+  "n5": false,
+  "en": "Trust; Request",
+  "words": [
+   "頼む（たのむ）nhờ"
+  ]
+ },
+ {
+  "c": "呼",
+  "lesson": 39,
+  "n5": false,
+  "en": "Call; Call Out To; Invite",
+  "words": [
+   "呼ぶ（よぶ）gọi"
+  ]
+ },
+ {
+  "c": "住",
+  "lesson": 40,
+  "n5": false,
+  "en": "Dwell; Reside; Live",
+  "words": [
+   "住む（すむ）sống"
+  ]
+ },
+ {
+  "c": "知",
+  "lesson": 40,
+  "n5": false,
+  "en": "Know; Wisdom",
+  "words": [
+   "知る（しる）biết"
+  ]
+ },
+ {
+  "c": "困",
+  "lesson": 40,
+  "n5": false,
+  "en": "Quandary; Become Distressed; Annoyed",
+  "words": [
+   "困る（こまる）bối rối, khó khăn, rắc rối"
+  ]
+ },
+ {
+  "c": "終",
+  "lesson": 40,
+  "n5": false,
+  "en": "End; Finish",
+  "words": [
+   "終わる（おわる）kết thúc"
+  ]
+ },
+ {
+  "c": "始",
+  "lesson": 40,
+  "n5": false,
+  "en": "Commence; Begin",
+  "words": [
+   "始まる（はじまる）được bắt đầu (tự động từ)",
+   "始める（はじめる）bắt đầu (tha động từ)"
+  ]
+ },
+ {
+  "c": "開",
+  "lesson": 40,
+  "n5": false,
+  "en": "Open; Unfold; Unseal",
+  "words": [
+   "開く（あく）mở (tự động từ)",
+   "開ける（あける）mở (tha động từ)"
+  ]
+ },
+ {
+  "c": "閉",
+  "lesson": 40,
+  "n5": false,
+  "en": "Closed; Shut",
+  "words": [
+   "閉まる（しまる）đóng (tự động từ)",
+   "閉める（しめる）đóng (tha động từ)"
+  ]
+ },
+ {
+  "c": "履",
+  "lesson": 41,
+  "n5": false,
+  "en": "Perform; Complete; Footgear",
+  "words": [
+   "履く（はく）mặc, đi (từ dưới lên)"
+  ]
+ },
+ {
+  "c": "脱",
+  "lesson": 41,
+  "n5": false,
+  "en": "Undress; Removing; Escape From",
+  "words": [
+   "脱ぐ（ぬぐ）cởi"
+  ]
+ },
+ {
+  "c": "吸",
+  "lesson": 41,
+  "n5": false,
+  "en": "Suck; Imbibe; Inhale",
+  "words": [
+   "吸う（すう）hút"
+  ]
+ },
+ {
+  "c": "貼",
+  "lesson": 41,
+  "n5": false,
+  "en": "Stick; Paste; Apply",
+  "words": [
+   "貼る（はる）dán"
+  ]
+ },
+ {
+  "c": "引",
+  "lesson": 41,
+  "n5": false,
+  "en": "Pull; Tug; Jerk",
+  "words": [
+   "引く（ひく）kéo"
+  ]
+ },
+ {
+  "c": "弾",
+  "lesson": 41,
+  "n5": false,
+  "en": "Bullet; Twang; Flip",
+  "words": [
+   "弾く（ひく）chơi (nhạc cụ)"
+  ]
+ },
+ {
+  "c": "撮",
+  "lesson": 41,
+  "n5": false,
+  "en": "Snapshot; Take Pictures",
+  "words": [
+   "撮る（とる）chụp (ảnh), quay (phim)"
+  ]
+ },
+ {
+  "c": "立",
+  "lesson": 42,
+  "n5": false,
+  "en": "Stand Up; Rise; Set Up",
+  "words": [
+   "立つ（たつ）đứng"
+  ]
+ },
+ {
+  "c": "座",
+  "lesson": 42,
+  "n5": false,
+  "en": "Squat; Seat; Cushion",
+  "words": [
+   "座る（すわる）ngồi"
+  ]
+ },
+ {
+  "c": "鳴",
+  "lesson": 42,
+  "n5": false,
+  "en": "Chirp; Cry; Bark",
+  "words": [
+   "鳴く（なく）kêu , hót"
+  ]
+ },
+ {
+  "c": "登",
+  "lesson": 42,
+  "n5": false,
+  "en": "Ascend; Climb Up",
+  "words": [
+   "登る（のぼる）leo lên"
+  ]
+ },
+ {
+  "c": "並",
+  "lesson": 42,
+  "n5": false,
+  "en": "Row; And; Besides",
+  "words": [
+   "並ぶ（ならぶ）xếp hàng, ngang bằng",
+   "並べる（ならべる）sắp xếp, bố trí"
+  ]
+ },
+ {
+  "c": "無",
+  "lesson": 42,
+  "n5": false,
+  "en": "Nothingness; None; Ain't",
+  "words": [
+   "無くす（なくす）làm mất, đánh mất"
+  ]
+ },
+ {
+  "c": "遊",
+  "lesson": 42,
+  "n5": false,
+  "en": "Play",
+  "words": [
+   "遊ぶ（あそぶ）chơi"
+  ]
+ },
+ {
+  "c": "待",
+  "lesson": 42,
+  "n5": false,
+  "en": "Wait; Depend On",
+  "words": [
+   "待つ（まつ）chờ đợi"
+  ]
+ },
+ {
+  "c": "小",
+  "lesson": 43,
+  "n5": true,
+  "en": "Little; Small",
+  "words": [
+   "小さい（ちいさい）\u001dnhỏ",
+   "小さな（ちいさな）nhỏ"
+  ]
+ },
+ {
+  "c": "古",
+  "lesson": 43,
+  "n5": false,
+  "en": "Old",
+  "words": [
+   "古い（ふるい）cũ (không dùng cho người)"
+  ]
+ },
+ {
+  "c": "長",
+  "lesson": 43,
+  "n5": true,
+  "en": "Long; Leader; Superior",
+  "words": [
+   "長い（ながい）dài"
+  ]
+ },
+ {
+  "c": "短",
+  "lesson": 43,
+  "n5": false,
+  "en": "Short; Brevity; Fault",
+  "words": [
+   "短い（みじかい）ngắn"
+  ]
+ },
+ {
+  "c": "重",
+  "lesson": 43,
+  "n5": false,
+  "en": "Heavy; Important; Esteem",
+  "words": [
+   "重い（おもい）nặng"
+  ]
+ },
+ {
+  "c": "軽",
+  "lesson": 43,
+  "n5": false,
+  "en": "Lightly; Trifling; Unimportant",
+  "words": [
+   "軽い（かるい）nhẹ"
+  ]
+ },
+ {
+  "c": "多",
+  "lesson": 43,
+  "n5": false,
+  "en": "Many; Frequent; Much",
+  "words": [
+   "多い（おおい）nhiều"
+  ]
+ },
+ {
+  "c": "少",
+  "lesson": 43,
+  "n5": false,
+  "en": "Few; Little",
+  "words": [
+   "少ない（すくない）một chút, một ít"
+  ]
+ },
+ {
+  "c": "高",
+  "lesson": 43,
+  "n5": true,
+  "en": "Tall; High; Expensive",
+  "words": []
+ },
+ {
+  "c": "近",
+  "lesson": 44,
+  "n5": false,
+  "en": "Near; Early; Akin",
+  "words": [
+   "近い（ちかい）gần"
+  ]
+ },
+ {
+  "c": "遠",
+  "lesson": 44,
+  "n5": false,
+  "en": "Distant; Far",
+  "words": [
+   "遠い（とおい）xa"
+  ]
+ },
+ {
+  "c": "早",
+  "lesson": 44,
+  "n5": false,
+  "en": "Early; Fast",
+  "words": [
+   "早い（はやい）sớm"
+  ]
+ },
+ {
+  "c": "遅",
+  "lesson": 44,
+  "n5": false,
+  "en": "Slow; Late; Back",
+  "words": [
+   "遅い（おそい）muộn, chậm"
+  ]
+ },
+ {
+  "c": "速",
+  "lesson": 44,
+  "n5": false,
+  "en": "Quick; Fast",
+  "words": [
+   "速い（はやい）nhanh chóng"
+  ]
+ },
+ {
+  "c": "広",
+  "lesson": 44,
+  "n5": false,
+  "en": "Wide; Broad; Spacious",
+  "words": [
+   "広い（ひろい）rộng rãi, rộng"
+  ]
+ },
+ {
+  "c": "狭",
+  "lesson": 44,
+  "n5": false,
+  "en": "Cramped; Narrow; Contract",
+  "words": [
+   "狭い（せまい）hẹp"
+  ]
+ },
+ {
+  "c": "厚",
+  "lesson": 44,
+  "n5": false,
+  "en": "Thick; Heavy; Rich",
+  "words": [
+   "厚い（あつい）dày"
+  ]
+ },
+ {
+  "c": "太",
+  "lesson": 44,
+  "n5": false,
+  "en": "Plump; Thick; Big Around",
+  "words": [
+   "太い（ふとい）béo"
+  ]
+ },
+ {
+  "c": "細",
+  "lesson": 44,
+  "n5": false,
+  "en": "Dainty; Get Thin; Taper",
+  "words": [
+   "細い（ほそい）gầy, hẹp, thon"
+  ]
+ },
+ {
+  "c": "弱",
+  "lesson": 44,
+  "n5": false,
+  "en": "Weak; Frail",
+  "words": [
+   "弱い（よわい）yếu"
+  ]
+ },
+ {
+  "c": "美",
+  "lesson": 45,
+  "n5": false,
+  "en": "Beauty; Beautiful",
+  "words": [
+   "美味しい（おいしい）ngon"
+  ]
+ },
+ {
+  "c": "甘",
+  "lesson": 45,
+  "n5": false,
+  "en": "Sweet; Coax; Pamper",
+  "words": [
+   "甘い（あまい）ngọt,ngọt ngào"
+  ]
+ },
+ {
+  "c": "辛",
+  "lesson": 45,
+  "n5": false,
+  "en": "Spicy; Bitter; Hot",
+  "words": [
+   "辛い（からい）cay"
+  ]
+ },
+ {
+  "c": "若",
+  "lesson": 45,
+  "n5": false,
+  "en": "Young; If; Perhaps",
+  "words": [
+   "若い（わかい）trẻ"
+  ]
+ },
+ {
+  "c": "悪",
+  "lesson": 45,
+  "n5": false,
+  "en": "Bad; Vice; Rascal",
+  "words": [
+   "悪い（わるい）xấu"
+  ]
+ },
+ {
+  "c": "安",
+  "lesson": 45,
+  "n5": false,
+  "en": "Relax; Cheap; Low",
+  "words": [
+   "安い（やすい）giá rẻ"
+  ]
+ },
+ {
+  "c": "暗",
+  "lesson": 46,
+  "n5": false,
+  "en": "Darkness; Disappear; Shade",
+  "words": [
+   "暗い（くらい）tối"
+  ]
+ },
+ {
+  "c": "痛",
+  "lesson": 46,
+  "n5": false,
+  "en": "Pain; Hurt; Damage",
+  "words": [
+   "痛い（いたい）đau"
+  ]
+ },
+ {
+  "c": "危",
+  "lesson": 46,
+  "n5": false,
+  "en": "Dangerous; Fear; Uneasy",
+  "words": [
+   "危ない（あぶない）nguy hiểm"
+  ]
+ },
+ {
+  "c": "忙",
+  "lesson": 46,
+  "n5": false,
+  "en": "Busy; Occupied; Restless",
+  "words": [
+   "忙しい（いそがしい）bận rộn"
+  ]
+ },
+ {
+  "c": "難",
+  "lesson": 46,
+  "n5": false,
+  "en": "Difficult; Impossible; Trouble",
+  "words": [
+   "難しい（むずかしい）khó"
+  ]
+ },
+ {
+  "c": "欲",
+  "lesson": 46,
+  "n5": false,
+  "en": "Longing; Covetousness; Greed",
+  "words": [
+   "欲しい（ほしい）muốn"
+  ]
+ },
+ {
+  "c": "熱",
+  "lesson": 46,
+  "n5": false,
+  "en": "Heat; Temperature; Fever",
+  "words": [
+   "熱い（あつい）nóng (khi chạm vào)"
+  ]
+ },
+ {
+  "c": "丸",
+  "lesson": 46,
+  "n5": false,
+  "en": "Round; Full (month); Perfection",
+  "words": [
+   "丸い（まるい）tròn"
+  ]
+ },
+ {
+  "c": "汚",
+  "lesson": 46,
+  "n5": false,
+  "en": "Dirty; Pollute; Disgrace",
+  "words": [
+   "汚い（きたない）bẩn"
+  ]
+ },
+ {
+  "c": "好",
+  "lesson": 47,
+  "n5": false,
+  "en": "Fond; Pleasing; Like Something",
+  "words": [
+   "好き（すき）thích",
+   "大好き（だいすき）rất thích"
+  ]
+ },
+ {
+  "c": "嫌",
+  "lesson": 47,
+  "n5": false,
+  "en": "Dislike; Detest; Hate",
+  "words": [
+   "嫌（いや）chán, ghét, khó chịu",
+   "嫌い（きらい）ghét, không thích"
+  ]
+ },
+ {
+  "c": "静",
+  "lesson": 47,
+  "n5": false,
+  "en": "Quiet",
+  "words": [
+   "静か（しずか）yên tĩnh"
+  ]
+ },
+ {
+  "c": "賑",
+  "lesson": 47,
+  "n5": false,
+  "en": "Flourish; Be Bustling; Prosperity",
+  "words": [
+   "賑やか（にぎやか）náo nhiệt"
+  ]
+ },
+ {
+  "c": "元",
+  "lesson": 47,
+  "n5": false,
+  "en": "Beginning; Former Time; Origin",
+  "words": [
+   "元気（げんき）khỏe mạnh"
+  ]
+ },
+ {
+  "c": "丈",
+  "lesson": 47,
+  "n5": false,
+  "en": "Length; Ten Shaku; Measure",
+  "words": [
+   "丈夫（じょうぶ）chắc, bền",
+   "大丈夫（だいじょうぶ）không sao, không vấn đề gì"
+  ]
+ },
+ {
+  "c": "夫",
+  "lesson": 47,
+  "n5": false,
+  "en": "Husband; Man",
+  "words": [
+   "丈夫（じょうぶ）chắc, bền",
+   "大丈夫（だいじょうぶ）không sao, không vấn đề gì"
+  ]
+ },
+ {
+  "c": "利",
+  "lesson": 48,
+  "n5": false,
+  "en": "Profit; Advantage; Benefit",
+  "words": [
+   "便利（べんり）tiện lợi"
+  ]
+ },
+ {
+  "c": "不",
+  "lesson": 48,
+  "n5": false,
+  "en": "Negative; Non-; Bad",
+  "words": [
+   "不便（ふべん）bất tiện"
+  ]
+ },
+ {
+  "c": "簡",
+  "lesson": 48,
+  "n5": false,
+  "en": "Simplicity; Brevity",
+  "words": [
+   "簡単（かんたん）đơn giản"
+  ]
+ },
+ {
+  "c": "単",
+  "lesson": 48,
+  "n5": false,
+  "en": "Simple; One; Single",
+  "words": [
+   "簡単（かんたん）đơn giản"
+  ]
+ },
+ {
+  "c": "変",
+  "lesson": 48,
+  "n5": false,
+  "en": "Unusual; Change; Strange",
+  "words": [
+   "大変（たいへん）khó khăn, vất vả"
+  ]
+ },
+ {
+  "c": "暇",
+  "lesson": 48,
+  "n5": false,
+  "en": "Spare Time; Rest; Leisure",
+  "words": [
+   "暇（ひま）rảnh rỗi"
+  ]
+ },
+ {
+  "c": "構",
+  "lesson": 48,
+  "n5": false,
+  "en": "Posture; Build; Pretend",
+  "words": [
+   "結構（けっこう）đủ"
+  ]
+ },
+ {
+  "c": "同",
+  "lesson": 48,
+  "n5": false,
+  "en": "Same; Agree; Equal",
+  "words": [
+   "同じ（おなじ）giống nhau"
+  ]
+ }
+]

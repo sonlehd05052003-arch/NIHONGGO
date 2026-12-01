@@ -1,0 +1,756 @@
+{
+  "何": {
+    "hv": "HÀ",
+    "vi": "gì, cái gì",
+    "tip": "Người 亻 đứng cạnh cái khung 可 mà gãi đầu: \"Cái gì thế này?\" — chữ để hỏi.",
+    "ex": [
+      {
+        "jp": "{何時|なんじ}",
+        "vi": "mấy giờ"
+      },
+      {
+        "jp": "{何人|なんにん}",
+        "vi": "mấy người"
+      }
+    ]
+  },
+  "誰": {
+    "hv": "THÙY",
+    "vi": "ai"
+  },
+  "一": {
+    "hv": "NHẤT",
+    "vi": "một",
+    "tip": "Chỉ một nét ngang duy nhất — một que tính đặt nằm là số một.",
+    "ex": [
+      {
+        "jp": "{一|ひと}つ",
+        "vi": "một cái"
+      },
+      {
+        "jp": "{一月|いちがつ}",
+        "vi": "tháng một"
+      }
+    ]
+  },
+  "度": {
+    "hv": "ĐỘ",
+    "vi": "lần, độ"
+  },
+  "後": {
+    "hv": "HẬU",
+    "vi": "sau, phía sau",
+    "tip": "Bước chân 彳 bị sợi dây nhỏ 幺 vướng, lê bước 夂 nên tụt lại phía sau.",
+    "ex": [
+      {
+        "jp": "{後|あと}で",
+        "vi": "lát nữa, sau đó"
+      },
+      {
+        "jp": "{最後|さいご}",
+        "vi": "cuối cùng"
+      }
+    ]
+  },
+  "時": {
+    "hv": "THỜI",
+    "vi": "thời gian, giờ",
+    "tip": "Mặt trời 日 bên cạnh ngôi chùa 寺 — chuông chùa gõ báo giờ theo bóng mặt trời.",
+    "ex": [
+      {
+        "jp": "{一時|いちじ}",
+        "vi": "một giờ"
+      },
+      {
+        "jp": "{時|とき}",
+        "vi": "lúc, khi"
+      }
+    ]
+  },
+  "緒": {
+    "hv": "TỰ",
+    "vi": "mối, đầu sợi; cùng nhau"
+  },
+  "次": {
+    "hv": "THỨ",
+    "vi": "tiếp theo, kế tiếp"
+  },
+  "先": {
+    "hv": "TIÊN",
+    "vi": "trước, đi trước",
+    "tip": "Phía trên là cái chân bước lên, phía dưới là đôi chân 儿 — người bước đi trước dẫn đường.",
+    "ex": [
+      {
+        "jp": "{先|さき}に",
+        "vi": "trước (làm trước)"
+      }
+    ]
+  },
+  "私": {
+    "hv": "TƯ",
+    "vi": "tôi, riêng tư"
+  },
+  "兄": {
+    "hv": "HUYNH",
+    "vi": "anh trai"
+  },
+  "姉": {
+    "hv": "TỶ",
+    "vi": "chị gái"
+  },
+  "妹": {
+    "hv": "MUỘI",
+    "vi": "em gái"
+  },
+  "弟": {
+    "hv": "ĐỆ",
+    "vi": "em trai"
+  },
+  "家": {
+    "hv": "GIA",
+    "vi": "nhà, gia đình"
+  },
+  "族": {
+    "hv": "TỘC",
+    "vi": "dòng họ, gia tộc"
+  },
+  "庭": {
+    "hv": "ĐÌNH",
+    "vi": "sân, vườn"
+  },
+  "両": {
+    "hv": "LƯỠNG",
+    "vi": "cả hai, đôi"
+  },
+  "親": {
+    "hv": "THÂN",
+    "vi": "cha mẹ, thân thiết"
+  },
+  "奥": {
+    "hv": "ÁO",
+    "vi": "bên trong, sâu trong"
+  },
+  "子": {
+    "hv": "TỬ",
+    "vi": "con, đứa trẻ",
+    "tip": "Hình em bé quấn tã: cái đầu tròn ở trên, hai tay dang ngang, thân bó lại ở dưới.",
+    "ex": [
+      {
+        "jp": "{子|こ}",
+        "vi": "đứa trẻ"
+      },
+      {
+        "jp": "{帽子|ぼうし}",
+        "vi": "mũ"
+      }
+    ]
+  },
+  "供": {
+    "hv": "CUNG",
+    "vi": "dâng, cung cấp"
+  },
+  "自": {
+    "hv": "TỰ",
+    "vi": "tự mình, bản thân"
+  },
+  "分": {
+    "hv": "PHÂN, PHẦN",
+    "vi": "chia, phần, phút"
+  },
+  "母": {
+    "hv": "MẪU",
+    "vi": "mẹ",
+    "tip": "Chữ nữ 女 thêm hai chấm như bầu sữa — người mẹ nuôi con bằng dòng sữa.",
+    "ex": [
+      {
+        "jp": "{母|はは}",
+        "vi": "mẹ (mình)"
+      }
+    ]
+  },
+  "父": {
+    "hv": "PHỤ",
+    "vi": "bố, cha",
+    "tip": "Hai nét trên như mồ hôi rơi, chữ X bên dưới như hai cây gậy bắt chéo — bố vất vả lao động.",
+    "ex": [
+      {
+        "jp": "{父|ちち}",
+        "vi": "bố (mình)"
+      }
+    ]
+  },
+  "皆": {
+    "hv": "GIAI",
+    "vi": "tất cả, mọi người"
+  },
+  "方": {
+    "hv": "PHƯƠNG",
+    "vi": "phương hướng, vị, cách"
+  },
+  "人": {
+    "hv": "NHÂN",
+    "vi": "người",
+    "tip": "Hai nét tựa vào nhau như người đang bước đi bằng hai chân.",
+    "ex": [
+      {
+        "jp": "{日本人|にほんじん}",
+        "vi": "người Nhật"
+      },
+      {
+        "jp": "{三人|さんにん}",
+        "vi": "ba người"
+      }
+    ]
+  },
+  "男": {
+    "hv": "NAM",
+    "vi": "nam, đàn ông",
+    "tip": "Ruộng 田 ở trên, sức lực 力 ở dưới — người dùng sức cày ruộng là đàn ông.",
+    "ex": [
+      {
+        "jp": "{男|おとこ}の{人|ひと}",
+        "vi": "người đàn ông"
+      }
+    ]
+  },
+  "女": {
+    "hv": "NỮ",
+    "vi": "nữ, phụ nữ",
+    "tip": "Dáng người phụ nữ ngồi khép chân, hai tay vắt chéo trước người.",
+    "ex": [
+      {
+        "jp": "{女|おんな}の{人|ひと}",
+        "vi": "người phụ nữ"
+      },
+      {
+        "jp": "{女性|じょせい}",
+        "vi": "nữ giới"
+      }
+    ]
+  },
+  "大": {
+    "hv": "ĐẠI",
+    "vi": "to, lớn",
+    "tip": "Người 人 dang rộng hai tay hết cỡ để khoe: \"To thế này cơ!\"",
+    "ex": [
+      {
+        "jp": "{大好|だいす}き",
+        "vi": "rất thích"
+      },
+      {
+        "jp": "{大切|たいせつ}",
+        "vi": "quan trọng"
+      }
+    ]
+  },
+  "友": {
+    "hv": "HỮU",
+    "vi": "bạn",
+    "tip": "Hai bàn tay chồng lên nhau (ナ và 又) — bắt tay nhau là thành bạn bè.",
+    "ex": [
+      {
+        "jp": "{友人|ゆうじん}",
+        "vi": "bạn bè"
+      }
+    ]
+  },
+  "達": {
+    "hv": "ĐẠT",
+    "vi": "đạt tới; (hậu tố số nhiều)"
+  },
+  "外": {
+    "hv": "NGOẠI",
+    "vi": "ngoài, bên ngoài",
+    "tip": "Buổi tối 夕 đi bói 卜 thì phải ra ngoài trời ngắm sao — nghĩa là bên ngoài.",
+    "ex": [
+      {
+        "jp": "{外国語|がいこくご}",
+        "vi": "tiếng nước ngoài"
+      }
+    ]
+  },
+  "国": {
+    "hv": "QUỐC",
+    "vi": "nước, quốc gia",
+    "tip": "Biên giới bao quanh 囗, bên trong cất viên ngọc 玉 quý — đó là đất nước.",
+    "ex": [
+      {
+        "jp": "{中国|ちゅうごく}",
+        "vi": "Trung Quốc"
+      }
+    ]
+  },
+  "勢": {
+    "hv": "THẾ",
+    "vi": "thế, sức mạnh, đông đảo"
+  },
+  "結": {
+    "hv": "KẾT",
+    "vi": "buộc, kết"
+  },
+  "婚": {
+    "hv": "HÔN",
+    "vi": "hôn nhân, cưới"
+  },
+  "誕": {
+    "hv": "ĐẢN",
+    "vi": "sinh ra, ra đời"
+  },
+  "生": {
+    "hv": "SINH",
+    "vi": "sống, sinh ra",
+    "tip": "Mầm cây nhú lên khỏi mặt đất 土 — sự sống bắt đầu từ đó.",
+    "ex": [
+      {
+        "jp": "{生|う}まれる",
+        "vi": "được sinh ra"
+      },
+      {
+        "jp": "{一年生|いちねんせい}",
+        "vi": "học sinh năm nhất"
+      }
+    ]
+  },
+  "日": {
+    "hv": "NHẬT",
+    "vi": "mặt trời, ngày",
+    "tip": "Ông mặt trời vẽ thành khung chữ nhật, nét giữa là tia sáng — mỗi lần mặt trời mọc là một ngày.",
+    "ex": [
+      {
+        "jp": "{毎日|まいにち}",
+        "vi": "mỗi ngày"
+      },
+      {
+        "jp": "{日本|にほん}",
+        "vi": "Nhật Bản"
+      }
+    ]
+  },
+  "二": {
+    "hv": "NHỊ",
+    "vi": "hai",
+    "tip": "Hai que tính xếp chồng: nét trên ngắn, nét dưới dài — số hai.",
+    "ex": [
+      {
+        "jp": "{二月|にがつ}",
+        "vi": "tháng hai"
+      }
+    ]
+  },
+  "十": {
+    "hv": "THẬP",
+    "vi": "mười",
+    "tip": "Một dấu cộng: một nét ngang cộng một nét dọc, gom đủ mười ngón tay.",
+    "ex": [
+      {
+        "jp": "{十月|じゅうがつ}",
+        "vi": "tháng mười"
+      }
+    ]
+  },
+  "歳": {
+    "hv": "TUẾ",
+    "vi": "tuổi, năm"
+  },
+  "名": {
+    "hv": "DANH",
+    "vi": "tên",
+    "tip": "Buổi tối 夕 tối om không nhìn thấy mặt, phải dùng miệng 口 gọi tên nhau.",
+    "ex": [
+      {
+        "jp": "{有名|ゆうめい}",
+        "vi": "nổi tiếng"
+      }
+    ]
+  },
+  "前": {
+    "hv": "TIỀN",
+    "vi": "trước, phía trước",
+    "tip": "Con thuyền 月 có mũi nhọn ở trên, mái chèo dao 刂 bên cạnh — luôn tiến về phía trước.",
+    "ex": [
+      {
+        "jp": "{駅|えき}の{前|まえ}",
+        "vi": "trước nhà ga"
+      }
+    ]
+  },
+  "足": {
+    "hv": "TÚC",
+    "vi": "chân, đủ"
+  },
+  "頭": {
+    "hv": "ĐẦU",
+    "vi": "đầu"
+  },
+  "口": {
+    "hv": "KHẨU",
+    "vi": "miệng, cửa"
+  },
+  "背": {
+    "hv": "BỐI",
+    "vi": "lưng, chiều cao"
+  },
+  "手": {
+    "hv": "THỦ",
+    "vi": "tay"
+  },
+  "歯": {
+    "hv": "XỈ",
+    "vi": "răng"
+  },
+  "鼻": {
+    "hv": "TỴ",
+    "vi": "mũi"
+  },
+  "耳": {
+    "hv": "NHĨ",
+    "vi": "tai"
+  },
+  "目": {
+    "hv": "MỤC",
+    "vi": "mắt"
+  },
+  "声": {
+    "hv": "THANH",
+    "vi": "tiếng, giọng"
+  },
+  "風": {
+    "hv": "PHONG",
+    "vi": "gió, phong cách"
+  },
+  "邪": {
+    "hv": "TÀ",
+    "vi": "tà, xấu"
+  },
+  "病": {
+    "hv": "BỆNH",
+    "vi": "bệnh, ốm"
+  },
+  "気": {
+    "hv": "KHÍ",
+    "vi": "khí, tinh thần",
+    "tip": "Hơi nước bốc lên thành mấy làn khí 气, chữ メ bên trong như luồng khí cuộn xoáy.",
+    "ex": [
+      {
+        "jp": "{気分|きぶん}",
+        "vi": "tâm trạng"
+      }
+    ]
+  },
+  "薬": {
+    "hv": "DƯỢC",
+    "vi": "thuốc"
+  },
+  "医": {
+    "hv": "Y",
+    "vi": "y, chữa bệnh"
+  },
+  "者": {
+    "hv": "GIẢ",
+    "vi": "người"
+  },
+  "警": {
+    "hv": "CẢNH",
+    "vi": "cảnh báo, canh giữ"
+  },
+  "官": {
+    "hv": "QUAN",
+    "vi": "quan, viên chức"
+  },
+  "会": {
+    "hv": "HỘI",
+    "vi": "gặp, hội họp"
+  },
+  "社": {
+    "hv": "XÃ",
+    "vi": "công ty, xã hội, đền"
+  },
+  "仕": {
+    "hv": "SĨ",
+    "vi": "làm việc, phục vụ"
+  },
+  "事": {
+    "hv": "SỰ",
+    "vi": "việc, sự việc"
+  },
+  "勤": {
+    "hv": "CẦN",
+    "vi": "chăm chỉ, làm việc"
+  },
+  "働": {
+    "hv": "ĐỘNG",
+    "vi": "lao động, làm việc"
+  },
+  "交": {
+    "hv": "GIAO",
+    "vi": "giao nhau, qua lại"
+  },
+  "番": {
+    "hv": "PHIÊN",
+    "vi": "lượt, số thứ tự, canh gác"
+  },
+  "院": {
+    "hv": "VIỆN",
+    "vi": "viện, cơ quan"
+  },
+  "使": {
+    "hv": "SỬ, SỨ",
+    "vi": "sử dụng, sứ giả"
+  },
+  "館": {
+    "hv": "QUÁN",
+    "vi": "toà nhà lớn, quán"
+  },
+  "三": {
+    "hv": "TAM",
+    "vi": "ba",
+    "tip": "Ba que tính xếp chồng lên nhau — đếm được ba nét là số ba.",
+    "ex": [
+      {
+        "jp": "{三月|さんがつ}",
+        "vi": "tháng ba"
+      }
+    ]
+  },
+  "四": {
+    "hv": "TỨ",
+    "vi": "bốn",
+    "tip": "Căn phòng vuông 囗 có bốn góc, bên trong treo hai tấm rèm — nhớ số bốn.",
+    "ex": [
+      {
+        "jp": "{四月|しがつ}",
+        "vi": "tháng tư"
+      },
+      {
+        "jp": "{四人|よにん}",
+        "vi": "bốn người"
+      }
+    ]
+  },
+  "七": {
+    "hv": "THẤT",
+    "vi": "bảy",
+    "tip": "Trông như số 7 bị lật ngược, có thêm nét ngang cắt qua.",
+    "ex": [
+      {
+        "jp": "{七月|しちがつ}",
+        "vi": "tháng bảy"
+      }
+    ]
+  },
+  "八": {
+    "hv": "BÁT",
+    "vi": "tám",
+    "tip": "Hai nét toả ra hai bên như cái quạt mở — người Á Đông coi 八 càng mở càng phát.",
+    "ex": [
+      {
+        "jp": "{八月|はちがつ}",
+        "vi": "tháng tám"
+      }
+    ]
+  },
+  "六": {
+    "hv": "LỤC",
+    "vi": "sáu",
+    "tip": "Hình cái mái nhà nhỏ có chóp ở trên và hai chân dưới — nhà có sáu người ở.",
+    "ex": [
+      {
+        "jp": "{六月|ろくがつ}",
+        "vi": "tháng sáu"
+      }
+    ]
+  },
+  "百": {
+    "hv": "BÁCH",
+    "vi": "trăm",
+    "tip": "Số một 一 đặt trên chữ trắng 白 — \"một trắng\" mà lại thành cả trăm.",
+    "ex": [
+      {
+        "jp": "{三百|さんびゃく}",
+        "vi": "ba trăm"
+      }
+    ]
+  },
+  "千": {
+    "hv": "THIÊN",
+    "vi": "nghìn",
+    "tip": "Chữ mười 十 đội thêm một nét phẩy trên đầu — mười được nhân lên thành nghìn.",
+    "ex": [
+      {
+        "jp": "{三千|さんぜん}",
+        "vi": "ba nghìn"
+      }
+    ]
+  },
+  "万": {
+    "hv": "VẠN",
+    "vi": "vạn, mười nghìn",
+    "tip": "Nét ngang trên cùng như nóc kho, bên dưới là cả đống tiền xếp cong — một vạn.",
+    "ex": [
+      {
+        "jp": "{一万円|いちまんえん}",
+        "vi": "mười nghìn yên"
+      }
+    ]
+  },
+  "半": {
+    "hv": "BÁN",
+    "vi": "một nửa",
+    "tip": "Nét sổ dọc chẻ đôi chính giữa, hai chấm hai bên chia đều — mỗi bên một nửa.",
+    "ex": [
+      {
+        "jp": "{三時半|さんじはん}",
+        "vi": "ba giờ rưỡi"
+      }
+    ]
+  },
+  "号": {
+    "hv": "HIỆU",
+    "vi": "số, hiệu"
+  },
+  "五": {
+    "hv": "NGŨ",
+    "vi": "năm",
+    "tip": "Giữa hai nét ngang trên dưới có một khung hình chữ cong như số 5 viết tay.",
+    "ex": [
+      {
+        "jp": "{五|ご}",
+        "vi": "năm (số 5)"
+      },
+      {
+        "jp": "{五月|ごがつ}",
+        "vi": "tháng năm"
+      }
+    ]
+  },
+  "九": {
+    "hv": "CỬU",
+    "vi": "chín",
+    "tip": "Một cánh tay vươn ra rồi quặp lại — gần đủ mười rồi, chỉ còn thiếu một là chín.",
+    "ex": [
+      {
+        "jp": "{九|きゅう}",
+        "vi": "chín"
+      },
+      {
+        "jp": "{九月|くがつ}",
+        "vi": "tháng chín"
+      }
+    ]
+  },
+  "月": {
+    "hv": "NGUYỆT",
+    "vi": "mặt trăng, tháng",
+    "tip": "Vầng trăng khuyết dựng đứng, hai nét ngang bên trong là vệt mờ trên mặt trăng.",
+    "ex": [
+      {
+        "jp": "{月|つき}",
+        "vi": "mặt trăng"
+      },
+      {
+        "jp": "{来月|らいげつ}",
+        "vi": "tháng sau"
+      }
+    ]
+  },
+  "曜": {
+    "hv": "DIỆU",
+    "vi": "ngày trong tuần"
+  },
+  "火": {
+    "hv": "HỎA",
+    "vi": "lửa",
+    "tip": "Ngọn lửa bùng lên ở giữa, hai đốm lửa nhỏ bắn ra hai bên.",
+    "ex": [
+      {
+        "jp": "{火|ひ}",
+        "vi": "lửa"
+      }
+    ]
+  },
+  "水": {
+    "hv": "THỦY",
+    "vi": "nước",
+    "tip": "Dòng nước chảy ở giữa, hai bên là những tia nước bắn tung toé.",
+    "ex": [
+      {
+        "jp": "{水泳|すいえい}",
+        "vi": "bơi lội"
+      }
+    ]
+  },
+  "木": {
+    "hv": "MỘC",
+    "vi": "cây, gỗ",
+    "tip": "Thân cây đứng thẳng, nét ngang là cành, hai nét xiên dưới là rễ cắm xuống đất.",
+    "ex": [
+      {
+        "jp": "{木|き}の{下|した}",
+        "vi": "dưới gốc cây"
+      }
+    ]
+  },
+  "金": {
+    "hv": "KIM",
+    "vi": "vàng, tiền, kim loại",
+    "tip": "Mái nhà che trên đất 土, hai hạt nhỏ lấp lánh bên trong — vàng vùi dưới lòng đất.",
+    "ex": [
+      {
+        "jp": "お{金持|かねも}ち",
+        "vi": "người giàu"
+      }
+    ]
+  },
+  "土": {
+    "hv": "THỔ",
+    "vi": "đất",
+    "tip": "Cây con 十 nhú lên trên mặt đất phẳng — nét ngang dài dưới cùng chính là đất.",
+    "ex": [
+      {
+        "jp": "{土|つち}",
+        "vi": "đất"
+      }
+    ]
+  },
+  "毎": {
+    "hv": "MỖI",
+    "vi": "mỗi, hằng",
+    "tip": "Chữ mẹ 母 đội thêm chiếc nón ở trên — ngày nào mẹ cũng đội mũ ra đồng, mỗi ngày như thế.",
+    "ex": [
+      {
+        "jp": "{毎晩|まいばん}",
+        "vi": "mỗi tối"
+      }
+    ]
+  },
+  "週": {
+    "hv": "CHU",
+    "vi": "tuần"
+  },
+  "今": {
+    "hv": "KIM",
+    "vi": "bây giờ, nay",
+    "tip": "Mái nhà 人 che lên, bên dưới có nét ngang và nét gập — mọi người tụ lại dưới mái nhà ngay lúc này.",
+    "ex": [
+      {
+        "jp": "{今晩|こんばん}",
+        "vi": "tối nay"
+      }
+    ]
+  },
+  "来": {
+    "hv": "LAI",
+    "vi": "đến, tới",
+    "tip": "Cây 木 trĩu hạt ở hai bên — mùa lúa đến, người ta lại kéo về gặt.",
+    "ex": [
+      {
+        "jp": "{来|き}ます",
+        "vi": "đến (lịch sự)"
+      }
+    ]
+  },
+  "朝": {
+    "hv": "TRIÊU, TRIỀU",
+    "vi": "buổi sáng; triều đại"
+  }
+}

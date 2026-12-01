@@ -1,0 +1,1034 @@
+[
+ {
+  "c": "何",
+  "lesson": 2,
+  "n5": true,
+  "en": "What",
+  "words": [
+   "何（なん、なに）gì, cái gì"
+  ]
+ },
+ {
+  "c": "誰",
+  "lesson": 2,
+  "n5": false,
+  "en": "Who; Someone; Somebody",
+  "words": [
+   "誰（だれ）ai, người nào",
+   "誰（だれか）ai đó"
+  ]
+ },
+ {
+  "c": "一",
+  "lesson": 3,
+  "n5": true,
+  "en": "One; One Radical (no.1)",
+  "words": [
+   "一（いち）một",
+   "一日（いちにち、ついたち）một ngày, ngày mồng 1",
+   "一昨日（おととい）hôm kia",
+   "一昨年（おととし）năm kia",
+   "一日（ついたち）ngày mồng 1"
+  ]
+ },
+ {
+  "c": "度",
+  "lesson": 3,
+  "n5": false,
+  "en": "Degrees; Occurrence; Time",
+  "words": [
+   "もう一度（もういちど）một lần nữa"
+  ]
+ },
+ {
+  "c": "後",
+  "lesson": 3,
+  "n5": true,
+  "en": "Behind; Back; Later",
+  "words": [
+   "後ろ（うしろ）đằng sau",
+   "午後（ごご）buổi chiều",
+   "後（あと）sau đó"
+  ]
+ },
+ {
+  "c": "時",
+  "lesson": 4,
+  "n5": true,
+  "en": "Time; Hour",
+  "words": [
+   "時間（じかん）thời gian",
+   "時々（ときどき）thỉnh thoảng",
+   "時計（とけい）đồng hồ"
+  ]
+ },
+ {
+  "c": "緒",
+  "lesson": 4,
+  "n5": false,
+  "en": "Thong; Beginning; Inception",
+  "words": [
+   "一緒（いっしょ）cùng nhau"
+  ]
+ },
+ {
+  "c": "次",
+  "lesson": 4,
+  "n5": false,
+  "en": "Next; Order; Sequence",
+  "words": [
+   "次（つぎ）tiếp theo"
+  ]
+ },
+ {
+  "c": "先",
+  "lesson": 4,
+  "n5": true,
+  "en": "Before; Ahead; Previous",
+  "words": [
+   "先月（せんげつ）tháng trước",
+   "先週（せんしゅう）tuần trước",
+   "先生（せんせい）giáo viên, bác sĩ",
+   "先（さき）trước (làm cái gì đó trước)"
+  ]
+ },
+ {
+  "c": "私",
+  "lesson": 5,
+  "n5": false,
+  "en": "Private; I; Me",
+  "words": [
+   "私（わたくし）tôi (khiêm nhường ngữ)",
+   "私（わたし）tôi"
+  ]
+ },
+ {
+  "c": "兄",
+  "lesson": 5,
+  "n5": false,
+  "en": "Elder Brother; Big Brother",
+  "words": [
+   "兄（あに）anh trai (mình)",
+   "お兄さん（おにいさん）anh trai (người khác)",
+   "兄弟（きょうだい）anh chị em"
+  ]
+ },
+ {
+  "c": "姉",
+  "lesson": 5,
+  "n5": false,
+  "en": "Elder Sister",
+  "words": [
+   "姉（あね）chị gái (mình)",
+   "お姉さん（おねえさん）chị gái (người khác)"
+  ]
+ },
+ {
+  "c": "妹",
+  "lesson": 5,
+  "n5": false,
+  "en": "Younger Sister",
+  "words": [
+   "妹（いもうと）em gái (mình)"
+  ]
+ },
+ {
+  "c": "弟",
+  "lesson": 5,
+  "n5": false,
+  "en": "Younger Brother; Faithful Service To Elders",
+  "words": [
+   "弟（おとうと）em trai (mình)",
+   "兄弟（きょうだい）anh chị em"
+  ]
+ },
+ {
+  "c": "家",
+  "lesson": 5,
+  "n5": false,
+  "en": "House; Home; Family",
+  "words": [
+   "家（いえ）nhà",
+   "家族（かぞく）gia đình",
+   "家庭（かてい）gia đình"
+  ]
+ },
+ {
+  "c": "族",
+  "lesson": 5,
+  "n5": false,
+  "en": "Tribe; Family",
+  "words": [
+   "家族（かぞく）gia đình"
+  ]
+ },
+ {
+  "c": "庭",
+  "lesson": 5,
+  "n5": false,
+  "en": "Courtyard; Garden; Yard",
+  "words": [
+   "家庭（かてい）gia đình",
+   "庭（にわ）vườn"
+  ]
+ },
+ {
+  "c": "両",
+  "lesson": 5,
+  "n5": false,
+  "en": "Both; Old Japanese Coin; Counter For Carriages (e.g., In A Train)",
+  "words": [
+   "両親（りょうしん）bố mẹ"
+  ]
+ },
+ {
+  "c": "親",
+  "lesson": 5,
+  "n5": false,
+  "en": "Parent; Intimacy; Relative",
+  "words": [
+   "両親（りょうしん）bố mẹ"
+  ]
+ },
+ {
+  "c": "奥",
+  "lesson": 5,
+  "n5": false,
+  "en": "Heart; Interior",
+  "words": [
+   "奥さん（おくさん）vợ (khi nói về vợ người khác)"
+  ]
+ },
+ {
+  "c": "子",
+  "lesson": 5,
+  "n5": true,
+  "en": "Child; Sign Of The Rat; 11pm-1am",
+  "words": [
+   "椅子（いす）ghế",
+   "お菓子（おかし）bánh, kẹo",
+   "男の子（おとこのこ）bé trai",
+   "女の子（おんなのこ）bé gái",
+   "子供（こども）trẻ em, con cái"
+  ]
+ },
+ {
+  "c": "供",
+  "lesson": 5,
+  "n5": false,
+  "en": "Submit; Offer; Present",
+  "words": [
+   "子供（こども）trẻ em, con cái"
+  ]
+ },
+ {
+  "c": "自",
+  "lesson": 5,
+  "n5": false,
+  "en": "Oneself",
+  "words": [
+   "自転車（じてんしゃ）xe đạp",
+   "自動車（じどうしゃ）ô tô, xe hơi",
+   "自分（じぶん）bản thân, tự mình"
+  ]
+ },
+ {
+  "c": "分",
+  "lesson": 5,
+  "n5": false,
+  "en": "Part; Minute Of Time; Segment",
+  "words": [
+   "自分（じぶん）bản thân, tự mình",
+   "半分（はんぶん）một nửa",
+   "分かる（わかる）hiểu, nắm được"
+  ]
+ },
+ {
+  "c": "母",
+  "lesson": 6,
+  "n5": true,
+  "en": "Mother",
+  "words": [
+   "お母さん（おかあさん）mẹ (khi nói về mẹ người khác)"
+  ]
+ },
+ {
+  "c": "父",
+  "lesson": 6,
+  "n5": true,
+  "en": "Father",
+  "words": [
+   "お父さん（おとうさん）bố (dùng để nói về bố người khác)"
+  ]
+ },
+ {
+  "c": "皆",
+  "lesson": 6,
+  "n5": false,
+  "en": "All; Everything",
+  "words": [
+   "皆さん（みなさん）tất cả mọi người"
+  ]
+ },
+ {
+  "c": "方",
+  "lesson": 6,
+  "n5": false,
+  "en": "Direction; Person; Alternative",
+  "words": [
+   "方（かた）vị, người (cách nói lịch sự của 人) , cách (làm việc gì đó)",
+   "夕方（ゆうがた）chiều tối"
+  ]
+ },
+ {
+  "c": "人",
+  "lesson": 7,
+  "n5": true,
+  "en": "Person",
+  "words": [
+   "大人（おとな）người lớn",
+   "外国人（がいこくじん）người nước ngoài",
+   "人（ひと）người",
+   "一人（ひとり）một người",
+   "二人（ふたり）hai người"
+  ]
+ },
+ {
+  "c": "男",
+  "lesson": 7,
+  "n5": true,
+  "en": "Male",
+  "words": [
+   "男（おとこ）nam giới, con trai",
+   "男の子（おとこのこ）bé trai"
+  ]
+ },
+ {
+  "c": "女",
+  "lesson": 7,
+  "n5": true,
+  "en": "Woman; Female",
+  "words": [
+   "女の子（おんなのこ）bé gái"
+  ]
+ },
+ {
+  "c": "大",
+  "lesson": 7,
+  "n5": true,
+  "en": "Large; Big",
+  "words": [
+   "大勢（おおぜい）nhiều (người)",
+   "大人（おとな）người lớn",
+   "大学（だいがく）đại học",
+   "大使館（たいしかん）đại sứ quán",
+   "大きい（おおきい）to, lớn"
+  ]
+ },
+ {
+  "c": "友",
+  "lesson": 7,
+  "n5": true,
+  "en": "Friend",
+  "words": [
+   "友達（ともだち）bạn bè"
+  ]
+ },
+ {
+  "c": "達",
+  "lesson": 7,
+  "n5": false,
+  "en": "Accomplished; Reach; Arrive",
+  "words": [
+   "友達（ともだち）bạn bè"
+  ]
+ },
+ {
+  "c": "外",
+  "lesson": 7,
+  "n5": true,
+  "en": "Outside",
+  "words": [
+   "外国（がいこく）nước ngoài",
+   "外国人（がいこくじん）người nước ngoài",
+   "外（そと）ngoài"
+  ]
+ },
+ {
+  "c": "国",
+  "lesson": 7,
+  "n5": true,
+  "en": "Country",
+  "words": [
+   "外国（がいこく）nước ngoài",
+   "外国人（がいこくじん）người nước ngoài",
+   "国（くに）đất nước"
+  ]
+ },
+ {
+  "c": "勢",
+  "lesson": 7,
+  "n5": false,
+  "en": "Forces; Energy; Military Strength",
+  "words": [
+   "大勢（おおぜい）nhiều (người)"
+  ]
+ },
+ {
+  "c": "結",
+  "lesson": 7,
+  "n5": false,
+  "en": "Tie; Bind; Contract",
+  "words": [
+   "結婚（けっこん）kết hôn",
+   "結構（けっこう）đủ"
+  ]
+ },
+ {
+  "c": "婚",
+  "lesson": 7,
+  "n5": false,
+  "en": "Marriage",
+  "words": [
+   "結婚（けっこん）kết hôn"
+  ]
+ },
+ {
+  "c": "誕",
+  "lesson": 7,
+  "n5": false,
+  "en": "Nativity; Be Born; Declension",
+  "words": [
+   "誕生日（たんじょうび）sinh nhật"
+  ]
+ },
+ {
+  "c": "生",
+  "lesson": 7,
+  "n5": true,
+  "en": "Life; Genuine; Birth",
+  "words": [
+   "学生（がくせい）học sinh, sinh viên",
+   "生徒（せいと）học sinh",
+   "先生（せんせい）giáo viên, bác sĩ",
+   "誕生日（たんじょうび）sinh nhật",
+   "留学生（りゅうがくせい）du học sinh"
+  ]
+ },
+ {
+  "c": "日",
+  "lesson": 7,
+  "n5": true,
+  "en": "Day; Sun; Japan",
+  "words": [
+   "明日（あした）ngày mai",
+   "一日（いちにち、ついたち）một ngày, ngày mồng 1",
+   "二日（ふつか）2 ngày, ngày mồng 2",
+   "三日（みっか）3 ngày, ngày mồng 3",
+   "四日（よっか）4 ngày, ngày mồng 4"
+  ]
+ },
+ {
+  "c": "二",
+  "lesson": 7,
+  "n5": true,
+  "en": "Two; Two Radical (no. 7)",
+  "words": [
+   "二日（ふつか）2 ngày, ngày mồng 2",
+   "二（に）hai",
+   "二十歳（はたち、にじゅっさい）20 tuổi",
+   "二十日（はつか）ngày 20, 20 ngày",
+   "二つ（ふたつ）hai cái (đếm vật nói chung)"
+  ]
+ },
+ {
+  "c": "十",
+  "lesson": 7,
+  "n5": true,
+  "en": "Ten",
+  "words": [
+   "十日（とおか）10 ngày, ngày mồng 10",
+   "十（じゅう）mười",
+   "二十歳（はたち、にじゅっさい）20 tuổi",
+   "二十日（はつか）ngày 20, 20 ngày"
+  ]
+ },
+ {
+  "c": "歳",
+  "lesson": 7,
+  "n5": false,
+  "en": "Year-end; Age; Occasion",
+  "words": [
+   "二十歳（はたち、にじゅっさい）20 tuổi"
+  ]
+ },
+ {
+  "c": "名",
+  "lesson": 7,
+  "n5": true,
+  "en": "Name; Noted; Distinguished",
+  "words": [
+   "名前（なまえ）tên"
+  ]
+ },
+ {
+  "c": "前",
+  "lesson": 7,
+  "n5": true,
+  "en": "In Front; Before",
+  "words": [
+   "午前（ごぜん）buổi sáng",
+   "名前（なまえ）tên",
+   "前（まえ）trước"
+  ]
+ },
+ {
+  "c": "足",
+  "lesson": 8,
+  "n5": false,
+  "en": "Leg; Foot; Be Sufficient",
+  "words": [
+   "足（あし）chân"
+  ]
+ },
+ {
+  "c": "頭",
+  "lesson": 8,
+  "n5": false,
+  "en": "Head; Counter For Large Animals",
+  "words": [
+   "頭（あたま）đầu"
+  ]
+ },
+ {
+  "c": "口",
+  "lesson": 8,
+  "n5": false,
+  "en": "Mouth",
+  "words": [
+   "入口（いりぐち）lối vào",
+   "口（くち）miệng",
+   "出口（でぐち）cửa ra, lối ra"
+  ]
+ },
+ {
+  "c": "背",
+  "lesson": 8,
+  "n5": false,
+  "en": "Stature; Height; Back",
+  "words": [
+   "背（せ）chiều cao (vóc dáng), lưng"
+  ]
+ },
+ {
+  "c": "手",
+  "lesson": 8,
+  "n5": false,
+  "en": "Hand",
+  "words": [
+   "お手洗い（おてあらい）nhà vệ sinh",
+   "切手（きって）tem",
+   "手（て）tay",
+   "手紙（てがみ）thư",
+   "上手（じょうず）giỏi, khéo"
+  ]
+ },
+ {
+  "c": "歯",
+  "lesson": 8,
+  "n5": false,
+  "en": "Tooth; Cog",
+  "words": [
+   "歯（は）răng"
+  ]
+ },
+ {
+  "c": "鼻",
+  "lesson": 8,
+  "n5": false,
+  "en": "Nose; Snout",
+  "words": [
+   "鼻（はな）mũi"
+  ]
+ },
+ {
+  "c": "耳",
+  "lesson": 8,
+  "n5": false,
+  "en": "Ear",
+  "words": [
+   "耳（みみ）tai"
+  ]
+ },
+ {
+  "c": "目",
+  "lesson": 8,
+  "n5": false,
+  "en": "Eye; Class; Look",
+  "words": [
+   "目（め）mắt"
+  ]
+ },
+ {
+  "c": "声",
+  "lesson": 8,
+  "n5": false,
+  "en": "Voice",
+  "words": [
+   "声（こえ）tiếng, giọng nói"
+  ]
+ },
+ {
+  "c": "風",
+  "lesson": 8,
+  "n5": false,
+  "en": "Wind; Air; Style",
+  "words": [
+   "お風呂（おふろ）bồn tắm",
+   "風（かぜ）gió",
+   "風邪（かぜ）cảm, cúm"
+  ]
+ },
+ {
+  "c": "邪",
+  "lesson": 8,
+  "n5": false,
+  "en": "Wicked; Injustice; Wrong",
+  "words": [
+   "風邪（かぜ）cảm, cúm"
+  ]
+ },
+ {
+  "c": "病",
+  "lesson": 8,
+  "n5": false,
+  "en": "Ill; Sick",
+  "words": [
+   "病院（びょういん）bệnh viện",
+   "病気（びょうき）bệnh"
+  ]
+ },
+ {
+  "c": "気",
+  "lesson": 8,
+  "n5": true,
+  "en": "Spirit; Mind; Air",
+  "words": [
+   "天気（てんき）thời tiết",
+   "電気（でんき）điện, đèn điện",
+   "病気（びょうき）bệnh",
+   "元気（げんき）khỏe mạnh"
+  ]
+ },
+ {
+  "c": "薬",
+  "lesson": 8,
+  "n5": false,
+  "en": "Medicine; Chemical; Enamel",
+  "words": [
+   "薬（くすり）thuốc"
+  ]
+ },
+ {
+  "c": "医",
+  "lesson": 9,
+  "n5": false,
+  "en": "Doctor; Medicine",
+  "words": [
+   "医者（いしゃ）bác sĩ"
+  ]
+ },
+ {
+  "c": "者",
+  "lesson": 9,
+  "n5": false,
+  "en": "Someone; Person",
+  "words": [
+   "医者（いしゃ）bác sĩ"
+  ]
+ },
+ {
+  "c": "警",
+  "lesson": 9,
+  "n5": false,
+  "en": "Admonish; Commandment",
+  "words": [
+   "警官（けいかん）cảnh sát"
+  ]
+ },
+ {
+  "c": "官",
+  "lesson": 9,
+  "n5": false,
+  "en": "Bureaucrat; The Government; Organ",
+  "words": [
+   "警官（けいかん）cảnh sát"
+  ]
+ },
+ {
+  "c": "会",
+  "lesson": 9,
+  "n5": false,
+  "en": "Meeting; Meet; Party",
+  "words": [
+   "会社（かいしゃ）công ty",
+   "会う（あう）gặp mặt"
+  ]
+ },
+ {
+  "c": "社",
+  "lesson": 9,
+  "n5": false,
+  "en": "Company; Firm; Office",
+  "words": [
+   "会社（かいしゃ）công ty"
+  ]
+ },
+ {
+  "c": "仕",
+  "lesson": 9,
+  "n5": false,
+  "en": "Attend; Doing; Official",
+  "words": [
+   "仕事（しごと）công việc"
+  ]
+ },
+ {
+  "c": "事",
+  "lesson": 9,
+  "n5": false,
+  "en": "Matter; Thing; Fact",
+  "words": [
+   "仕事（しごと）công việc"
+  ]
+ },
+ {
+  "c": "勤",
+  "lesson": 9,
+  "n5": false,
+  "en": "Diligence; Become Employed; Serve",
+  "words": [
+   "勤める（つとめる）làm việc"
+  ]
+ },
+ {
+  "c": "働",
+  "lesson": 9,
+  "n5": false,
+  "en": "Work; (kokuji)",
+  "words": [
+   "働く（はたらく）làm việc"
+  ]
+ },
+ {
+  "c": "交",
+  "lesson": 9,
+  "n5": false,
+  "en": "Mingle; Mixing; Association",
+  "words": [
+   "交差点（こうさてん）ngã tư",
+   "交番（こうばん）bốt, trạm cảnh sát"
+  ]
+ },
+ {
+  "c": "番",
+  "lesson": 9,
+  "n5": false,
+  "en": "Turn; Number In A Series",
+  "words": [
+   "交番（こうばん）bốt, trạm cảnh sát",
+   "番号（ばんごう）số"
+  ]
+ },
+ {
+  "c": "院",
+  "lesson": 9,
+  "n5": false,
+  "en": "Inst.; Institution; Temple",
+  "words": [
+   "病院（びょういん）bệnh viện"
+  ]
+ },
+ {
+  "c": "使",
+  "lesson": 9,
+  "n5": false,
+  "en": "Use; Send On A Mission; Order",
+  "words": [
+   "大使館（たいしかん）đại sứ quán",
+   "使う（つかう）sử dụng"
+  ]
+ },
+ {
+  "c": "館",
+  "lesson": 9,
+  "n5": false,
+  "en": "Building; Mansion; Large Building",
+  "words": [
+   "映画館（えいがかん）rạp chiếu phim",
+   "大使館（たいしかん）đại sứ quán",
+   "図書館（としょかん）thư viện"
+  ]
+ },
+ {
+  "c": "三",
+  "lesson": 10,
+  "n5": true,
+  "en": "Three",
+  "words": [
+   "三日（みっか）3 ngày, ngày mồng 3",
+   "三（さん）ba",
+   "三つ（みっつ）ba cái (đếm đồ vật nói chung)"
+  ]
+ },
+ {
+  "c": "四",
+  "lesson": 10,
+  "n5": true,
+  "en": "Four",
+  "words": [
+   "四日（よっか）4 ngày, ngày mồng 4",
+   "四（し、よん）bốn",
+   "四つ（よっつ）bốn cái (đếm đồ vật nói chung)"
+  ]
+ },
+ {
+  "c": "七",
+  "lesson": 10,
+  "n5": true,
+  "en": "Seven",
+  "words": [
+   "七日（なのか）7 ngày, ngày mồng 7",
+   "七（しち、なな）bảy",
+   "七つ（ななつ）bảy cái (đếm vật nói chung)"
+  ]
+ },
+ {
+  "c": "八",
+  "lesson": 10,
+  "n5": true,
+  "en": "Eight; Eight Radical (no. 12)",
+  "words": [
+   "八日（ようか）8 ngày, ngày mồng 8",
+   "八（はち）tám",
+   "八百屋（やおや）cửa hàng rau",
+   "八つ（やっつ）tám cái (đếm vật nói chung)"
+  ]
+ },
+ {
+  "c": "六",
+  "lesson": 10,
+  "n5": true,
+  "en": "Six",
+  "words": [
+   "六日（むいか）6 ngày, ngày mồng 6",
+   "六つ（むっつ）sáu cái (đếm đồ vật nói chung)",
+   "六（ろく）sáu"
+  ]
+ },
+ {
+  "c": "百",
+  "lesson": 10,
+  "n5": true,
+  "en": "Hundred",
+  "words": [
+   "百（ひゃく）trăm",
+   "八百屋（やおや）cửa hàng rau"
+  ]
+ },
+ {
+  "c": "千",
+  "lesson": 10,
+  "n5": true,
+  "en": "Thousand",
+  "words": [
+   "千（せん）nghìn"
+  ]
+ },
+ {
+  "c": "万",
+  "lesson": 10,
+  "n5": true,
+  "en": "Ten Thousand; 10,000",
+  "words": [
+   "万（まん）vạn (mười nghìn)",
+   "万年筆（まんねんひつ）bút mực"
+  ]
+ },
+ {
+  "c": "半",
+  "lesson": 10,
+  "n5": true,
+  "en": "Half; Middle; Odd Number",
+  "words": [
+   "半（はん）một nửa",
+   "半分（はんぶん）một nửa"
+  ]
+ },
+ {
+  "c": "号",
+  "lesson": 10,
+  "n5": false,
+  "en": "Nickname; Number; Item",
+  "words": [
+   "番号（ばんごう）số"
+  ]
+ },
+ {
+  "c": "五",
+  "lesson": 11,
+  "n5": true,
+  "en": "Five",
+  "words": [
+   "五日（いつか）năm ngày, ngày mồng 5",
+   "五つ（いつつ）năm cái (đếm đồ vật nói chung)"
+  ]
+ },
+ {
+  "c": "九",
+  "lesson": 11,
+  "n5": true,
+  "en": "Nine",
+  "words": [
+   "九日（ここのか）9 ngày, ngày mồng 9",
+   "九つ（ここのつ）9 cái (vật nói chung)"
+  ]
+ },
+ {
+  "c": "月",
+  "lesson": 12,
+  "n5": true,
+  "en": "Month; Moon",
+  "words": [
+   "月曜日（げつようび）thứ hai",
+   "今月（こんげつ）tháng này",
+   "先月（せんげつ）tháng trước",
+   "一月（いちがつ）tháng 1",
+   "毎月（まいげつ、まいつき）mỗi tháng"
+  ]
+ },
+ {
+  "c": "曜",
+  "lesson": 13,
+  "n5": false,
+  "en": "Weekday",
+  "words": [
+   "火曜日（かようび）thứ ba",
+   "金曜日（きんようび）thứ sáu",
+   "月曜日（げつようび）thứ hai",
+   "水曜日（すいようび）thứ tư",
+   "土曜日（どようび）thứ bảy"
+  ]
+ },
+ {
+  "c": "火",
+  "lesson": 13,
+  "n5": true,
+  "en": "Fire",
+  "words": [
+   "火曜日（かようび）thứ ba"
+  ]
+ },
+ {
+  "c": "水",
+  "lesson": 13,
+  "n5": true,
+  "en": "Water",
+  "words": [
+   "水曜日（すいようび）thứ tư",
+   "水（みず）nước"
+  ]
+ },
+ {
+  "c": "木",
+  "lesson": 13,
+  "n5": true,
+  "en": "Tree; Wood",
+  "words": [
+   "木（き）cây, gỗ",
+   "木曜日（もくようび）thứ năm"
+  ]
+ },
+ {
+  "c": "金",
+  "lesson": 13,
+  "n5": true,
+  "en": "Gold",
+  "words": [
+   "お金（おかね）tiền",
+   "金曜日（きんようび）thứ sáu"
+  ]
+ },
+ {
+  "c": "土",
+  "lesson": 13,
+  "n5": true,
+  "en": "Soil; Earth; Ground",
+  "words": [
+   "土曜日（どようび）thứ bảy"
+  ]
+ },
+ {
+  "c": "毎",
+  "lesson": 13,
+  "n5": true,
+  "en": "Every",
+  "words": [
+   "毎朝（まいあさ）mỗi buổi sáng",
+   "毎月（まいげつ、まいつき）mỗi tháng",
+   "毎週（まいしゅう）mỗi tuần",
+   "毎日（まいにち）mỗi ngày",
+   "毎年（まいねん、まいとし）mỗi năm"
+  ]
+ },
+ {
+  "c": "週",
+  "lesson": 13,
+  "n5": false,
+  "en": "Week",
+  "words": [
+   "今週（こんしゅう）tuần này",
+   "先週（せんしゅう）tuần trước",
+   "毎週（まいしゅう）mỗi tuần",
+   "来週（らいしゅう）tuần sau"
+  ]
+ },
+ {
+  "c": "今",
+  "lesson": 13,
+  "n5": true,
+  "en": "Now",
+  "words": [
+   "今（いま）bây giờ",
+   "今日（きょう）hôm nay",
+   "今朝（けさ）sáng nay",
+   "今年（ことし）năm nay",
+   "今月（こんげつ）tháng này"
+  ]
+ },
+ {
+  "c": "来",
+  "lesson": 13,
+  "n5": true,
+  "en": "Come; Due; Next",
+  "words": [
+   "再来年（さらいねん）năm sau nữa",
+   "来月（らいげつ）tháng sau",
+   "来週（らいしゅう）tuần sau",
+   "来年（らいねん）năm sau",
+   "来る（くる）đến"
+  ]
+ },
+ {
+  "c": "朝",
+  "lesson": 14,
+  "n5": false,
+  "en": "Morning; Dynasty; Regime",
+  "words": [
+   "朝（あさ）buổi sáng",
+   "朝ご飯（あさごはん）bữa ăn sáng",
+   "今朝（けさ）sáng nay",
+   "毎朝（まいあさ）mỗi buổi sáng"
+  ]
+ }
+]

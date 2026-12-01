@@ -1,0 +1,982 @@
+[
+ {
+  "c": "昼",
+  "lesson": 14,
+  "n5": false,
+  "en": "Daytime; Noon",
+  "words": [
+   "昼（ひる）buổi trưa, ban ngày",
+   "昼ご飯（ひるごはん）ăn trưa"
+  ]
+ },
+ {
+  "c": "午",
+  "lesson": 14,
+  "n5": true,
+  "en": "Noon; Sign Of The Horse; 11am-1pm",
+  "words": [
+   "午後（ごご）buổi chiều",
+   "午前（ごぜん）buổi sáng"
+  ]
+ },
+ {
+  "c": "夕",
+  "lesson": 14,
+  "n5": false,
+  "en": "Evening",
+  "words": [
+   "夕方（ゆうがた）chiều tối",
+   "夕飯（ゆうはん）bữa ăn tối"
+  ]
+ },
+ {
+  "c": "晩",
+  "lesson": 14,
+  "n5": false,
+  "en": "Nightfall; Night",
+  "words": [
+   "今晩（こんばん）tối nay",
+   "晩（ばん）buổi tối",
+   "晩御飯（ばんごはん）bữa ăn tối",
+   "毎晩（まいばん）mỗi tối"
+  ]
+ },
+ {
+  "c": "夜",
+  "lesson": 14,
+  "n5": false,
+  "en": "Night; Evening",
+  "words": [
+   "夜（よる）buổi tối, ban đêm"
+  ]
+ },
+ {
+  "c": "間",
+  "lesson": 14,
+  "n5": true,
+  "en": "Interval; Space",
+  "words": [
+   "時間（じかん）thời gian"
+  ]
+ },
+ {
+  "c": "昨",
+  "lesson": 15,
+  "n5": false,
+  "en": "Yesterday; Previous",
+  "words": [
+   "一昨日（おととい）hôm kia",
+   "一昨年（おととし）năm kia",
+   "昨日（きのう）hôm qua"
+  ]
+ },
+ {
+  "c": "明",
+  "lesson": 15,
+  "n5": false,
+  "en": "Bright; Light",
+  "words": [
+   "明日（あした）ngày mai",
+   "明るい（あかるい）sáng, tươi sáng, vui vẻ, sáng sủa"
+  ]
+ },
+ {
+  "c": "年",
+  "lesson": 16,
+  "n5": true,
+  "en": "Year; Counter For Years",
+  "words": [
+   "一昨年（おととし）năm kia",
+   "去年（きょねん）năm ngoái",
+   "今年（ことし）năm nay",
+   "再来年（さらいねん）năm sau nữa",
+   "年（とし）năm"
+  ]
+ },
+ {
+  "c": "去",
+  "lesson": 16,
+  "n5": false,
+  "en": "Gone; Past; Quit",
+  "words": [
+   "去年（きょねん）năm ngoái"
+  ]
+ },
+ {
+  "c": "再",
+  "lesson": 16,
+  "n5": false,
+  "en": "Again; Twice; Second Time",
+  "words": [
+   "再来年（さらいねん）năm sau nữa"
+  ]
+ },
+ {
+  "c": "春",
+  "lesson": 16,
+  "n5": false,
+  "en": "Springtime; Spring (season)",
+  "words": [
+   "春（はる）mùa xuân"
+  ]
+ },
+ {
+  "c": "夏",
+  "lesson": 16,
+  "n5": false,
+  "en": "Summer",
+  "words": [
+   "夏（なつ）mùa hạ",
+   "夏休み（なつやすみ）kỳ nghỉ hè"
+  ]
+ },
+ {
+  "c": "秋",
+  "lesson": 16,
+  "n5": false,
+  "en": "Autumn",
+  "words": [
+   "秋（あき）mùa thu"
+  ]
+ },
+ {
+  "c": "冬",
+  "lesson": 16,
+  "n5": false,
+  "en": "Winter",
+  "words": [
+   "冬（ふゆ）mùa đông"
+  ]
+ },
+ {
+  "c": "休",
+  "lesson": 16,
+  "n5": true,
+  "en": "Rest; Day Off; Retire",
+  "words": [
+   "夏休み（なつやすみ）kỳ nghỉ hè",
+   "休み（やすみ）nghỉ, nghỉ ngơi",
+   "休む（やすむ）nghỉ, nghỉ ngơi"
+  ]
+ },
+ {
+  "c": "飯",
+  "lesson": 17,
+  "n5": false,
+  "en": "Meal; Boiled Rice",
+  "words": [
+   "朝ご飯（あさごはん）bữa ăn sáng",
+   "御飯（ごはん）cơm, bữa ăn",
+   "晩御飯（ばんごはん）bữa ăn tối",
+   "昼ご飯（ひるごはん）ăn trưa",
+   "夕飯（ゆうはん）bữa ăn tối"
+  ]
+ },
+ {
+  "c": "御",
+  "lesson": 17,
+  "n5": false,
+  "en": "Honorable; Manipulate; Govern",
+  "words": [
+   "御飯（ごはん）cơm, bữa ăn",
+   "晩御飯（ばんごはん）bữa ăn tối"
+  ]
+ },
+ {
+  "c": "弁",
+  "lesson": 17,
+  "n5": false,
+  "en": "Valve; Petal; Braid",
+  "words": [
+   "お弁当（おべんとう）cơm hộp"
+  ]
+ },
+ {
+  "c": "当",
+  "lesson": 17,
+  "n5": false,
+  "en": "Hit; Right; Appropriate",
+  "words": [
+   "お弁当（おべんとう）cơm hộp",
+   "本当（ほんとう）sự thật"
+  ]
+ },
+ {
+  "c": "食",
+  "lesson": 17,
+  "n5": true,
+  "en": "Eat; Food",
+  "words": [
+   "食堂（しょくどう）phòng ăn, nhà ăn",
+   "食べ物（たべもの）đồ ăn",
+   "食べる（たべる）ăn"
+  ]
+ },
+ {
+  "c": "物",
+  "lesson": 17,
+  "n5": false,
+  "en": "Thing; Object; Matter",
+  "words": [
+   "買い物（かいもの）mua sắm",
+   "果物（くだもの）hoa quả, trái cây",
+   "建物（たてもの）tòa nhà",
+   "食べ物（たべもの）đồ ăn",
+   "動物（どうぶつ）động vật"
+  ]
+ },
+ {
+  "c": "飲",
+  "lesson": 17,
+  "n5": false,
+  "en": "Drink; Smoke; Take",
+  "words": [
+   "飲み物（のみもの）đồ uống",
+   "飲む（のむ）uống"
+  ]
+ },
+ {
+  "c": "料",
+  "lesson": 17,
+  "n5": false,
+  "en": "Fee; Materials",
+  "words": [
+   "料理（りょうり）nấu ăn, món ăn"
+  ]
+ },
+ {
+  "c": "理",
+  "lesson": 17,
+  "n5": false,
+  "en": "Logic; Arrangement; Reason",
+  "words": [
+   "料理（りょうり）nấu ăn, món ăn"
+  ]
+ },
+ {
+  "c": "堂",
+  "lesson": 17,
+  "n5": false,
+  "en": "Public Chamber; Hall",
+  "words": [
+   "食堂（しょくどう）phòng ăn, nhà ăn"
+  ]
+ },
+ {
+  "c": "台",
+  "lesson": 17,
+  "n5": false,
+  "en": "Pedestal; A Stand; Counter For Machines And Vehicles",
+  "words": [
+   "台所（だいどころ）nhà bếp"
+  ]
+ },
+ {
+  "c": "所",
+  "lesson": 17,
+  "n5": false,
+  "en": "Place; Extent",
+  "words": [
+   "台所（だいどころ）nhà bếp",
+   "所（ところ）nơi, chỗ"
+  ]
+ },
+ {
+  "c": "喫",
+  "lesson": 17,
+  "n5": false,
+  "en": "Consume; Eat; Drink",
+  "words": [
+   "喫茶店（きっさてん）quán giải khát"
+  ]
+ },
+ {
+  "c": "茶",
+  "lesson": 17,
+  "n5": false,
+  "en": "Tea",
+  "words": [
+   "お茶（おちゃ）trà",
+   "喫茶店（きっさてん）quán giải khát",
+   "紅茶（こうちゃ）trà đen",
+   "茶色（ちゃいろ）màu nâu (màu trà)"
+  ]
+ },
+ {
+  "c": "店",
+  "lesson": 17,
+  "n5": false,
+  "en": "Store; Shop",
+  "words": [
+   "喫茶店（きっさてん）quán giải khát",
+   "店（みせ）cửa hàng, cửa tiệm"
+  ]
+ },
+ {
+  "c": "肉",
+  "lesson": 18,
+  "n5": false,
+  "en": "Meat",
+  "words": [
+   "牛肉（ぎゅうにく）thịt bò",
+   "とり肉（とりにく）thịt gà",
+   "肉（にく）thịt",
+   "豚肉（ぶたにく）thịt lợn"
+  ]
+ },
+ {
+  "c": "牛",
+  "lesson": 18,
+  "n5": false,
+  "en": "Cow",
+  "words": [
+   "牛肉（ぎゅうにく）thịt bò",
+   "牛乳（ぎゅうにゅう）sữa (bò)"
+  ]
+ },
+ {
+  "c": "豚",
+  "lesson": 18,
+  "n5": false,
+  "en": "Pork; Pig",
+  "words": [
+   "豚肉（ぶたにく）thịt lợn"
+  ]
+ },
+ {
+  "c": "魚",
+  "lesson": 18,
+  "n5": false,
+  "en": "Fish",
+  "words": [
+   "魚（さかな）cá"
+  ]
+ },
+ {
+  "c": "卵",
+  "lesson": 18,
+  "n5": false,
+  "en": "Egg; Ovum; Spawn",
+  "words": [
+   "卵（たまご）trứng"
+  ]
+ },
+ {
+  "c": "野",
+  "lesson": 18,
+  "n5": false,
+  "en": "Plains; Field; Rustic",
+  "words": [
+   "野菜（やさい）rau"
+  ]
+ },
+ {
+  "c": "菜",
+  "lesson": 18,
+  "n5": false,
+  "en": "Vegetable; Side Dish; Greens",
+  "words": [
+   "野菜（やさい）rau"
+  ]
+ },
+ {
+  "c": "果",
+  "lesson": 18,
+  "n5": false,
+  "en": "Fruit; Reward; Carry Out",
+  "words": [
+   "果物（くだもの）hoa quả, trái cây"
+  ]
+ },
+ {
+  "c": "菓",
+  "lesson": 18,
+  "n5": false,
+  "en": "Candy; Cakes; Fruit",
+  "words": [
+   "お菓子（おかし）bánh, kẹo"
+  ]
+ },
+ {
+  "c": "飴",
+  "lesson": 18,
+  "n5": false,
+  "en": "Rice Jelly; Candy",
+  "words": [
+   "飴（あめ）kẹo (ngậm)"
+  ]
+ },
+ {
+  "c": "紅",
+  "lesson": 19,
+  "n5": false,
+  "en": "Crimson; Deep Red",
+  "words": [
+   "紅茶（こうちゃ）trà đen"
+  ]
+ },
+ {
+  "c": "乳",
+  "lesson": 19,
+  "n5": false,
+  "en": "Milk; Breasts",
+  "words": [
+   "牛乳（ぎゅうにゅう）sữa (bò)"
+  ]
+ },
+ {
+  "c": "酒",
+  "lesson": 19,
+  "n5": false,
+  "en": "Sake; Alcohol",
+  "words": [
+   "お酒（おさけ）rượu"
+  ]
+ },
+ {
+  "c": "砂",
+  "lesson": 19,
+  "n5": false,
+  "en": "Sand",
+  "words": [
+   "砂糖（さとう）đường"
+  ]
+ },
+ {
+  "c": "糖",
+  "lesson": 19,
+  "n5": false,
+  "en": "Sugar",
+  "words": [
+   "砂糖（さとう）đường"
+  ]
+ },
+ {
+  "c": "塩",
+  "lesson": 19,
+  "n5": false,
+  "en": "Salt",
+  "words": [
+   "塩（しお）muối"
+  ]
+ },
+ {
+  "c": "皿",
+  "lesson": 20,
+  "n5": false,
+  "en": "Dish; A Helping; Plate",
+  "words": [
+   "お皿（おさら）cái đĩa",
+   "灰皿（はいざら）gạt tàn thuốc"
+  ]
+ },
+ {
+  "c": "箸",
+  "lesson": 20,
+  "n5": false,
+  "en": "Chopsticks",
+  "words": [
+   "箸（はし）đũa"
+  ]
+ },
+ {
+  "c": "冷",
+  "lesson": 20,
+  "n5": false,
+  "en": "Cool; Cold (beer, Person); Chill",
+  "words": [
+   "冷蔵庫（れいぞうこ）tủ lạnh",
+   "冷たい（つめたい）lạnh,buốt (khi chạm vào)"
+  ]
+ },
+ {
+  "c": "蔵",
+  "lesson": 20,
+  "n5": false,
+  "en": "Storehouse; Hide; Own",
+  "words": [
+   "冷蔵庫（れいぞうこ）tủ lạnh"
+  ]
+ },
+ {
+  "c": "庫",
+  "lesson": 20,
+  "n5": false,
+  "en": "Warehouse; Storehouse",
+  "words": [
+   "冷蔵庫（れいぞうこ）tủ lạnh"
+  ]
+ },
+ {
+  "c": "部",
+  "lesson": 21,
+  "n5": false,
+  "en": "Section; Bureau; Dept",
+  "words": [
+   "部屋（へや）căn phòng"
+  ]
+ },
+ {
+  "c": "屋",
+  "lesson": 21,
+  "n5": false,
+  "en": "Roof; House; Shop",
+  "words": [
+   "部屋（へや）căn phòng",
+   "八百屋（やおや）cửa hàng rau"
+  ]
+ },
+ {
+  "c": "呂",
+  "lesson": 21,
+  "n5": false,
+  "en": "Spine; Backbone",
+  "words": [
+   "お風呂（おふろ）bồn tắm"
+  ]
+ },
+ {
+  "c": "洗",
+  "lesson": 21,
+  "n5": false,
+  "en": "Wash; Inquire Into; Probe",
+  "words": [
+   "お手洗い（おてあらい）nhà vệ sinh",
+   "洗濯（せんたく）việc giặt giũ",
+   "洗う（あらう）rửa"
+  ]
+ },
+ {
+  "c": "玄",
+  "lesson": 21,
+  "n5": false,
+  "en": "Mysterious; Occultness; Black",
+  "words": [
+   "玄関（げんかん）lối đi vào"
+  ]
+ },
+ {
+  "c": "関",
+  "lesson": 21,
+  "n5": false,
+  "en": "Connection; Barrier; Gateway",
+  "words": [
+   "玄関（げんかん）lối đi vào"
+  ]
+ },
+ {
+  "c": "廊",
+  "lesson": 21,
+  "n5": false,
+  "en": "Corridor; Hall; Tower",
+  "words": [
+   "廊下（ろうか）hành lang"
+  ]
+ },
+ {
+  "c": "下",
+  "lesson": 21,
+  "n5": true,
+  "en": "Below; Down; Descend",
+  "words": [
+   "靴下（くつした）cái tất",
+   "下（した）dưới",
+   "地下鉄（ちかてつ）tàu điện ngầm",
+   "廊下（ろうか）hành lang"
+  ]
+ },
+ {
+  "c": "階",
+  "lesson": 21,
+  "n5": false,
+  "en": "Storey; Stair; Counter For Storeys Of A Building",
+  "words": [
+   "階段（かいだん）cầu thang"
+  ]
+ },
+ {
+  "c": "段",
+  "lesson": 21,
+  "n5": false,
+  "en": "Grade; Steps; Stairs",
+  "words": [
+   "階段（かいだん）cầu thang"
+  ]
+ },
+ {
+  "c": "戸",
+  "lesson": 21,
+  "n5": false,
+  "en": "Door; Counter For Houses; Door Radical (no. 63)",
+  "words": [
+   "戸（と）cửa"
+  ]
+ },
+ {
+  "c": "窓",
+  "lesson": 21,
+  "n5": false,
+  "en": "Window; Pane",
+  "words": [
+   "窓（まど）cửa sổ"
+  ]
+ },
+ {
+  "c": "門",
+  "lesson": 21,
+  "n5": false,
+  "en": "Gate; Counter For Cannons",
+  "words": [
+   "門（もん）cổng, cửa"
+  ]
+ },
+ {
+  "c": "椅",
+  "lesson": 22,
+  "n5": false,
+  "en": "Chair",
+  "words": [
+   "椅子（いす）ghế"
+  ]
+ },
+ {
+  "c": "机",
+  "lesson": 22,
+  "n5": false,
+  "en": "Desk; Table",
+  "words": [
+   "机（つくえ）bàn"
+  ]
+ },
+ {
+  "c": "本",
+  "lesson": 22,
+  "n5": true,
+  "en": "Book; Present; Main",
+  "words": [
+   "本（ほん）cuốn sách",
+   "本棚（ほんだな）giá sách",
+   "本当（ほんとう）sự thật"
+  ]
+ },
+ {
+  "c": "棚",
+  "lesson": 22,
+  "n5": false,
+  "en": "Shelf; Ledge; Rack",
+  "words": [
+   "本棚（ほんだな）giá sách"
+  ]
+ },
+ {
+  "c": "計",
+  "lesson": 22,
+  "n5": false,
+  "en": "Plot; Plan; Scheme",
+  "words": [
+   "時計（とけい）đồng hồ"
+  ]
+ },
+ {
+  "c": "電",
+  "lesson": 22,
+  "n5": true,
+  "en": "Electricity",
+  "words": [
+   "電気（でんき）điện, đèn điện",
+   "電車（でんしゃ）tàu điện",
+   "電話（でんわ）điện thoại"
+  ]
+ },
+ {
+  "c": "灰",
+  "lesson": 22,
+  "n5": false,
+  "en": "Ashes; Puckery Juice; Cremate",
+  "words": [
+   "灰皿（はいざら）gạt tàn thuốc"
+  ]
+ },
+ {
+  "c": "花",
+  "lesson": 22,
+  "n5": false,
+  "en": "Flower",
+  "words": [
+   "花瓶（かびん）bình hoa, lọ hoa",
+   "花（はな）hoa"
+  ]
+ },
+ {
+  "c": "瓶",
+  "lesson": 22,
+  "n5": false,
+  "en": "Bottle; Vial; Jar",
+  "words": [
+   "花瓶（かびん）bình hoa, lọ hoa"
+  ]
+ },
+ {
+  "c": "話",
+  "lesson": 22,
+  "n5": true,
+  "en": "Tale; Talk",
+  "words": [
+   "電話（でんわ）điện thoại",
+   "話（はなし）câu chuyện",
+   "話す（はなす）nói chuyện"
+  ]
+ },
+ {
+  "c": "財",
+  "lesson": 23,
+  "n5": false,
+  "en": "Property; Money; Wealth",
+  "words": [
+   "財布（さいふ）cái ví"
+  ]
+ },
+ {
+  "c": "布",
+  "lesson": 23,
+  "n5": false,
+  "en": "Linen; Cloth; Spread",
+  "words": [
+   "財布（さいふ）cái ví"
+  ]
+ },
+ {
+  "c": "傘",
+  "lesson": 23,
+  "n5": false,
+  "en": "Umbrella",
+  "words": [
+   "傘（かさ）cái ô"
+  ]
+ },
+ {
+  "c": "眼",
+  "lesson": 23,
+  "n5": false,
+  "en": "Eyeball",
+  "words": [
+   "眼鏡（めがね）kính"
+  ]
+ },
+ {
+  "c": "鏡",
+  "lesson": 23,
+  "n5": false,
+  "en": "Mirror; Speculum; Barrel-head",
+  "words": [
+   "眼鏡（めがね）kính"
+  ]
+ },
+ {
+  "c": "箱",
+  "lesson": 23,
+  "n5": false,
+  "en": "Box; Chest; Case",
+  "words": [
+   "箱（はこ）cái hộp"
+  ]
+ },
+ {
+  "c": "荷",
+  "lesson": 23,
+  "n5": false,
+  "en": "Baggage; Shoulder-pole Load; Bear (a Burden)",
+  "words": [
+   "荷物（にもつ）hành lý, đồ đạc"
+  ]
+ },
+ {
+  "c": "服",
+  "lesson": 24,
+  "n5": false,
+  "en": "Clothing; Admit; Obey",
+  "words": [
+   "服（ふく）quần áo",
+   "洋服（ようふく）quần áo kiểu phương Tây"
+  ]
+ },
+ {
+  "c": "洋",
+  "lesson": 24,
+  "n5": false,
+  "en": "Ocean; Sea; Foreign",
+  "words": [
+   "洋服（ようふく）quần áo kiểu phương Tây"
+  ]
+ },
+ {
+  "c": "上",
+  "lesson": 24,
+  "n5": true,
+  "en": "Above; Up",
+  "words": [
+   "上（うえ）trên",
+   "上着（うわぎ）áo khoác",
+   "上げる（あげる）nâng lên, tăng lên",
+   "上手（じょうず）giỏi, khéo"
+  ]
+ },
+ {
+  "c": "着",
+  "lesson": 24,
+  "n5": false,
+  "en": "Don; Arrive; Wear",
+  "words": [
+   "上着（うわぎ）áo khoác",
+   "着る（きる）mặc (đưa từ trên xuống như áo…)",
+   "着く（つく）đến"
+  ]
+ },
+ {
+  "c": "靴",
+  "lesson": 24,
+  "n5": false,
+  "en": "Shoes",
+  "words": [
+   "靴（くつ）giày dép",
+   "靴下（くつした）cái tất"
+  ]
+ },
+ {
+  "c": "帽",
+  "lesson": 24,
+  "n5": false,
+  "en": "Cap; Headgear",
+  "words": [
+   "帽子（ぼうし）mũ"
+  ]
+ },
+ {
+  "c": "鉛",
+  "lesson": 25,
+  "n5": false,
+  "en": "Lead",
+  "words": [
+   "鉛筆（えんぴつ）bút chì"
+  ]
+ },
+ {
+  "c": "筆",
+  "lesson": 25,
+  "n5": false,
+  "en": "Writing Brush; Writing; Painting Brush",
+  "words": [
+   "鉛筆（えんぴつ）bút chì",
+   "万年筆（まんねんひつ）bút mực"
+  ]
+ },
+ {
+  "c": "紙",
+  "lesson": 25,
+  "n5": false,
+  "en": "Paper",
+  "words": [
+   "紙（かみ）giấy",
+   "手紙（てがみ）thư"
+  ]
+ },
+ {
+  "c": "辞",
+  "lesson": 25,
+  "n5": false,
+  "en": "Resign; Word; Term",
+  "words": [
+   "辞書（じしょ）từ điển"
+  ]
+ },
+ {
+  "c": "書",
+  "lesson": 25,
+  "n5": true,
+  "en": "Write",
+  "words": [
+   "辞書（じしょ）từ điển",
+   "図書館（としょかん）thư viện",
+   "葉書（はがき）bưu thiếp",
+   "書く（かく）viết"
+  ]
+ },
+ {
+  "c": "雑",
+  "lesson": 25,
+  "n5": false,
+  "en": "Miscellaneous",
+  "words": [
+   "雑誌（ざっし）tạp chí"
+  ]
+ },
+ {
+  "c": "誌",
+  "lesson": 25,
+  "n5": false,
+  "en": "Document; Records",
+  "words": [
+   "雑誌（ざっし）tạp chí"
+  ]
+ },
+ {
+  "c": "新",
+  "lesson": 25,
+  "n5": false,
+  "en": "New",
+  "words": [
+   "新聞（しんぶん）báo",
+   "新しい（あたらしい）mới"
+  ]
+ },
+ {
+  "c": "聞",
+  "lesson": 25,
+  "n5": true,
+  "en": "Hear; Ask; Listen",
+  "words": [
+   "新聞（しんぶん）báo",
+   "聞く（きく）nghe, hỏi"
+  ]
+ },
+ {
+  "c": "葉",
+  "lesson": 25,
+  "n5": false,
+  "en": "Leaf; Plane; Lobe",
+  "words": [
+   "言葉（ことば）từ, từ vựng",
+   "葉書（はがき）bưu thiếp"
+  ]
+ },
+ {
+  "c": "封",
+  "lesson": 25,
+  "n5": false,
+  "en": "Seal; Closing",
+  "words": [
+   "封筒（ふうとう）phong bì"
+  ]
+ },
+ {
+  "c": "筒",
+  "lesson": 25,
+  "n5": false,
+  "en": "Cylinder; Pipe; Tube",
+  "words": [
+   "封筒（ふうとう）phong bì"
+  ]
+ },
+ {
+  "c": "切",
+  "lesson": 25,
+  "n5": false,
+  "en": "Cut; Cutoff; Be Sharp",
+  "words": [
+   "切手（きって）tem",
+   "切符（きっぷ）vé (tàu, xe)",
+   "切る（きる）cắt",
+   "大切（たいせつ）quan trọng, quý giá"
+  ]
+ }
+]

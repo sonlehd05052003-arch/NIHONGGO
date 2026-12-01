@@ -136,7 +136,7 @@
   justify-content: center;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .navbar-inner {
     padding: 0 16px;
   }
@@ -149,10 +149,10 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     left: 0;
     right: 0;
@@ -218,4 +218,51 @@
   .navbar-actions {
     gap: 6px;
   }
+}
+
+/* Biểu tượng tab Kanji (chữ 字 thay cho icon) */
+.nav-kanji-icon {
+  font-family: var(--font-japanese);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 18px;
+  width: 18px;
+  text-align: center;
+}
+
+/* 5 tab: không cho chữ xuống dòng, thu gọn trên màn vừa */
+.nav-link,
+.brand-sub {
+  white-space: nowrap;
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .navbar-menu {
+    gap: 2px;
+  }
+  .navbar-menu .nav-link {
+    padding: 8px 10px;
+  }
+  .brand-sub,
+  .nav-level-bar {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 960px) {
+  .navbar-menu .nav-link svg,
+  .navbar-menu .nav-kanji-icon {
+    display: none;
+  }
+}
+
+/* Điện thoại nhỏ: chỉ giữ logo để nút đăng nhập không bị tràn */
+@media (max-width: 420px) {
+  .brand-text {
+    display: none;
+  }
+}
+
+.navbar-actions .account-btn {
+  white-space: nowrap;
 }

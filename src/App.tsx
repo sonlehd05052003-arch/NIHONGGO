@@ -5,6 +5,7 @@ import { HomePage } from '@/features/home/HomePage'
 import { VocabularyPage } from '@/features/vocabulary/VocabularyPage'
 import { StudyPage } from '@/features/study/StudyPage'
 import { LessonsPage } from '@/features/lessons/LessonsPage'
+import { KanjiPage } from '@/features/kanji/KanjiPage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
 import type { ThemeMode } from '@/types'
@@ -44,6 +45,7 @@ export const App: React.FC = () => {
             />
           )}
           {currentTab === 'lessons' && <LessonsPage />}
+          {currentTab === 'kanji' && <KanjiPage />}
           {currentTab === 'vocab' && <VocabularyPage />}
           {currentTab === 'study' && <StudyPage />}
         </main>

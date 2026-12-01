@@ -26,6 +26,11 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
   if (dictation) out.dictation = dictation
   const tests = maxMap(a.tests, b.tests)
   if (tests) out.tests = tests
+  if (a.kanji || b.kanji) {
+    const kanji: Record<string, WordProgress> = { ...a.kanji }
+    for (const [c, k] of Object.entries(b.kanji ?? {})) kanji[c] = c in kanji ? mergeWord(kanji[c], k) : k
+    out.kanji = kanji
+  }
   const daily = mergeDaily(a.daily, b.daily)
   if (daily) out.daily = daily
   return out

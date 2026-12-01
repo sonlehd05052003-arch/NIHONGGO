@@ -1,0 +1,580 @@
+{
+  "学": {
+    "hv": "HỌC",
+    "vi": "học, học vấn",
+    "tip": "Đứa trẻ 子 ngồi dưới mái 冖, trên đầu lấp lánh ba chấm kiến thức — con đang đi học.",
+    "ex": [
+      {
+        "jp": "{中学校|ちゅうがっこう}",
+        "vi": "trường trung học cơ sở"
+      },
+      {
+        "jp": "{大学生|だいがくせい}",
+        "vi": "sinh viên đại học"
+      }
+    ]
+  },
+  "校": {
+    "hv": "HIỆU",
+    "vi": "trường học",
+    "tip": "Cây 木 đứng cạnh chỗ giao 交 nhau — sân trường rợp cây, nơi học trò gặp gỡ mỗi ngày.",
+    "ex": [
+      {
+        "jp": "{高校|こうこう}",
+        "vi": "trường cấp ba"
+      },
+      {
+        "jp": "{小学校|しょうがっこう}",
+        "vi": "trường tiểu học"
+      }
+    ]
+  },
+  "教": {
+    "hv": "GIÁO",
+    "vi": "dạy, giáo dục"
+  },
+  "室": {
+    "hv": "THẤT",
+    "vi": "phòng"
+  },
+  "徒": {
+    "hv": "ĐỒ",
+    "vi": "đi bộ, học trò"
+  },
+  "授": {
+    "hv": "THỤ",
+    "vi": "truyền dạy, trao cho"
+  },
+  "業": {
+    "hv": "NGHIỆP",
+    "vi": "nghề, nghiệp, việc học"
+  },
+  "宿": {
+    "hv": "TÚC",
+    "vi": "trọ, nhà trọ"
+  },
+  "題": {
+    "hv": "ĐỀ",
+    "vi": "đề, đề bài, chủ đề"
+  },
+  "質": {
+    "hv": "CHẤT",
+    "vi": "chất, phẩm chất, hỏi"
+  },
+  "問": {
+    "hv": "VẤN",
+    "vi": "hỏi, câu hỏi, vấn đề"
+  },
+  "作": {
+    "hv": "TÁC",
+    "vi": "làm, tạo ra"
+  },
+  "文": {
+    "hv": "VĂN",
+    "vi": "văn, câu văn, chữ"
+  },
+  "留": {
+    "hv": "LƯU",
+    "vi": "lưu lại, ở lại"
+  },
+  "英": {
+    "hv": "ANH",
+    "vi": "nước Anh, anh hùng"
+  },
+  "語": {
+    "hv": "NGỮ",
+    "vi": "lời nói, ngôn ngữ, tiếng",
+    "tip": "Lời nói 言 phát ra từ năm 五 cái miệng 口 — nhiều người cùng nói thành một thứ tiếng.",
+    "ex": [
+      {
+        "jp": "{日本語|にほんご}",
+        "vi": "tiếng Nhật"
+      },
+      {
+        "jp": "{外国語|がいこくご}",
+        "vi": "ngoại ngữ"
+      }
+    ]
+  },
+  "漢": {
+    "hv": "HÁN",
+    "vi": "nhà Hán, Trung Hoa"
+  },
+  "字": {
+    "hv": "TỰ",
+    "vi": "chữ"
+  },
+  "言": {
+    "hv": "NGÔN",
+    "vi": "nói, lời nói"
+  },
+  "意": {
+    "hv": "Ý",
+    "vi": "ý, ý nghĩ"
+  },
+  "味": {
+    "hv": "VỊ",
+    "vi": "vị, mùi vị, ý nghĩa"
+  },
+  "章": {
+    "hv": "CHƯƠNG",
+    "vi": "chương, đoạn văn"
+  },
+  "練": {
+    "hv": "LUYỆN",
+    "vi": "luyện, rèn luyện"
+  },
+  "習": {
+    "hv": "TẬP",
+    "vi": "học, tập, luyện tập"
+  },
+  "勉": {
+    "hv": "MIỄN",
+    "vi": "cố gắng, gắng sức"
+  },
+  "強": {
+    "hv": "CƯỜNG",
+    "vi": "mạnh, cố gắng"
+  },
+  "覚": {
+    "hv": "GIÁC",
+    "vi": "nhớ, nhận biết, tỉnh"
+  },
+  "忘": {
+    "hv": "VONG",
+    "vi": "quên"
+  },
+  "駅": {
+    "hv": "DỊCH",
+    "vi": "nhà ga"
+  },
+  "銀": {
+    "hv": "NGÂN",
+    "vi": "bạc"
+  },
+  "行": {
+    "hv": "HÀNH, HÀNG",
+    "vi": "đi, làm; hàng, hãng",
+    "tip": "Trông như ngã tư đường nhìn từ trên cao — ra đường là để đi (HÀNH), hai bên phố là các hàng (HÀNG).",
+    "ex": [
+      {
+        "jp": "{行|い}く",
+        "vi": "đi"
+      },
+      {
+        "jp": "{急行|きゅうこう}",
+        "vi": "tàu tốc hành"
+      }
+    ]
+  },
+  "公": {
+    "hv": "CÔNG",
+    "vi": "công cộng, chung"
+  },
+  "園": {
+    "hv": "VIÊN",
+    "vi": "vườn, công viên"
+  },
+  "図": {
+    "hv": "ĐỒ",
+    "vi": "bản vẽ, sơ đồ"
+  },
+  "郵": {
+    "hv": "BƯU",
+    "vi": "bưu điện, thư từ"
+  },
+  "便": {
+    "hv": "TIỆN",
+    "vi": "tiện lợi, thư, chuyến"
+  },
+  "局": {
+    "hv": "CỤC",
+    "vi": "cục, cơ quan"
+  },
+  "映": {
+    "hv": "ÁNH",
+    "vi": "chiếu, phản chiếu"
+  },
+  "画": {
+    "hv": "HỌA",
+    "vi": "tranh, hình vẽ"
+  },
+  "町": {
+    "hv": "ĐINH",
+    "vi": "thị trấn, phố"
+  },
+  "村": {
+    "hv": "THÔN",
+    "vi": "làng, thôn"
+  },
+  "建": {
+    "hv": "KIẾN",
+    "vi": "xây dựng"
+  },
+  "入": {
+    "hv": "NHẬP",
+    "vi": "vào, cho vào",
+    "tip": "Hai nét chụm lại như mũi tên chui vào cửa hang. Khác 人: ở 入 nét trái ngắn, tựa vào nét phải.",
+    "ex": [
+      {
+        "jp": "{入学|にゅうがく}",
+        "vi": "nhập học"
+      }
+    ]
+  },
+  "出": {
+    "hv": "XUẤT",
+    "vi": "ra, đưa ra",
+    "tip": "Hai ngọn núi 山 chồng lên nhau, như mầm cây cứ đội đất trồi lên — đi ra ngoài.",
+    "ex": [
+      {
+        "jp": "{出席|しゅっせき}",
+        "vi": "có mặt (ở lớp, cuộc họp)"
+      }
+    ]
+  },
+  "車": {
+    "hv": "XA",
+    "vi": "xe",
+    "tip": "Nhìn chiếc xe từ trên xuống: thùng xe 田 ở giữa, nét dọc là trục, hai nét ngang trên dưới là bánh xe.",
+    "ex": [
+      {
+        "jp": "{駐車場|ちゅうしゃじょう}",
+        "vi": "bãi đỗ xe"
+      }
+    ]
+  },
+  "動": {
+    "hv": "ĐỘNG",
+    "vi": "chuyển động"
+  },
+  "転": {
+    "hv": "CHUYỂN",
+    "vi": "lăn, quay, chuyển"
+  },
+  "地": {
+    "hv": "ĐỊA",
+    "vi": "đất, mặt đất"
+  },
+  "鉄": {
+    "hv": "THIẾT",
+    "vi": "sắt, đường sắt"
+  },
+  "飛": {
+    "hv": "PHI",
+    "vi": "bay"
+  },
+  "機": {
+    "hv": "CƠ",
+    "vi": "máy, cơ hội"
+  },
+  "符": {
+    "hv": "PHÙ",
+    "vi": "phù hiệu, dấu, vé"
+  },
+  "橋": {
+    "hv": "KIỀU",
+    "vi": "cầu"
+  },
+  "差": {
+    "hv": "SAI",
+    "vi": "khác biệt, chênh lệch"
+  },
+  "点": {
+    "hv": "ĐIỂM",
+    "vi": "điểm, chấm"
+  },
+  "道": {
+    "hv": "ĐẠO",
+    "vi": "đường, đạo lý"
+  },
+  "隣": {
+    "hv": "LÂN",
+    "vi": "bên cạnh, láng giềng"
+  },
+  "横": {
+    "hv": "HOÀNH",
+    "vi": "ngang, bên cạnh"
+  },
+  "左": {
+    "hv": "TẢ",
+    "vi": "bên trái",
+    "tip": "Bàn tay ナ cầm cây thước thợ 工 — tay trái giữ thước để tay phải vẽ.",
+    "ex": [
+      {
+        "jp": "{左手|ひだりて}",
+        "vi": "tay trái"
+      },
+      {
+        "jp": "{左側|ひだりがわ}",
+        "vi": "phía bên trái"
+      }
+    ]
+  },
+  "右": {
+    "hv": "HỮU",
+    "vi": "bên phải",
+    "tip": "Bàn tay ナ đưa đồ ăn lên miệng 口 — tay phải là tay cầm đũa và ăn cơm.",
+    "ex": [
+      {
+        "jp": "{右手|みぎて}",
+        "vi": "tay phải"
+      },
+      {
+        "jp": "{右側|みぎがわ}",
+        "vi": "phía bên phải"
+      }
+    ]
+  },
+  "中": {
+    "hv": "TRUNG",
+    "vi": "giữa, trong",
+    "tip": "Một nét dọc cắm xuyên đúng giữa cái khung 口 — trúng ngay tâm, nghĩa là ở giữa, bên trong.",
+    "ex": [
+      {
+        "jp": "{中国|ちゅうごく}",
+        "vi": "Trung Quốc"
+      },
+      {
+        "jp": "{一日中|いちにちじゅう}",
+        "vi": "suốt cả ngày"
+      }
+    ]
+  },
+  "向": {
+    "hv": "HƯỚNG",
+    "vi": "hướng về, phía"
+  },
+  "辺": {
+    "hv": "BIÊN",
+    "vi": "vùng, khu vực, cạnh"
+  },
+  "東": {
+    "hv": "ĐÔNG",
+    "vi": "phía Đông",
+    "tip": "Mặt trời 日 ló ra sau thân cây 木 lúc sáng sớm — nơi mặt trời mọc là phía Đông.",
+    "ex": [
+      {
+        "jp": "{東京|とうきょう}",
+        "vi": "Tokyo"
+      },
+      {
+        "jp": "{東口|ひがしぐち}",
+        "vi": "cửa phía Đông"
+      }
+    ]
+  },
+  "南": {
+    "hv": "NAM",
+    "vi": "phía Nam",
+    "tip": "Ngôi nhà có mái 十 trên đầu, cửa 冂 mở rộng đón gió — nhà người Việt hay quay về hướng Nam.",
+    "ex": [
+      {
+        "jp": "{南口|みなみぐち}",
+        "vi": "cửa phía Nam"
+      },
+      {
+        "jp": "{東南|とうなん}アジア",
+        "vi": "Đông Nam Á"
+      }
+    ]
+  },
+  "北": {
+    "hv": "BẮC",
+    "vi": "phía Bắc",
+    "tip": "Hai người ngồi quay lưng vào nhau để tránh gió rét thổi từ phương Bắc.",
+    "ex": [
+      {
+        "jp": "{北口|きたぐち}",
+        "vi": "cửa phía Bắc"
+      },
+      {
+        "jp": "{北海道|ほっかいどう}",
+        "vi": "Hokkaido"
+      }
+    ]
+  },
+  "西": {
+    "hv": "TÂY",
+    "vi": "phía Tây",
+    "tip": "Cái tổ chim có nắp 一 đậy trên — chiều tà chim bay về tổ, khi mặt trời lặn ở phía Tây.",
+    "ex": [
+      {
+        "jp": "{西口|にしぐち}",
+        "vi": "cửa phía Tây"
+      },
+      {
+        "jp": "{関西|かんさい}",
+        "vi": "vùng Kansai"
+      }
+    ]
+  },
+  "角": {
+    "hv": "GIÁC",
+    "vi": "góc, sừng"
+  },
+  "海": {
+    "hv": "HẢI",
+    "vi": "biển"
+  },
+  "川": {
+    "hv": "XUYÊN",
+    "vi": "sông",
+    "tip": "Ba nét dọc như ba dòng nước cùng chảy xuôi — đó là con sông.",
+    "ex": [
+      {
+        "jp": "{小川|おがわ}",
+        "vi": "con suối, sông nhỏ"
+      }
+    ]
+  },
+  "山": {
+    "hv": "SƠN",
+    "vi": "núi",
+    "tip": "Ba đỉnh nhọn nhô lên khỏi mặt đất, đỉnh giữa cao nhất — hình một dãy núi.",
+    "ex": [
+      {
+        "jp": "{富士山|ふじさん}",
+        "vi": "núi Phú Sĩ"
+      },
+      {
+        "jp": "{山登|やまのぼ}り",
+        "vi": "leo núi"
+      }
+    ]
+  },
+  "池": {
+    "hv": "TRÌ",
+    "vi": "ao"
+  },
+  "空": {
+    "hv": "KHÔNG",
+    "vi": "bầu trời, trống rỗng"
+  },
+  "鳥": {
+    "hv": "ĐIỂU",
+    "vi": "chim"
+  },
+  "犬": {
+    "hv": "KHUYỂN",
+    "vi": "chó"
+  },
+  "猫": {
+    "hv": "MIÊU",
+    "vi": "mèo"
+  },
+  "雨": {
+    "hv": "VŨ",
+    "vi": "mưa",
+    "tip": "Nét ngang trên cùng là bầu trời, dưới là đám mây 冂, bên trong bốn giọt nước đang rơi — trời mưa.",
+    "ex": [
+      {
+        "jp": "{大雨|おおあめ}",
+        "vi": "mưa to"
+      }
+    ]
+  },
+  "曇": {
+    "hv": "ĐÀM",
+    "vi": "có mây, âm u"
+  },
+  "天": {
+    "hv": "THIÊN",
+    "vi": "trời",
+    "tip": "Người dang tay đứng 大, phía trên đầu thêm một nét 一 — thứ ở trên đầu người chính là trời.",
+    "ex": [
+      {
+        "jp": "{天気予報|てんきよほう}",
+        "vi": "dự báo thời tiết"
+      }
+    ]
+  },
+  "晴": {
+    "hv": "TÌNH",
+    "vi": "trời nắng, quang đãng"
+  },
+  "降": {
+    "hv": "GIÁNG, HÀNG",
+    "vi": "xuống, rơi; đầu hàng"
+  },
+  "吹": {
+    "hv": "XUY",
+    "vi": "thổi"
+  },
+  "暑": {
+    "hv": "THỬ",
+    "vi": "nóng (thời tiết)"
+  },
+  "寒": {
+    "hv": "HÀN",
+    "vi": "lạnh"
+  },
+  "涼": {
+    "hv": "LƯƠNG",
+    "vi": "mát"
+  },
+  "暖": {
+    "hv": "NOÃN",
+    "vi": "ấm"
+  },
+  "歌": {
+    "hv": "CA",
+    "vi": "bài hát, hát"
+  },
+  "音": {
+    "hv": "ÂM",
+    "vi": "âm thanh, tiếng"
+  },
+  "楽": {
+    "hv": "LẠC, NHẠC",
+    "vi": "vui; âm nhạc"
+  },
+  "絵": {
+    "hv": "HỘI",
+    "vi": "tranh vẽ"
+  },
+  "旅": {
+    "hv": "LỮ",
+    "vi": "du lịch, chuyến đi"
+  },
+  "買": {
+    "hv": "MÃI",
+    "vi": "mua"
+  },
+  "写": {
+    "hv": "TẢ",
+    "vi": "chép, chụp, miêu tả"
+  },
+  "真": {
+    "hv": "CHÂN",
+    "vi": "thật, chân thực"
+  },
+  "散": {
+    "hv": "TÁN",
+    "vi": "tản ra, rải rác"
+  },
+  "歩": {
+    "hv": "BỘ",
+    "vi": "đi bộ, bước"
+  },
+  "色": {
+    "hv": "SẮC",
+    "vi": "màu sắc"
+  },
+  "黒": {
+    "hv": "HẮC",
+    "vi": "đen"
+  },
+  "黄": {
+    "hv": "HOÀNG",
+    "vi": "vàng"
+  },
+  "緑": {
+    "hv": "LỤC",
+    "vi": "xanh lá cây"
+  },
+  "青": {
+    "hv": "THANH",
+    "vi": "xanh (da trời)"
+  }
+}

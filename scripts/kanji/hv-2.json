@@ -1,0 +1,514 @@
+{
+  "昼": {
+    "hv": "TRÚ",
+    "vi": "buổi trưa, ban ngày"
+  },
+  "午": {
+    "hv": "NGỌ",
+    "vi": "giữa trưa, giờ ngọ",
+    "tip": "Trông như chữ trâu 牛 bị mất cái sừng trên đầu — giữa trưa nắng gắt, trâu cũng cúi đầu nghỉ.",
+    "ex": [
+      {
+        "jp": "{午前中|ごぜんちゅう}",
+        "vi": "trong buổi sáng"
+      }
+    ]
+  },
+  "夕": {
+    "hv": "TỊCH",
+    "vi": "chiều tối"
+  },
+  "晩": {
+    "hv": "VÃN",
+    "vi": "buổi tối, muộn"
+  },
+  "夜": {
+    "hv": "DẠ",
+    "vi": "đêm, ban đêm"
+  },
+  "間": {
+    "hv": "GIAN",
+    "vi": "khoảng, giữa, thời gian",
+    "tip": "Hai cánh cổng 門 hé mở, mặt trời 日 lọt qua khe — khoảng hở giữa hai cánh cửa chính là 'gian'.",
+    "ex": [
+      {
+        "jp": "{間|あいだ}",
+        "vi": "khoảng giữa"
+      },
+      {
+        "jp": "{人間|にんげん}",
+        "vi": "con người"
+      }
+    ]
+  },
+  "昨": {
+    "hv": "TẠC",
+    "vi": "hôm qua, trước"
+  },
+  "明": {
+    "hv": "MINH",
+    "vi": "sáng, sáng sủa"
+  },
+  "年": {
+    "hv": "NIÊN",
+    "vi": "năm, tuổi",
+    "tip": "Hình người vác bó lúa trên vai — mỗi năm gặt một vụ, gặt xong là qua thêm một năm.",
+    "ex": [
+      {
+        "jp": "{毎年|まいとし}",
+        "vi": "hằng năm"
+      },
+      {
+        "jp": "{来年|らいねん}",
+        "vi": "năm sau"
+      }
+    ]
+  },
+  "去": {
+    "hv": "KHỨ",
+    "vi": "đi qua, đã qua"
+  },
+  "再": {
+    "hv": "TÁI",
+    "vi": "lại, lần nữa"
+  },
+  "春": {
+    "hv": "XUÂN",
+    "vi": "mùa xuân"
+  },
+  "夏": {
+    "hv": "HẠ",
+    "vi": "mùa hè"
+  },
+  "秋": {
+    "hv": "THU",
+    "vi": "mùa thu"
+  },
+  "冬": {
+    "hv": "ĐÔNG",
+    "vi": "mùa đông"
+  },
+  "休": {
+    "hv": "HƯU",
+    "vi": "nghỉ, nghỉ ngơi",
+    "tip": "Người 亻 dựa lưng vào gốc cây 木 — thế là được nghỉ ngơi.",
+    "ex": [
+      {
+        "jp": "{休日|きゅうじつ}",
+        "vi": "ngày nghỉ"
+      }
+    ]
+  },
+  "飯": {
+    "hv": "PHẠN",
+    "vi": "cơm, bữa ăn"
+  },
+  "御": {
+    "hv": "NGỰ",
+    "vi": "kính ngữ (ngự)"
+  },
+  "弁": {
+    "hv": "BIỆN",
+    "vi": "biện, cơm hộp"
+  },
+  "当": {
+    "hv": "ĐƯƠNG",
+    "vi": "đúng, thật, trúng"
+  },
+  "食": {
+    "hv": "THỰC",
+    "vi": "ăn, đồ ăn",
+    "tip": "Mái che 人 úp trên chữ 良 (tốt) — có mái che và đồ ăn ngon là đủ no.",
+    "ex": [
+      {
+        "jp": "{食事|しょくじ}",
+        "vi": "bữa ăn"
+      },
+      {
+        "jp": "{朝食|ちょうしょく}",
+        "vi": "bữa sáng"
+      }
+    ]
+  },
+  "物": {
+    "hv": "VẬT",
+    "vi": "đồ vật, vật"
+  },
+  "飲": {
+    "hv": "ẨM",
+    "vi": "uống"
+  },
+  "料": {
+    "hv": "LIỆU",
+    "vi": "nguyên liệu, phí"
+  },
+  "理": {
+    "hv": "LÝ",
+    "vi": "lý lẽ, sắp xếp"
+  },
+  "堂": {
+    "hv": "ĐƯỜNG",
+    "vi": "gian nhà lớn, sảnh"
+  },
+  "台": {
+    "hv": "ĐÀI",
+    "vi": "bệ, đài, cái (máy, xe)"
+  },
+  "所": {
+    "hv": "SỞ",
+    "vi": "nơi, chỗ"
+  },
+  "喫": {
+    "hv": "KHIẾT",
+    "vi": "ăn, uống, hút"
+  },
+  "茶": {
+    "hv": "TRÀ",
+    "vi": "trà, chè"
+  },
+  "店": {
+    "hv": "ĐIẾM",
+    "vi": "cửa hàng, tiệm"
+  },
+  "肉": {
+    "hv": "NHỤC",
+    "vi": "thịt"
+  },
+  "牛": {
+    "hv": "NGƯU",
+    "vi": "con bò, trâu"
+  },
+  "豚": {
+    "hv": "ĐỒN",
+    "vi": "con lợn"
+  },
+  "魚": {
+    "hv": "NGƯ",
+    "vi": "cá"
+  },
+  "卵": {
+    "hv": "NOÃN",
+    "vi": "trứng"
+  },
+  "野": {
+    "hv": "DÃ",
+    "vi": "cánh đồng, hoang dã"
+  },
+  "菜": {
+    "hv": "THÁI",
+    "vi": "rau"
+  },
+  "果": {
+    "hv": "QUẢ",
+    "vi": "quả, kết quả"
+  },
+  "菓": {
+    "hv": "QUẢ",
+    "vi": "bánh kẹo"
+  },
+  "飴": {
+    "hv": "DI",
+    "vi": "kẹo, mạch nha"
+  },
+  "紅": {
+    "hv": "HỒNG",
+    "vi": "màu đỏ thẫm"
+  },
+  "乳": {
+    "hv": "NHŨ",
+    "vi": "sữa"
+  },
+  "酒": {
+    "hv": "TỬU",
+    "vi": "rượu"
+  },
+  "砂": {
+    "hv": "SA",
+    "vi": "cát"
+  },
+  "糖": {
+    "hv": "ĐƯỜNG",
+    "vi": "đường (ngọt)"
+  },
+  "塩": {
+    "hv": "DIÊM",
+    "vi": "muối"
+  },
+  "皿": {
+    "hv": "MÃNH",
+    "vi": "đĩa"
+  },
+  "箸": {
+    "hv": "TRỨ",
+    "vi": "đũa"
+  },
+  "冷": {
+    "hv": "LÃNH",
+    "vi": "lạnh"
+  },
+  "蔵": {
+    "hv": "TÀNG",
+    "vi": "kho, cất giữ"
+  },
+  "庫": {
+    "hv": "KHỐ",
+    "vi": "kho"
+  },
+  "部": {
+    "hv": "BỘ",
+    "vi": "bộ phận, phần"
+  },
+  "屋": {
+    "hv": "ỐC",
+    "vi": "nhà, mái nhà, tiệm"
+  },
+  "呂": {
+    "hv": "LỮ",
+    "vi": "xương sống (dùng phiên âm)"
+  },
+  "洗": {
+    "hv": "TẨY",
+    "vi": "rửa, giặt"
+  },
+  "玄": {
+    "hv": "HUYỀN",
+    "vi": "huyền bí, màu đen"
+  },
+  "関": {
+    "hv": "QUAN",
+    "vi": "cửa ải, liên quan"
+  },
+  "廊": {
+    "hv": "LANG",
+    "vi": "hành lang"
+  },
+  "下": {
+    "hv": "HẠ",
+    "vi": "dưới, xuống",
+    "tip": "Vạch ngang là mặt đất, nét sổ cắm xuống bên dưới kèm một chấm — chỉ hướng 'dưới'.",
+    "ex": [
+      {
+        "jp": "{下手|へた}",
+        "vi": "kém, vụng"
+      },
+      {
+        "jp": "{地下|ちか}",
+        "vi": "dưới lòng đất"
+      }
+    ]
+  },
+  "階": {
+    "hv": "GIAI",
+    "vi": "tầng, bậc"
+  },
+  "段": {
+    "hv": "ĐOẠN",
+    "vi": "bậc, cấp"
+  },
+  "戸": {
+    "hv": "HỘ",
+    "vi": "cửa, hộ (nhà)"
+  },
+  "窓": {
+    "hv": "SONG",
+    "vi": "cửa sổ"
+  },
+  "門": {
+    "hv": "MÔN",
+    "vi": "cổng, cửa"
+  },
+  "椅": {
+    "hv": "Ỷ",
+    "vi": "ghế"
+  },
+  "机": {
+    "hv": "KỶ",
+    "vi": "bàn"
+  },
+  "本": {
+    "hv": "BẢN, BỔN",
+    "vi": "sách, gốc, chính",
+    "tip": "Cây 木 thêm một vạch ngang ở gốc — đánh dấu phần gốc rễ; sách là gốc của tri thức.",
+    "ex": [
+      {
+        "jp": "{日本|にほん}",
+        "vi": "Nhật Bản"
+      },
+      {
+        "jp": "{一本|いっぽん}",
+        "vi": "một cái (vật dài)"
+      }
+    ]
+  },
+  "棚": {
+    "hv": "BẰNG",
+    "vi": "giá, kệ"
+  },
+  "計": {
+    "hv": "KẾ",
+    "vi": "đo, tính, kế hoạch"
+  },
+  "電": {
+    "hv": "ĐIỆN",
+    "vi": "điện",
+    "tip": "Trên là mưa 雨, dưới là tia chớp ngoằn ngoèo — sấm sét trong cơn mưa chính là điện.",
+    "ex": [
+      {
+        "jp": "{電話番号|でんわばんごう}",
+        "vi": "số điện thoại"
+      }
+    ]
+  },
+  "灰": {
+    "hv": "HÔI",
+    "vi": "tro"
+  },
+  "花": {
+    "hv": "HOA",
+    "vi": "hoa"
+  },
+  "瓶": {
+    "hv": "BÌNH",
+    "vi": "bình, lọ, chai"
+  },
+  "話": {
+    "hv": "THOẠI",
+    "vi": "nói chuyện, câu chuyện",
+    "tip": "Lời nói 言 đi ra từ cái lưỡi 舌 — đưa lưỡi mà nói thành câu chuyện.",
+    "ex": [
+      {
+        "jp": "{会話|かいわ}",
+        "vi": "hội thoại"
+      }
+    ]
+  },
+  "財": {
+    "hv": "TÀI",
+    "vi": "của cải, tiền bạc"
+  },
+  "布": {
+    "hv": "BỐ",
+    "vi": "vải"
+  },
+  "傘": {
+    "hv": "TẢN",
+    "vi": "cái ô, dù"
+  },
+  "眼": {
+    "hv": "NHÃN",
+    "vi": "mắt"
+  },
+  "鏡": {
+    "hv": "KÍNH",
+    "vi": "gương, kính"
+  },
+  "箱": {
+    "hv": "TƯƠNG",
+    "vi": "hộp, thùng"
+  },
+  "荷": {
+    "hv": "HÀ",
+    "vi": "hành lý, gánh"
+  },
+  "服": {
+    "hv": "PHỤC",
+    "vi": "quần áo"
+  },
+  "洋": {
+    "hv": "DƯƠNG",
+    "vi": "đại dương, phương Tây"
+  },
+  "上": {
+    "hv": "THƯỢNG",
+    "vi": "trên, lên",
+    "tip": "Vạch ngang là mặt đất, nét sổ dựng đứng mọc lên phía trên — ngược hẳn với chữ 下.",
+    "ex": [
+      {
+        "jp": "{上|のぼ}る",
+        "vi": "leo lên"
+      }
+    ]
+  },
+  "着": {
+    "hv": "TRƯỚC",
+    "vi": "mặc, đến nơi"
+  },
+  "靴": {
+    "hv": "NGOA",
+    "vi": "giày"
+  },
+  "帽": {
+    "hv": "MẠO",
+    "vi": "mũ"
+  },
+  "鉛": {
+    "hv": "DUYÊN",
+    "vi": "chì"
+  },
+  "筆": {
+    "hv": "BÚT",
+    "vi": "bút"
+  },
+  "紙": {
+    "hv": "CHỈ",
+    "vi": "giấy"
+  },
+  "辞": {
+    "hv": "TỪ",
+    "vi": "từ ngữ, từ chức"
+  },
+  "書": {
+    "hv": "THƯ",
+    "vi": "viết, sách",
+    "tip": "Bàn tay cầm cây bút 聿 viết chữ trên tờ giấy phơi dưới nắng 日 — viết thành sách, thành thư.",
+    "ex": [
+      {
+        "jp": "{読書|どくしょ}",
+        "vi": "đọc sách"
+      },
+      {
+        "jp": "{教科書|きょうかしょ}",
+        "vi": "sách giáo khoa"
+      }
+    ]
+  },
+  "雑": {
+    "hv": "TẠP",
+    "vi": "lẫn lộn, tạp"
+  },
+  "誌": {
+    "hv": "CHÍ",
+    "vi": "ghi chép, tạp chí"
+  },
+  "新": {
+    "hv": "TÂN",
+    "vi": "mới"
+  },
+  "聞": {
+    "hv": "VĂN",
+    "vi": "nghe, hỏi",
+    "tip": "Ghé tai 耳 vào khe cổng 門 để nghe lén câu chuyện bên trong.",
+    "ex": [
+      {
+        "jp": "{聞|き}こえる",
+        "vi": "nghe thấy"
+      }
+    ]
+  },
+  "葉": {
+    "hv": "DIỆP",
+    "vi": "lá"
+  },
+  "封": {
+    "hv": "PHONG",
+    "vi": "niêm phong, phong bì"
+  },
+  "筒": {
+    "hv": "ĐỒNG",
+    "vi": "ống"
+  },
+  "切": {
+    "hv": "THIẾT",
+    "vi": "cắt, quan trọng"
+  }
+}

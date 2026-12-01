@@ -40,6 +40,12 @@ interface ProgressContextValue {
   setWritingScore: (lessonId: string, score: number) => void
   setDictationScore: (lessonId: string, score: number) => void
   setTestScore: (unitKey: string, score: number) => void
+  /** Tiến độ một chữ Hán */
+  getKanji: (c: string) => WordProgress
+  recordKanji: (c: string, correct: boolean) => void
+  setKanjiKnown: (c: string, known: boolean) => void
+  /** Chữ Hán đến hạn ôn hôm nay */
+  kanjiDue: string[]
   resetProgress: () => void
   /** Thay tiến độ bằng dữ liệu khác (vd. từ file sao lưu); merge = gộp với tiến độ hiện có */
   replaceProgress: (p: ProgressState, merge?: boolean) => void
@@ -102,6 +108,29 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setProgress((prev) => {
           const best = Math.max(prev.tests?.[unitKey] ?? 0, score)
           return { ...prev, tests: { ...prev.tests, [unitKey]: best } }
+        }),
+      getKanji: (c) => progress.kanji?.[c] ?? {},
+      kanjiDue: Object.keys(progress.kanji ?? {}).filter((c) => isDue(progress.kanji![c], t)),
+      setKanjiKnown: (c, known) =>
+        setProgress((prev) => ({ ...prev, kanji: { ...prev.kanji, [c]: { ...prev.kanji?.[c], known } } })),
+      recordKanji: (c, correct) =>
+        setProgress((prev) => {
+          const p = prev.kanji?.[c] ?? {}
+          const d = today()
+          const count = prev.daily?.date === d ? prev.daily.count : 0
+          return {
+            ...prev,
+            kanji: {
+              ...prev.kanji,
+              [c]: {
+                ...p,
+                ...(correct ? { correct: (p.correct ?? 0) + 1 } : { wrong: (p.wrong ?? 0) + 1 }),
+                srs: nextSrs(p.srs, correct),
+              },
+            },
+            studyDays: prev.studyDays.includes(d) ? prev.studyDays : [...prev.studyDays, d].slice(-400),
+            daily: { date: d, count: count + 1 },
+          }
         }),
       recordAnswer: (id, correct) => {
         update(id, (p) => ({

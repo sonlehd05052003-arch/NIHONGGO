@@ -251,7 +251,7 @@ const LOOKALIKE_GROUPS = [
   '泳永', '待特', '紙級', '絵給', '細組', '強弱', '短知', '低底', '重動', '軽転', '楽薬', '暑署',
   '寒塞', '暖緩', '冷令', '古苦', '若苦', '多夕',
 ]
-const LOOKALIKE = new Map<string, string[]>()
+export const LOOKALIKE = new Map<string, string[]>()
 for (const g of LOOKALIKE_GROUPS)
   for (const c of g) LOOKALIKE.set(c, [...new Set([...(LOOKALIKE.get(c) ?? []), ...[...g].filter((x) => x !== c)])])
 

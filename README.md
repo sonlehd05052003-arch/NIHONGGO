@@ -76,6 +76,20 @@ Kiểm tra riêng phần ngữ pháp: `node scripts/check-grammar.mjs`. Từ m�
 `scripts/reading-extra/part-*.json` (quy cách: `scripts/reading-extra/SPEC.md`, kiểm tra: `node scripts/check-reading-extra.mjs`).
 Furigana viết dạng `{漢字|かんじ}`.
 
+## Chữ Hán (tab Kanji)
+
+79 chữ Hán N5 xếp theo bài đầu tiên có từ chứa chữ đó (円 và 高 chưa có trong danh sách từ nên gắn vào bài 38 và 43).
+Mỗi chữ có âm Hán Việt, nghĩa, âm On/Kun, số nét, **hoạt ảnh thứ tự nét**, mẹo nhớ, các từ trong app có chữ đó và từ ví dụ
+thêm. Khoảng 324 chữ ngoài N5 xuất hiện trong từ vựng được đánh dấu riêng (bật *Hiện chữ ngoài N5*), có âm Hán Việt và nghĩa
+để tra cứu. **Luyện tập** theo bài hoặc từng chữ: chữ → âm Hán Việt + nghĩa, âm Hán Việt + nghĩa → chữ (nhiễu là chữ giống
+hình), đọc từ có chữ đó; kết quả vào lịch ôn ngắt quãng riêng của chữ Hán (*Ôn chữ đến hạn*).
+
+Dữ liệu: âm On/Kun, số nét trích từ [kanji-data](https://github.com/davidluzgouveia/kanji-data) (MIT; gốc KANJIDIC © EDRDG,
+CC BY-SA 4.0) vào `scripts/kanji/kanjidic.json`; âm Hán Việt, nghĩa, mẹo nhớ tự soạn trong `scripts/kanji/hv-*.json`
+(quy cách `scripts/kanji/SPEC.md`, kiểm tra `node scripts/kanji/check-kanji.mjs`). Build: `node scripts/build-kanji.mjs`
+→ `src/data/kanji.json` (tải lười). Thứ tự nét lấy từng chữ từ [KanjiVG](https://kanjivg.tagaini.net/) (© Ulrich Apel,
+CC BY-SA 3.0) qua CDN jsDelivr khi mở chữ.
+
 ## Chế độ học
 
 - **Thẻ ghi nhớ** — Space lật thẻ, ← chưa thuộc, → đã thuộc, S gắn sao, P phát âm

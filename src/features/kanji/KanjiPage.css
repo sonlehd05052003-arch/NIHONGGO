@@ -1,0 +1,512 @@
+.kj-container {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kj-loading {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.kj-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.kj-sub {
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+.kj-sub b {
+  color: var(--color-primary);
+}
+
+/* ---------- Thanh công cụ ---------- */
+.kj-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.kj-search {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.kj-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+}
+
+.kj-search:focus-within {
+  border-color: var(--color-primary);
+}
+
+.kj-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.kj-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.kj-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  border: 2px solid var(--kj-c, var(--border-strong));
+}
+
+/* ---------- Danh sách theo bài ---------- */
+.kj-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kj-unit-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.kj-lesson {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kj-lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kj-lesson-head h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.kj-lesson-num {
+  color: var(--color-primary);
+  margin-right: 4px;
+}
+
+.kj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 10px;
+}
+
+.kj-grid.sm {
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 8px;
+}
+
+.kj-tile {
+  --kj-c: var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  border: 2px solid var(--kj-c);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.kj-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kj-tile-char {
+  font-family: var(--font-japanese);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.kj-tile-hv {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.kj-grid.sm .kj-tile-char {
+  font-size: 1.5rem;
+}
+
+.st-new {
+  --kj-c: var(--border-strong);
+}
+
+.st-learning {
+  --kj-c: #f59e0b;
+}
+
+.st-good {
+  --kj-c: #22c55e;
+}
+
+.kj-tile.other {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.kj-legend .other::before {
+  border-style: dashed;
+}
+
+.kj-others {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.kj-others-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.kj-credit {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* ---------- Hộp chi tiết ---------- */
+.kj-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.kj-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.kj-d-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.kj-d-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.kj-d-top {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.kj-d-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.kj-d-hv {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.kj-d-vi {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.kj-d-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.kj-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.kj-tag.n5 {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: transparent;
+}
+
+.kj-d-read {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.kj-d-read dt {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-faint);
+  padding-top: 3px;
+}
+
+.kj-d-read dd {
+  margin: 0;
+  font-family: var(--font-japanese);
+}
+
+.kj-d-tip {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-light);
+  line-height: 1.55;
+  font-size: 0.93rem;
+}
+
+.kj-d-words h4 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.kj-word {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kj-word:last-child {
+  border-bottom: 0;
+}
+
+.kj-word .jp {
+  font-family: var(--font-japanese);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.kj-word .kana {
+  font-family: var(--font-japanese);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.kj-word .vi {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+.kj-d-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Thứ tự nét ---------- */
+.kj-stroke {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kj-stroke-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.kj-stroke-fallback {
+  font-family: var(--font-japanese);
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.kj-stroke-fallback.dim {
+  opacity: 0.25;
+}
+
+.kj-stroke-box svg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kj-guide {
+  stroke: var(--border-subtle);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+}
+
+.kj-ghost {
+  stroke: var(--border-strong);
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.kj-ink {
+  stroke: var(--text-main);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: kj-draw;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes kj-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kj-ink {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.kj-num {
+  font-size: 8px;
+  fill: var(--color-accent);
+  stroke: none;
+  font-weight: 700;
+}
+
+.kj-stroke-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.kj-stroke-actions .icon-btn.on {
+  color: var(--color-primary);
+}
+
+/* ---------- Luyện tập ---------- */
+.kj-q-char {
+  font-size: 4.5rem !important;
+}
+
+.kj-opt-char {
+  font-size: 1.8rem;
+}
+
+.kj-wrong-row {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kj-wrong-row .jp {
+  font-family: var(--font-japanese);
+  font-size: 1.4rem;
+}
+
+@media (max-width: 560px) {
+  .kj-d-top {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .kj-d-info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .kj-d-tags {
+    justify-content: center;
+  }
+}

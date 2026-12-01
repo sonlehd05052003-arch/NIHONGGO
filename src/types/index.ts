@@ -59,6 +59,8 @@ export interface ProgressState {
   dictation?: Record<string, number>
   /** Điểm cao nhất bài kiểm tra của từng chủ đề (khoá u1, u2…; 0..1) */
   tests?: Record<string, number>
+  /** Tiến độ từng chữ Hán (khoá là chữ), cùng dạng với từ vựng: đúng/sai, lịch ôn */
+  kanji?: Record<string, WordProgress>
 }
 
 export interface Lesson {

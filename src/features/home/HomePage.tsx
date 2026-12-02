@@ -7,18 +7,21 @@ import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { N5_VOCABULARY, shuffle, speak } from '@/services/vocabularyService'
 import { useProgress } from '@/hooks/useProgress'
 import { LESSONS } from '@/services/lessons'
+import { StudyReport } from './StudyReport'
 import './HomePage.css'
 
 interface HomePageProps {
   onNavigateToVocab: () => void
   onNavigateToQuiz: () => void
   onNavigateToLessons: () => void
+  onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToVocab,
   onNavigateToQuiz,
   onNavigateToLessons,
+  onNavigate,
 }) => {
   const { knownCount, streak, todayCount, dueIds } = useProgress()
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
@@ -176,6 +179,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </Card>
       </section>
+
+      <StudyReport onNavigate={onNavigate} />
     </div>
   )
 }

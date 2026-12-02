@@ -4,7 +4,7 @@ import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { reachedWordIds } from '@/services/lessons'
 import { EMPTY_PROGRESS, mergeProgress } from '@/services/progressMerge'
 import { dayKey as today, isDue, nextSrs } from '@/services/srs'
-import type { ProgressState, WordProgress } from '@/types'
+import type { ProgressState, SkillStat, WordProgress } from '@/types'
 
 function computeStreak(days: string[]): number {
   const set = new Set(days)
@@ -46,6 +46,8 @@ interface ProgressContextValue {
   setKanjiKnown: (c: string, known: boolean) => void
   /** Chữ Hán đến hạn ôn hôm nay */
   kanjiDue: string[]
+  /** Ghi kết quả một lượt kiểm tra / luyện tập theo dạng câu (scope: u1…, mock) */
+  recordSkills: (scope: string, results: { type: string; ok: boolean }[]) => void
   resetProgress: () => void
   /** Thay tiến độ bằng dữ liệu khác (vd. từ file sao lưu); merge = gộp với tiến độ hiện có */
   replaceProgress: (p: ProgressState, merge?: boolean) => void
@@ -144,6 +146,27 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           return { ...prev, daily: { date: t, count: count + 1 } }
         })
       },
+      recordSkills: (scope, results) =>
+        setProgress((prev) => {
+          if (!results.length) return prev
+          const d = today()
+          const skills: Record<string, SkillStat> = { ...prev.skills }
+          for (const r of results) {
+            const k = `${scope}:${r.type}`
+            const s = skills[k] ?? { ok: 0, total: 0 }
+            skills[k] = {
+              ok: s.ok + (r.ok ? 1 : 0),
+              total: s.total + 1,
+              recent: [...(s.recent ?? []), r.ok ? 1 : 0].slice(-20),
+              last: d,
+            }
+          }
+          return {
+            ...prev,
+            skills,
+            studyDays: prev.studyDays.includes(d) ? prev.studyDays : [...prev.studyDays, d].slice(-400),
+          }
+        }),
       resetProgress: () => setProgress(EMPTY),
       replaceProgress: (p, merge = false) => setProgress((prev) => (merge ? mergeProgress(prev, p) : p)),
     }

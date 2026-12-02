@@ -4,18 +4,21 @@ import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { WordImage } from '@/components/ui/WordImage'
 import { useContent } from '@/hooks/useContent'
+import { useKanjiList } from '@/hooks/useKanjiList'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
 import { lessonStats, lessonWords, rubySpeech } from '@/services/lessons'
+import { kanjiStatus } from '@/services/kanji'
 import { isLearned } from '@/services/srs'
 import { speak, speakSentence } from '@/services/vocabularyService'
 import type { Lesson, QuizDirection, StudyMode } from '@/types'
 import { GrammarView } from './GrammarView'
+import { KanjiStep } from './KanjiStep'
 import { ListenStep } from './ListenStep'
 import { ReadingView } from './ReadingView'
 import { WritingView } from './WritingView'
 
-export type Step = 'learn' | 'grammar' | 'practice' | 'write' | 'read' | 'listen'
+export type Step = 'learn' | 'kanji' | 'grammar' | 'practice' | 'write' | 'read' | 'listen'
 
 const PRACTICE: { mode: StudyMode; label: string; desc: string }[] = [
   { mode: 'flashcard', label: '① Thẻ ghi nhớ', desc: 'Làm quen: lật thẻ, tự đánh giá' },
@@ -32,7 +35,7 @@ export const LessonDetail: React.FC<{
   onNext?: () => void
   onPractice: (mode: StudyMode, direction: QuizDirection) => void
 }> = ({ lesson, index, onBack, onNext, onPractice }) => {
-  const { get, toggleStar, progress } = useProgress()
+  const { get, toggleStar, progress, getKanji } = useProgress()
   const content = useContent()
   const [step, setStep] = useState<Step>('learn')
   const [furigana, setFurigana] = useLocalStorage('nihongo_furigana', true)
@@ -46,14 +49,23 @@ export const LessonDetail: React.FC<{
   const listenDone = (progress.dictation?.[lesson.id] ?? 0) > 0
   const [grammarSeen, setGrammarSeen] = useLocalStorage<Record<string, true>>('nihongo_grammar_seen', {})
 
-  const steps: { id: Step; label: string; icon: React.ReactNode; done: boolean }[] = [
+  // Chữ Hán xuất hiện lần đầu ở bài này (bài không có chữ nào thì bỏ bước)
+  const allKanji = useKanjiList()
+  const lessonKanji = allKanji?.filter((k) => k.lesson === index + 1) ?? []
+  const hasKanji = lessonKanji.length > 0
+  const kanjiDone =
+    hasKanji && lessonKanji.every((k) => kanjiStatus(getKanji(k.c)) !== 'new')
+
+  const allSteps: { id: Step; label: string; icon: React.ReactNode; done: boolean }[] = [
     { id: 'learn', label: 'Học từ', icon: <BookOpen size={16} />, done: stats.learned > 0 },
+    { id: 'kanji', label: 'Chữ Hán', icon: <span className="ld-step-kanji" lang="ja">字</span>, done: kanjiDone },
     { id: 'grammar', label: 'Ngữ pháp', icon: <GraduationCap size={16} />, done: !!grammarSeen[lesson.id] },
     { id: 'practice', label: 'Luyện tập', icon: <Dumbbell size={16} />, done: stats.done },
     { id: 'write', label: 'Viết câu', icon: <PenLine size={16} />, done: (progress.writing?.[lesson.id] ?? 0) > 0 },
     { id: 'read', label: 'Bài đọc', icon: <FileText size={16} />, done: (progress.readings?.[lesson.id] ?? 0) > 0 },
     { id: 'listen', label: 'Nghe', icon: <Headphones size={16} />, done: listenDone },
   ]
+  const steps = allSteps.filter((s) => s.id !== 'kanji' || hasKanji)
 
   const go = (s: Step) => {
     setStep(s)
@@ -162,6 +174,26 @@ export const LessonDetail: React.FC<{
             })}
           </div>
           <div className="ld-footer">
+            {hasKanji ? (
+              <Button size="lg" icon={<ArrowRight size={18} />} onClick={() => go('kanji')}>
+                Sang chữ Hán
+              </Button>
+            ) : (
+              <Button size="lg" icon={<ArrowRight size={18} />} onClick={() => go('grammar')}>
+                Sang ngữ pháp
+              </Button>
+            )}
+          </div>
+        </>
+      )}
+
+      {step === 'kanji' && allKanji && hasKanji && (
+        <>
+          <KanjiStep key={lesson.id} lessonId={lesson.id} num={index + 1} kanji={lessonKanji} all={allKanji} />
+          <div className="ld-footer">
+            <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => go('learn')}>
+              Xem lại từ
+            </Button>
             <Button size="lg" icon={<ArrowRight size={18} />} onClick={() => go('grammar')}>
               Sang ngữ pháp
             </Button>
@@ -181,8 +213,8 @@ export const LessonDetail: React.FC<{
             <p className="ld-hint">{content ? 'Bài này chưa có phần ngữ pháp.' : 'Đang tải ngữ pháp…'}</p>
           )}
           <div className="ld-footer">
-            <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => go('learn')}>
-              Xem lại từ
+            <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => go(hasKanji ? 'kanji' : 'learn')}>
+              {hasKanji ? 'Xem lại chữ Hán' : 'Xem lại từ'}
             </Button>
             <Button size="lg" icon={<ArrowRight size={18} />} onClick={() => go('practice')}>
               Sang luyện tập

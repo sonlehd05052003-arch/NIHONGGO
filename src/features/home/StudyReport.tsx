@@ -46,9 +46,13 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   const act = (a: ReportAction) => {
     switch (a.kind) {
       case 'review':
+        // Mở thẳng danh sách Ôn tập hôm nay (từ vựng + chữ Hán)
+        writeStorage(localStorage, 'nihongo_open_lesson', null)
+        writeStorage(sessionStorage, 'nihongo_open_exam', null)
+        writeStorage(sessionStorage, 'nihongo_review_open', true)
         return onNavigate('lessons')
       case 'kanji':
-        return onNavigate('kanji')
+        return onNavigate('lessons')
       case 'hard': {
         let cur: Partial<StudySettings> = {}
         try {

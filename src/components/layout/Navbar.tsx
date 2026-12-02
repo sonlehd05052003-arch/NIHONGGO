@@ -18,7 +18,7 @@ interface NavbarProps {
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'home', label: 'Tổng quan', icon: <BookOpen size={18} /> },
   { id: 'lessons', label: 'Bài học', icon: <Map size={18} /> },
-  { id: 'kanji', label: 'Kanji', icon: <span className="nav-kanji-icon">字</span> },
+  { id: 'kanji', label: 'Tra Kanji', icon: <span className="nav-kanji-icon">字</span> },
   { id: 'vocab', label: 'Từ vựng', icon: <Layers size={18} /> },
   { id: 'study', label: 'Luyện tập', icon: <Award size={18} /> },
 ]

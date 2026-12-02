@@ -3,6 +3,7 @@ import { ArrowLeft, Play } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { dayKey } from '@/services/srs'
+import type { KanjiItem } from '@/services/kanji'
 import { WordRow } from '@/features/study/shared'
 import type { StudyMode, VocabularyItem } from '@/types'
 
@@ -15,17 +16,20 @@ const MODES: { mode: StudyMode; label: string }[] = [
 const DAY = 86_400_000
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY)
 
-/** Danh sách đủ các từ đến hạn ôn; người học chọn từ rồi mới bắt đầu lượt ôn */
+/** Danh sách đủ các từ và chữ Hán đến hạn ôn; người học chọn rồi mới bắt đầu lượt ôn */
 export const ReviewList: React.FC<{
   words: VocabularyItem[]
+  kanji: KanjiItem[]
   mode: StudyMode
   onModeChange: (m: StudyMode) => void
   onStart: (deck: VocabularyItem[]) => void
+  onStartKanji: (chars: string[]) => void
   onBack: () => void
-}> = ({ words, mode, onModeChange, onStart, onBack }) => {
-  const { get } = useProgress()
+}> = ({ words, kanji, mode, onModeChange, onStart, onStartKanji, onBack }) => {
+  const { get, getKanji } = useProgress()
   // Lưu từ bị bỏ chọn (mặc định chọn hết; từ mới đến hạn tự được chọn)
   const [excluded, setExcluded] = useState<Set<string>>(() => new Set())
+  const [kExcluded, setKExcluded] = useState<Set<string>>(() => new Set())
 
   const today = dayKey()
   // Quá hạn lâu nhất lên trước
@@ -35,20 +39,29 @@ export const ReviewList: React.FC<{
   )
   const selected = sorted.filter((w) => !excluded.has(w.id))
   const allOn = selected.length === sorted.length
+  const kSorted = useMemo(
+    () => [...kanji].sort((a, b) => (getKanji(a.c).srs?.due ?? today).localeCompare(getKanji(b.c).srs?.due ?? today)),
+    [kanji, getKanji, today],
+  )
+  const kSelected = kSorted.filter((k) => !kExcluded.has(k.c))
+  const kAllOn = kSelected.length === kSorted.length
 
-  const toggle = (id: string) =>
-    setExcluded((prev) => {
+  const toggleIn = (set: React.Dispatch<React.SetStateAction<Set<string>>>) => (id: string) =>
+    set((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)
       return next
     })
+  const toggle = toggleIn(setExcluded)
+  const kToggle = toggleIn(setKExcluded)
 
-  const overdueLabel = (w: VocabularyItem) => {
-    const due = get(w.id).srs?.due
+  const overdue = (due?: string) => {
     const d = due ? daysBetween(due, today) : 0
     return d > 0 ? `Quá hạn ${d} ngày` : 'Hôm nay'
   }
+  const overdueLabel = (w: VocabularyItem) => overdue(get(w.id).srs?.due)
+  const total = sorted.length + kSorted.length
 
   return (
     <div className="lessons-container review-list">
@@ -59,12 +72,15 @@ export const ReviewList: React.FC<{
       <div className="lessons-header">
         <h1 className="lessons-title">Ôn tập hôm nay</h1>
         <p className="lessons-sub">
-          {sorted.length > 0 ? (
+          {total > 0 ? (
             <>
-              Có <b>{sorted.length}</b> từ sắp quên cần ôn lại. Bỏ chọn những từ chưa muốn ôn, rồi bấm bắt đầu.
+              Có {sorted.length > 0 && <><b>{sorted.length}</b> từ</>}
+              {sorted.length > 0 && kSorted.length > 0 && ' và '}
+              {kSorted.length > 0 && <><b>{kSorted.length}</b> chữ Hán</>} sắp quên cần ôn lại. Bỏ chọn những mục chưa
+              muốn ôn, rồi bấm bắt đầu.
             </>
           ) : (
-            'Không còn từ nào đến hạn 🎉'
+            'Không còn từ hay chữ Hán nào đến hạn 🎉'
           )}
         </p>
       </div>
@@ -108,6 +124,46 @@ export const ReviewList: React.FC<{
               <label key={w.id} className={`review-list-row ${excluded.has(w.id) ? 'off' : ''}`}>
                 <input type="checkbox" checked={!excluded.has(w.id)} onChange={() => toggle(w.id)} />
                 <WordRow word={w} extra={<span className="review-due">{overdueLabel(w)}</span>} />
+              </label>
+            ))}
+          </div>
+        </>
+      )}
+
+      {kSorted.length > 0 && (
+        <>
+          <div className="review-list-bar">
+            <h2 className="review-list-h">Chữ Hán</h2>
+            <Button icon={<Play size={16} />} onClick={() => onStartKanji(kSelected.map((k) => k.c))} disabled={kSelected.length === 0}>
+              Ôn {kSelected.length} chữ Hán
+            </Button>
+          </div>
+          <div className="review-list-words">
+            <label className="review-list-all">
+              <input
+                type="checkbox"
+                checked={kAllOn}
+                onChange={() => setKExcluded(kAllOn ? new Set(kSorted.map((k) => k.c)) : new Set())}
+              />
+              {kAllOn ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
+              <span className="review-muted">
+                Đã chọn {kSelected.length}/{kSorted.length}
+              </span>
+            </label>
+            {kSorted.map((k) => (
+              <label key={k.c} className={`review-list-row ${kExcluded.has(k.c) ? 'off' : ''}`}>
+                <input type="checkbox" checked={!kExcluded.has(k.c)} onChange={() => kToggle(k.c)} />
+                <div className="word-row review-kanji-row">
+                  <span className="review-kanji-char" lang="ja">
+                    {k.c}
+                  </span>
+                  <span className="review-kanji-main">
+                    <b>{k.hv}</b> {k.vi}
+                    {' '}
+                    <span className="review-muted">· Bài {k.lesson}</span>
+                  </span>
+                  <span className="review-due">{overdue(getKanji(k.c).srs?.due)}</span>
+                </div>
               </label>
             ))}
           </div>

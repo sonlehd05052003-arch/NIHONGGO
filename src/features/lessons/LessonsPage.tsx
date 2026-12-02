@@ -2,6 +2,9 @@ import React, { useMemo, useState } from 'react'
 import { Brain, CheckCircle2, ClipboardCheck, GraduationCap, Play, Star, Trophy, CalendarClock } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
+import { useKanjiList } from '@/hooks/useKanjiList'
+import type { KanjiItem } from '@/services/kanji'
+import { KanjiQuiz } from '@/features/kanji/KanjiQuiz'
 import { useProgress } from '@/hooks/useProgress'
 import { LESSONS, UNITS, lessonStats, lessonWords, wordById } from '@/services/lessons'
 import { addDays, dayKey } from '@/services/srs'
@@ -22,7 +25,8 @@ const REVIEW_MODES: { mode: StudyMode; label: string }[] = [
 ]
 
 export const LessonsPage: React.FC = () => {
-  const { get, progress, dueIds, reachedIds } = useProgress()
+  const { get, progress, dueIds, reachedIds, kanjiDue } = useProgress()
+  const allKanji = useKanjiList()
   const [openId, setOpenId] = useLocalStorage<string | null>('nihongo_open_lesson', null)
   const [reviewMode, setReviewMode] = useLocalStorage<StudyMode>('nihongo_review_mode', 'quiz')
   const [session, setSession] = useState<(Session & { direction: QuizDirection }) | null>(null)
@@ -55,10 +59,12 @@ export const LessonsPage: React.FC = () => {
   const tomorrowCount = useMemo(() => {
     const t = dayKey()
     const tm = addDays(1)
-    return Object.entries(progress.words).filter(
-      ([id, p]) => reachedIds.has(id) && p.srs && p.srs.due > t && p.srs.due <= tm,
-    ).length
-  }, [progress.words, reachedIds])
+    const inTomorrow = (p: { srs?: { due: string } }) => !!p.srs && p.srs.due > t && p.srs.due <= tm
+    return (
+      Object.entries(progress.words).filter(([id, p]) => reachedIds.has(id) && inTomorrow(p)).length +
+      Object.values(progress.kanji ?? {}).filter(inTomorrow).length
+    )
+  }, [progress.words, progress.kanji, reachedIds])
 
   const start = (
     mode: StudyMode,
@@ -77,6 +83,13 @@ export const LessonsPage: React.FC = () => {
     () => dueIds.map(wordById).filter((w): w is VocabularyItem => !!w),
     [dueIds],
   )
+  const dueKanji = useMemo(() => {
+    const byChar = new Map((allKanji ?? []).map((k) => [k.c, k]))
+    return kanjiDue.map((c) => byChar.get(c)).filter((k): k is KanjiItem => !!k)
+  }, [allKanji, kanjiDue])
+  const dueTotal = dueIds.length + dueKanji.length
+  /** Đang ôn chữ Hán đến hạn (danh sách chữ) */
+  const [kanjiReview, setKanjiReview] = useSessionState<string[] | null>('nihongo_review_kanji', null)
   const openReview = (open: boolean) => {
     setReviewOpen(open)
     window.scrollTo({ top: 0 })
@@ -118,13 +131,27 @@ export const LessonsPage: React.FC = () => {
   }
 
   if (sessionView) return sessionView
+  if (kanjiReview && allKanji) {
+    const byChar = new Map(allKanji.map((k) => [k.c, k]))
+    const set = kanjiReview.map((c) => byChar.get(c)).filter((k): k is KanjiItem => !!k)
+    return (
+      <div className="kj-container">
+        <KanjiQuiz set={set} all={allKanji} title="Ôn chữ Hán" onExit={() => setKanjiReview(null)} />
+      </div>
+    )
+  }
   if (reviewOpen)
     return (
       <ReviewList
         words={dueWords}
+        kanji={dueKanji}
         mode={reviewMode}
         onModeChange={setReviewMode}
         onStart={(deck) => start(reviewMode, shuffle(deck), 'mixed')}
+        onStartKanji={(chars) => {
+          setKanjiReview(shuffle(chars))
+          window.scrollTo({ top: 0 })
+        }}
         onBack={() => openReview(false)}
       />
     )
@@ -161,17 +188,19 @@ export const LessonsPage: React.FC = () => {
           </div>
           <div className="review-body">
             <h2>Ôn tập hôm nay</h2>
-            {dueIds.length > 0 ? (
+            {dueTotal > 0 ? (
               <p>
-                Có <b>{dueIds.length}</b> từ sắp quên cần ôn lại.
+                Có {dueIds.length > 0 && <><b>{dueIds.length}</b> từ</>}
+                {dueIds.length > 0 && dueKanji.length > 0 && ' và '}
+                {dueKanji.length > 0 && <><b>{dueKanji.length}</b> chữ Hán</>} sắp quên cần ôn lại.
               </p>
             ) : (
               <p>
-                Không có từ nào đến hạn 🎉
+                Không có từ hay chữ Hán nào đến hạn 🎉
                 {tomorrowCount > 0 && (
                   <span className="review-muted">
                     {' '}
-                    <CalendarClock size={13} /> Ngày mai: {tomorrowCount} từ
+                    <CalendarClock size={13} /> Ngày mai: {tomorrowCount} mục
                   </span>
                 )}
               </p>
@@ -188,7 +217,7 @@ export const LessonsPage: React.FC = () => {
               ))}
             </div>
           </div>
-          <Button icon={<Play size={16} />} onClick={() => openReview(true)} disabled={dueIds.length === 0}>
+          <Button icon={<Play size={16} />} onClick={() => openReview(true)} disabled={dueTotal === 0}>
             Ôn ngay
           </Button>
         </section>

@@ -2,7 +2,8 @@
 import { LOOKALIKE } from '@/services/jlptExam'
 import { wordById } from '@/services/lessons'
 import { shuffle } from '@/services/vocabularyService'
-import type { VocabularyItem } from '@/types'
+import { isMastered } from '@/services/srs'
+import type { VocabularyItem, WordProgress } from '@/types'
 
 export interface KanjiItem {
   c: string
@@ -27,6 +28,10 @@ export interface KanjiItem {
 let cache: Promise<KanjiItem[]> | null = null
 export const loadKanji = () =>
   (cache ??= import('@/data/kanji.json').then((m) => m.default as KanjiItem[]))
+
+export type KanjiStatus = 'new' | 'learning' | 'good'
+export const kanjiStatus = (p: WordProgress): KanjiStatus =>
+  isMastered(p) ? 'good' : p.srs || p.correct || p.wrong ? 'learning' : 'new'
 
 export const kanjiWords = (k: KanjiItem) =>
   k.words.map(wordById).filter((w): w is VocabularyItem => !!w)

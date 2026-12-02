@@ -390,7 +390,8 @@
 
 .ld-steps {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 8px;
   padding: 6px;
   border-radius: var(--radius-lg);
@@ -405,8 +406,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px;
+  gap: 6px;
+  padding: 10px 6px;
+  white-space: nowrap;
   border-radius: var(--radius-md);
   font-weight: 700;
   color: var(--text-muted);
@@ -1797,5 +1799,179 @@
 @media (max-width: 640px) {
   .mock-card {
     flex-wrap: wrap;
+  }
+}
+
+/* ---------- Bước Chữ Hán ---------- */
+.lk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+}
+
+.lk-card {
+  --kj-c: var(--border-subtle);
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--kj-c);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.lk-char {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 2.8rem;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.lk-char:hover {
+  border-color: var(--color-primary);
+}
+
+.lk-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.lk-hv {
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.lk-vi {
+  color: var(--text-main);
+}
+
+.lk-read {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.lk-read i {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-faint);
+  margin-right: 2px;
+}
+
+.lk-tip {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 3px solid #f59e0b;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.lk-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lk-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.lk-word:hover {
+  border-color: var(--color-primary);
+}
+
+.lk-word-kana,
+.lk-word-vi,
+.lk-word svg {
+  color: var(--text-muted);
+}
+
+.lk-practice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+
+@media (max-width: 480px) {
+  .lk-char {
+    width: 60px;
+    height: 60px;
+    font-size: 2.2rem;
+  }
+}
+
+.ld-step-kanji {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Chữ Hán trong Ôn tập hôm nay */
+.review-list-h {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.review-kanji-char {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+}
+
+.review-kanji-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-kanji-main b {
+  color: var(--color-primary);
+  margin-right: 4px;
+}
+
+/* 7 bước: màn vừa thì bỏ số thứ tự cho vừa một hàng */
+@media (max-width: 1024px) {
+  .ld-step-num {
+    display: none;
   }
 }

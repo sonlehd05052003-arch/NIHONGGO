@@ -125,18 +125,18 @@ export function buildStudyReport(
       priority: 3,
       tone: 'warn',
       title: `Ôn ${opts.kanjiDueCount} chữ Hán đến hạn`,
-      detail: 'Các chữ Hán đã luyện đến lịch ôn lại.',
-      action: { kind: 'kanji' },
-      actionLabel: 'Mở tab Kanji',
+      detail: 'Các chữ Hán đã luyện đến lịch ôn lại, ôn cùng từ vựng ở mục Ôn tập hôm nay.',
+      action: { kind: 'review' },
+      actionLabel: 'Ôn ngay',
     })
   else if (reachedLessons.length >= 3 && kc + kw === 0)
     advice.push({
       priority: 8,
       tone: 'info',
       title: 'Chưa luyện chữ Hán',
-      detail: 'Học chữ Hán theo bài giúp làm tốt dạng 漢字読み / 表記 trong đề thi.',
+      detail: 'Mỗi bài có bước Chữ Hán: học chữ ngay sau khi học từ giúp làm tốt dạng 漢字読み / 表記 trong đề thi.',
       action: { kind: 'kanji' },
-      actionLabel: 'Mở tab Kanji',
+      actionLabel: 'Vào bài học',
     })
 
   // ---------------------------------------------------------------- bài học: đọc / viết / nghe chép

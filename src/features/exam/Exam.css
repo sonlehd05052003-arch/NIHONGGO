@@ -567,3 +567,99 @@
     display: none;
   }
 }
+
+/* ---------- Luyện tập theo dạng bài ---------- */
+.ex-practice {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ex-practice h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ex-practice-part h3 {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.ex-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.ex-ptype {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.ex-ptype:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.ex-ptype:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ex-ptype b {
+  font-size: 1rem;
+}
+
+.ex-ptype span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ex-ptype small {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.ex-practice-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+
+.ex-ptype-mixed {
+  width: 100%;
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-light, var(--bg-elevated)), var(--bg-elevated));
+}
+
+.ex-ptype-mixed b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}

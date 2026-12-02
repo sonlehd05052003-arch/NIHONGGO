@@ -82,6 +82,8 @@ export interface ExamGroup {
   /** Đoạn văn riêng từng câu (短文) */
   passages?: Record<number, { text: string }>
   questions: ExamQuestion[]
+  /** Dạng câu (để thống kê điểm mạnh / yếu) */
+  type?: PracticeType
 }
 
 export type PartId = 'moji' | 'bunpou' | 'choukai'
@@ -99,6 +101,8 @@ export interface Exam {
   kind: 'unit' | 'mock'
   scope: string
   parts: ExamPart[]
+  /** Lượt luyện tập: một dạng câu, hoặc 'mixed' = tổng hợp mọi dạng */
+  practice?: PracticeKey
 }
 
 /** Thang điểm JLPT N5: 言語知識（文字・語彙・文法）・読解 0–120, 聴解 0–60; đỗ khi tổng ≥ 80 và không phần nào dưới điểm liệt */
@@ -324,12 +328,67 @@ const INSTR = {
   quick: ['もんだい４は、えなどが ありません。ぶんを 聞いて、１から３の 中から、いちばん いい ものを 一つ えらんで ください。', 'Nghe câu nói, chọn câu đáp phù hợp (phương án chỉ nghe).'],
 }
 
-/** Số câu mỗi dạng */
-const MOCK = { read: 7, write: 5, context: 6, paraphrase: 3, grammar: 9, order: 4, short: 2, mid: 1, info: 1, task: 7, point: 6, utter: 5, quick: 6 }
-const UNIT = { read: 4, write: 3, context: 3, paraphrase: 2, grammar: 4, order: 2, short: 1, mid: 1, info: 1, task: 2, point: 2, utter: 2, quick: 3 }
+/** Số câu mỗi dạng (textGrammar / mid / info: số bài văn) */
+const MOCK = { read: 7, write: 5, context: 6, paraphrase: 3, grammar: 9, order: 4, textGrammar: 1, short: 2, mid: 1, info: 1, task: 7, point: 6, utter: 5, quick: 6 }
+const UNIT = { read: 4, write: 3, context: 3, paraphrase: 2, grammar: 4, order: 2, textGrammar: 1, short: 1, mid: 1, info: 1, task: 2, point: 2, utter: 2, quick: 3 }
+type Counts = typeof UNIT
+
+// ---------------------------------------------------------------------------
+// Luyện tập theo dạng bài (một dạng mỗi lượt, không chia phần, không tính giờ)
+// ---------------------------------------------------------------------------
+export const PRACTICE_TYPES = [
+  { key: 'read', part: 'moji', jp: '漢字読み', vi: 'Đọc chữ Hán' },
+  { key: 'write', part: 'moji', jp: '表記', vi: 'Viết chữ Hán' },
+  { key: 'context', part: 'moji', jp: '文脈規定', vi: 'Chọn từ theo ngữ cảnh' },
+  { key: 'paraphrase', part: 'moji', jp: '言い換え類義', vi: 'Câu cùng nghĩa' },
+  { key: 'grammar', part: 'bunpou', jp: '文法形式', vi: 'Điền ngữ pháp' },
+  { key: 'order', part: 'bunpou', jp: '文の組み立て', vi: 'Sắp xếp câu (★)' },
+  { key: 'textGrammar', part: 'bunpou', jp: '文章の文法', vi: 'Ngữ pháp trong đoạn văn' },
+  { key: 'short', part: 'bunpou', jp: '短文', vi: 'Đọc hiểu đoạn ngắn' },
+  { key: 'mid', part: 'bunpou', jp: '中文', vi: 'Đọc hiểu đoạn vừa' },
+  { key: 'info', part: 'bunpou', jp: '情報検索', vi: 'Tìm thông tin' },
+  { key: 'task', part: 'choukai', jp: '課題理解', vi: 'Nghe: việc cần làm' },
+  { key: 'point', part: 'choukai', jp: 'ポイント理解', vi: 'Nghe: thông tin chính' },
+  { key: 'utter', part: 'choukai', jp: '発話表現', vi: 'Nghe: chọn câu nói' },
+  { key: 'quick', part: 'choukai', jp: '即時応答', vi: 'Nghe: đáp lời nhanh' },
+] as const satisfies readonly { key: keyof Counts; part: PartId; jp: string; vi: string }[]
+export type PracticeType = (typeof PRACTICE_TYPES)[number]['key']
+/** Luyện tập tổng hợp: lượng câu như bài kiểm tra chủ đề, gộp một mạch, không tính giờ */
+export const PRACTICE_MIXED = { key: 'mixed', jp: '総合練習', vi: 'Tổng hợp mọi dạng' } as const
+export type PracticeKey = PracticeType | 'mixed'
+
+/** Số câu (hoặc bài văn) mỗi lượt luyện */
+const PRACTICE_SIZE: Counts = { read: 10, write: 10, context: 10, paraphrase: 10, grammar: 10, order: 10, textGrammar: 1, short: 4, mid: 1, info: 1, task: 5, point: 5, utter: 6, quick: 6 }
+
+/** Số câu / bài văn có sẵn của từng dạng trong một chủ đề */
+export function practiceAvailable(bank: JlptBank, content: StudyContent, unitIndex: number): Record<PracticeType, number> {
+  const lessons = UNITS[unitIndex]?.lessons ?? []
+  const u = bank.units[`u${unitIndex + 1}`]
+  const fromL = (k: keyof LessonBank) => lessons.reduce((n, l) => n + (bank.lessons[l.id]?.[k]?.length ?? 0), 0)
+  // 漢字読み / 表記 sinh từ câu ví dụ: đếm số câu thực sự tạo được
+  const words = lessons.flatMap(lessonWords)
+  const gen = (k: 'read' | 'write') => kanjiQuestions(k, words, content, Infinity, new Set()).length
+  return {
+    read: gen('read'),
+    write: gen('write'),
+    context: fromL('context'),
+    paraphrase: fromL('paraphrase'),
+    grammar: fromL('grammar'),
+    order: fromL('order'),
+    textGrammar: u?.textGrammar?.length ?? 0,
+    short: fromL('short'),
+    mid: u?.midRead?.length ?? 0,
+    info: u?.info?.length ?? 0,
+    task: fromL('task'),
+    point: fromL('point'),
+    utter: fromL('utter'),
+    quick: fromL('quick'),
+  }
+}
 
 const group = (k: keyof typeof INSTR, n: number, questions: ExamQuestion[], extra: Partial<ExamGroup> = {}): ExamGroup => ({
   label: `もんだい${n}`,
+  type: k,
   instruction: INSTR[k][0],
   hint: INSTR[k][1],
   questions,
@@ -338,10 +397,15 @@ const group = (k: keyof typeof INSTR, n: number, questions: ExamQuestion[], extr
 
 const numbered = (opts: string[]) => opts.map((o, i) => `${i + 1}. ${o}`)
 
-export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyContent, unitIndex = 0): Exam {
+/** `only`: chỉ lấy một dạng câu (luyện tập theo dạng bài); 'mixed' = mọi dạng, gộp thành một mạch */
+export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyContent, unitIndex = 0, only?: PracticeKey): Exam {
   const scope = kind === 'mock' ? 'mock' : `u${unitIndex + 1}`
   const seen = loadSeen(scope)
-  const N = kind === 'mock' ? MOCK : UNIT
+  const N: Counts = only && only !== 'mixed'
+    ? { ...(Object.fromEntries(Object.keys(UNIT).map((key) => [key, 0])) as Counts), [only]: PRACTICE_SIZE[only] }
+    : kind === 'mock'
+      ? MOCK
+      : UNIT
   const lessons = kind === 'mock' ? LESSONS : (UNITS[unitIndex]?.lessons ?? [])
   const unitIds = kind === 'mock' ? Object.keys(bank.units) : [scope]
   const words = lessons.flatMap(lessonWords)
@@ -389,7 +453,7 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
       vi: `${item.before}${item.parts.join('')}${item.after} — ${item.vi}`,
     }
   })
-  const tg = fromUnits('textGrammar', 1)[0]
+  const tg = fromUnits('textGrammar', N.textGrammar)[0]
   const tgGroup = tg
     ? group(
         'textGrammar',
@@ -463,9 +527,16 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
   }
 
   const exam: Exam = { kind, scope, parts: [moji, bunpou, choukai] }
-  // Bỏ nhóm rỗng, đánh số câu
+  if (only) exam.practice = only
+  // Bỏ nhóm / phần rỗng, đánh số câu
+  for (const p of exam.parts) p.groups = p.groups.filter((g) => g.questions.length)
+  exam.parts = exam.parts.filter((p) => p.groups.length)
+  // Tổng hợp: gộp ba phần thành một mạch câu liền nhau
+  if (only === 'mixed' && exam.parts.length) {
+    const groups = exam.parts.flatMap((p) => p.groups.map((g) => ({ ...g, label: `${{ moji: '文字・語彙', bunpou: '文法・読解', choukai: '聴解' }[p.id]} · ${g.label}` })))
+    exam.parts = [{ ...exam.parts[0], title: PRACTICE_MIXED.jp, titleVi: PRACTICE_MIXED.vi, groups }]
+  }
   for (const p of exam.parts) {
-    p.groups = p.groups.filter((g) => g.questions.length)
     let n = 0
     for (const g of p.groups) for (const q of g.questions) q.num = ++n
   }

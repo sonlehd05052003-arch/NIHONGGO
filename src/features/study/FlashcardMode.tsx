@@ -13,7 +13,7 @@ import { isFromControl } from './keys'
 import { useSessionGame } from './useSessionGame'
 
 export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) => {
-  const { get, setKnown, toggleStar, recordAnswer } = useProgress()
+  const { get, toggleStar, recordAnswer } = useProgress()
   const game = useSessionGame()
   const content = useContent()
   const [idx, setIdx] = useState(0)
@@ -41,7 +41,6 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) 
   const answer = useCallback(
     (known: boolean) => {
       if (!word || exit) return
-      setKnown(word.id, known)
       recordAnswer(word.id, known)
       if (known) game.hit(5)
       else {
@@ -56,7 +55,7 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) 
         setIdx((i) => i + 1)
       }, 260)
     },
-    [word, exit, setKnown, recordAnswer, game],
+    [word, exit, recordAnswer, game],
   )
 
   useEffect(() => {
@@ -83,14 +82,14 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) 
         title="Hoàn thành bộ thẻ!"
         scoreText={
           <>
-            Đã thuộc <b className="hl">{knownCount}</b> / {deck.length} từ
+            Nhớ được <b className="hl">{knownCount}</b> / {deck.length} từ
           </>
         }
         accuracy={knownCount / deck.length}
         game={game}
         deck={deck}
         wrong={unknown}
-        wrongLabel="Từ chưa thuộc"
+        wrongLabel="Từ chưa nhớ"
         onExit={onExit}
         onRestart={onRestart}
       />
@@ -171,10 +170,10 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, onExit, onRestart }) 
 
       <div className="fc-actions">
         <button className="fc-btn bad" onClick={() => answer(false)}>
-          <XIcon size={20} /> Chưa thuộc <kbd>←</kbd>
+          <XIcon size={20} /> Chưa nhớ <kbd>←</kbd>
         </button>
         <button className="fc-btn good" onClick={() => answer(true)}>
-          <Check size={20} /> Đã thuộc <kbd>→</kbd>
+          <Check size={20} /> Nhớ <kbd>→</kbd>
         </button>
       </div>
     </>

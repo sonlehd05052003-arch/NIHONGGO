@@ -9,7 +9,7 @@ import { StudySession, type Session } from './StudySession'
 import './StudyPage.css'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode }[] = [
-  { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự đánh giá thuộc / chưa thuộc', icon: <Layers size={22} /> },
+  { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={22} /> },
   { id: 'quiz', label: 'Trắc nghiệm', desc: 'Chọn 1 trong 4 đáp án', icon: <ListChecks size={22} /> },
   { id: 'typing', label: 'Gõ đáp án', desc: 'Gõ nghĩa tiếng Việt hoặc gõ kana / romaji', icon: <Keyboard size={22} /> },
   { id: 'match', label: 'Ghép thẻ', desc: 'Ghép từ với nghĩa nhanh nhất có thể', icon: <Puzzle size={22} /> },

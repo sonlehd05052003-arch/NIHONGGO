@@ -1,4 +1,5 @@
 import type { DeckFilter, ProgressState, VocabularyItem, WordCategory, WordImage } from '@/types'
+import { isMastered } from '@/services/srs'
 import n5Data from '@/data/n5.json'
 import n5Images from '@/data/n5-images.json'
 import aiImages from '@/data/word-images.json'
@@ -62,7 +63,7 @@ export function buildDeck(
     const p = progress.words[w.id]
     switch (filter) {
       case 'unknown':
-        return !p?.known
+        return !isMastered(p ?? {})
       case 'starred':
         return !!p?.starred
       case 'hard':

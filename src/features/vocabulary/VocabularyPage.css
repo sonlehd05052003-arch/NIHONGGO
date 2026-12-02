@@ -368,11 +368,26 @@
   color: #f59e0b;
 }
 
-.known-btn {
-  border: 1.5px solid var(--border-strong);
+.srs-pill {
+  align-self: center;
+  min-width: 84px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: help;
 }
 
-.known-btn.on {
+.srs-pill.learning {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.srs-pill.on {
   background: #22c55e;
   border-color: #22c55e;
   color: #fff;

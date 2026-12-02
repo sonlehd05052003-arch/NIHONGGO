@@ -4,7 +4,7 @@
  */
 import { JLPT_SCALE, PRACTICE_TYPES, type PartId, type PracticeType } from '@/services/jlptExam'
 import { LESSONS, UNITS, lessonStats, wordById } from '@/services/lessons'
-import { isLearned } from '@/services/srs'
+import { isLearned, isMastered } from '@/services/srs'
 import type { Lesson, ProgressState, SkillStat, VocabularyItem, WordProgress } from '@/types'
 
 export type ReportAction =
@@ -285,7 +285,7 @@ export function buildStudyReport(
       key: 'vocab',
       label: 'Từ vựng',
       value: vocabAcc === undefined ? vocabCover : vocabCover === undefined ? vocabAcc : (vocabAcc + vocabCover) / 2,
-      note: `Thuộc ${learned}/${reachedWords.length} từ đã học tới${vocabAcc !== undefined ? ` · trả lời đúng ${pct(vocabAcc)}` : ''}`,
+      note: `Đã học ${learned}/${reachedWords.length} từ · thuộc chắc ${reachedWords.filter((id) => isMastered(get(id))).length}${vocabAcc !== undefined ? ` · trả lời đúng ${pct(vocabAcc)}` : ''}`,
     },
     {
       key: 'kanji',

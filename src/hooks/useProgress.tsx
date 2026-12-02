@@ -3,7 +3,7 @@ import { CloudProvider } from '@/hooks/useCloud'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { reachedWordIds } from '@/services/lessons'
 import { EMPTY_PROGRESS, mergeProgress } from '@/services/progressMerge'
-import { dayKey as today, isDue, nextSrs } from '@/services/srs'
+import { dayKey as today, isDue, isMastered, nextSrs } from '@/services/srs'
 import type { ProgressState, SkillStat, WordProgress } from '@/types'
 
 function computeStreak(days: string[]): number {
@@ -29,7 +29,6 @@ interface ProgressContextValue {
   todayCount: number
   addXp: (amount: number) => void
   get: (id: string) => WordProgress
-  setKnown: (id: string, known: boolean) => void
   toggleStar: (id: string) => void
   recordAnswer: (id: string, correct: boolean) => void
   /** Các từ đến hạn ôn hôm nay theo lịch ôn ngắt quãng (chỉ từ của các bài đã học tới) */
@@ -43,7 +42,6 @@ interface ProgressContextValue {
   /** Tiến độ một chữ Hán */
   getKanji: (c: string) => WordProgress
   recordKanji: (c: string, correct: boolean) => void
-  setKanjiKnown: (c: string, known: boolean) => void
   /** Chữ Hán đến hạn ôn hôm nay */
   kanjiDue: string[]
   /** Ghi kết quả một lượt kiểm tra / luyện tập theo dạng câu (scope: u1…, mock) */
@@ -82,12 +80,11 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return {
       progress,
       streak: computeStreak(progress.studyDays ?? []),
-      knownCount: Object.values(words).filter((w) => w.known).length,
+      knownCount: Object.values(words).filter(isMastered).length,
       xp: progress.xp ?? 0,
       todayCount: progress.daily?.date === today() ? progress.daily.count : 0,
       addXp: (amount) => setProgress((prev) => ({ ...prev, xp: (prev.xp ?? 0) + amount })),
       get: (id) => words[id] ?? {},
-      setKnown: (id, known) => update(id, (p) => ({ ...p, known })),
       toggleStar: (id) => update(id, (p) => ({ ...p, starred: !p.starred }), false),
       dueIds,
       reachedIds: reached,
@@ -113,8 +110,6 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }),
       getKanji: (c) => progress.kanji?.[c] ?? {},
       kanjiDue: Object.keys(progress.kanji ?? {}).filter((c) => isDue(progress.kanji![c], t)),
-      setKanjiKnown: (c, known) =>
-        setProgress((prev) => ({ ...prev, kanji: { ...prev.kanji, [c]: { ...prev.kanji?.[c], known } } })),
       recordKanji: (c, correct) =>
         setProgress((prev) => {
           const p = prev.kanji?.[c] ?? {}

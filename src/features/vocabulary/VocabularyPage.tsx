@@ -1,9 +1,10 @@
 import React, { useDeferredValue, useMemo, useState } from 'react'
-import { Search, Volume2, BookOpen, Star, Check } from 'lucide-react'
+import { Search, Volume2, BookOpen, Star } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useProgress } from '@/hooks/useProgress'
 import { CATEGORIES, N5_VOCABULARY, speak } from '@/services/vocabularyService'
+import { MASTER_BOX, isMastered, srsLabel } from '@/services/srs'
 import type { WordCategory } from '@/types'
 import './VocabularyPage.css'
 
@@ -27,7 +28,7 @@ const INDEX = N5_VOCABULARY.map((w) => ({
 }))
 
 export const VocabularyPage: React.FC = () => {
-  const { get, setKnown, toggleStar, knownCount } = useProgress()
+  const { get, toggleStar, knownCount } = useProgress()
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<WordCategory | 'ALL'>('ALL')
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -40,8 +41,8 @@ export const VocabularyPage: React.FC = () => {
         if (category !== 'ALL' && word.category !== category) return false
         if (query && !haystack.includes(query)) return false
         const p = get(word.id)
-        if (status === 'known') return !!p.known
-        if (status === 'unknown') return !p.known
+        if (status === 'known') return isMastered(p)
+        if (status === 'unknown') return !isMastered(p)
         if (status === 'starred') return !!p.starred
         return true
       }).map((x) => x.word),
@@ -121,7 +122,7 @@ export const VocabularyPage: React.FC = () => {
             {filtered.slice(0, limit).map((w) => {
               const p = get(w.id)
               return (
-                <div key={w.id} className={`vocab-row ${p.known ? 'known' : ''}`}>
+                <div key={w.id} className={`vocab-row ${isMastered(p) ? 'known' : ''}`}>
                   <button className="row-btn" onClick={() => speak(w.kana)} title="Nghe phát âm">
                     <Volume2 size={18} />
                   </button>
@@ -145,13 +146,12 @@ export const VocabularyPage: React.FC = () => {
                     >
                       <Star size={18} fill={p.starred ? 'currentColor' : 'none'} />
                     </button>
-                    <button
-                      className={`row-btn known-btn ${p.known ? 'on' : ''}`}
-                      onClick={() => setKnown(w.id, !p.known)}
-                      title={p.known ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc'}
+                    <span
+                      className={`srs-pill ${isMastered(p) ? 'on' : p.srs ? 'learning' : ''}`}
+                      title={`Tự tính theo lịch ôn: đúng ${MASTER_BOX} lần liên tiếp vào các ngày khác nhau là đã thuộc; trả lời sai sẽ phải ôn lại`}
                     >
-                      <Check size={18} />
-                    </button>
+                      {srsLabel(p)}
+                    </span>
                   </div>
                 </div>
               )

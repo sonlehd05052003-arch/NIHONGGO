@@ -29,7 +29,17 @@ export function nextSrs(prev: SrsState | undefined, correct: boolean): SrsState 
 
 export const isDue = (p: WordProgress, today = dayKey()) => !!p.srs && p.srs.due <= today
 
-/** Một từ được coi là "đã học" khi đã đánh dấu thuộc hoặc đã trả lời đúng ít nhất một lần theo lịch */
-export const isLearned = (p: WordProgress) => !!p.known || (p.srs?.box ?? 0) >= 1
+/** "Đã học": đã trả lời đúng ít nhất một lần theo lịch ôn */
+export const isLearned = (p: WordProgress) => (p.srs?.box ?? 0) >= 1
+
+/**
+ * "Đã thuộc" do hệ thống tự tính (người học không tự đánh dấu): lên tới hộp 3 — trả lời đúng
+ * 3 lần liên tiếp vào các lần ôn khác ngày (ôn sớm trong ngày không làm lên hộp). Sai là tụt về hộp 0.
+ */
+export const MASTER_BOX = 3
+export const isMastered = (p: WordProgress) => (p.srs?.box ?? 0) >= MASTER_BOX
+
+/** Trạng thái hiển thị của một từ / chữ */
+export const srsLabel = (p: WordProgress) => (p.srs ? SRS_LABELS[p.srs.box] : p.correct || p.wrong ? 'Mới học' : 'Chưa học')
 
 export const SRS_LABELS = ['Mới sai', 'Mới học', 'Đang nhớ', 'Khá nhớ', 'Nhớ tốt', 'Rất chắc', 'Thành thạo']

@@ -165,7 +165,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <div>
             <div className="stat-value">{knownCount} / {N5_VOCABULARY.length}</div>
-            <div className="stat-label">Từ đã thuộc ({Math.round((knownCount / N5_VOCABULARY.length) * 100)}%)</div>
+            <div className="stat-label" title="Tự tính theo lịch ôn: trả lời đúng 3 lần liên tiếp vào các ngày khác nhau">
+              Từ đã thuộc ({Math.round((knownCount / N5_VOCABULARY.length) * 100)}%)
+            </div>
           </div>
         </Card>
 

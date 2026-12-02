@@ -81,6 +81,8 @@ export function pickDistractors(
   valueOf: (w: VocabularyItem) => string,
 ): VocabularyItem[] {
   const used = new Set([valueOf(word)])
+  // Không lấy từ trùng nghĩa (家族 / 家庭 đều là "gia đình") → tránh câu có hai đáp án đúng
+  const sameMeaning = sharesMeaningWith(word)
   const result: VocabularyItem[] = []
   const pools = [
     shuffle(N5_VOCABULARY.filter((w) => w.category === word.category && w.id !== word.id)),
@@ -90,7 +92,7 @@ export function pickDistractors(
     for (const w of pool) {
       if (result.length >= n) return result
       const v = valueOf(w)
-      if (!v || used.has(v)) continue
+      if (!v || used.has(v) || sameMeaning(w)) continue
       used.add(v)
       result.push(w)
     }
@@ -106,6 +108,22 @@ function normalize(s: string) {
   let t = toHiragana(s.toLowerCase().normalize('NFKC')).replace(/[\s'’\-・.~〜()（）]/g, '')
   if (/^[a-z]+$/.test(t)) t = t.replace(/ou/g, 'o').replace(/([aiueo])\1/g, '$1').replace(/m(?=[bmp])/g, 'n')
   return t
+}
+
+/** Hàm kiểm tra một từ khác có trùng ít nhất một nghĩa tiếng Việt với `word` không */
+function sharesMeaningWith(word: VocabularyItem) {
+  const meanings = new Set(meaningAlternatives(word.meaningVi))
+  return (w: VocabularyItem) => w.id !== word.id && meaningAlternatives(w.meaningVi).some((m) => meanings.has(m))
+}
+
+/**
+ * Gõ tiếng Nhật cho một nghĩa tiếng Việt: chấp nhận cả từ N5 khác trùng nghĩa
+ * (đề "gia đình" gõ かぞく hay かてい đều đúng, vì chỉ nhìn nghĩa thì không phân biệt được).
+ */
+export function checkTypedForMeaning(input: string, w: VocabularyItem): boolean {
+  if (checkTypedAnswer(input, w)) return true
+  const same = sharesMeaningWith(w)
+  return N5_VOCABULARY.some((o) => same(o) && checkTypedAnswer(input, o))
 }
 
 export function checkTypedAnswer(input: string, w: VocabularyItem): boolean {

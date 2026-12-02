@@ -3,7 +3,7 @@ import { CheckCircle2, XCircle, Lightbulb, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { WordImage } from '@/components/ui/WordImage'
-import { checkMeaningAnswer, checkTypedAnswer, meaningAlternatives, preloadImage, speak } from '@/services/vocabularyService'
+import { checkMeaningAnswer, checkTypedForMeaning, meaningAlternatives, preloadImage, speak } from '@/services/vocabularyService'
 import { isSoundOn } from '@/services/sound'
 import { matchConjugated, type Form } from '@/services/conjugate'
 import type { QuizDirection, VocabularyItem } from '@/types'
@@ -86,7 +86,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
     e.preventDefault()
     if (status !== 'idle') return next()
     if (!input.trim()) return
-    const exact = dir === 'vi-jp' ? checkTypedAnswer(input, word) : checkMeaningAnswer(input, word)
+    const exact = dir === 'vi-jp' ? checkTypedForMeaning(input, word) : checkMeaningAnswer(input, word)
     const conj = !exact && dir === 'vi-jp' ? matchConjugated(input, word) : null
     setForm(conj)
     const ok = exact || !!conj

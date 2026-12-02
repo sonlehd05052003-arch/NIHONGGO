@@ -42,6 +42,7 @@ export const App: React.FC = () => {
               onNavigateToVocab={() => selectTab('vocab')}
               onNavigateToQuiz={() => selectTab('study')}
               onNavigateToLessons={() => selectTab('lessons')}
+              onNavigate={selectTab}
             />
           )}
           {currentTab === 'lessons' && <LessonsPage />}

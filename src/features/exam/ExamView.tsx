@@ -11,6 +11,7 @@ import {
   Headphones,
   Play,
   RotateCcw,
+  Shuffle,
   Square,
   Trophy,
   X,
@@ -25,9 +26,14 @@ import { useProgress } from '@/hooks/useProgress'
 import { playScript } from '@/services/examAudio'
 import {
   JLPT_SCALE,
+  PRACTICE_MIXED,
+  PRACTICE_TYPES,
   answerId,
   buildExam,
   loadJlptBank,
+  practiceAvailable,
+  type PracticeKey,
+  type PracticeType,
   rememberSeen,
   scoreExam,
   type Exam,
@@ -101,7 +107,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   unitIndex = 0,
   onExit,
 }) => {
-  const { progress, recordAnswer, setTestScore } = useProgress()
+  const { progress, recordAnswer, recordSkills, setTestScore } = useProgress()
   const scope = kind === 'mock' ? 'mock' : `u${unitIndex + 1}`
   const unit = kind === 'unit' ? UNITS[unitIndex] : null
   const best = progress.tests?.[scope]
@@ -118,6 +124,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const [played, setPlayed] = useSessionState<string[]>(`${k}_played`, [])
   const [furigana, setFurigana] = useLocalStorage(`nihongo_exam_furigana_${kind}`, kind === 'unit')
   const [loading, setLoading] = useState(false)
+  const [avail, setAvail] = useState<Record<PracticeType, number> | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const [playing, setPlaying] = useState(false)
   const stopAudio = useRef<() => void>(() => {})
@@ -139,11 +146,12 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const reveal = phase === 'result' || (mode === 'practice' && picked !== null)
 
   // ------------------------------------------------------------ bắt đầu / nộp
-  const start = async (m: Mode) => {
+  const start = async (m: Mode, only?: PracticeKey) => {
     setLoading(true)
     const [bank, content] = await Promise.all([loadJlptBank(), loadContent()])
     setLoading(false)
-    const e = buildExam(kind, bank, content, unitIndex)
+    const e = buildExam(kind, bank, content, unitIndex, m === 'practice' ? only : undefined)
+    if (!e.parts.length) return window.alert('Chủ đề này chưa có câu hỏi cho dạng bài này.')
     setExam(e)
     setAnswers({})
     setPlayed([])
@@ -159,21 +167,26 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
     if (!exam) return
     stopAudio.current()
     const s = scoreExam(exam, answers)
-    if (mode === 'test') {
-      setTestScore(scope, s.total / (JLPT_SCALE.language + JLPT_SCALE.listening))
-      // Câu từ vựng 漢字読み / 表記 gắn với từ → cập nhật lịch ôn
-      for (const p of exam.parts)
-        for (const g of p.groups)
-          for (const q of g.questions) {
-            const m = q.key.match(/^(?:read|write):(.+)$/)
-            if (m) recordAnswer(m[1], answers[answerId(p.id, q)] === q.answer)
-          }
-    }
+    if (mode === 'test') setTestScore(scope, s.total / (JLPT_SCALE.language + JLPT_SCALE.listening))
+    // Thống kê theo dạng câu (cho phần Đánh giá học tập). Kiểm tra: câu bỏ trống tính sai; luyện tập: bỏ qua câu chưa làm
+    const results: { type: string; ok: boolean }[] = []
+    for (const p of exam.parts)
+      for (const g of p.groups)
+        for (const q of g.questions) {
+          const a = answers[answerId(p.id, q)]
+          if (mode === 'practice' && (a === undefined || a === null)) continue
+          const ok = a === q.answer
+          if (g.type) results.push({ type: g.type, ok })
+          // Câu từ vựng 漢字読み / 表記 gắn với từ → cập nhật lịch ôn
+          const m = q.key.match(/^(?:read|write):(.+)$/)
+          if (m) recordAnswer(m[1], ok)
+        }
+    recordSkills(exam.scope, results)
     rememberSeen(exam)
     setDeadline(null)
     setPhase('result')
     window.scrollTo({ top: 0 })
-  }, [exam, answers, mode, scope, setTestScore, recordAnswer, setDeadline, setPhase])
+  }, [exam, answers, mode, scope, setTestScore, recordAnswer, recordSkills, setDeadline, setPhase])
 
   const nextPart = useCallback(() => {
     if (!exam) return
@@ -184,6 +197,21 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
     if (timed) setDeadline(Date.now() + exam.parts[part + 1].minutes * 60_000)
     window.scrollTo({ top: 0 })
   }, [exam, part, timed, finish, setPart, setIdx, setDeadline])
+
+  // Lượt "luyện tập cả bộ đề" kiểu cũ còn lưu trong phiên → về màn chọn
+  useEffect(() => {
+    if (phase === 'run' && mode === 'practice' && exam && !exam.practice) setPhase('intro')
+  }, [phase, mode, exam, setPhase])
+
+  // Số câu có sẵn của từng dạng (màn chọn dạng luyện tập)
+  useEffect(() => {
+    if (kind !== 'unit') return
+    let alive = true
+    Promise.all([loadJlptBank(), loadContent()]).then(([b, c]) => alive && setAvail(practiceAvailable(b, c, unitIndex)))
+    return () => {
+      alive = false
+    }
+  }, [kind, unitIndex])
 
   // ------------------------------------------------------------ đồng hồ
   useEffect(() => {
@@ -247,6 +275,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const title = kind === 'mock' ? 'Thi thử JLPT N5' : `Kiểm tra chủ đề: ${unit?.unit}`
   const range = unit ? `Bài ${LESSONS.indexOf(unit.lessons[0]) + 1}–${LESSONS.indexOf(unit.lessons[unit.lessons.length - 1]) + 1}` : ''
   const fClass = furigana ? '' : 'no-furigana'
+  const ptype = exam?.practice === 'mixed' ? PRACTICE_MIXED : exam?.practice ? PRACTICE_TYPES.find((t) => t.key === exam.practice) : undefined
 
   // ============================================================ Màn mở đầu
   if (phase === 'intro' || !exam) {
@@ -310,13 +339,6 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             </p>
           )}
           <div className="ex-modes">
-            {kind === 'unit' && (
-              <button className="ex-mode" onClick={() => start('practice')} disabled={loading}>
-                <Dumbbell size={22} />
-                <b>Luyện tập</b>
-                <span>Không giới hạn giờ, biết đúng/sai và lời giải ngay sau mỗi câu. Không tính điểm.</span>
-              </button>
-            )}
             <button className="ex-mode primary" onClick={() => start('test')} disabled={loading}>
               <ClipboardCheck size={22} />
               <b>{kind === 'mock' ? 'Bắt đầu thi thử' : 'Làm bài kiểm tra'}</b>
@@ -324,6 +346,50 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             </button>
           </div>
         </div>
+        {kind === 'unit' && (
+          <section className="ex-practice">
+            <h2>
+              <Dumbbell size={20} /> Luyện tập
+            </h2>
+            <p className="ex-muted">
+              Không tính giờ, biết đúng/sai và lời giải ngay sau mỗi câu, không tính vào điểm kiểm tra. Làm tổng hợp mọi dạng,
+              hoặc chọn một dạng bên dưới để luyện riêng.
+            </p>
+            <button
+              className="ex-ptype ex-ptype-mixed"
+              onClick={() => start('practice', 'mixed')}
+              disabled={loading || (!!avail && Object.values(avail).every((n) => n === 0))}
+            >
+              <b>
+                <Shuffle size={18} /> Luyện tập tổng hợp <span lang="ja">({PRACTICE_MIXED.jp})</span>
+              </b>
+              <span>Đủ các dạng từ vựng, ngữ pháp, đọc hiểu, nghe như bài kiểm tra, nhưng không tính giờ và có lời giải ngay.</span>
+            </button>
+            {(['moji', 'bunpou', 'choukai'] as const).map((pid) => (
+              <div key={pid} className="ex-practice-part">
+                <h3 lang="ja">{pid === 'moji' ? '文字・語彙' : pid === 'bunpou' ? '文法・読解' : '聴解'}</h3>
+                <div className="ex-practice-grid">
+                  {PRACTICE_TYPES.filter((t) => t.part === pid).map((t) => {
+                    const n = avail?.[t.key]
+                    const unitLabel = t.key === 'textGrammar' || t.key === 'mid' || t.key === 'info' ? 'bài văn' : 'câu'
+                    return (
+                      <button
+                        key={t.key}
+                        className="ex-ptype"
+                        onClick={() => start('practice', t.key)}
+                        disabled={loading || n === 0}
+                      >
+                        <b lang="ja">{t.jp}</b>
+                        <span>{t.vi}</span>
+                        {n !== undefined && <small>{n === 0 ? 'Chưa có câu' : `${n} ${unitLabel}`}</small>}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
     )
   }
@@ -331,9 +397,29 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   // ============================================================ Kết quả
   if (phase === 'result' && result) {
     const wrong = flat.flat().filter((f) => answers[answerId(exam.parts[f.part].id, f.q)] !== f.q.answer)
+    const totalQs = flat.flat().length
     return (
       <div className={`ex ${fClass}`}>
         {mode === 'test' && result.pass && <Confetti />}
+        {ptype ? (
+          <div className="ex-result">
+            <span className="ex-kicker">Luyện tập · {unit?.unit}</span>
+            <h2 lang="ja">{ptype.jp}</h2>
+            <div className={`ex-total ${wrong.length === 0 ? 'pass' : ''}`}>
+              {totalQs - wrong.length}
+              <small>/{totalQs}</small>
+            </div>
+            <p className="ex-muted">{wrong.length === 0 ? 'Đúng hết! 🎉' : `Sai ${wrong.length} câu — xem lại bên dưới.`}</p>
+            <div className="ex-actions">
+              <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => setPhase('intro')}>
+                Chọn dạng khác
+              </Button>
+              <Button icon={<RotateCcw size={16} />} onClick={() => start('practice', ptype.key)}>
+                Làm thêm
+              </Button>
+            </div>
+          </div>
+        ) : (
         <div className="ex-result">
           <span className="ex-kicker">{title}</span>
           <div className={`ex-total ${result.pass ? 'pass' : ''}`}>
@@ -394,6 +480,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             </Button>
           </div>
         </div>
+        )}
 
         {wrong.length > 0 && (
           <section className="ex-review">
@@ -455,17 +542,38 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       <div className="ex-bar-top">
         <button
           className="icon-btn"
-          onClick={() => window.confirm('Thoát bài thi? Bài đang làm sẽ không được chấm.') && (setPhase('intro'), onExit())}
-          title="Thoát"
+          onClick={() => {
+            if (ptype) {
+              stopAudio.current()
+              return setPhase('intro')
+            }
+            // Về màn trung gian (chọn kiểm tra / luyện tập); nút ← ở đó mới ra danh sách bài
+            if (window.confirm('Dừng bài đang làm? Bài này sẽ không được chấm.')) {
+              stopAudio.current()
+              setDeadline(null)
+              setPhase('intro')
+              window.scrollTo({ top: 0 })
+            }
+          }}
+          title={ptype ? 'Về chọn dạng bài' : 'Dừng bài, về màn chọn'}
         >
           <X size={20} />
         </button>
-        <div className="ex-bar-title">
-          <span lang="ja">{curPart.title}</span>
-          <small>
-            Phần {part + 1}/{exam.parts.length} · {curPart.titleVi}
-          </small>
-        </div>
+        {ptype ? (
+          <div className="ex-bar-title">
+            <span>
+              <span className="ex-practice-badge">Luyện tập</span> <span lang="ja">{ptype.jp}</span>
+            </span>
+            <small>{ptype.vi} · không tính giờ, không tính điểm</small>
+          </div>
+        ) : (
+          <div className="ex-bar-title">
+            <span lang="ja">{curPart.title}</span>
+            <small>
+              Phần {part + 1}/{exam.parts.length} · {curPart.titleVi}
+            </small>
+          </div>
+        )}
         <button className={`chip ${furigana ? 'active' : ''}`} onClick={() => setFurigana(!furigana)} title="Bật/tắt furigana">
           {furigana ? <Eye size={14} /> : <EyeOff size={14} />} Furigana
         </button>
@@ -495,9 +603,11 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       </div>
 
       <div className="ex-group">
-        <span className="ex-mondai" lang="ja">
-          {g.label}
-        </span>
+        {(!ptype || ptype.key === 'mixed') && (
+          <span className="ex-mondai" lang="ja">
+            {g.label}
+          </span>
+        )}
         <p className="ex-instr" lang="ja">
           {g.instruction}
         </p>
@@ -587,11 +697,15 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             icon={<ArrowRight size={16} />}
             onClick={() => {
               const left = partQs.length - answered
+              if (ptype) {
+                if (!left || window.confirm(`Còn ${left} câu chưa làm. Xem kết quả?`)) finish()
+                return
+              }
               const msg = lastPart ? 'Nộp bài?' : 'Kết thúc phần này và sang phần tiếp? Không quay lại được phần này.'
               if (window.confirm(left > 0 ? `Còn ${left} câu chưa làm. ${msg}` : msg)) nextPart()
             }}
           >
-            {lastPart ? 'Nộp bài' : 'Sang phần tiếp'}
+            {ptype ? 'Xem kết quả' : lastPart ? 'Nộp bài' : 'Sang phần tiếp'}
           </Button>
         )}
       </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { X, Volume2, Dumbbell, RotateCw, Search, Check } from 'lucide-react'
+import { X, Volume2, Dumbbell, RotateCw, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { useProgress } from '@/hooks/useProgress'
@@ -7,7 +7,7 @@ import { useSessionState } from '@/hooks/useSessionState'
 import { LESSONS, UNITS } from '@/services/lessons'
 import { kanjiWords, loadKanji, type KanjiItem } from '@/services/kanji'
 import { foldVi, speak } from '@/services/vocabularyService'
-import { SRS_LABELS } from '@/services/srs'
+import { MASTER_BOX, SRS_LABELS, isMastered } from '@/services/srs'
 import type { WordProgress } from '@/types'
 import { StrokeOrder } from './StrokeOrder'
 import { KanjiQuiz } from './KanjiQuiz'
@@ -15,7 +15,7 @@ import './KanjiPage.css'
 
 type Status = 'new' | 'learning' | 'good'
 const statusOf = (p: WordProgress): Status =>
-  p.known || (p.srs?.box ?? 0) >= 3 ? 'good' : p.srs || p.correct || p.wrong ? 'learning' : 'new'
+  isMastered(p) ? 'good' : p.srs || p.correct || p.wrong ? 'learning' : 'new'
 
 interface QuizSpec {
   title: string
@@ -196,7 +196,7 @@ export const KanjiPage: React.FC = () => {
 
 const KanjiDetail: React.FC<{ k: KanjiItem; onClose: () => void; onPractice: () => void }> = ({ k, onClose, onPractice }) => {
   const ref = useRef<HTMLDialogElement>(null)
-  const { getKanji, setKanjiKnown } = useProgress()
+  const { getKanji } = useProgress()
   const p = getKanji(k.c)
   const words = kanjiWords(k)
 
@@ -226,7 +226,11 @@ const KanjiDetail: React.FC<{ k: KanjiItem; onClose: () => void; onPractice: () 
               {k.n5 ? <span className="kj-tag n5">N5</span> : <span className="kj-tag">Ngoài N5</span>}
               <span className="kj-tag">{k.strokes} nét</span>
               <span className="kj-tag">Bài {k.lesson}</span>
-              {p.srs && <span className="kj-tag">{SRS_LABELS[p.srs.box]}</span>}
+              {p.srs && (
+                <span className="kj-tag" title={`Tự tính theo lịch ôn: đúng ${MASTER_BOX} lần liên tiếp vào các ngày khác nhau là đã thuộc`}>
+                  {isMastered(p) ? 'Đã thuộc' : SRS_LABELS[p.srs.box]}
+                </span>
+              )}
             </div>
             <dl className="kj-d-read">
               {k.on.length > 0 && (
@@ -271,14 +275,6 @@ const KanjiDetail: React.FC<{ k: KanjiItem; onClose: () => void; onPractice: () 
         )}
 
         <div className="kj-d-actions">
-          <Button
-            variant={p.known ? 'secondary' : 'outline'}
-            size="sm"
-            icon={<Check size={15} />}
-            onClick={() => setKanjiKnown(k.c, !p.known)}
-          >
-            {p.known ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}
-          </Button>
           <Button size="sm" icon={<Dumbbell size={15} />} onClick={onPractice}>
             Luyện chữ này
           </Button>

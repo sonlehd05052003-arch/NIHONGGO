@@ -61,6 +61,17 @@ export interface ProgressState {
   tests?: Record<string, number>
   /** Tiến độ từng chữ Hán (khoá là chữ), cùng dạng với từ vựng: đúng/sai, lịch ôn */
   kanji?: Record<string, WordProgress>
+  /** Kết quả từng dạng câu JLPT (khoá "u1:grammar", "mock:read"…), gồm cả kiểm tra lẫn luyện tập */
+  skills?: Record<string, SkillStat>
+}
+
+export interface SkillStat {
+  ok: number
+  total: number
+  /** Kết quả gần nhất (1 đúng / 0 sai), tối đa 20, cũ trước mới sau */
+  recent?: number[]
+  /** Ngày làm gần nhất, dạng YYYY-MM-DD */
+  last?: string
 }
 
 export interface Lesson {

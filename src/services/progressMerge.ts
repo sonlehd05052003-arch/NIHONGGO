@@ -1,4 +1,4 @@
-import type { ProgressState, SrsState, WordProgress } from '@/types'
+import type { ProgressState, SkillStat, SrsState, WordProgress } from '@/types'
 
 export const EMPTY_PROGRESS: ProgressState = { words: {}, studyDays: [] }
 
@@ -31,6 +31,11 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
     for (const [c, k] of Object.entries(b.kanji ?? {})) kanji[c] = c in kanji ? mergeWord(kanji[c], k) : k
     out.kanji = kanji
   }
+  if (a.skills || b.skills) {
+    const skills: Record<string, SkillStat> = { ...a.skills }
+    for (const [k, v] of Object.entries(b.skills ?? {})) skills[k] = k in skills ? mergeSkill(skills[k], v) : v
+    out.skills = skills
+  }
   const daily = mergeDaily(a.daily, b.daily)
   if (daily) out.daily = daily
   return out
@@ -42,6 +47,12 @@ function maxMap(a?: Record<string, number>, b?: Record<string, number>) {
   const out: Record<string, number> = { ...a }
   for (const [k, v] of Object.entries(b ?? {})) out[k] = Math.max(out[k] ?? 0, v)
   return out
+}
+
+/** Hai máy cùng ghi một dạng câu: lấy bản đã làm nhiều câu hơn (bằng nhau thì bản mới hơn) */
+function mergeSkill(a: SkillStat, b: SkillStat): SkillStat {
+  if (a.total !== b.total) return a.total > b.total ? a : b
+  return (a.last ?? '') >= (b.last ?? '') ? a : b
 }
 
 function mergeWord(a: WordProgress, b: WordProgress): WordProgress {

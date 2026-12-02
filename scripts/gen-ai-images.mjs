@@ -30,8 +30,10 @@ const MANIFEST = resolve(ROOT, 'src/data/word-images.json')
 const OUT_DIR = resolve(ROOT, 'public/words')
 
 const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env
-const MODEL = '@cf/black-forest-labs/flux-1-schnell'
-const STEPS = 4 // mức chuẩn của FLUX schnell; ít bước hơn → vẽ được nhiều ảnh hơn trong hạn mức miễn phí mỗi ngày
+// FLUX.2 klein 4B: vẽ đúng cỡ cần dùng (Cloudflare tính neuron theo kích thước) → rẻ hơn nhiều so với
+// FLUX.1 schnell (luôn vẽ 1024×1024, ~250 neuron/ảnh). 121 ảnh đầu vẽ bằng schnell vẫn được giữ.
+const MODEL = '@cf/black-forest-labs/flux-2-klein-4b'
+const OLD_MODELS = ['@cf/black-forest-labs/flux-1-schnell']
 const WIDTH = 576
 const HEIGHT = 432
 
@@ -59,7 +61,10 @@ console.log(CLOUDFLARE ? 'Dùng Cloudflare Workers AI (FLUX).' : 'Không có CF_
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const readJson = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d)
-const version = (prompt) => createHash('sha1').update(`${MODEL_ID}|${prompt}|${seed}`).digest('hex').slice(0, 8)
+const version = (prompt, model = MODEL_ID) =>
+  createHash('sha1').update(`${model}|${prompt}|${seed}`).digest('hex').slice(0, 8)
+/** Ảnh đã vẽ đúng mô tả hiện tại (bằng model đang dùng hoặc model cũ) thì không vẽ lại */
+const upToDate = (id, prompt) => [MODEL_ID, ...OLD_MODELS].some((m) => manifest[id] === version(prompt, m))
 
 const prompts = readJson(PROMPTS_FILE, {})
 const manifest = readJson(MANIFEST, {})
@@ -70,7 +75,7 @@ const queue = WORDS.filter((w) => !only || only.includes(w.id))
   .filter(
     (w) =>
       force ||
-      manifest[w.id] !== version(prompts[w.id]) ||
+      !upToDate(w.id, prompts[w.id]) ||
       !existsSync(resolve(OUT_DIR, `${w.id}.webp`)),
   )
   .slice(0, limit)
@@ -117,13 +122,21 @@ async function fetchImage(prompt) {
   if (!CLOUDFLARE) return fetchPollinations(prompt)
   const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${MODEL}`
   for (let attempt = 0; ; attempt++) {
+    // FLUX.2 nhận multipart form; muốn ảnh khác thì --seed
+    const form = new FormData()
+    form.append('prompt', `${STYLE}. ${prompt}`)
+    form.append('width', String(WIDTH))
+    form.append('height', String(HEIGHT))
+    if (seed > 1) form.append('seed', String(seed))
     const res = await fetch(url, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-      // Model không nhận "seed" → muốn ảnh khác thì thêm biến thể vào mô tả
-      body: JSON.stringify({ prompt: `${STYLE}. ${prompt}${seed > 1 ? ` (variation ${seed})` : ''}`, steps: STEPS }),
+      headers: { Authorization: `Bearer ${CF_API_TOKEN}` },
+      body: form,
       signal: AbortSignal.timeout(120_000),
     })
+    if (res.ok && (res.headers.get('content-type') ?? '').startsWith('image/')) {
+      return Buffer.from(await res.arrayBuffer())
+    }
     const data = await res.json().catch(() => null)
     const b64 = data?.result?.image
     if (res.ok && b64) return Buffer.from(b64, 'base64')

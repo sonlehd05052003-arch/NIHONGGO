@@ -94,7 +94,7 @@ export const KanjiQuiz: React.FC<{
   if (done) return <KanjiResult total={qs.length} wrong={wrong} onRetry={restart} set={set} onExit={onExit} />
 
   return (
-    <div key={round.id}>
+    <div key={round.id} className="kj-quiz">
       <SessionHeader title={title} current={idx} total={qs.length} onExit={onExit} right={`${idx + 1} / ${qs.length}`} game={game} />
       <div key={idx} className={`q-box enter ${selected === null ? '' : selected === q.answer ? 'ok' : 'bad'}`}>
         <p className="q-prompt">{PROMPT[q.type]}</p>

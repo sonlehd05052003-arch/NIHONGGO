@@ -94,6 +94,82 @@
   color: var(--text-faint);
 }
 
+/* ---------- Danh sách từ cần ôn ---------- */
+.review-list-back {
+  align-self: flex-start;
+}
+
+.review-list-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-list-words {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.review-list-all {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-list-all .review-muted {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.review-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.review-list-row .word-row {
+  flex: 1;
+  min-width: 0;
+  border-top: none;
+}
+
+.review-list-row.off .word-row {
+  opacity: 0.45;
+}
+
+.review-list-words input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.review-due {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+@media (max-width: 600px) {
+  .review-due {
+    display: none;
+  }
+}
+
 .review-card > .app-btn {
   align-self: center;
 }

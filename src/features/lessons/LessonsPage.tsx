@@ -9,6 +9,7 @@ import { shuffle } from '@/services/vocabularyService'
 import type { QuizDirection, StudyMode, VocabularyItem } from '@/types'
 import { StudySession, type Session } from '@/features/study/StudySession'
 import { LessonDetail } from './LessonDetail'
+import { ReviewList } from './ReviewList'
 import { ExamView } from '@/features/exam/ExamView'
 import { JLPT_SCALE } from '@/services/jlptExam'
 import { useSessionState } from '@/hooks/useSessionState'
@@ -19,7 +20,6 @@ const REVIEW_MODES: { mode: StudyMode; label: string }[] = [
   { mode: 'typing', label: 'Gõ đáp án' },
   { mode: 'flashcard', label: 'Thẻ ghi nhớ' },
 ]
-const REVIEW_MAX = 30
 
 export const LessonsPage: React.FC = () => {
   const { get, progress, dueIds, reachedIds } = useProgress()
@@ -71,9 +71,15 @@ export const LessonsPage: React.FC = () => {
     window.scrollTo({ top: 0 })
   }
 
-  const startReview = () => {
-    const deck = shuffle(dueIds.map(wordById).filter((w): w is VocabularyItem => !!w)).slice(0, REVIEW_MAX)
-    start(reviewMode, deck, 'mixed')
+  /** Đang xem danh sách từ cần ôn (bấm "Ôn ngay") */
+  const [reviewOpen, setReviewOpen] = useSessionState('nihongo_review_open', false)
+  const dueWords = useMemo(
+    () => dueIds.map(wordById).filter((w): w is VocabularyItem => !!w),
+    [dueIds],
+  )
+  const openReview = (open: boolean) => {
+    setReviewOpen(open)
+    window.scrollTo({ top: 0 })
   }
 
   const openIdx = LESSONS.findIndex((l) => l.id === openId)
@@ -112,6 +118,16 @@ export const LessonsPage: React.FC = () => {
   }
 
   if (sessionView) return sessionView
+  if (reviewOpen)
+    return (
+      <ReviewList
+        words={dueWords}
+        mode={reviewMode}
+        onModeChange={setReviewMode}
+        onStart={(deck) => start(reviewMode, shuffle(deck), 'mixed')}
+        onBack={() => openReview(false)}
+      />
+    )
   if (testUnit !== null)
     return (
       <ExamView
@@ -147,8 +163,7 @@ export const LessonsPage: React.FC = () => {
             <h2>Ôn tập hôm nay</h2>
             {dueIds.length > 0 ? (
               <p>
-                Có <b>{dueIds.length}</b> từ sắp quên cần ôn lại
-                {dueIds.length > REVIEW_MAX ? ` (mỗi lượt ${REVIEW_MAX} từ)` : ''}.
+                Có <b>{dueIds.length}</b> từ sắp quên cần ôn lại.
               </p>
             ) : (
               <p>
@@ -173,7 +188,7 @@ export const LessonsPage: React.FC = () => {
               ))}
             </div>
           </div>
-          <Button icon={<Play size={16} />} onClick={startReview} disabled={dueIds.length === 0}>
+          <Button icon={<Play size={16} />} onClick={() => openReview(true)} disabled={dueIds.length === 0}>
             Ôn ngay
           </Button>
         </section>

@@ -50,6 +50,16 @@ export interface KanjiQuestion {
   answer: number
 }
 
+/** Bỏ ngoặc okurigana: ひと(つ) → ひとつ */
+export const plainReading = (r: string) => r.replace(/[()]/g, '')
+
+/** Cách đọc tiêu biểu để phát âm chữ: từ trong bài viết đúng bằng chữ này → âm Kun → âm On */
+export function kanjiReading(k: KanjiItem): string {
+  const same = kanjiWords(k).find((w) => w.kanji === k.c)
+  if (same) return same.kana.split('、')[0]
+  return plainReading(k.kun[0] ?? k.on[0] ?? k.c)
+}
+
 export const kanjiLabel = (k: KanjiItem) => `${k.hv} – ${k.vi}`
 const kanaOf = (w: VocabularyItem) => w.kana.split('、')[0]
 

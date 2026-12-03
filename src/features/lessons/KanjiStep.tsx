@@ -3,7 +3,7 @@ import { Dumbbell, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { useSessionState } from '@/hooks/useSessionState'
-import { kanjiStatus, kanjiWords, type KanjiItem } from '@/services/kanji'
+import { kanjiReading, kanjiStatus, kanjiWords, type KanjiItem } from '@/services/kanji'
 import { speak } from '@/services/vocabularyService'
 import { KanjiDetail } from '@/features/kanji/KanjiDetail'
 import { KanjiQuiz } from '@/features/kanji/KanjiQuiz'
@@ -41,7 +41,15 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
           const words = kanjiWords(k).filter((w) => w.kanji)
           return (
             <article key={k.c} className={`lk-card st-${st}`}>
-              <button className="lk-char" lang="ja" onClick={() => setOpen(k.c)} title="Xem thứ tự nét và chi tiết">
+              <button
+                className="lk-char"
+                lang="ja"
+                onClick={() => {
+                  speak(kanjiReading(k))
+                  setOpen(k.c)
+                }}
+                title="Nghe, xem thứ tự nét và chi tiết"
+              >
                 {k.c}
               </button>
               <div className="lk-body">

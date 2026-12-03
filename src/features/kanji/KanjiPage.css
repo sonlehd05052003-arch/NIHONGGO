@@ -449,10 +449,16 @@
   animation-name: kj-draw;
   animation-timing-function: ease-in-out;
   animation-fill-mode: forwards;
+  /* Nét chưa tới lượt: ẩn hẳn (đầu nét tròn vẫn vẽ ra một chấm dù độ dài nét bằng 0) */
+  visibility: hidden;
 }
 
 @keyframes kj-draw {
+  from {
+    visibility: visible;
+  }
   to {
+    visibility: visible;
     stroke-dashoffset: 0;
   }
 }
@@ -460,6 +466,7 @@
 @media (prefers-reduced-motion: reduce) {
   .kj-ink {
     animation: none;
+    visibility: visible;
     stroke-dashoffset: 0;
   }
 }
@@ -516,4 +523,41 @@
   .kj-d-tags {
     justify-content: center;
   }
+}
+
+/* ---------- Bấm để nghe ---------- */
+.kj-stroke-box.press {
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+}
+
+.kj-stroke-box.press:hover,
+.kj-stroke-box.press:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-primary);
+  outline: none;
+}
+
+.kj-d-hv {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kj-d-hv .icon-btn {
+  color: var(--text-muted);
+}
+
+.kj-read {
+  font: inherit;
+  color: inherit;
+  padding: 0 4px;
+  margin-right: 4px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px dashed var(--border-strong);
+  cursor: pointer;
+}
+
+.kj-read:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }

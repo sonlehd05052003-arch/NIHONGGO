@@ -42,7 +42,8 @@ function loadStrokes(c: string): Promise<StrokeData> {
 const STROKE_SEC = 0.55
 
 /** Hoạt ảnh viết từng nét; lỗi mạng thì hiện chữ tĩnh */
-export const StrokeOrder: React.FC<{ char: string; size?: number }> = ({ char, size = 200 }) => {
+/** `onPress`: bấm vào ô chữ (vd. để phát âm) — đồng thời vẽ lại từ đầu */
+export const StrokeOrder: React.FC<{ char: string; size?: number; onPress?: () => void }> = ({ char, size = 200, onPress }) => {
   const [data, setData] = useState<{ c: string; d: StrokeData | null } | null>(null)
   const [run, setRun] = useState(0)
   const [showNums, setShowNums] = useState(false)
@@ -61,7 +62,25 @@ export const StrokeOrder: React.FC<{ char: string; size?: number }> = ({ char, s
   const cur = data?.c === char ? data : null
   return (
     <div className="kj-stroke" style={{ width: size }}>
-      <div className="kj-stroke-box" style={{ width: size, height: size }}>
+      <div
+        className={`kj-stroke-box ${onPress ? 'press' : ''}`}
+        style={{ width: size, height: size }}
+        {...(onPress && {
+          role: 'button',
+          tabIndex: 0,
+          title: 'Bấm để nghe và xem lại cách viết',
+          onClick: () => {
+            setRun((r) => r + 1)
+            onPress()
+          },
+          onKeyDown: (e: React.KeyboardEvent) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return
+            e.preventDefault()
+            setRun((r) => r + 1)
+            onPress()
+          },
+        })}
+      >
         {!cur && <span className="kj-stroke-fallback dim">{char}</span>}
         {cur && !cur.d && <span className="kj-stroke-fallback">{char}</span>}
         {cur?.d && (

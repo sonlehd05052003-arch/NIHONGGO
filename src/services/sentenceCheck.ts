@@ -219,13 +219,15 @@ function numToVi(n: number): string {
   return `${head} ${unit}`
 }
 
-const viTokens = (s: string) =>
+/** `drop`: các từ (có dấu) được bỏ qua ở câu này — xem `optionalWords` */
+const viTokens = (s: string, drop?: Set<string>) =>
   expandVi(s)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
     .filter(Boolean)
     .map((w) => {
+      if (drop?.has(VI_SAME[w] ?? w)) return ''
       const f = foldVi(VI_SAME[w] ?? w)
       return f === w ? (FILLER_NO_ACCENT.has(f) ? '' : f) : FILLER.has(w) ? '' : f
     })
@@ -274,8 +276,21 @@ export interface ViResult {
   similarity: number
 }
 
+/**
+ * Từ có hay không cũng không sai nghĩa, tuỳ câu tiếng Nhật:
+ * - "tôi": câu tiếng Nhật không nói chủ ngữ (không có 私 / 僕…) → "Một tuần bơi hai lần" vẫn đúng.
+ * - "đi": câu không có động từ đi (行く) → "đi bơi" = "bơi" (泳ぎます), "đi ngủ" = "ngủ".
+ */
+function optionalWords(jp: string): Set<string> {
+  const drop = new Set<string>()
+  if (!/私|わたし|僕|ぼく|あたし/.test(jp)) drop.add('tôi')
+  if (!/行|いき(?:ます|ましょう|たい)|いく|いって|いった|いかない|いこう|いけ/.test(jp)) drop.add('đi')
+  return drop
+}
+
 export function checkVietnamese(input: string, ex: WritingExercise): ViResult {
-  const t = viTokens(input)
+  const drop = optionalWords(ex.jp)
+  const t = viTokens(input, drop)
   if (!t.length) return { ok: false, similarity: 0 }
   let best = 0
   let ok = false
@@ -283,7 +298,7 @@ export function checkVietnamese(input: string, ex: WritingExercise): ViResult {
   const noAccent = foldVi(input) === input.toLowerCase()
   const tAll = noAccent ? viTokensAll(input) : null
   for (const ans of [ex.vi, ...(ex.acceptVi ?? [])]) {
-    const pairs: [string[], string[]][] = [[t, viTokens(ans)]]
+    const pairs: [string[], string[]][] = [[t, viTokens(ans, drop)]]
     if (tAll) pairs.push([tAll, viTokensAll(ans)])
     for (const [x, a] of pairs) {
       const d = wordDistance(x, a)

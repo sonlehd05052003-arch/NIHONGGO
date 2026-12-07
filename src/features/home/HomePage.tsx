@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, Target } from 'lucide-react'
-import { Card } from '@/components/ui/Card'
+import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, Target, CalendarCheck } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -49,8 +48,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="home-container">
-      {/* Hero Section */}
+      {/* Hero Section: ảnh nền đổi theo giao diện sáng / tối */}
       <section className="hero-section">
+        <div className="hero-bg" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-tag">
             <Sparkles size={16} />
@@ -58,20 +58,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <h1 className="hero-heading">
             Chinh phục <br />
-            <span className="text-gradient">{N5_VOCABULARY.length} từ vựng JLPT N5</span>
+            <span className="hero-highlight">{N5_VOCABULARY.length} từ vựng JLPT N5</span>
           </h1>
           <p className="hero-description">
             {LESSONS.length} bài nhỏ theo chủ đề, có ảnh, câu ví dụ, mẹo nhớ và bài đọc. Ôn tập ngắt quãng giúp nhớ lâu.
             Không cần đăng ký — tiến độ được lưu ngay trên trình duyệt của bạn.
           </p>
           <div className="hero-cta">
-            <Button size="lg" icon={<ArrowRight size={18} />} onClick={onNavigateToLessons}>
+            <Button size="lg" className="hero-btn-main" onClick={onNavigateToLessons}>
               {dueIds.length > 0 ? `Ôn ${dueIds.length} từ đến hạn` : 'Học theo lộ trình'}
+              <ArrowRight size={18} />
             </Button>
-            <Button size="lg" variant="outline" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
+            <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
               Luyện tập tự do
             </Button>
-            <Button size="lg" variant="ghost" onClick={onNavigateToVocab}>
+            <Button size="lg" variant="ghost" className="hero-btn-ghost" onClick={onNavigateToVocab}>
               Danh sách từ
             </Button>
           </div>
@@ -138,48 +139,56 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Stats Section */}
       <section className="stats-section">
-        <Card glass className="stat-card goal-card">
+        <div className="stat-card">
           <div className="goal-ring" style={{ '--pct': goalPct } as React.CSSProperties}>
             {goalPct >= 1 ? <CheckCircle2 size={26} /> : <Target size={24} />}
           </div>
           <div>
             <div className="stat-value">
-              {Math.min(todayCount, goal)} / {goal}
+              {Math.min(todayCount, goal)} <span className="stat-of">/ {goal}</span>
             </div>
-            <div className="stat-label">
-              {goalPct >= 1 ? 'Đã đạt mục tiêu hôm nay 🎉' : 'Lượt ôn hôm nay · mục tiêu:'}
-            </div>
-            <div className="goal-chips">
+            <div className="stat-label">{goalPct >= 1 ? 'Đã đạt mục tiêu hôm nay' : 'Lượt ôn hôm nay · mục tiêu'}</div>
+            <div className="goal-chips" role="group" aria-label="Chọn mục tiêu mỗi ngày">
               {[10, 20, 50].map((g) => (
-                <button key={g} className={`goal-chip ${goal === g ? 'active' : ''}`} onClick={() => setGoal(g)}>
+                <button
+                  key={g}
+                  className={`goal-chip ${goal === g ? 'active' : ''}`}
+                  aria-pressed={goal === g}
+                  onClick={() => setGoal(g)}
+                >
                   {g}
                 </button>
               ))}
             </div>
           </div>
-        </Card>
+        </div>
 
-        <Card glass className="stat-card">
-          <div className="stat-icon-box accent">
-            <CheckCircle2 size={24} />
+        <div className="stat-card">
+          <div className="stat-icon-box">
+            <CalendarCheck size={24} />
           </div>
-          <div>
-            <div className="stat-value">{knownCount} / {N5_VOCABULARY.length}</div>
+          <div className="stat-main">
+            <div className="stat-value">
+              {knownCount} <span className="stat-of">/ {N5_VOCABULARY.length}</span>
+            </div>
             <div className="stat-label" title="Tự tính theo lịch ôn: trả lời đúng 3 lần liên tiếp vào các ngày khác nhau">
               Từ đã thuộc ({Math.round((knownCount / N5_VOCABULARY.length) * 100)}%)
             </div>
+            <div className="stat-bar">
+              <i style={{ width: `${(knownCount / N5_VOCABULARY.length) * 100}%` }} />
+            </div>
           </div>
-        </Card>
+        </div>
 
-        <Card glass className="stat-card">
-          <div className="stat-icon-box orange">
+        <div className="stat-card">
+          <div className="stat-icon-box">
             <Flame size={24} />
           </div>
-          <div>
+          <div className="stat-main">
             <div className="stat-value">{streak} ngày</div>
             <div className="stat-label">Chuỗi ngày học liên tục</div>
           </div>
-        </Card>
+        </div>
       </section>
 
       <StudyReport onNavigate={onNavigate} />

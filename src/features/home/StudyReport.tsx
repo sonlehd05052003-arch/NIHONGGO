@@ -8,6 +8,8 @@ import type { StudySettings } from '@/types'
 import './StudyReport.css'
 
 const pct = (x?: number) => (x === undefined ? '—' : `${Math.round(x * 100)}%`)
+/** Số việc cần ôn hiện sẵn, còn lại mở bằng "Xem tất cả" */
+const ADVICE_SHOWN = 6
 const level = (x?: number) => (x === undefined ? 'none' : x >= 0.85 ? 'good' : x >= 0.7 ? 'ok' : x >= 0.5 ? 'warn' : 'bad')
 
 /** Ghi thẳng vào bộ nhớ trình duyệt để trang đích mở đúng chỗ khi được dựng */
@@ -27,6 +29,7 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   const { progress, reachedIds, dueIds, kanjiDue } = useProgress()
   const [kanjiLessons, setKanjiLessons] = useState<number[] | null>(null)
   const [showSkills, setShowSkills] = useState(false)
+  const [showAllAdvice, setShowAllAdvice] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -75,36 +78,41 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   }
 
   const triedSkills = report.skills.filter((s) => s.total > 0)
+  const advice = showAllAdvice ? report.advice : report.advice.slice(0, ADVICE_SHOWN)
 
   return (
+    <>
     <section className="report">
-      <div className="report-head">
-        <div className={`report-ring ${report.grade.tone}`} style={{ '--pct': (report.overall ?? 0) / 100 } as React.CSSProperties}>
-          <b>{report.overall ?? '—'}</b>
-          <small>/100</small>
-        </div>
-        <div>
-          <span className="report-kicker">
-            <ClipboardList size={15} /> Đánh giá học tập
-          </span>
-          <h2 className={`report-grade ${report.grade.tone}`}>{report.grade.label}</h2>
-          <p className="report-summary">{report.summary}</p>
-        </div>
-      </div>
+      <h2 className="report-title">
+        <ClipboardList size={18} /> Đánh giá học tập
+      </h2>
 
-      <div className="report-metrics">
-        {report.metrics.map((m) => (
-          <div key={m.key} className={`report-metric ${level(m.value)}`}>
-            <div className="report-metric-top">
-              <span>{m.label}</span>
-              <b>{pct(m.value)}</b>
-            </div>
-            <div className="report-bar">
-              <i style={{ width: `${(m.value ?? 0) * 100}%` }} />
-            </div>
-            <small>{m.note}</small>
+      <div className="report-body">
+        <div className="report-head">
+          <div className={`report-ring ${report.grade.tone}`} style={{ '--pct': (report.overall ?? 0) / 100 } as React.CSSProperties}>
+            <b>{report.overall ?? '—'}</b>
+            <small>/100</small>
           </div>
-        ))}
+          <div>
+            <p className={`report-grade ${report.grade.tone}`}>{report.grade.label}</p>
+            <p className="report-summary">{report.summary}</p>
+          </div>
+        </div>
+
+        <div className="report-metrics">
+          {report.metrics.map((m) => (
+            <div key={m.key} className={`report-metric ${level(m.value)}`}>
+              <div className="report-metric-top">
+                <span>{m.label}</span>
+                <b>{pct(m.value)}</b>
+              </div>
+              <div className="report-bar">
+                <i style={{ width: `${(m.value ?? 0) * 100}%` }} />
+              </div>
+              <small>{m.note}</small>
+            </div>
+          ))}
+        </div>
       </div>
 
       {triedSkills.length > 0 && (
@@ -156,12 +164,24 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
         </div>
       )}
 
+    </section>
+
+    <section className="report report-todo">
+      <div className="report-todo-head">
+        <h2 className="report-title">Cần ôn luyện</h2>
+        {report.advice.length > ADVICE_SHOWN && (
+          <button className="report-more" onClick={() => setShowAllAdvice(!showAllAdvice)}>
+            {showAllAdvice ? 'Thu gọn' : `Xem tất cả (${report.advice.length})`}
+          </button>
+        )}
+      </div>
       <div className="report-advice">
-        <h3>Cần ôn luyện</h3>
         {report.advice.length === 0 && <p className="report-note">Học vài bài và làm bài kiểm tra để nhận gợi ý ôn tập.</p>}
-        {report.advice.slice(0, 8).map((a, i) => (
+        {advice.map((a, i) => (
           <div key={i} className={`report-item ${a.tone}`}>
-            {a.tone === 'bad' ? <XCircle size={18} /> : a.tone === 'warn' ? <AlertTriangle size={18} /> : <Info size={18} />}
+            <span className="report-item-icon">
+              {a.tone === 'bad' ? <XCircle size={18} /> : a.tone === 'warn' ? <AlertTriangle size={18} /> : <Info size={18} />}
+            </span>
             <div>
               <b>{a.title}</b>
               <p>{a.detail}</p>
@@ -188,5 +208,6 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
         </div>
       )}
     </section>
+    </>
   )
 }

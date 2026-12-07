@@ -1,27 +1,50 @@
 .report {
   --rp-good: #16a34a;
   --rp-ok: var(--color-accent);
-  --rp-warn: #f59e0b;
+  --rp-warn: #f97316;
   --rp-bad: var(--color-primary);
   --rp-none: var(--text-faint);
   padding: 24px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--home-line, var(--border-subtle));
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+[data-theme='dark'] .report {
+  --rp-good: #4ade80;
+}
+
 .report .good { --rp: var(--rp-good); }
 .report .ok { --rp: var(--rp-ok); }
-.report .warn { --rp: var(--rp-warn); }
+.report .warn { --rp: var(--rp-warn); --rp-text: var(--home-accent-text, #c2410c); }
 .report .bad { --rp: var(--rp-bad); }
 .report .none { --rp: var(--rp-none); }
 
-/* ---- đầu: vòng điểm + xếp loại */
+.report-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.report-title > svg {
+  color: var(--home-accent, #f97316);
+}
+
+/* ---- vòng điểm bên trái, các chỉ số bên phải */
+.report-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
 .report-head {
+  flex: 1 1 300px;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -30,86 +53,76 @@
 .report-ring {
   --pct: 0;
   flex: none;
-  width: 96px;
-  height: 96px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  padding-top: 30px;
+  padding-top: 38px;
   background:
-    radial-gradient(closest-side, var(--bg-surface) 78%, transparent 80%),
-    conic-gradient(var(--rp) calc(var(--pct) * 360deg), var(--border-subtle) 0);
+    radial-gradient(closest-side, var(--bg-surface) 79%, transparent 81%),
+    conic-gradient(var(--rp) calc(var(--pct) * 360deg), var(--home-track, var(--border-subtle)) 0);
 }
 
 .report-ring b {
-  font-size: 1.8rem;
+  font-size: 2.1rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--rp);
+  color: var(--text-main);
 }
 
 .report-ring small {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.report-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--color-primary);
+  color: var(--text-muted);
+  margin-left: 2px;
 }
 
 .report-grade {
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  color: var(--rp);
-  margin: 2px 0;
+  color: var(--rp-text, var(--rp));
+  margin-bottom: 4px;
 }
 
 .report-summary {
   color: var(--text-muted);
+  font-size: 0.92rem;
 }
 
-/* ---- các chỉ số */
 .report-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--home-line, var(--border-subtle));
 }
 
 .report-metric {
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .report-metric-top {
   display: flex;
   justify-content: space-between;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .report-metric-top b {
-  color: var(--rp);
+  color: var(--rp-text, var(--rp));
 }
 
 .report-metric small {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .report-bar {
-  height: 6px;
+  height: 7px;
   border-radius: var(--radius-full);
   background: var(--border-subtle);
   overflow: hidden;
@@ -125,8 +138,8 @@
 
 /* ---- theo dạng câu */
 .report-skills {
-  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  background: var(--home-chip, var(--bg-elevated));
   overflow: hidden;
 }
 
@@ -136,11 +149,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 12px 14px;
-  background: var(--bg-elevated);
+  padding: 12px 16px;
+  background: transparent;
   border: none;
   color: var(--text-main);
   font-weight: 700;
+  font-size: 0.9rem;
   text-align: left;
   cursor: pointer;
 }
@@ -161,16 +175,24 @@
 }
 
 .report-part {
-  padding: 2px 10px;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--rp) 14%, transparent);
-  color: var(--rp);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
   font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.report-part:not(.none) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--rp) 16%, transparent);
+  color: var(--rp-text, var(--rp));
   font-weight: 800;
 }
 
 .report-skill-list {
-  padding: 8px 14px 12px;
+  padding: 4px 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -200,7 +222,7 @@
   align-items: center;
   gap: 4px;
   font-weight: 700;
-  color: var(--rp);
+  color: var(--rp-text, var(--rp));
   white-space: nowrap;
 }
 
@@ -213,45 +235,63 @@
 }
 
 /* ---- việc cần ôn */
-.report h3 {
-  font-size: 1.05rem;
-  font-weight: 800;
-  margin-bottom: 10px;
+.report-todo {
+  gap: 8px;
+}
+
+.report-todo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.report-more {
+  border: none;
+  background: transparent;
+  color: var(--home-accent-text, var(--color-accent));
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 40px;
+  cursor: pointer;
 }
 
 .report-advice {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.report-advice h3 {
-  margin-bottom: 2px;
 }
 
 .report-item {
   --rp: var(--rp-none);
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--rp);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--home-line, var(--border-subtle));
 }
 
 .report-item.info { --rp: var(--rp-ok); }
 
-.report-item > svg {
+.report-item-icon {
   flex: none;
-  margin-top: 2px;
-  color: var(--rp);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rp-text, var(--rp));
+  background: color-mix(in srgb, var(--rp) 14%, transparent);
 }
 
 .report-item > div {
   flex: 1;
   min-width: 0;
+}
+
+.report-item b {
+  font-size: 0.95rem;
 }
 
 .report-item p {
@@ -262,15 +302,15 @@
 
 .report-go {
   flex: none;
-  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 12px;
-  border: 1px solid var(--rp);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--rp) 55%, transparent);
   border-radius: var(--radius-full);
   background: transparent;
-  color: var(--rp);
+  color: var(--rp-text, var(--rp));
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -282,6 +322,17 @@
 }
 
 /* ---- từ hay sai */
+.report-hard {
+  padding-top: 14px;
+  border-top: 1px solid var(--home-line, var(--border-subtle));
+}
+
+.report-hard h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
 .report-chips {
   display: flex;
   flex-wrap: wrap;
@@ -301,23 +352,24 @@
   color: var(--color-primary);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .report {
     padding: 16px;
   }
 
-  .report-head {
-    align-items: flex-start;
-  }
-
   .report-ring {
-    width: 76px;
-    height: 76px;
-    padding-top: 22px;
+    width: 92px;
+    height: 92px;
+    padding-top: 28px;
   }
 
   .report-ring b {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  .report-metrics {
+    padding-left: 0;
+    border-left: none;
   }
 
   .report-skill {
@@ -334,10 +386,10 @@
   }
 
   .report-item > div {
-    flex: 1 1 calc(100% - 32px);
+    flex: 1 1 calc(100% - 50px);
   }
 
   .report-go {
-    margin-left: 30px;
+    margin-left: 50px;
   }
 }

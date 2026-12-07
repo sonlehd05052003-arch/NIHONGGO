@@ -35,38 +35,43 @@
   color: var(--home-accent, #f97316);
 }
 
-/* ---- vòng điểm bên trái, các chỉ số bên phải */
+/* ---- đầu: vòng điểm + xếp loại, dưới: các chỉ số thành hàng ô */
 .report-body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 28px;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .report-head {
-  flex: 1 1 300px;
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
+.report-head .report-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
 .report-ring {
   --pct: 0;
   flex: none;
-  width: 120px;
-  height: 120px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  padding-top: 38px;
+  padding-top: 32px;
   background:
     radial-gradient(closest-side, var(--bg-surface) 79%, transparent 81%),
     conic-gradient(var(--rp) calc(var(--pct) * 360deg), var(--home-track, var(--border-subtle)) 0);
 }
 
 .report-ring b {
-  font-size: 2.1rem;
+  font-size: 1.9rem;
   font-weight: 800;
   line-height: 1;
   color: var(--text-main);
@@ -79,10 +84,11 @@
 }
 
 .report-grade {
-  font-size: 1.45rem;
+  font-size: 1.6rem;
   font-weight: 800;
+  line-height: 1.25;
   color: var(--rp-text, var(--rp));
-  margin-bottom: 4px;
+  margin: 2px 0;
 }
 
 .report-summary {
@@ -91,33 +97,43 @@
 }
 
 .report-metrics {
-  flex: 1 1 360px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 12px;
-  padding-left: 24px;
-  border-left: 1px solid var(--home-line, var(--border-subtle));
 }
 
 .report-metric {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--home-line, var(--border-subtle));
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.report-metric.none {
+  border-style: dashed;
 }
 
 .report-metric-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.92rem;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .report-metric-top b {
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--rp-text, var(--rp));
 }
 
 .report-metric small {
   font-size: 0.75rem;
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
@@ -365,11 +381,6 @@
 
   .report-ring b {
     font-size: 1.6rem;
-  }
-
-  .report-metrics {
-    padding-left: 0;
-    border-left: none;
   }
 
   .report-skill {

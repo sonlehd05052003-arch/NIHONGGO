@@ -83,10 +83,6 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   return (
     <>
     <section className="report">
-      <h2 className="report-title">
-        <ClipboardList size={18} /> Đánh giá học tập
-      </h2>
-
       <div className="report-body">
         <div className="report-head">
           <div className={`report-ring ${report.grade.tone}`} style={{ '--pct': (report.overall ?? 0) / 100 } as React.CSSProperties}>
@@ -94,6 +90,9 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
             <small>/100</small>
           </div>
           <div>
+            <h2 className="report-title">
+              <ClipboardList size={16} /> Đánh giá học tập
+            </h2>
             <p className={`report-grade ${report.grade.tone}`}>{report.grade.label}</p>
             <p className="report-summary">{report.summary}</p>
           </div>

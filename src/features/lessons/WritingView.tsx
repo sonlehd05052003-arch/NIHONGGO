@@ -18,6 +18,12 @@ const FILTERS: [Filter, string][] = [
   ['vj', 'Việt → Nhật'],
 ]
 
+const LEVEL_DESC: Record<number, string> = {
+  1: 'Câu ngắn với từ và mẫu câu của bài',
+  2: 'Câu dài hơn: thêm thời gian, địa điểm, người cùng…',
+  3: 'Câu ghép với kiến thức các bài trước',
+}
+
 interface Answer {
   input: string
   ok: boolean
@@ -196,7 +202,14 @@ export const WritingView: React.FC<{ lessonId: string; exercises: WritingExercis
       </div>
 
       <div className="wr-card">
-        <span className={`wr-dir ${ex.dir}`}>{isVJ ? 'Dịch sang tiếng Nhật' : 'Dịch sang tiếng Việt'}</span>
+        <div className="wr-tags">
+          <span className={`wr-dir ${ex.dir}`}>{isVJ ? 'Dịch sang tiếng Nhật' : 'Dịch sang tiếng Việt'}</span>
+          {ex.level && (
+            <span className={`wr-level l${ex.level}`} title={LEVEL_DESC[ex.level]}>
+              Mức {ex.level}
+            </span>
+          )}
+        </div>
         {isVJ ? (
           <p className="wr-prompt">{ex.vi}</p>
         ) : (

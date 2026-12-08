@@ -24,6 +24,14 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
   if (writing) out.writing = writing
   const dictation = maxMap(a.dictation, b.dictation)
   if (dictation) out.dictation = dictation
+  const building = maxMap(a.building, b.building)
+  if (building) out.building = building
+  const translation = maxMap(a.translation, b.translation)
+  if (translation) out.translation = translation
+  const particles = maxMap(a.particles, b.particles)
+  if (particles) out.particles = particles
+  const compositions = maxMap(a.compositions, b.compositions)
+  if (compositions) out.compositions = compositions
   const tests = maxMap(a.tests, b.tests)
   if (tests) out.tests = tests
   if (a.kanji || b.kanji) {

@@ -1,0 +1,623 @@
+{
+  "L9": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Mẹ tôi làm việc ở bệnh viện.", "jp": "{母|はは}は{病院|びょういん}で{働|はたら}きます。",
+        "acceptJp": ["私の母は病院で働きます", "母は病院で働いています", "母は病院に勤めています"], "hint": "はは (mẹ mình) ＋ は ＋ びょういん ＋ で ＋ はたらきます" },
+      { "level": 1, "dir": "jv", "jp": "{姉|あね}は{会社|かいしゃ}で{働|はたら}きません。", "vi": "Chị gái tôi không làm việc ở công ty.",
+        "acceptVi": ["Chị tôi không làm việc ở công ty", "Chị gái tôi không làm ở công ty", "Chị mình không đi làm ở công ty"] },
+      { "level": 1, "dir": "vj", "vi": "Bạn có làm việc ở đại sứ quán không?", "jp": "{大使館|たいしかん}で{働|はたら}きますか。",
+        "acceptJp": ["あなたは大使館で働きますか", "大使館で働いていますか"], "hint": "たいしかん ＋ で ＋ はたらきますか" },
+      { "level": 1, "dir": "jv", "jp": "{先生|せんせい}は{今日|きょう}{休|やす}みます。", "vi": "Hôm nay thầy giáo nghỉ.",
+        "acceptVi": ["Hôm nay cô giáo nghỉ", "Thầy giáo hôm nay nghỉ", "Hôm nay giáo viên nghỉ"] },
+      { "level": 2, "dir": "vj", "vi": "Tôi làm việc ở công ty cùng với anh trai.", "jp": "{私|わたし}は{兄|あに}と{一緒|いっしょ}に{会社|かいしゃ}で{働|はたら}きます。",
+        "acceptJp": ["兄と一緒に会社で働きます", "私は会社で兄と一緒に働きます", "兄と会社で働きます"], "hint": "あに ＋ と いっしょに ＋ かいしゃ ＋ で ＋ はたらきます" },
+      { "level": 2, "dir": "jv", "jp": "{田中|たなか}{先生|せんせい}は{日曜日|にちようび}も{病院|びょういん}で{働|はたら}きます。", "vi": "Bác sĩ Tanaka làm việc ở bệnh viện cả chủ nhật.",
+        "acceptVi": ["Bác sĩ Tanaka chủ nhật cũng làm việc ở bệnh viện", "Chủ nhật bác sĩ Tanaka cũng làm ở bệnh viện", "Bác sĩ Tanaka làm việc tại bệnh viện cả ngày chủ nhật"] },
+      { "level": 2, "dir": "vj", "vi": "Thỉnh thoảng tôi học tiếng Nhật ở công ty.", "jp": "{時々|ときどき}、{会社|かいしゃ}で{日本語|にほんご}を{勉強|べんきょう}します。",
+        "acceptJp": ["私は時々会社で日本語を勉強します", "会社で時々日本語を勉強します"], "hint": "ときどき ＋ かいしゃ ＋ で ＋ にほんご ＋ を ＋ べんきょうします" },
+      { "level": 3, "dir": "jv", "jp": "{頭|あたま}が{痛|いた}いですから、{今日|きょう}は{仕事|しごと}を{休|やす}みます。", "vi": "Vì đau đầu nên hôm nay tôi nghỉ làm.",
+        "acceptVi": ["Tôi đau đầu nên hôm nay tôi nghỉ việc", "Hôm nay tôi nghỉ làm vì bị đau đầu", "Vì nhức đầu nên hôm nay tôi nghỉ làm"] },
+      { "level": 3, "dir": "vj", "vi": "Chị gái tôi 25 tuổi. Chị ấy làm việc ở đại sứ quán.", "jp": "{姉|あね}は{二十五歳|にじゅうごさい}です。{大使館|たいしかん}で{働|はたら}きます。",
+        "acceptJp": ["姉は25歳です。大使館で働きます", "姉は二十五歳です。姉は大使館で働きます", "姉は二十五歳で、大使館で働いています"], "hint": "あね ＋ は ＋ にじゅうごさい ＋ です。 たいしかん ＋ で ＋ はたらきます" },
+      { "level": 3, "dir": "jv", "jp": "あの{人|ひと}はおまわりさんですか。―いいえ、{医者|いしゃ}です。{病院|びょういん}で{働|はたら}きます。", "vi": "Người kia là cảnh sát à? – Không, là bác sĩ. Người đó làm việc ở bệnh viện.",
+        "acceptVi": ["Người kia có phải cảnh sát không? Không, là bác sĩ. Làm việc ở bệnh viện", "Người đó là cảnh sát hả? Không, là bác sĩ, làm ở bệnh viện", "Người kia là cảnh sát phải không? Không phải, đó là bác sĩ làm việc ở bệnh viện"] }
+    ],
+    "particles": [
+      { "jp": "{私|わたし}[は]{会社|かいしゃ}[で]{働|はたら}きます。", "vi": "Tôi làm việc ở công ty.",
+        "options": ["は", "で", "に", "を"],
+        "explain": "は đánh dấu chủ đề (tôi). で đứng sau nơi diễn ra hành động (làm việc ở công ty); không dùng に vì はたらきます là hành động, không phải sự tồn tại." },
+      { "jp": "{姉|あね}[も]{病院|びょういん}で{働|はたら}きます。", "vi": "Chị gái tôi cũng làm việc ở bệnh viện.",
+        "options": ["も", "の", "を", "で"],
+        "explain": "も nghĩa là \"cũng\": chị gái cũng làm ở bệnh viện (giống người được nói trước đó). も thay cho は, không đi kèm は." },
+      { "jp": "{田中|たなか}さん[と]{一緒|いっしょ}に{働|はたら}きます。", "vi": "Tôi làm việc cùng với anh Tanaka.",
+        "options": ["と", "を", "の", "で"],
+        "explain": "と đi với いっしょに để chỉ người cùng làm: N と いっしょに V = làm V cùng N." },
+      { "jp": "{土曜日|どようび}[は]{働|はたら}きません。", "vi": "Thứ bảy thì tôi không làm việc.",
+        "options": ["は", "を", "で", "の"],
+        "explain": "は nêu chủ đề \"thứ bảy thì…\", thường đi với câu phủ định để nhấn mạnh sự đối lập. Không dùng で vì thứ bảy là thời gian, không phải nơi chốn." },
+      { "jp": "{大使館|たいしかん}[で]{日本語|にほんご}[を]{勉強|べんきょう}します。", "vi": "Tôi học tiếng Nhật ở đại sứ quán.",
+        "options": ["で", "を", "に", "が"],
+        "explain": "で chỉ nơi diễn ra việc học (ở đại sứ quán). を chỉ đối tượng của hành động học (tiếng Nhật); không dùng が vì べんきょうします là động từ hành động." },
+      { "jp": "{兄|あに}[の]{会社|かいしゃ}はどこですか。", "vi": "Công ty của anh trai tôi ở đâu?",
+        "options": ["の", "は", "で", "を"],
+        "explain": "の nối hai danh từ chỉ sở hữu: あにの かいしゃ = công ty của anh trai. Không dùng は vì câu đã có chủ đề là かいしゃは." },
+      { "jp": "{今日|きょう}は{頭|あたま}[が]{痛|いた}いですから、{休|やす}みます。", "vi": "Hôm nay tôi đau đầu nên tôi nghỉ.",
+        "options": ["が", "を", "で", "の"],
+        "explain": "Mẫu N1 は N2 が Adj: bộ phận cơ thể bị đau đánh dấu bằng が (あたまが いたい). Không dùng を vì いたい là tính từ, không phải động từ có tân ngữ." },
+      { "jp": "{田中|たなか}さんは{病院|びょういん}[で]{働|はたら}きます[か]。", "vi": "Anh Tanaka có làm việc ở bệnh viện không?",
+        "options": ["で", "か", "に", "を"],
+        "explain": "で chỉ nơi làm việc (ở bệnh viện). か ở cuối câu biến câu thành câu hỏi: はたらきますか = có làm việc không?" }
+    ],
+    "composition": {
+      "topic": "Công việc của gia đình tôi",
+      "task": "Viết 4–6 câu giới thiệu gia đình bạn: gia đình có những ai, mỗi người làm nghề gì, làm việc ở đâu. Có ít nhất một câu phủ định Vません.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Gia đình bạn có những ai? (〜と 〜と 〜です)",
+        "Câu 2–3: Bố / mẹ làm nghề gì, làm việc ở đâu? (〜は いしゃです。〜で はたらきます)",
+        "Câu 4: Ai không đi làm? Vì sao? (〜ですから、はたらきません)",
+        "Câu 5 (tuỳ chọn): Còn bạn thì sao? (わたしも〜です)"
+      ],
+      "checks": [
+        { "label": "Dùng で chỉ nơi làm việc / học", "any": ["で働き", "ではたらき", "で勉強", "でべんきょう", "で勤め", "でつとめ"] },
+        { "label": "Kết câu lịch sự Vます", "any": ["ます"] },
+        { "label": "Có câu phủ định Vません", "any": ["ません"] }
+      ],
+      "model": [
+        { "jp": "{家族|かぞく}は{父|ちち}と{母|はは}と{姉|あね}と{私|わたし}です。", "vi": "Gia đình tôi gồm bố, mẹ, chị gái và tôi." },
+        { "jp": "{父|ちち}は{医者|いしゃ}です。", "vi": "Bố tôi là bác sĩ." },
+        { "jp": "{病院|びょういん}で{働|はたら}きます。", "vi": "Bố làm việc ở bệnh viện." },
+        { "jp": "{母|はは}は{会社|かいしゃ}で{働|はたら}きます。", "vi": "Mẹ tôi làm việc ở công ty." },
+        { "jp": "{姉|あね}は{学生|がくせい}ですから、{働|はたら}きません。", "vi": "Chị gái tôi là sinh viên nên không đi làm." },
+        { "jp": "{私|わたし}も{学生|がくせい}です。", "vi": "Tôi cũng là sinh viên." }
+      ],
+      "tips": [
+        "Nơi làm việc đi với で: びょういんで はたらきます (không phải びょういんに はたらきます).",
+        "Nói về bố mẹ mình dùng ちち／はは, không dùng おとうさん／おかあさん.",
+        "Khi chủ ngữ đã rõ, có thể bỏ 〜は ở câu sau."
+      ]
+    }
+  },
+  "L10": {
+    "sentences": [
+      { "level": 1, "dir": "jv", "jp": "{今|いま}、{八時十五分|はちじじゅうごふん}です。", "vi": "Bây giờ là 8 giờ 15 phút.",
+        "acceptVi": ["Bây giờ là tám giờ mười lăm", "Giờ là 8 giờ 15", "Bây giờ là 8 giờ 15"] },
+      { "level": 1, "dir": "vj", "vi": "Bây giờ là 2 giờ rưỡi.", "jp": "{今|いま}、{二時半|にじはん}です。",
+        "acceptJp": ["二時半です", "今、二時三十分です"], "hint": "いま ＋ にじ (2 giờ) ＋ はん (rưỡi) ＋ です" },
+      { "level": 1, "dir": "jv", "jp": "{私|わたし}の{番号|ばんごう}は{十四番|じゅうよんばん}です。", "vi": "Số của tôi là số 14.",
+        "acceptVi": ["Tôi là số 14", "Số của tôi là 14", "Mình là số mười bốn"] },
+      { "level": 1, "dir": "vj", "vi": "Bây giờ là 1 giờ 50 phút.", "jp": "{今|いま}、{一時五十分|いちじごじゅっぷん}です。",
+        "acceptJp": ["一時五十分です", "今は一時五十分です"], "hint": "いま ＋ いちじ (1 giờ) ＋ ごじゅっぷん (50 phút) ＋ です" },
+      { "level": 2, "dir": "vj", "vi": "Ở Việt Nam bây giờ là 6 giờ 40 phút.", "jp": "ベトナムは{今|いま}、{六時四十分|ろくじよんじゅっぷん}です。",
+        "acceptJp": ["今、ベトナムは六時四十分です", "ベトナムは今六時四十分です"], "hint": "ベトナム ＋ は ＋ いま ＋ ろくじ ＋ よんじゅっぷん ＋ です" },
+      { "level": 2, "dir": "jv", "jp": "{七番|ななばん}のバスは{九時二十分|くじにじゅっぷん}です。", "vi": "Xe buýt số 7 chạy lúc 9 giờ 20 phút.",
+        "acceptVi": ["Xe buýt số 7 là 9 giờ 20", "Chuyến xe buýt số 7 lúc 9 giờ 20 phút", "Xe buýt số bảy chạy lúc chín giờ hai mươi"] },
+      { "level": 2, "dir": "vj", "vi": "Linh là số 18, tôi là số 19.", "jp": "リンさんは{十八番|じゅうはちばん}です。{私|わたし}は{十九番|じゅうきゅうばん}です。",
+        "acceptJp": ["リンさんは十八番で、私は十九番です", "リンさんは十八番です。私は十九番です。"], "hint": "リンさん ＋ は ＋ じゅうはちばん ＋ です。 わたし ＋ は ＋ じゅうきゅうばん ＋ です" },
+      { "level": 3, "dir": "jv", "jp": "{日本|にほん}は{今|いま}、{十時|じゅうじ}です。でも、ベトナムは{八時|はちじ}です。", "vi": "Ở Nhật bây giờ là 10 giờ. Nhưng ở Việt Nam là 8 giờ.",
+        "acceptVi": ["Bây giờ ở Nhật là 10 giờ, nhưng ở Việt Nam là 8 giờ", "Nhật Bản bây giờ là mười giờ. Nhưng Việt Nam là tám giờ", "Giờ ở Nhật là 10 giờ, còn ở Việt Nam là 8 giờ"] },
+      { "level": 3, "dir": "vj", "vi": "Bây giờ là 4 giờ 10 phút nên tôi nghỉ một chút.", "jp": "{今|いま}、{四時十分|よじじゅっぷん}ですから、ちょっと{休|やす}みます。",
+        "acceptJp": ["今は四時十分ですから、ちょっと休みます", "今四時十分ですから少し休みます"], "hint": "いま ＋ よじ じゅっぷん ＋ です ＋ から、 ちょっと ＋ やすみます" },
+      { "level": 3, "dir": "jv", "jp": "これは{何番|なんばん}のバスですか。―{二番|にばん}じゃありません。{十二番|じゅうにばん}です。", "vi": "Đây là xe buýt số mấy? – Không phải số 2. Là số 12.",
+        "acceptVi": ["Đây là xe buýt số mấy? Không phải số 2, là số 12", "Xe buýt này số mấy? Không phải số hai. Số mười hai", "Cái này là xe buýt số bao nhiêu? Không phải số 2 mà là số 12"] }
+    ],
+    "particles": [
+      { "jp": "{田中|たなか}さん[の]バスは{十番|じゅうばん}です。", "vi": "Xe buýt của anh Tanaka là số 10.",
+        "options": ["の", "を", "に", "で"],
+        "explain": "の nối hai danh từ: たなかさんの バス = xe buýt của anh Tanaka. Các trợ từ を, に, で không nối được hai danh từ." },
+      { "jp": "あれ[は]{九番|きゅうばん}[の]バスです。", "vi": "Kia là xe buýt số 9.",
+        "options": ["は", "の", "を", "に"],
+        "explain": "は đánh dấu chủ đề あれ. Số hiệu bổ nghĩa cho danh từ thì dùng の: きゅうばんの バス = xe buýt số 9." },
+      { "jp": "{兄|あに}[も]{十番|じゅうばん}です。", "vi": "Anh trai tôi cũng là số 10.",
+        "options": ["も", "の", "を", "で"],
+        "explain": "も = \"cũng\": anh trai cũng là số 10 (giống người đã nói trước). も thay cho は." },
+      { "jp": "{病院|びょういん}[の]{電話番号|でんわばんごう}は{何番|なんばん}ですか。", "vi": "Số điện thoại của bệnh viện là số mấy?",
+        "options": ["の", "で", "を", "に"],
+        "explain": "の nối hai danh từ: びょういんの でんわばんごう = số điện thoại của bệnh viện. Không dùng で vì câu không có hành động diễn ra ở bệnh viện." },
+      { "jp": "{今|いま}、{一時|いちじ}です[から]、{休|やす}みます。", "vi": "Bây giờ là 1 giờ nên tôi nghỉ.",
+        "options": ["から", "まで", "と", "を"],
+        "explain": "から đứng sau câu (〜です から) để nêu lý do: \"vì bây giờ là 1 giờ nên…\". まで là \"đến\", không dùng để nêu lý do." },
+      { "jp": "ベトナム[は]{今|いま}、{三時|さんじ}です。", "vi": "Ở Việt Nam bây giờ là 3 giờ.",
+        "options": ["は", "を", "に", "の"],
+        "explain": "は nêu chủ đề: \"Việt Nam thì bây giờ là 3 giờ\". Câu N は 〜じ です không cần に vì không có động từ hành động." },
+      { "jp": "{七時半|しちじはん}です[か]。―いいえ、{七時|しちじ}です。", "vi": "Bây giờ là 7 giờ rưỡi à? – Không, 7 giờ.",
+        "options": ["か", "を", "で", "に"],
+        "explain": "か ở cuối câu tạo câu hỏi; người nghe trả lời いいえ nên câu trước phải là câu hỏi." },
+      { "jp": "{父|ちち}[と]{母|はは}は{会社|かいしゃ}で{働|はたら}きます。", "vi": "Bố và mẹ tôi làm việc ở công ty.",
+        "options": ["と", "を", "で", "に"],
+        "explain": "と nối hai danh từ ngang hàng: ちちと はは = bố và mẹ. Không dùng で/に vì ちち không phải nơi chốn hay thời gian." }
+    ],
+    "composition": {
+      "topic": "Giờ giấc và xe buýt của tôi",
+      "task": "Viết 4–6 câu: bây giờ là mấy giờ, bạn và người nhà đi xe buýt số mấy, người đó làm việc / học ở đâu.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Bây giờ là mấy giờ? (いま、〜じ〜ふん です)",
+        "Câu 2: Xe buýt của bạn là số mấy? (わたしの バスは 〜ばん です)",
+        "Câu 3: Xe buýt của một người trong gia đình là số mấy?",
+        "Câu 4–5: Người đó / bạn làm việc hay học ở đâu? (〜で はたらきます)"
+      ],
+      "checks": [
+        { "label": "Nói giờ (〜じ／〜ふん／〜はん)", "any": ["時", "じです", "じはん", "ふん", "ぷん", "分"] },
+        { "label": "Dùng 〜ばん (số hiệu)", "any": ["番", "ばん"] },
+        { "label": "Kết câu lịch sự です／ます", "any": ["です", "ます"] }
+      ],
+      "model": [
+        { "jp": "{今|いま}、{七時二十分|しちじにじゅっぷん}です。", "vi": "Bây giờ là 7 giờ 20 phút." },
+        { "jp": "{私|わたし}のバスは{二十二番|にじゅうにばん}です。", "vi": "Xe buýt của tôi là số 22." },
+        { "jp": "{姉|あね}のバスは{五番|ごばん}です。", "vi": "Xe buýt của chị gái tôi là số 5." },
+        { "jp": "{姉|あね}は{病院|びょういん}で{働|はたら}きます。", "vi": "Chị gái tôi làm việc ở bệnh viện." },
+        { "jp": "{私|わたし}は{学生|がくせい}ですから、{学校|がっこう}で{勉強|べんきょう}します。", "vi": "Tôi là học sinh nên tôi học ở trường." }
+      ],
+      "tips": [
+        "Chú ý cách đọc: 4 giờ よじ, 7 giờ しちじ, 9 giờ くじ.",
+        "Phút: じゅっぷん, にじゅっぷん, ごじゅっぷん nhưng ごふん, にじゅうごふん."
+      ]
+    }
+  },
+  "L11": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Cho tôi bốn quả quýt.", "jp": "みかんを{四|よっ}つください。",
+        "acceptJp": ["みかん四つください", "みかんを4つください"], "hint": "みかん ＋ を ＋ よっつ ＋ ください" },
+      { "level": 1, "dir": "jv", "jp": "ジュースを{三|みっ}つください。", "vi": "Cho tôi ba cốc nước hoa quả.",
+        "acceptVi": ["Cho tôi 3 ly nước ép", "Cho mình ba nước trái cây", "Lấy cho tôi ba cốc nước hoa quả"] },
+      { "level": 1, "dir": "jv", "jp": "{私|わたし}は{姉|あね}が{一人|ひとり}います。", "vi": "Tôi có một chị gái.",
+        "acceptVi": ["Tôi có 1 chị gái", "Mình có một người chị", "Tôi có một chị"] },
+      { "level": 1, "dir": "vj", "vi": "Có sáu người nước ngoài.", "jp": "{外国人|がいこくじん}が{六人|ろくにん}います。",
+        "acceptJp": ["外国人が6人います", "外国の人が六人います"], "hint": "がいこくじん ＋ が ＋ ろくにん ＋ います" },
+      { "level": 2, "dir": "jv", "jp": "{田中|たなか}さんは{男|おとこ}の{子|こ}が{二人|ふたり}と{女|おんな}の{子|こ}が{一人|ひとり}います。", "vi": "Anh Tanaka có hai con trai và một con gái.",
+        "acceptVi": ["Anh Tanaka có 2 bé trai và 1 bé gái", "Tanaka có hai đứa con trai và một đứa con gái", "Chị Tanaka có hai con trai và một con gái"] },
+      { "level": 2, "dir": "vj", "vi": "Cho tôi một cái bánh mì này và hai cốc cà phê.", "jp": "このパンを{一|ひと}つとコーヒーを{二|ふた}つください。",
+        "acceptJp": ["このパン一つとコーヒー二つください", "このパンを1つとコーヒーを2つください", "コーヒーを二つとこのパンを一つください"], "hint": "この パン ＋ を ＋ ひとつ ＋ と ＋ コーヒー ＋ を ＋ ふたつ ＋ ください" },
+      { "level": 2, "dir": "jv", "jp": "{日曜日|にちようび}は{友達|ともだち}と{二人|ふたり}で{勉強|べんきょう}します。", "vi": "Chủ nhật tôi học cùng bạn, hai người với nhau.",
+        "acceptVi": ["Chủ nhật tôi và bạn tôi học cùng nhau", "Chủ nhật hai chúng tôi (tôi và bạn) cùng học", "Chủ nhật tôi học với một người bạn, chỉ hai người"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi có một em trai. Em trai tôi 10 tuổi.", "jp": "{私|わたし}は{弟|おとうと}が{一人|ひとり}います。{弟|おとうと}は{十歳|じゅっさい}です。",
+        "acceptJp": ["弟が一人います。弟は十歳です", "弟が1人います。弟は10歳です", "弟が一人います。十歳です"], "hint": "おとうと ＋ が ＋ ひとり ＋ います。 おとうと ＋ は ＋ じゅっさい ＋ です" },
+      { "level": 3, "dir": "jv", "jp": "{家族|かぞく}は{五人|ごにん}です。{父|ちち}と{母|はは}と{兄|あに}と{妹|いもうと}と{私|わたし}です。", "vi": "Gia đình tôi có năm người: bố, mẹ, anh trai, em gái và tôi.",
+        "acceptVi": ["Nhà tôi có 5 người. Bố, mẹ, anh trai, em gái và tôi", "Gia đình tôi gồm năm người: bố, mẹ, anh, em gái và tôi", "Gia đình tôi có 5 người, là bố, mẹ, anh trai, em gái và tôi"] },
+      { "level": 3, "dir": "vj", "vi": "Táo này ngon nên cho tôi tám quả.", "jp": "このりんごはおいしいですから、{八|やっ}つください。",
+        "acceptJp": ["このりんご、おいしいですから、八つください", "このりんごはおいしいから、八つください"], "hint": "この りんご ＋ は ＋ おいしいです ＋ から、 やっつ ＋ ください" }
+    ],
+    "particles": [
+      { "jp": "りんご[を]{七|なな}つください。", "vi": "Cho tôi bảy quả táo.",
+        "options": ["を", "が", "に", "で"],
+        "explain": "Mẫu N を 〜つ ください: đồ vật muốn lấy đánh dấu bằng を, số lượng đứng ngay sau, không cần trợ từ." },
+      { "jp": "{私|わたし}は{兄|あに}[が]{二人|ふたり}います。", "vi": "Tôi có hai anh trai.",
+        "options": ["が", "を", "の", "で"],
+        "explain": "Nói \"có (người)\" dùng N が います; số người (ふたり) đứng ngay trước います. Không dùng を vì います không có tân ngữ." },
+      { "jp": "ケーキ[を]{二|ふた}つ[と]コーヒーを{一|ひと}つください。", "vi": "Cho tôi hai cái bánh kem và một cà phê.",
+        "options": ["を", "と", "が", "で"],
+        "explain": "Chỗ 1: を đánh dấu món muốn lấy (ケーキを). Chỗ 2: と nối hai cụm \"món + số lượng\" = \"và\"." },
+      { "jp": "{一人|ひとり}[で]{勉強|べんきょう}します。", "vi": "Tôi học một mình.",
+        "options": ["で", "に", "を", "の"],
+        "explain": "ひとりで = một mình; số người + で chỉ cách thức, số người cùng làm (ふたりで = hai người cùng làm)." },
+      { "jp": "{女|おんな}の{子|こ}[が]{三人|さんにん}います。", "vi": "Có ba bé gái.",
+        "options": ["が", "を", "で", "に"],
+        "explain": "Chủ thể tồn tại (người) đi với が trong mẫu N が います. Số người さんにん đứng trước います, không cần trợ từ." },
+      { "jp": "{田中|たなか}さん[の]{子供|こども}は{二人|ふたり}です。", "vi": "Con của anh Tanaka có hai đứa.",
+        "options": ["の", "を", "で", "に"],
+        "explain": "の nối hai danh từ chỉ sở hữu: たなかさんの こども = con của anh Tanaka." },
+      { "jp": "そのパン[も]{二|ふた}つください。", "vi": "Bánh mì đó cũng cho tôi hai cái.",
+        "options": ["も", "の", "で", "に"],
+        "explain": "も = \"cũng\": ngoài món đã gọi, bánh mì đó cũng lấy hai cái. も thay cho を trong câu ください." },
+      { "jp": "{家族|かぞく}は{六人|ろくにん}です[から]、パンを{六|むっ}つください。", "vi": "Gia đình tôi có sáu người nên cho tôi sáu cái bánh mì.",
+        "options": ["から", "まで", "と", "を"],
+        "explain": "から sau 〜です nêu lý do: \"vì nhà có sáu người nên…\". まで là \"đến\", と là \"và\", không nêu lý do." }
+    ],
+    "composition": {
+      "topic": "Gia đình tôi có mấy người",
+      "task": "Viết 4–6 câu: gia đình bạn có mấy người, gồm những ai, một người làm gì, một người bao nhiêu tuổi, và bạn có mấy người bạn.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Gia đình bạn có mấy người? (かぞくは 〜にん です)",
+        "Câu 2: Gồm những ai? (〜と 〜と 〜です)",
+        "Câu 3: Một người làm việc ở đâu / bao nhiêu tuổi? (〜さい です)",
+        "Câu 4–5: Bạn có mấy anh chị em / bạn bè? (〜が ひとり／ふたり います)"
+      ],
+      "checks": [
+        { "label": "Đếm người (〜にん／ひとり／ふたり)", "any": ["人", "にん", "ひとり", "ふたり"] },
+        { "label": "Dùng N が (số người) います", "all": ["が", "います"] },
+        { "label": "Nói tuổi 〜さい", "any": ["歳", "さい"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}の{家族|かぞく}は{四人|よにん}です。", "vi": "Gia đình tôi có bốn người." },
+        { "jp": "{父|ちち}と{母|はは}と{弟|おとうと}と{私|わたし}です。", "vi": "Bố, mẹ, em trai và tôi." },
+        { "jp": "{父|ちち}は{会社|かいしゃ}で{働|はたら}きます。", "vi": "Bố tôi làm việc ở công ty." },
+        { "jp": "{弟|おとうと}は{十二歳|じゅうにさい}です。", "vi": "Em trai tôi 12 tuổi." },
+        { "jp": "{私|わたし}は{日本人|にほんじん}の{友達|ともだち}が{二人|ふたり}います。", "vi": "Tôi có hai người bạn Nhật." }
+      ],
+      "tips": [
+        "1 người là ひとり, 2 người là ふたり, 4 người là よにん (không nói いちにん, よんにん).",
+        "Số người đứng ngay trước います: ともだちが ふたり います."
+      ]
+    }
+  },
+  "L12": {
+    "sentences": [
+      { "level": 1, "dir": "jv", "jp": "{今日|きょう}は{三月三日|さんがつみっか}です。", "vi": "Hôm nay là ngày 3 tháng 3.",
+        "acceptVi": ["Hôm nay là mồng 3 tháng 3", "Hôm nay ngày 3 tháng 3", "Hôm nay là ngày mùng 3 tháng 3"] },
+      { "level": 1, "dir": "vj", "vi": "Ngày mồng 9 tôi sẽ nghỉ.", "jp": "{九日|ここのか}に{休|やす}みます。",
+        "acceptJp": ["私は九日に休みます", "九日は休みます"], "hint": "ここのか (mồng 9) ＋ に ＋ やすみます" },
+      { "level": 1, "dir": "jv", "jp": "{十一月|じゅういちがつ}に{結婚|けっこん}します。", "vi": "Tôi sẽ kết hôn vào tháng 11.",
+        "acceptVi": ["Tháng 11 tôi kết hôn", "Tôi sẽ cưới vào tháng mười một", "Tháng 11 tôi sẽ lập gia đình"] },
+      { "level": 1, "dir": "vj", "vi": "Sinh nhật của mẹ tôi là ngày 2 tháng 5.", "jp": "{母|はは}の{誕生日|たんじょうび}は{五月二日|ごがつふつか}です。",
+        "acceptJp": ["私の母の誕生日は五月二日です", "母の誕生日は5月2日です"], "hint": "はは ＋ の ＋ たんじょうび ＋ は ＋ ごがつ ＋ ふつか ＋ です" },
+      { "level": 2, "dir": "jv", "jp": "{四日|よっか}に{田中|たなか}さんと{一緒|いっしょ}に{勉強|べんきょう}します。", "vi": "Ngày mồng 4 tôi sẽ học cùng anh Tanaka.",
+        "acceptVi": ["Mồng 4 tôi học với anh Tanaka", "Ngày 4 tôi sẽ học bài cùng chị Tanaka", "Tôi sẽ học cùng Tanaka vào ngày mùng 4"] },
+      { "level": 2, "dir": "vj", "vi": "Ngày mồng 10 bố tôi nghỉ ở nhà.", "jp": "{父|ちち}は{十日|とおか}にうちで{休|やす}みます。",
+        "acceptJp": ["十日に父はうちで休みます", "父は十日に家で休みます", "私の父は十日にうちで休みます"], "hint": "ちち ＋ は ＋ とおか ＋ に ＋ うち ＋ で ＋ やすみます" },
+      { "level": 2, "dir": "jv", "jp": "{八月十四日|はちがつじゅうよっか}に{友達|ともだち}とパーティーをします。", "vi": "Ngày 14 tháng 8 tôi sẽ tổ chức tiệc với bạn bè.",
+        "acceptVi": ["Tôi sẽ mở tiệc cùng bạn bè vào ngày 14 tháng 8", "Ngày 14/8 tôi làm tiệc với bạn", "Ngày mười bốn tháng tám tôi tổ chức tiệc cùng bạn"] },
+      { "level": 3, "dir": "vj", "vi": "Hôm nay là ngày mồng 1. Ngày mai là sinh nhật của tôi.", "jp": "{今日|きょう}は{一日|ついたち}です。{明日|あした}は{私|わたし}の{誕生日|たんじょうび}です。",
+        "acceptJp": ["今日は一日です。明日は誕生日です", "今日は一日で、明日は私の誕生日です"], "hint": "きょう ＋ は ＋ ついたち ＋ です。 あした ＋ は ＋ わたし の たんじょうび ＋ です" },
+      { "level": 3, "dir": "jv", "jp": "{十二月二十四日|じゅうにがつにじゅうよっか}は{休|やす}みじゃありません。{働|はたら}きます。", "vi": "Ngày 24 tháng 12 không phải ngày nghỉ. Tôi đi làm.",
+        "acceptVi": ["Ngày 24 tháng 12 không được nghỉ. Tôi làm việc", "Ngày 24/12 không phải ngày nghỉ, tôi đi làm", "Hai mươi bốn tháng mười hai không phải là ngày nghỉ. Tôi sẽ làm việc"] },
+      { "level": 3, "dir": "vj", "vi": "Ngày mồng 3 cả tôi và chị gái đều nghỉ.", "jp": "{三日|みっか}は{私|わたし}も{姉|あね}も{休|やす}みます。",
+        "acceptJp": ["三日は姉も私も休みます", "三日に私も姉も休みます"], "hint": "みっか ＋ は ＋ わたし も ＋ あね も ＋ やすみます" }
+    ],
+    "particles": [
+      { "jp": "{二月|にがつ}[に]{休|やす}みます。", "vi": "Tôi nghỉ vào tháng 2.",
+        "options": ["に", "で", "を", "が"],
+        "explain": "Mốc thời gian có con số (tháng 2) + に chỉ thời điểm hành động xảy ra. で dùng cho nơi chốn, không dùng cho tháng." },
+      { "jp": "{明日|あした}[は]{会社|かいしゃ}を{休|やす}みます。", "vi": "Ngày mai tôi nghỉ làm (không đến công ty).",
+        "options": ["は", "に", "で", "を"],
+        "explain": "あした là từ thời gian tương đối nên KHÔNG đi với に. Ở đây dùng は để nêu chủ đề \"ngày mai thì…\"." },
+      { "jp": "{私|わたし}[の]{誕生日|たんじょうび}[は]{十月八日|じゅうがつようか}です。", "vi": "Sinh nhật của tôi là ngày 8 tháng 10.",
+        "options": ["の", "は", "に", "を"],
+        "explain": "Chỗ 1: の chỉ sở hữu (sinh nhật của tôi). Chỗ 2: は nêu chủ đề của câu N は N です; không dùng に vì câu kết bằng です, không có động từ." },
+      { "jp": "{七月七日|しちがつなのか}[に]{病院|びょういん}[で]{働|はたら}きます。", "vi": "Ngày 7 tháng 7 tôi làm việc ở bệnh viện.",
+        "options": ["に", "で", "を", "の"],
+        "explain": "に đi sau ngày tháng cụ thể (vào ngày 7/7). で đi sau nơi diễn ra hành động (ở bệnh viện). Đừng nhầm: thời điểm → に, nơi làm → で." },
+      { "jp": "{今日|きょう}[は]{三月九日|さんがつここのか}です。", "vi": "Hôm nay là ngày 9 tháng 3.",
+        "options": ["は", "に", "の", "を"],
+        "explain": "Câu N は N です: は nêu chủ đề (hôm nay). きょう không đi với に." },
+      { "jp": "{父|ちち}[も]{六日|むいか}[に]{休|やす}みます。", "vi": "Bố tôi cũng nghỉ vào ngày mồng 6.",
+        "options": ["も", "に", "で", "を"],
+        "explain": "Chỗ 1: も = \"cũng\" (bố cũng nghỉ). Chỗ 2: に sau ngày cụ thể (mồng 6) chỉ thời điểm." },
+      { "jp": "{九月|くがつ}[に]{日本|にほん}の{友達|ともだち}[が]{来|き}ます。", "vi": "Tháng 9 người bạn Nhật của tôi sẽ đến.",
+        "options": ["に", "が", "を", "で"],
+        "explain": "Chỗ 1: に sau tháng (tháng 9) chỉ thời điểm. Chỗ 2: が đánh dấu người thực hiện hành động đến (bạn); không dùng を vì きます không có tân ngữ." },
+      { "jp": "{誕生日|たんじょうび}は{何月何日|なんがつなんにち}です[か]。", "vi": "Sinh nhật bạn là ngày mấy tháng mấy?",
+        "options": ["か", "に", "を", "で"],
+        "explain": "Câu có từ để hỏi なんがつ なんにち nên cuối câu cần か để thành câu hỏi." }
+    ],
+    "composition": {
+      "topic": "Những ngày đặc biệt của tôi",
+      "task": "Viết 4–6 câu về những ngày đặc biệt trong năm của bạn và gia đình: sinh nhật, ngày nghỉ, ngày có sự kiện. Dùng 〜がつ〜にち và に chỉ thời điểm.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Sinh nhật của bạn là ngày nào? (わたしの たんじょうびは 〜がつ〜にち です)",
+        "Câu 2: Sinh nhật của một người trong gia đình là ngày nào?",
+        "Câu 3: Tháng nào bạn nghỉ cùng gia đình? (〜がつに やすみます)",
+        "Câu 4–5: Ngày nào có sự kiện, bạn làm gì? (〜にちに 〜ます)"
+      ],
+      "checks": [
+        { "label": "Nói tháng 〜がつ", "any": ["月", "がつ"] },
+        { "label": "Dùng に sau ngày / tháng", "any": ["月に", "がつに", "日に", "かに", "にちに", "たちに"] },
+        { "label": "Nói về sinh nhật", "any": ["誕生日", "たんじょうび"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}の{誕生日|たんじょうび}は{十月五日|じゅうがついつか}です。", "vi": "Sinh nhật tôi là ngày 5 tháng 10." },
+        { "jp": "{母|はは}の{誕生日|たんじょうび}は{十月二十日|じゅうがつはつか}です。", "vi": "Sinh nhật mẹ tôi là ngày 20 tháng 10." },
+        { "jp": "{二月|にがつ}に{家族|かぞく}と{一緒|いっしょ}に{休|やす}みます。", "vi": "Vào tháng 2, tôi nghỉ cùng gia đình." },
+        { "jp": "{八月十日|はちがつとおか}に{姉|あね}が{結婚|けっこん}します。", "vi": "Ngày 10 tháng 8 chị gái tôi sẽ kết hôn." },
+        { "jp": "{私|わたし}もその{日|ひ}は{仕事|しごと}を{休|やす}みます。", "vi": "Hôm đó tôi cũng nghỉ làm." }
+      ],
+      "tips": [
+        "Nói tháng trước, ngày sau: じゅうがつ いつか (ngày 5 tháng 10).",
+        "Ngày 1–10, 14, 20, 24 có cách đọc riêng: ついたち, ふつか, みっか, よっか, はつか…",
+        "あした, きょう không đi với に."
+      ]
+    }
+  },
+  "L13": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Thứ tư tôi đã nghỉ.", "jp": "{水曜日|すいようび}に{休|やす}みました。",
+        "acceptJp": ["水曜日は休みました", "私は水曜日に休みました"], "hint": "すいようび ＋ に ＋ やすみました" },
+      { "level": 1, "dir": "jv", "jp": "{日曜日|にちようび}に{働|はたら}きました。", "vi": "Chủ nhật tôi đã làm việc.",
+        "acceptVi": ["Tôi đã làm việc vào chủ nhật", "Hôm chủ nhật tôi đi làm", "Chủ nhật mình đã đi làm"] },
+      { "level": 1, "dir": "jv", "jp": "{木曜日|もくようび}は{勉強|べんきょう}しませんでした。", "vi": "Thứ năm tôi đã không học.",
+        "acceptVi": ["Thứ năm tôi không học", "Hôm thứ năm tôi đã không học bài", "Thứ năm mình không học"] },
+      { "level": 1, "dir": "vj", "vi": "Tôi làm việc từ thứ ba đến thứ bảy.", "jp": "{火曜日|かようび}から{土曜日|どようび}まで{働|はたら}きます。",
+        "acceptJp": ["私は火曜日から土曜日まで働きます", "火曜日から土曜日まで仕事です"], "hint": "かようび ＋ から ＋ どようび ＋ まで ＋ はたらきます" },
+      { "level": 2, "dir": "jv", "jp": "{今週|こんしゅう}は{月曜日|げつようび}から{水曜日|すいようび}まで{病院|びょういん}で{働|はたら}きました。", "vi": "Tuần này tôi đã làm việc ở bệnh viện từ thứ hai đến thứ tư.",
+        "acceptVi": ["Tuần này từ thứ hai đến thứ tư tôi làm việc ở bệnh viện", "Tuần này tôi đã làm ở bệnh viện từ thứ 2 đến thứ 4", "Tuần này mình làm việc tại bệnh viện từ thứ hai tới thứ tư"] },
+      { "level": 2, "dir": "vj", "vi": "Thứ bảy tuần trước tôi đã học tiếng Nhật với bạn.", "jp": "{先週|せんしゅう}の{土曜日|どようび}、{友達|ともだち}と{日本語|にほんご}を{勉強|べんきょう}しました。",
+        "acceptJp": ["先週の土曜日に友達と日本語を勉強しました", "先週の土曜日は友達と一緒に日本語を勉強しました", "友達と先週の土曜日に日本語を勉強しました"], "hint": "せんしゅう の どようび ＋ ともだち ＋ と ＋ にほんご ＋ を ＋ べんきょうしました" },
+      { "level": 2, "dir": "vj", "vi": "Tuần sau tôi được nghỉ từ thứ năm đến chủ nhật.", "jp": "{来週|らいしゅう}の{木曜日|もくようび}から{日曜日|にちようび}まで{休|やす}みです。",
+        "acceptJp": ["来週の木曜日から日曜日まで休みます", "来週は木曜日から日曜日まで休みです"], "hint": "らいしゅう の もくようび ＋ から ＋ にちようび ＋ まで ＋ やすみ です" },
+      { "level": 3, "dir": "vj", "vi": "Tuần trước tôi đã làm việc từ thứ hai đến chủ nhật nên tuần này tôi nghỉ.", "jp": "{先週|せんしゅう}は{月曜日|げつようび}から{日曜日|にちようび}まで{働|はたら}きましたから、{今週|こんしゅう}は{休|やす}みます。",
+        "acceptJp": ["先週、月曜日から日曜日まで働きましたから、今週は休みます", "先週は月曜日から日曜日まで働きましたから、今週は休みです"], "hint": "せんしゅう ＋ は ＋ げつようび から にちようび まで ＋ はたらきました ＋ から、 こんしゅう ＋ は ＋ やすみます" },
+      { "level": 3, "dir": "jv", "jp": "{田中|たなか}さんは{先週|せんしゅう}{結婚|けっこん}しました。{奥|おく}さんは{外国人|がいこくじん}です。", "vi": "Anh Tanaka đã kết hôn tuần trước. Vợ anh ấy là người nước ngoài.",
+        "acceptVi": ["Tuần trước anh Tanaka đã cưới vợ. Vợ anh ấy là người nước ngoài", "Anh Tanaka kết hôn tuần trước, vợ anh là người nước ngoài", "Tuần trước Tanaka đã kết hôn. Vợ của anh ấy là người ngoại quốc"] },
+      { "level": 3, "dir": "jv", "jp": "{先週|せんしゅう}の{金曜日|きんようび}、{働|はたら}きましたか。―いいえ、{働|はたら}きませんでした。うちで{休|やす}みました。", "vi": "Thứ sáu tuần trước bạn có đi làm không? – Không, tôi không đi làm. Tôi đã nghỉ ở nhà.",
+        "acceptVi": ["Thứ sáu tuần trước bạn có làm việc không? Không, tôi đã không làm việc. Tôi nghỉ ở nhà", "Thứ sáu tuần trước anh có đi làm không? Không, tôi nghỉ ở nhà", "Thứ sáu tuần rồi bạn làm việc à? Không, tôi không làm, tôi đã nghỉ ở nhà"] }
+    ],
+    "particles": [
+      { "jp": "{水曜日|すいようび}[から]{金曜日|きんようび}[まで]{病院|びょういん}で{働|はたら}きます。", "vi": "Tôi làm việc ở bệnh viện từ thứ tư đến thứ sáu.",
+        "options": ["から", "まで", "に", "で"],
+        "explain": "から chỉ điểm bắt đầu (từ thứ tư), まで chỉ điểm kết thúc (đến thứ sáu)." },
+      { "jp": "{先週|せんしゅう}の{金曜日|きんようび}[に]{結婚|けっこん}しました。", "vi": "Tôi đã kết hôn vào thứ sáu tuần trước.",
+        "options": ["に", "で", "を", "から"],
+        "explain": "に đi sau một ngày cụ thể để chỉ thời điểm xảy ra việc (vào thứ sáu). から là \"từ\", không hợp với việc xảy ra một lần như kết hôn." },
+      { "jp": "{毎週|まいしゅう}{土曜日|どようび}[に]{日本語|にほんご}[を]{勉強|べんきょう}します。", "vi": "Thứ bảy hằng tuần tôi học tiếng Nhật.",
+        "options": ["に", "を", "で", "が"],
+        "explain": "Chỗ 1: に sau thứ trong tuần chỉ thời điểm (không dùng で). Chỗ 2: を đánh dấu đối tượng của việc học (tiếng Nhật)." },
+      { "jp": "{木曜日|もくようび}[まで]{休|やす}みです。", "vi": "Tôi nghỉ đến thứ năm.",
+        "options": ["まで", "に", "を", "で"],
+        "explain": "まで chỉ điểm kết thúc của khoảng thời gian (nghỉ cho đến thứ năm). に chỉ một thời điểm, không diễn tả \"đến\"." },
+      { "jp": "{先週|せんしゅう}[も]{働|はたら}きませんでした。", "vi": "Tuần trước tôi cũng đã không làm việc.",
+        "options": ["も", "を", "に", "で"],
+        "explain": "も = \"cũng\" (tuần trước cũng không làm). せんしゅう là từ thời gian tương đối nên không đi với に." },
+      { "jp": "{日曜日|にちようび}[は]うち[で]{休|やす}みました。", "vi": "Chủ nhật thì tôi đã nghỉ ở nhà.",
+        "options": ["は", "で", "を", "が"],
+        "explain": "Chỗ 1: は nêu chủ đề \"chủ nhật thì…\". Chỗ 2: で chỉ nơi diễn ra hành động nghỉ (ở nhà)." },
+      { "jp": "{兄|あに}[と]{一緒|いっしょ}に{勉強|べんきょう}しました。", "vi": "Tôi đã học cùng với anh trai.",
+        "options": ["と", "に", "を", "で"],
+        "explain": "N と いっしょに = cùng với N. Không dùng に: あにに いっしょに là sai." },
+      { "jp": "{来週|らいしゅう}の{月曜日|げつようび}[から]{働|はたら}きます。", "vi": "Từ thứ hai tuần sau tôi sẽ đi làm.",
+        "options": ["から", "を", "で", "の"],
+        "explain": "から chỉ thời điểm bắt đầu: bắt đầu đi làm từ thứ hai tuần sau." }
+    ],
+    "composition": {
+      "topic": "Tuần trước của tôi",
+      "task": "Viết 4–6 câu kể về tuần trước của bạn: làm việc / học từ thứ mấy đến thứ mấy, cuối tuần đã làm gì, không làm gì. Dùng thể quá khứ ました／ませんでした.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Tuần trước bạn làm việc / học từ thứ mấy đến thứ mấy? (〜から 〜まで 〜ました)",
+        "Câu 2: Thứ bảy bạn đã làm gì, với ai? (〜と 〜を 〜ました)",
+        "Câu 3: Chủ nhật bạn đã không làm gì? (〜ませんでした)",
+        "Câu 4–5: Bạn đã nghỉ ở đâu? Tuần sau thế nào?"
+      ],
+      "checks": [
+        { "label": "Dùng quá khứ ました", "any": ["ました"] },
+        { "label": "Dùng から〜まで", "all": ["から", "まで"] },
+        { "label": "Nói thứ trong tuần", "any": ["曜日", "ようび"] }
+      ],
+      "model": [
+        { "jp": "{先週|せんしゅう}は{月曜日|げつようび}から{金曜日|きんようび}まで{会社|かいしゃ}で{働|はたら}きました。", "vi": "Tuần trước tôi đã làm việc ở công ty từ thứ hai đến thứ sáu." },
+        { "jp": "{土曜日|どようび}は{友達|ともだち}と{一緒|いっしょ}に{日本語|にほんご}を{勉強|べんきょう}しました。", "vi": "Thứ bảy tôi đã học tiếng Nhật cùng bạn." },
+        { "jp": "{日曜日|にちようび}は{働|はたら}きませんでした。", "vi": "Chủ nhật tôi đã không làm việc." },
+        { "jp": "うちで{家族|かぞく}と{休|やす}みました。", "vi": "Tôi đã nghỉ ở nhà cùng gia đình." },
+        { "jp": "{来週|らいしゅう}も{月曜日|げつようび}から{働|はたら}きます。", "vi": "Tuần sau tôi cũng đi làm từ thứ hai." }
+      ],
+      "tips": [
+        "Việc đã xảy ra phải chia ました／ませんでした, dù tiếng Việt không có chữ \"đã\".",
+        "せんしゅう, らいしゅう không đi với に; còn thứ trong tuần có thể thêm に."
+      ]
+    }
+  },
+  "L14": {
+    "sentences": [
+      { "level": 1, "dir": "jv", "jp": "{夜|よる}{九時|くじ}に{寝|ね}ます。", "vi": "Tôi đi ngủ lúc 9 giờ tối.",
+        "acceptVi": ["Tôi ngủ lúc 9 giờ tối", "Tôi đi ngủ lúc chín giờ đêm", "9 giờ tối tôi đi ngủ"] },
+      { "level": 1, "dir": "vj", "vi": "Anh Tanaka đến lúc mấy giờ?", "jp": "{田中|たなか}さんは{何時|なんじ}に{来|き}ますか。",
+        "acceptJp": ["何時に田中さんは来ますか", "田中さん、何時に来ますか"], "hint": "たなかさん ＋ は ＋ なんじ ＋ に ＋ きますか" },
+      { "level": 1, "dir": "jv", "jp": "{仕事|しごと}は{何時|なんじ}からですか。", "vi": "Công việc bắt đầu từ mấy giờ?",
+        "acceptVi": ["Mấy giờ bắt đầu làm việc", "Bạn làm việc từ mấy giờ", "Công việc từ mấy giờ"] },
+      { "level": 1, "dir": "vj", "vi": "Bây giờ là 3 giờ chiều.", "jp": "{今|いま}、{午後|ごご}{三時|さんじ}です。",
+        "acceptJp": ["午後三時です", "今は午後三時です"], "hint": "いま ＋ ごご (buổi chiều) ＋ さんじ ＋ です" },
+      { "level": 2, "dir": "vj", "vi": "Buổi sáng tôi ăn cơm cùng gia đình lúc 7 giờ.", "jp": "{朝|あさ}は{七時|しちじ}に{家族|かぞく}とご{飯|はん}を{食|た}べます。",
+        "acceptJp": ["朝七時に家族とご飯を食べます", "朝は家族と七時にご飯を食べます", "朝は七時に家族と朝ご飯を食べます"], "hint": "あさ ＋ は ＋ しちじ ＋ に ＋ かぞく ＋ と ＋ ごはん ＋ を ＋ たべます" },
+      { "level": 2, "dir": "jv", "jp": "{父|ちち}は{夕方|ゆうがた}{六時|ろくじ}に{会社|かいしゃ}から{帰|かえ}ります。", "vi": "Bố tôi đi làm về lúc 6 giờ chiều.",
+        "acceptVi": ["Bố tôi từ công ty về lúc 6 giờ chiều", "6 giờ chiều bố tôi đi làm về", "Bố tôi về từ công ty lúc sáu giờ chiều tối"] },
+      { "level": 2, "dir": "jv", "jp": "{昼|ひる}は{十二時|じゅうにじ}から{一時|いちじ}まで{休|やす}みます。", "vi": "Buổi trưa tôi nghỉ từ 12 giờ đến 1 giờ.",
+        "acceptVi": ["Trưa tôi nghỉ từ 12 giờ đến 1 giờ", "Buổi trưa tôi nghỉ từ mười hai giờ tới một giờ", "Tôi nghỉ trưa từ 12 giờ đến 1 giờ"] },
+      { "level": 3, "dir": "vj", "vi": "Tối qua tôi ngủ lúc 12 giờ, nhưng sáng nay tôi đã dậy lúc 6 giờ.", "jp": "ゆうべは{十二時|じゅうにじ}に{寝|ね}ました。でも、{今朝|けさ}は{六時|ろくじ}に{起|お}きました。",
+        "acceptJp": ["ゆうべ十二時に寝ました。でも、今朝六時に起きました", "昨日の夜は十二時に寝ました。でも、今朝は六時に起きました"], "hint": "ゆうべ ＋ は ＋ じゅうにじ に ねました。 でも、 けさ ＋ は ＋ ろくじ に おきました" },
+      { "level": 3, "dir": "jv", "jp": "{今晩|こんばん}は{七時|しちじ}から{九時|くじ}まで{日本語|にほんご}を{勉強|べんきょう}します。", "vi": "Tối nay tôi học tiếng Nhật từ 7 giờ đến 9 giờ.",
+        "acceptVi": ["Tối nay từ 7 giờ đến 9 giờ tôi học tiếng Nhật", "Tối nay tôi sẽ học tiếng Nhật từ bảy giờ đến chín giờ", "Tối nay mình học tiếng Nhật từ 7 tới 9 giờ"] },
+      { "level": 3, "dir": "vj", "vi": "Ngày mai tôi làm việc từ 8 giờ sáng nên tối nay tôi sẽ ngủ lúc 10 giờ.", "jp": "{明日|あした}は{朝|あさ}{八時|はちじ}から{仕事|しごと}ですから、{今晩|こんばん}は{十時|じゅうじ}に{寝|ね}ます。",
+        "acceptJp": ["明日は朝八時から仕事ですから、今晩十時に寝ます", "明日は午前八時から仕事ですから、今晩は十時に寝ます"], "hint": "あした ＋ は ＋ あさ はちじ から しごと です ＋ から、 こんばん ＋ は ＋ じゅうじ に ねます" }
+    ],
+    "particles": [
+      { "jp": "{朝|あさ}{六時|ろくじ}[に]{起|お}きます。", "vi": "Tôi thức dậy lúc 6 giờ sáng.",
+        "options": ["に", "で", "を", "の"],
+        "explain": "Giờ cụ thể (6 giờ) + に chỉ thời điểm của hành động. で dùng cho nơi chốn, không dùng cho giờ." },
+      { "jp": "{今朝|けさ}[は]{七時|しちじ}[に]{起|お}きました。", "vi": "Sáng nay tôi đã dậy lúc 7 giờ.",
+        "options": ["は", "に", "で", "を"],
+        "explain": "けさ là từ thời gian tương đối, không đi với に; ở đây dùng は nêu chủ đề. Giờ cụ thể しちじ thì cần に." },
+      { "jp": "{病院|びょういん}[は]{何時|なんじ}[まで]ですか。", "vi": "Bệnh viện (làm việc) đến mấy giờ?",
+        "options": ["は", "まで", "に", "を"],
+        "explain": "Chỗ 1: は nêu chủ đề (bệnh viện). Chỗ 2: まで = \"đến\" mấy giờ; câu kết bằng ですか nên không dùng に." },
+      { "jp": "{夕方|ゆうがた}[の]{五時|ごじ}[に]{帰|かえ}ります。", "vi": "Tôi về lúc 5 giờ chiều.",
+        "options": ["の", "に", "で", "を"],
+        "explain": "Chỗ 1: の nối buổi với giờ (ゆうがたの ごじ = 5 giờ chiều). Chỗ 2: に sau giờ cụ thể chỉ thời điểm về." },
+      { "jp": "{午前|ごぜん}{九時|くじ}[から]{午後|ごご}{五時|ごじ}[まで]{働|はたら}きます。", "vi": "Tôi làm việc từ 9 giờ sáng đến 5 giờ chiều.",
+        "options": ["から", "まで", "に", "で"],
+        "explain": "から chỉ giờ bắt đầu, まで chỉ giờ kết thúc của khoảng thời gian làm việc." },
+      { "jp": "{今晩|こんばん}、{友達|ともだち}[と]{晩|ばん}ご{飯|はん}[を]{食|た}べます。", "vi": "Tối nay tôi ăn tối với bạn.",
+        "options": ["と", "を", "に", "が"],
+        "explain": "Chỗ 1: と chỉ người cùng làm (với bạn). Chỗ 2: を đánh dấu thứ được ăn (bữa tối)." },
+      { "jp": "ゆうべ[は]{何時|なんじ}[に]{寝|ね}ましたか。", "vi": "Tối qua bạn đã ngủ lúc mấy giờ?",
+        "options": ["は", "に", "で", "を"],
+        "explain": "ゆうべ không đi với に nên dùng は nêu chủ đề. なんじ (mấy giờ) hỏi thời điểm nên cần に: なんじに ねましたか." },
+      { "jp": "{学校|がっこう}[で]{三時|さんじ}[まで]{勉強|べんきょう}します。", "vi": "Tôi học ở trường đến 3 giờ.",
+        "options": ["で", "まで", "を", "が"],
+        "explain": "Chỗ 1: で chỉ nơi học (ở trường). Chỗ 2: まで = \"đến\" 3 giờ, điểm kết thúc của việc học." }
+    ],
+    "composition": {
+      "topic": "Thời gian biểu một ngày",
+      "task": "Viết 4–6 câu kể một ngày bình thường của bạn theo giờ: mấy giờ dậy, làm việc / học từ mấy giờ đến mấy giờ, buổi trưa, buổi tối làm gì, mấy giờ ngủ.",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Buổi sáng bạn dậy lúc mấy giờ? (あさ 〜じに おきます)",
+        "Câu 2: Bạn làm việc / học từ mấy giờ đến mấy giờ? (〜から 〜まで)",
+        "Câu 3: Buổi trưa / chiều tối bạn làm gì, lúc mấy giờ?",
+        "Câu 4–5: Buổi tối bạn làm gì? Mấy giờ đi ngủ? (〜じに ねます)"
+      ],
+      "checks": [
+        { "label": "Nói giờ với 〜じに", "any": ["時に", "じに"] },
+        { "label": "Dùng từ chỉ buổi trong ngày", "any": ["朝", "あさ", "午前", "ごぜん", "午後", "ごご", "夕方", "ゆうがた", "夜", "よる", "晩", "ばん"] },
+        { "label": "Dùng から〜まで", "all": ["から", "まで"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}は{朝|あさ}{六時|ろくじ}に{起|お}きます。", "vi": "Tôi dậy lúc 6 giờ sáng." },
+        { "jp": "{午前|ごぜん}{八時|はちじ}から{午後|ごご}{五時|ごじ}まで{会社|かいしゃ}で{働|はたら}きます。", "vi": "Tôi làm việc ở công ty từ 8 giờ sáng đến 5 giờ chiều." },
+        { "jp": "{昼|ひる}は{十二時|じゅうにじ}に{友達|ともだち}とご{飯|はん}を{食|た}べます。", "vi": "Buổi trưa tôi ăn cơm với bạn lúc 12 giờ." },
+        { "jp": "{夕方|ゆうがた}{六時|ろくじ}に{帰|かえ}ります。", "vi": "Tôi về lúc 6 giờ chiều." },
+        { "jp": "{夜|よる}は{日本語|にほんご}を{勉強|べんきょう}します。", "vi": "Buổi tối tôi học tiếng Nhật." },
+        { "jp": "そして、{十一時|じゅういちじ}に{寝|ね}ます。", "vi": "Rồi tôi đi ngủ lúc 11 giờ." }
+      ],
+      "tips": [
+        "Giờ cụ thể cần に (ろくじに), nhưng あさ, けさ, こんばん, ゆうべ thì không.",
+        "Buổi đứng trước giờ: ごご ごじ (5 giờ chiều), không đảo thành ごじ ごご."
+      ]
+    }
+  },
+  "L15": {
+    "sentences": [
+      { "level": 1, "dir": "jv", "jp": "{一緒|いっしょ}に{晩|ばん}ご{飯|はん}を{食|た}べましょう。", "vi": "Chúng ta cùng ăn tối nhé.",
+        "acceptVi": ["Cùng ăn tối nhé", "Mình cùng ăn cơm tối đi", "Chúng ta ăn tối cùng nhau nhé"] },
+      { "level": 1, "dir": "vj", "vi": "Một ngày tôi uống cà phê hai lần.", "jp": "{一日|いちにち}に{二回|にかい}コーヒーを{飲|の}みます。",
+        "acceptJp": ["私は一日に二回コーヒーを飲みます", "コーヒーを一日に二回飲みます"], "hint": "いちにち ＋ に ＋ にかい ＋ コーヒー ＋ を ＋ のみます" },
+      { "level": 1, "dir": "jv", "jp": "{今日|きょう}はうちで{休|やす}みましょう。", "vi": "Hôm nay mình nghỉ ở nhà nhé.",
+        "acceptVi": ["Hôm nay chúng ta nghỉ ở nhà đi", "Hôm nay cùng nghỉ ở nhà nhé", "Hôm nay ta ở nhà nghỉ ngơi nhé"] },
+      { "level": 1, "dir": "vj", "vi": "Tuần này tôi đã bơi ba lần.", "jp": "{今週|こんしゅう}は{三回|さんかい}{泳|およ}ぎました。",
+        "acceptJp": ["今週三回泳ぎました", "私は今週三回泳ぎました"], "hint": "こんしゅう ＋ は ＋ さんかい ＋ およぎました" },
+      { "level": 2, "dir": "jv", "jp": "{先月|せんげつ}は{一週間|いっしゅうかん}に{四回|よんかい}{働|はたら}きました。", "vi": "Tháng trước tôi đã làm việc một tuần bốn lần.",
+        "acceptVi": ["Tháng trước mỗi tuần tôi làm việc 4 lần", "Tháng trước tôi đi làm một tuần 4 buổi", "Tháng trước một tuần tôi làm việc bốn lần"] },
+      { "level": 2, "dir": "vj", "vi": "Ngày mai chúng ta cùng học tiếng Nhật ở nhà Linh nhé.", "jp": "{明日|あした}、リンさんのうちで{一緒|いっしょ}に{日本語|にほんご}を{勉強|べんきょう}しましょう。",
+        "acceptJp": ["明日、リンさんの家で日本語を勉強しましょう", "リンさんのうちで明日一緒に日本語を勉強しましょう", "明日は一緒にリンさんのうちで日本語を勉強しましょう"], "hint": "あした ＋ リンさん の うち ＋ で ＋ いっしょに ＋ にほんご ＋ を ＋ べんきょうしましょう" },
+      { "level": 2, "dir": "jv", "jp": "{来月|らいげつ}から{一週間|いっしゅうかん}に{二回|にかい}、{一緒|いっしょ}に{泳|およ}ぎましょう。", "vi": "Từ tháng sau, chúng ta cùng bơi một tuần hai lần nhé.",
+        "acceptVi": ["Từ tháng sau mình cùng đi bơi mỗi tuần 2 lần nhé", "Bắt đầu từ tháng sau, một tuần chúng ta bơi cùng nhau hai lần nhé", "Từ tháng tới, mỗi tuần cùng bơi hai lần đi"] },
+      { "level": 3, "dir": "vj", "vi": "Hôm qua chúng ta đã làm việc đến 10 giờ đêm. Hôm nay hãy nghỉ một chút nhé.", "jp": "{昨日|きのう}は{夜|よる}{十時|じゅうじ}まで{働|はたら}きました。{今日|きょう}はちょっと{休|やす}みましょう。",
+        "acceptJp": ["昨日は夜十時まで働きましたから、今日はちょっと休みましょう", "昨日、夜十時まで働きました。今日は少し休みましょう"], "hint": "きのう ＋ は ＋ よる じゅうじ まで ＋ はたらきました。 きょう ＋ は ＋ ちょっと ＋ やすみましょう" },
+      { "level": 3, "dir": "jv", "jp": "{一週間|いっしゅうかん}に{何回|なんかい}{日本語|にほんご}を{勉強|べんきょう}しますか。―{二回|にかい}です。{月曜日|げつようび}と{木曜日|もくようび}です。", "vi": "Một tuần bạn học tiếng Nhật mấy lần? – Hai lần. Thứ hai và thứ năm.",
+        "acceptVi": ["Mỗi tuần bạn học tiếng Nhật mấy lần? Hai lần, thứ hai và thứ năm", "Một tuần anh học tiếng Nhật bao nhiêu lần? 2 lần. Vào thứ 2 và thứ 5", "Bạn học tiếng Nhật một tuần mấy buổi? Hai buổi, thứ hai với thứ năm"] },
+      { "level": 3, "dir": "vj", "vi": "Ngày kia được nghỉ nên chúng ta cùng đi bơi nhé.", "jp": "あさっては{休|やす}みですから、{一緒|いっしょ}に{泳|およ}ぎましょう。",
+        "acceptJp": ["あさっては休みだから、一緒に泳ぎましょう", "あさって休みですから、一緒に泳ぎましょう"], "hint": "あさって ＋ は ＋ やすみ です ＋ から、 いっしょに ＋ およぎましょう" }
+    ],
+    "particles": [
+      { "jp": "{一週間|いっしゅうかん}[に]{五回|ごかい}{働|はたら}きます。", "vi": "Một tuần tôi làm việc năm lần.",
+        "options": ["に", "を", "と", "が"],
+        "explain": "Mẫu (khoảng thời gian) に 〜かい: に đứng sau khoảng thời gian để nói tần suất (một tuần năm lần)." },
+      { "jp": "{毎朝|まいあさ}コーヒー[を]{飲|の}みます。", "vi": "Sáng nào tôi cũng uống cà phê.",
+        "options": ["を", "に", "で", "が"],
+        "explain": "を đánh dấu thứ được uống (cà phê). まいあさ không đi với に; không dùng が vì のみます là động từ có tân ngữ." },
+      { "jp": "リンさん[と]{一緒|いっしょ}に{帰|かえ}りましょう。", "vi": "Mình cùng về với Linh nhé.",
+        "options": ["と", "に", "を", "で"],
+        "explain": "N と いっしょに = cùng với N; と chỉ người cùng làm hành động." },
+      { "jp": "あさって[は]{会社|かいしゃ}[で]{会|あ}いましょう。", "vi": "Ngày kia chúng ta gặp nhau ở công ty nhé.",
+        "options": ["は", "で", "に", "を"],
+        "explain": "Chỗ 1: あさって là thời gian tương đối nên không dùng に; は nêu chủ đề \"ngày kia thì…\". Chỗ 2: で chỉ nơi diễn ra việc gặp (ở công ty)." },
+      { "jp": "{毎月|まいつき}{二十日|はつか}[に]{休|やす}みます。", "vi": "Ngày 20 hằng tháng tôi nghỉ.",
+        "options": ["に", "で", "を", "の"],
+        "explain": "まいつき không đi với に, nhưng ngày cụ thể はつか đi sau thì vẫn cần に để chỉ thời điểm." },
+      { "jp": "{毎晩|まいばん}{十時|じゅうじ}[に]{寝|ね}ます。", "vi": "Tối nào tôi cũng ngủ lúc 10 giờ.",
+        "options": ["に", "で", "を", "の"],
+        "explain": "Giờ cụ thể (10 giờ) cần に. まいばん đứng trước không cần trợ từ." },
+      { "jp": "{昨日|きのう}[は]{病院|びょういん}[で]{働|はたら}きました。", "vi": "Hôm qua tôi đã làm việc ở bệnh viện.",
+        "options": ["は", "で", "に", "を"],
+        "explain": "Chỗ 1: きのう không đi với に, dùng は nêu chủ đề. Chỗ 2: で chỉ nơi làm việc (ở bệnh viện)." },
+      { "jp": "{今日|きょう}[も]{一緒|いっしょ}に{勉強|べんきょう}しましょう。", "vi": "Hôm nay cũng cùng học nhé.",
+        "options": ["も", "に", "を", "で"],
+        "explain": "も = \"cũng\": hôm nay cũng cùng học (giống những hôm trước). きょう không đi với に." }
+    ],
+    "composition": {
+      "topic": "Thói quen của tôi và lời rủ bạn",
+      "task": "Viết 4–6 câu về thói quen của bạn: việc làm hằng ngày, một tuần / một tháng làm mấy lần, việc đã làm hôm qua. Câu cuối rủ một người bạn cùng làm (Vましょう).",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Việc bạn làm mỗi ngày (まいにち 〜ます)",
+        "Câu 2–3: Một tuần / một tháng bạn làm việc gì mấy lần? (いっしゅうかんに 〜かい 〜ます)",
+        "Câu 4: Hôm qua bạn có làm việc đó không? (きのうも 〜ました)",
+        "Câu 5: Rủ bạn cùng làm (〜さん、いっしょに 〜ましょう)"
+      ],
+      "checks": [
+        { "label": "Nói số lần 〜かい", "any": ["回", "かい"] },
+        { "label": "Dùng từ 毎〜 (まいにち, まいあさ…)", "any": ["毎", "まい"] },
+        { "label": "Rủ rê Vましょう", "any": ["ましょう"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}は{毎日|まいにち}{日本語|にほんご}を{勉強|べんきょう}します。", "vi": "Ngày nào tôi cũng học tiếng Nhật." },
+        { "jp": "{一週間|いっしゅうかん}に{三回|さんかい}{泳|およ}ぎます。", "vi": "Một tuần tôi bơi ba lần." },
+        { "jp": "{一|いっ}か{月|げつ}に{二回|にかい}{友達|ともだち}とご{飯|はん}を{食|た}べます。", "vi": "Một tháng tôi ăn cơm với bạn hai lần." },
+        { "jp": "{昨日|きのう}も{泳|およ}ぎました。", "vi": "Hôm qua tôi cũng đã bơi." },
+        { "jp": "リンさん、{明日|あした}{一緒|いっしょ}に{泳|およ}ぎましょう。", "vi": "Linh ơi, ngày mai mình cùng bơi nhé." }
+      ],
+      "tips": [
+        "Khoảng thời gian + に + số lần: いっしゅうかんに さんかい (không bỏ に).",
+        "Đọc đúng: いっかい, さんかい, よんかい, ろっかい, はっかい, じゅっかい.",
+        "まいにち, きのう, あした không đi với に."
+      ]
+    }
+  },
+  "L16": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Cùng uống cà phê không?", "jp": "コーヒーを{飲|の}みませんか。",
+        "acceptJp": ["一緒にコーヒーを飲みませんか", "コーヒー、飲みませんか"], "hint": "コーヒー ＋ を ＋ のみませんか" },
+      { "level": 1, "dir": "jv", "jp": "{田中|たなか}さんは{医者|いしゃ}だと{思|おも}います。", "vi": "Tôi nghĩ anh Tanaka là bác sĩ.",
+        "acceptVi": ["Tôi nghĩ chị Tanaka là bác sĩ", "Mình nghĩ anh Tanaka là bác sĩ", "Tôi cho rằng anh Tanaka là bác sĩ"] },
+      { "level": 1, "dir": "jv", "jp": "{夏休|なつやす}みは{来週|らいしゅう}からだと{思|おも}います。", "vi": "Tôi nghĩ kỳ nghỉ hè bắt đầu từ tuần sau.",
+        "acceptVi": ["Tôi nghĩ nghỉ hè bắt đầu từ tuần sau", "Tôi nghĩ kỳ nghỉ hè là từ tuần tới", "Mình nghĩ từ tuần sau là nghỉ hè"] },
+      { "level": 1, "dir": "vj", "vi": "Tôi nghĩ ngày mai trời sẽ lạnh.", "jp": "{明日|あした}は{寒|さむ}いと{思|おも}います。",
+        "acceptJp": ["明日寒いと思います", "私は明日は寒いと思います"], "hint": "あした ＋ は ＋ さむい ＋ と おもいます" },
+      { "level": 2, "dir": "jv", "jp": "{来週|らいしゅう}の{土曜日|どようび}、{一緒|いっしょ}に{海|うみ}で{泳|およ}ぎませんか。", "vi": "Thứ bảy tuần sau, cùng đi bơi ở biển không?",
+        "acceptVi": ["Thứ bảy tuần sau bạn có muốn cùng bơi ở biển không", "Thứ bảy tuần tới mình cùng đi bơi biển nhé", "Thứ 7 tuần sau cùng tắm biển với tôi không"] },
+      { "level": 2, "dir": "vj", "vi": "Tôi nghĩ mùa đông ở Hà Nội lạnh.", "jp": "ハノイの{冬|ふゆ}は{寒|さむ}いと{思|おも}います。",
+        "acceptJp": ["ハノイは冬は寒いと思います", "私はハノイの冬は寒いと思います"], "hint": "ハノイ ＋ の ＋ ふゆ ＋ は ＋ さむい ＋ と おもいます" },
+      { "level": 2, "dir": "vj", "vi": "Tối thứ sáu, cùng xem phim ở nhà tôi không?", "jp": "{金曜日|きんようび}の{夜|よる}、うちで{一緒|いっしょ}に{映画|えいが}を{見|み}ませんか。",
+        "acceptJp": ["金曜日の夜、私のうちで一緒に映画を見ませんか", "金曜日の夜に、うちで映画を見ませんか", "金曜日の晩、うちで一緒に映画を見ませんか"], "hint": "きんようび の よる ＋ うち ＋ で ＋ いっしょに ＋ えいが ＋ を ＋ みませんか" },
+      { "level": 3, "dir": "jv", "jp": "{一昨年|おととし}から{去年|きょねん}まで{大使館|たいしかん}で{働|はたら}きました。", "vi": "Tôi đã làm việc ở đại sứ quán từ năm kia đến năm ngoái.",
+        "acceptVi": ["Từ năm kia đến năm ngoái tôi làm việc ở đại sứ quán", "Tôi làm ở đại sứ quán từ năm kia tới năm ngoái", "Từ hai năm trước đến năm ngoái, tôi đã làm việc tại đại sứ quán"] },
+      { "level": 3, "dir": "vj", "vi": "Bây giờ là 12 giờ. Cùng ăn trưa không? – Ừ, cùng ăn nhé.", "jp": "{今|いま}、{十二時|じゅうにじ}です。{一緒|いっしょ}に{昼|ひる}ご{飯|はん}を{食|た}べませんか。―ええ、{食|た}べましょう。",
+        "acceptJp": ["今十二時です。昼ご飯を一緒に食べませんか。ええ、食べましょう", "今、十二時です。一緒に昼ご飯を食べませんか。ええ、一緒に食べましょう"], "hint": "いま じゅうにじ です。 いっしょに ＋ ひるごはん ＋ を ＋ たべませんか。 ― ええ、 たべましょう" },
+      { "level": 3, "dir": "jv", "jp": "{来年|らいねん}の{四月|しがつ}から{日本|にほん}で{働|はたら}きます。{日本|にほん}の{春|はる}はいいと{思|おも}います。", "vi": "Từ tháng 4 năm sau tôi sẽ làm việc ở Nhật. Tôi nghĩ mùa xuân ở Nhật rất tuyệt.",
+        "acceptVi": ["Tôi sẽ làm việc ở Nhật từ tháng 4 năm sau. Tôi nghĩ mùa xuân Nhật Bản đẹp", "Từ tháng tư năm tới tôi làm việc ở Nhật. Tôi nghĩ mùa xuân ở Nhật rất hay", "Năm sau từ tháng 4 tôi làm ở Nhật. Mình nghĩ mùa xuân Nhật Bản rất dễ chịu"] }
+    ],
+    "particles": [
+      { "jp": "あの{人|ひと}[は]{外国人|がいこくじん}だ[と]{思|おも}います。", "vi": "Tôi nghĩ người kia là người nước ngoài.",
+        "options": ["は", "と", "を", "に"],
+        "explain": "Chỗ 1: は nêu chủ đề (người kia). Chỗ 2: と đứng trước おもいます để dẫn nội dung suy nghĩ: 〜だ と おもいます." },
+      { "jp": "{一緒|いっしょ}にテレビ[を]{見|み}ませんか。", "vi": "Cùng xem tivi không?",
+        "options": ["を", "が", "に", "と"],
+        "explain": "を đánh dấu đối tượng của hành động xem (tivi). Câu Vませんか là lời mời, không phải phủ định." },
+      { "jp": "{土曜日|どようび}、{私|わたし}[の]うち[で]{晩|ばん}ご{飯|はん}を{食|た}べませんか。", "vi": "Thứ bảy, cùng ăn tối ở nhà tôi không?",
+        "options": ["の", "で", "に", "を"],
+        "explain": "Chỗ 1: の chỉ sở hữu (nhà của tôi). Chỗ 2: で chỉ nơi diễn ra việc ăn; không dùng に vì たべます là hành động." },
+      { "jp": "{日本|にほん}[の]{夏|なつ}は{暑|あつ}いと{思|おも}います。", "vi": "Tôi nghĩ mùa hè ở Nhật nóng.",
+        "options": ["の", "を", "に", "で"],
+        "explain": "の nối hai danh từ: にほんの なつ = mùa hè của Nhật / ở Nhật." },
+      { "jp": "{来年|らいねん}[の]{春|はる}[に]{結婚|けっこん}します。", "vi": "Tôi sẽ kết hôn vào mùa xuân năm sau.",
+        "options": ["の", "に", "で", "を"],
+        "explain": "Chỗ 1: の nối らいねん với はる (mùa xuân của năm sau). Chỗ 2: らいねんの はる là mốc thời gian cụ thể nên dùng に." },
+      { "jp": "{冬|ふゆ}の{休|やす}みは{十二月二十日|じゅうにがつはつか}[から]です。", "vi": "Kỳ nghỉ đông bắt đầu từ ngày 20 tháng 12.",
+        "options": ["から", "に", "を", "で"],
+        "explain": "から chỉ điểm bắt đầu (từ ngày 20/12). Câu kết bằng です nên không dùng に." },
+      { "jp": "{来週|らいしゅう}[も]{一緒|いっしょ}に{泳|およ}ぎませんか。", "vi": "Tuần sau lại cùng đi bơi không?",
+        "options": ["も", "に", "を", "で"],
+        "explain": "も = \"cũng / lại\": tuần sau cũng cùng bơi. らいしゅう là thời gian tương đối nên không đi với に." },
+      { "jp": "{春|はる}[と]{秋|あき}はいいと{思|おも}います。", "vi": "Tôi nghĩ mùa xuân và mùa thu dễ chịu.",
+        "options": ["と", "の", "を", "に"],
+        "explain": "と nối hai danh từ ngang hàng: はると あき = mùa xuân và mùa thu. の sẽ thành \"mùa thu của mùa xuân\", sai nghĩa." }
+    ],
+    "composition": {
+      "topic": "Các mùa ở quê tôi",
+      "task": "Viết 4–6 câu giới thiệu các mùa ở quê bạn, nêu ý kiến của bạn bằng 〜と おもいます, và kết thúc bằng một lời mời bạn bè (Vませんか).",
+      "minSentences": 4,
+      "frame": [
+        "Câu 1: Quê / nước của bạn ở đâu? (わたしの くには 〜です)",
+        "Câu 2–3: Mùa hè / mùa đông ở đó thế nào? (〜の なつは あついです)",
+        "Câu 4: Bạn nghĩ mùa nào dễ chịu? (〜は いいと おもいます)",
+        "Câu 5: Mời bạn đến chơi (〜、いっしょに 〜ませんか)"
+      ],
+      "checks": [
+        { "label": "Nêu ý kiến 〜と おもいます", "any": ["と思います", "とおもいます"] },
+        { "label": "Rủ rê Vませんか", "any": ["ませんか"] },
+        { "label": "Nói về mùa", "any": ["春", "はる", "夏", "なつ", "秋", "あき", "冬", "ふゆ"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}の{国|くに}はベトナムです。", "vi": "Đất nước của tôi là Việt Nam." },
+        { "jp": "ハノイの{夏|なつ}はとても{暑|あつ}いです。", "vi": "Mùa hè ở Hà Nội rất nóng." },
+        { "jp": "{冬|ふゆ}はちょっと{寒|さむ}いです。", "vi": "Mùa đông thì hơi lạnh." },
+        { "jp": "{秋|あき}はとてもいいと{思|おも}います。", "vi": "Tôi nghĩ mùa thu rất dễ chịu." },
+        { "jp": "{来年|らいねん}の{秋|あき}、{一緒|いっしょ}にハノイで{遊|あそ}びませんか。", "vi": "Mùa thu năm sau, cùng đi chơi ở Hà Nội không?" }
+      ],
+      "tips": [
+        "Trước と おもいます không dùng です: さむいと おもいます; danh từ thì thêm だ: あめだと おもいます.",
+        "Vませんか là lời mời lịch sự, không phải câu phủ định."
+      ]
+    }
+  }
+}

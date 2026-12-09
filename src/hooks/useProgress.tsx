@@ -39,6 +39,10 @@ interface ProgressContextValue {
   setReadingScore: (lessonId: string, score: number) => void
   setWritingScore: (lessonId: string, score: number) => void
   setDictationScore: (lessonId: string, score: number) => void
+  setBuildScore: (lessonId: string, score: number) => void
+  setTranslationScore: (lessonId: string, score: number) => void
+  setParticleScore: (lessonId: string, score: number) => void
+  setCompositionScore: (lessonId: string, score: number) => void
   setTestScore: (unitKey: string, score: number) => void
   /** Tiến độ một chữ Hán */
   getKanji: (c: string) => WordProgress
@@ -103,6 +107,26 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setProgress((prev) => {
           const best = Math.max(prev.dictation?.[lessonId] ?? 0, score)
           return { ...prev, dictation: { ...prev.dictation, [lessonId]: best } }
+        }),
+      setBuildScore: (lessonId, score) =>
+        setProgress((prev) => {
+          const best = Math.max(prev.building?.[lessonId] ?? 0, score)
+          return { ...prev, building: { ...prev.building, [lessonId]: best } }
+        }),
+      setTranslationScore: (lessonId, score) =>
+        setProgress((prev) => {
+          const best = Math.max(prev.translation?.[lessonId] ?? 0, score)
+          return { ...prev, translation: { ...prev.translation, [lessonId]: best } }
+        }),
+      setParticleScore: (lessonId, score) =>
+        setProgress((prev) => {
+          const best = Math.max(prev.particles?.[lessonId] ?? 0, score)
+          return { ...prev, particles: { ...prev.particles, [lessonId]: best } }
+        }),
+      setCompositionScore: (lessonId, score) =>
+        setProgress((prev) => {
+          const best = Math.max(prev.compositions?.[lessonId] ?? 0, score)
+          return { ...prev, compositions: { ...prev.compositions, [lessonId]: best } }
         }),
       setTestScore: (unitKey, score) =>
         setProgress((prev) => {

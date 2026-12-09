@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Dumbbell, FileText, GraduationCap, PenLine, Headphones, Volume2, Star, Lightbulb, Check, Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
@@ -10,9 +10,14 @@ import { useProgress } from '@/hooks/useProgress'
 import { lessonStats, lessonWords, rubySpeech } from '@/services/lessons'
 import { kanjiStatus } from '@/services/kanji'
 import { isLearned } from '@/services/srs'
+import { makeTiles } from '@/services/sentenceBuild'
 import { speak, speakSentence } from '@/services/vocabularyService'
 import type { Lesson, QuizDirection, StudyMode } from '@/types'
+import { BuildView, type BuildItem } from './BuildView'
+import { CompositionView } from './CompositionView'
+import { ParticleView } from './ParticleView'
 import { GrammarView } from './GrammarView'
+import { ParagraphView } from './ParagraphView'
 import { KanjiStep } from './KanjiStep'
 import { ListenStep } from './ListenStep'
 import { ReadingView } from './ReadingView'
@@ -45,6 +50,43 @@ export const LessonDetail: React.FC<{
   const reading = content?.readings[lesson.id]
 
   const grammar = content?.grammar?.[lesson.id]
+  // Câu để ghép: câu ví dụ của từng từ trong bài (dễ) rồi đến câu theo mẫu ngữ pháp
+  const buildItems = useMemo<BuildItem[]>(() => {
+    if (!content) return []
+    const examples = lesson.words.map((id) => content.examples[id]).filter(Boolean)
+    const items: BuildItem[] = [
+      ...examples.map((e) => ({ jp: e.jp, vi: e.vi })),
+      ...(grammar?.exercises ?? []).map((e) => ({ jp: e.jp, vi: e.vi, acceptJp: e.acceptJp })),
+    ]
+    const seen = new Set<string>()
+    return items.filter((it) => {
+      if (seen.has(it.jp) || makeTiles(it.jp).length < 3) return false
+      seen.add(it.jp)
+      return true
+    })
+  }, [content, grammar, lesson.words])
+  const practice = content?.practice?.[lesson.id]
+  // Câu dịch: 6 câu theo mẫu ngữ pháp + 10 câu luyện thêm theo 3 mức khó dần
+  const writeItems = useMemo(
+    () => [
+      ...(grammar?.exercises ?? []),
+      ...[...(practice?.sentences ?? [])].sort((a, b) => (a.level ?? 0) - (b.level ?? 0)),
+    ],
+    [grammar, practice],
+  )
+  /** Bước Viết câu gồm 4 phần, khó dần: ghép câu → điền trợ từ → tự dịch câu → viết đoạn văn */
+  const writeTabs = [
+    { id: 'build', label: 'Ghép câu', done: (progress.building?.[lesson.id] ?? 0) > 0 },
+    { id: 'particle', label: 'Trợ từ', done: (progress.particles?.[lesson.id] ?? 0) > 0, hide: !practice },
+    { id: 'write', label: 'Dịch câu', done: (progress.writing?.[lesson.id] ?? 0) > 0 },
+    { id: 'compose', label: 'Viết đoạn', done: (progress.compositions?.[lesson.id] ?? 0) > 0, hide: !practice },
+  ].filter((t) => !t.hide)
+  type WriteTab = 'build' | 'particle' | 'write' | 'compose'
+  // Mặc định mở phần đầu tiên chưa làm
+  const [writeTab, setWriteTab] = useState<WriteTab>(
+    () => (writeTabs.find((t) => !t.done)?.id ?? 'build') as WriteTab,
+  )
+  const [readTab, setReadTab] = useState<'read' | 'translate'>('read')
   // Bước Nghe xong khi đã làm nghe chép chính tả
   const listenDone = (progress.dictation?.[lesson.id] ?? 0) > 0
   const [grammarSeen, setGrammarSeen] = useLocalStorage<Record<string, true>>('nihongo_grammar_seen', {})
@@ -267,14 +309,57 @@ export const LessonDetail: React.FC<{
 
       {step === 'write' && (
         <>
-          <p className="ld-hint">
-            Dịch cả câu theo mẫu ngữ pháp của bài: Nhật → Việt và Việt → Nhật. Quên mẫu câu thì quay lại bước{' '}
-            <b>Ngữ pháp</b>.
-          </p>
-          {grammar ? (
-            <WritingView key={lesson.id} lessonId={lesson.id} exercises={grammar.exercises} />
+          <div className="ld-subtabs" role="tablist" aria-label="Phần luyện viết">
+            {writeTabs.map((t, i) => (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={writeTab === t.id}
+                className={`ld-subtab ${writeTab === t.id ? 'active' : ''} ${t.done ? 'done' : ''}`}
+                onClick={() => setWriteTab(t.id as WriteTab)}
+              >
+                {t.done ? <Check size={14} /> : <span className="ld-subtab-num">{i + 1}</span>} {t.label}
+              </button>
+            ))}
+          </div>
+          {!content ? (
+            <p className="ld-hint">Đang tải bài tập…</p>
+          ) : writeTab === 'build' ? (
+            <>
+              <p className="ld-hint">
+                Làm quen cách đặt câu: xếp các cụm từ thành câu tiếng Nhật đúng trật tự. Ghép thạo rồi thì sang phần{' '}
+                <b>Trợ từ</b> và <b>Dịch câu</b>.
+              </p>
+              <BuildView key={lesson.id} lessonId={lesson.id} items={buildItems} />
+            </>
+          ) : writeTab === 'particle' && practice ? (
+            <>
+              <p className="ld-hint">
+                Trợ từ (は, が, を, に, で…) quyết định nghĩa của câu — người Việt hay nhầm nhất. Chọn trợ từ đúng cho
+                từng chỗ trống, đọc kỹ phần giải thích sau mỗi câu.
+              </p>
+              <ParticleView key={lesson.id} lessonId={lesson.id} items={practice.particles} />
+            </>
+          ) : writeTab === 'compose' && practice ? (
+            <>
+              <p className="ld-hint">
+                Ghép các câu đã học thành một đoạn văn ngắn của riêng bạn. Viết xong bấm <b>Kiểm tra</b> rồi so với bài
+                mẫu.
+              </p>
+              <CompositionView key={lesson.id} lessonId={lesson.id} comp={practice.composition} />
+            </>
           ) : (
-            <p className="ld-hint">{content ? 'Bài này chưa có bài tập viết câu.' : 'Đang tải bài tập…'}</p>
+            <>
+              <p className="ld-hint">
+                Tự dịch cả câu: Nhật → Việt và Việt → Nhật. Câu có nhãn <b>Mức 1–3</b> khó dần — mức 3 kết hợp kiến thức
+                các bài trước. Quên mẫu câu thì quay lại bước <b>Ngữ pháp</b>.
+              </p>
+              {writeItems.length ? (
+                <WritingView key={lesson.id} lessonId={lesson.id} exercises={writeItems} />
+              ) : (
+                <p className="ld-hint">Bài này chưa có bài tập viết câu.</p>
+              )}
+            </>
           )}
           <div className="ld-footer">
             <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => go('grammar')}>
@@ -289,7 +374,41 @@ export const LessonDetail: React.FC<{
 
       {step === 'read' && (
         <>
-          {reading ? (
+          {reading && (
+            <div className="ld-subtabs" role="tablist" aria-label="Phần bài đọc">
+              <button
+                role="tab"
+                aria-selected={readTab === 'read'}
+                className={`ld-subtab ${readTab === 'read' ? 'active' : ''} ${(progress.readings?.[lesson.id] ?? 0) > 0 ? 'done' : ''}`}
+                onClick={() => setReadTab('read')}
+              >
+                {(progress.readings?.[lesson.id] ?? 0) > 0 ? <Check size={14} /> : <span className="ld-subtab-num">1</span>}{' '}
+                Đọc hiểu
+              </button>
+              <button
+                role="tab"
+                aria-selected={readTab === 'translate'}
+                className={`ld-subtab ${readTab === 'translate' ? 'active' : ''} ${(progress.translation?.[lesson.id] ?? 0) > 0 ? 'done' : ''}`}
+                onClick={() => setReadTab('translate')}
+              >
+                {(progress.translation?.[lesson.id] ?? 0) > 0 ? (
+                  <Check size={14} />
+                ) : (
+                  <span className="ld-subtab-num">2</span>
+                )}{' '}
+                Dịch đoạn văn
+              </button>
+            </div>
+          )}
+          {reading && readTab === 'translate' ? (
+            <>
+              <p className="ld-hint">
+                Dịch lần lượt từng câu của đoạn văn — cả đoạn luôn hiện trên màn hình để bạn dịch theo ngữ cảnh. Làm
+                xong sẽ thấy đoạn văn của bạn đặt cạnh bản mẫu.
+              </p>
+              <ParagraphView key={lesson.id} lessonId={lesson.id} reading={reading} />
+            </>
+          ) : reading ? (
             <ReadingView key={lesson.id} lessonId={lesson.id} reading={reading} />
           ) : (
             <p className="ld-hint">{content ? 'Bài này chưa có bài đọc.' : 'Đang tải bài đọc…'}</p>

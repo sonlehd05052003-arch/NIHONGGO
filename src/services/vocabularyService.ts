@@ -156,7 +156,8 @@ const normTone = (s: string) =>
 
 const cleanVi = (s: string) =>
   normTone(s.toLowerCase())
-    .replace(/[.!?…"“”~～]/g, ' ')
+    // Dấu câu không tính: "vừa đúng vừa đủ" = "vừa đúng, vừa đủ"
+    .replace(/[.,;/!?…"“”~～、，；]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 

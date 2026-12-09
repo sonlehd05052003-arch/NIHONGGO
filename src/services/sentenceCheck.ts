@@ -10,7 +10,7 @@ import type { WritingExercise } from '@/types'
  * ========================================================================= */
 
 const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
-const PUNCT = /[\s。、．，,.!！?？「」『』（）()・…〜~"'“”：:]/g
+const PUNCT = /[\s。、．，,.!！?？「」『』（）()・…〜~"'“”：:―—–]/g
 
 /** Nguyên âm của từng kana, để đổi trường âm ー thành nguyên âm (コーヒー = こおひい) */
 const VOWEL: Record<string, string> = {}

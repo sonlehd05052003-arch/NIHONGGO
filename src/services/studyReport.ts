@@ -158,6 +158,9 @@ export function buildStudyReport(
       ['bài đọc', progress.readings?.[l.id]],
       ['viết câu', progress.writing?.[l.id]],
       ['nghe chép', progress.dictation?.[l.id]],
+      ['ghép câu', progress.building?.[l.id]],
+      ['dịch đoạn', progress.translation?.[l.id]],
+      ['điền trợ từ', progress.particles?.[l.id]],
     ]
     const low: string[] = []
     let min = 1

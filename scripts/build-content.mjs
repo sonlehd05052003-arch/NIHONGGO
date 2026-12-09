@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { checkLesson } from './check-grammar.mjs'
 import { checkExtra } from './check-reading-extra.mjs'
+import { checkPractice } from './check-practice.mjs'
 import { UNIT_IDS, checkJlpt, loadJlpt } from './check-jlpt.mjs'
 
 import { DATA_DIR, LESSONS_FILE, SRC_DIR } from './level.mjs'
@@ -75,12 +76,23 @@ for (const l of lessons) {
   }
 }
 
+// Luyện viết mở rộng (câu 3 mức, điền trợ từ, viết đoạn văn): scripts/practice/part-*.json
+const PDIR = resolve(ROOT, 'scripts/practice')
+const practice = {}
+for (const f of readdirSync(PDIR).filter((f) => /^part-\d+\.json$/.test(f)).sort())
+  Object.assign(practice, JSON.parse(readFileSync(resolve(PDIR, f), 'utf8')))
+for (const l of lessons) {
+  if (!practice[l.id]) errors.push(`${l.id}: thiếu luyện viết mở rộng`)
+  else checkPractice(l.id, practice[l.id], errors)
+}
+
 // Chỉ giữ dữ liệu của từ/bài có thật
 const ids = new Set(lessons.flatMap((l) => l.words))
 const out = {
   examples: Object.fromEntries(Object.entries(examples).filter(([k]) => ids.has(k))),
   readings: Object.fromEntries(lessons.filter((l) => readings[l.id]).map((l) => [l.id, readings[l.id]])),
   grammar: Object.fromEntries(lessons.filter((l) => grammar[l.id]).map((l) => [l.id, grammar[l.id]])),
+  practice: Object.fromEntries(lessons.filter((l) => practice[l.id]).map((l) => [l.id, practice[l.id]])),
 }
 writeFileSync(resolve(DATA_DIR, 'content.json'), JSON.stringify(out) + '\n')
 
@@ -93,6 +105,7 @@ writeFileSync(resolve(DATA_DIR, 'jlpt.json'), JSON.stringify(jlpt) + '\n')
 console.log(
   `Câu ví dụ: ${Object.keys(out.examples).length}/${ids.size} · Bài đọc: ${Object.keys(out.readings).length}/${lessons.length}` +
     ` · Ngữ pháp: ${Object.keys(out.grammar).length}/${lessons.length}` +
+    ` · Luyện viết: ${Object.keys(out.practice).length}/${lessons.length}` +
     ` · Đề JLPT: ${Object.keys(jlpt.lessons).length}/${lessons.length} bài, ${Object.keys(jlpt.units).length}/${UNIT_IDS.length} chủ đề`,
 )
 if (errors.length) {

@@ -57,6 +57,14 @@ export interface ProgressState {
   writing?: Record<string, number>
   /** Điểm cao nhất phần nghe chép chính tả của từng bài (0..1) */
   dictation?: Record<string, number>
+  /** Điểm cao nhất phần ghép câu (sắp xếp thẻ từ) của từng bài (0..1) */
+  building?: Record<string, number>
+  /** Điểm cao nhất phần dịch đoạn văn của từng bài (0..1) */
+  translation?: Record<string, number>
+  /** Điểm cao nhất phần điền trợ từ của từng bài (0..1) */
+  particles?: Record<string, number>
+  /** Tỉ lệ tiêu chí đạt cao nhất của bài viết đoạn văn từng bài (0..1) */
+  compositions?: Record<string, number>
   /** Điểm cao nhất bài kiểm tra của từng chủ đề (khoá u1, u2…; 0..1) */
   tests?: Record<string, number>
   /** Tiến độ từng chữ Hán (khoá là chữ), cùng dạng với từ vựng: đúng/sai, lịch ôn */
@@ -136,6 +144,40 @@ export interface WritingExercise {
   /** Các đáp án tiếng Nhật khác cũng đúng (không furigana) */
   acceptJp?: string[]
   hint?: string
+  /** Độ khó của câu luyện thêm: 1 câu ngắn, 2 câu dài hơn, 3 ghép với kiến thức bài trước */
+  level?: 1 | 2 | 3
+}
+
+/** Câu điền trợ từ: chỗ trống viết [trợ từ đúng] trong `jp` */
+export interface ParticleItem {
+  jp: string
+  vi: string
+  options: string[]
+  explain: string
+}
+
+/** Tiêu chí máy kiểm tra được trong bài viết: có một trong `any` / có đủ `all` */
+export interface CompositionCheck {
+  label: string
+  any?: string[]
+  all?: string[]
+}
+
+export interface Composition {
+  topic: string
+  task: string
+  minSentences: number
+  frame: string[]
+  checks: CompositionCheck[]
+  model: { jp: string; vi: string }[]
+  tips?: string[]
+}
+
+/** Luyện viết mở rộng của một bài */
+export interface LessonPractice {
+  sentences: WritingExercise[]
+  particles: ParticleItem[]
+  composition: Composition
 }
 
 export interface LessonGrammar {
@@ -147,6 +189,7 @@ export interface StudyContent {
   examples: Record<string, WordExample>
   readings: Record<string, Reading>
   grammar?: Record<string, LessonGrammar>
+  practice?: Record<string, LessonPractice>
 }
 
 export type StudyMode = 'flashcard' | 'quiz' | 'typing' | 'match'

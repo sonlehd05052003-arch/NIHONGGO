@@ -1,0 +1,645 @@
+{
+  "L41": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Tôi đã mặc áo khoác rồi.", "jp": "もう{上着|うわぎ}を{着|き}ました。",
+        "acceptJp": ["上着をもう着ました", "私はもう上着を着ました", "もうコートを着ました"], "hint": "もう ＋ うわぎ ＋ を ＋ きました" },
+      { "level": 1, "dir": "jv", "jp": "まだ{靴下|くつした}を{履|は}いていません。", "vi": "Tôi vẫn chưa đi tất.",
+        "acceptVi": ["Tôi vẫn chưa mang vớ", "Mình vẫn chưa đi tất", "Tôi chưa đi tất"] },
+      { "level": 1, "dir": "vj", "vi": "Bạn đã dán tem chưa?", "jp": "もう{切手|きって}を{貼|は}りましたか。",
+        "acceptJp": ["切手をもう貼りましたか"], "hint": "もう ＋ きって ＋ を ＋ はりましたか" },
+      { "level": 1, "dir": "jv", "jp": "{歌|うた}を{歌|うた}いながら{料理|りょうり}を{作|つく}ります。", "vi": "Tôi vừa hát vừa nấu ăn.",
+        "acceptVi": ["Tôi vừa hát vừa nấu món ăn", "Mình vừa hát vừa nấu ăn", "Tôi vừa ca hát vừa nấu ăn"] },
+      { "level": 2, "dir": "jv", "jp": "{毎晩|まいばん}、{姉|あね}は{音楽|おんがく}を{聞|き}きながら{宿題|しゅくだい}をします。",
+        "vi": "Mỗi tối chị gái tôi vừa nghe nhạc vừa làm bài tập.",
+        "acceptVi": ["Tối nào chị tôi cũng vừa nghe nhạc vừa làm bài tập", "Mỗi tối chị tôi vừa nghe nhạc vừa làm bài tập về nhà", "Chị gái mình tối nào cũng vừa nghe nhạc vừa làm bài tập"] },
+      { "level": 2, "dir": "vj", "vi": "Tôi vẫn chưa viết thư cho mẹ.", "jp": "まだ{母|はは}に{手紙|てがみ}を{書|か}いていません。",
+        "acceptJp": ["母にまだ手紙を書いていません", "私はまだ母に手紙を書いていません"], "hint": "まだ ＋ はは ＋ に ＋ てがみ ＋ を ＋ かいて いません" },
+      { "level": 2, "dir": "jv", "jp": "{電車|でんしゃ}の{中|なか}で{音楽|おんがく}を{聞|き}きながら{本|ほん}を{読|よ}みました。",
+        "vi": "Trên tàu điện, tôi đã vừa nghe nhạc vừa đọc sách.",
+        "acceptVi": ["Tôi vừa nghe nhạc vừa đọc sách trên tàu điện", "Trong tàu điện tôi đã vừa nghe nhạc vừa đọc sách", "Ở trên tàu, tôi vừa nghe nhạc vừa đọc sách"] },
+      { "level": 3, "dir": "vj", "vi": "Trời lạnh nên tôi đã mặc áo len rồi.", "jp": "{寒|さむ}いですから、もうセーターを{着|き}ました。",
+        "acceptJp": ["寒いから、もうセーターを着ました", "寒いですから、セーターをもう着ました"], "hint": "さむいですから、＋ もう ＋ セーター ＋ を ＋ きました" },
+      { "level": 3, "dir": "jv", "jp": "{歩|ある}きながらたばこを{吸|す}わないでください。", "vi": "Xin đừng vừa đi bộ vừa hút thuốc.",
+        "acceptVi": ["Đừng vừa đi vừa hút thuốc", "Xin đừng vừa đi bộ vừa hút thuốc lá", "Vui lòng không vừa đi vừa hút thuốc"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi muốn chụp ảnh. Nhưng tôi vẫn chưa mua máy ảnh.", "jp": "{写真|しゃしん}を{撮|と}りたいです。でも、まだカメラを{買|か}っていません。",
+        "acceptJp": ["写真を撮りたいです。でも、カメラをまだ買っていません", "私は写真を撮りたいです。でも、まだカメラを買っていません"], "hint": "しゃしんを とりたいです。でも、＋ まだ ＋ カメラ ＋ を ＋ かって いません" }
+    ],
+    "particles": [
+      { "jp": "{玄関|げんかん}[で]{靴|くつ}[を]{脱|ぬ}ぎます。", "vi": "Tôi cởi giày ở lối vào.",
+        "options": ["で", "を", "へ", "が"],
+        "explain": "で chỉ nơi diễn ra hành động (cởi giày ở lối vào); を chỉ vật bị tác động (đôi giày). へ chỉ hướng di chuyển nên không hợp." },
+      { "jp": "{葉書|はがき}[に]{写真|しゃしん}[を]{貼|は}りました。", "vi": "Tôi đã dán ảnh lên tấm bưu thiếp.",
+        "options": ["に", "を", "で", "が"],
+        "explain": "貼る: (chỗ) に (vật) を 貼る — dán cái gì LÊN đâu. Chỗ dán dùng に, không dùng で; vật được dán là 写真 nên dùng を." },
+      { "jp": "ナイフ[で]ケーキ[を]{切|き}りました。", "vi": "Tôi đã cắt bánh bằng dao.",
+        "options": ["で", "を", "に", "が"],
+        "explain": "で chỉ dụng cụ (bằng dao); を chỉ đồ vật bị cắt (bánh). が chỉ chủ thể nên không đúng ở đây." },
+      { "jp": "{音楽|おんがく}[を]{聞|き}きながら、{部屋|へや}[を]{掃除|そうじ}しました。", "vi": "Tôi vừa nghe nhạc vừa dọn phòng.",
+        "options": ["を", "が", "に", "と"],
+        "explain": "Cả hai chỗ đều là đối tượng của động từ: 音楽を聞く (nghe nhạc), 部屋を掃除する (dọn phòng) → dùng を. Động từ thứ nhất bỏ ます thêm ながら không làm thay đổi trợ từ." },
+      { "jp": "{友達|ともだち}[と]{話|はな}しながら{駅|えき}[まで]{歩|ある}きました。", "vi": "Tôi vừa nói chuyện với bạn vừa đi bộ đến nhà ga.",
+        "options": ["と", "まで", "を", "で"],
+        "explain": "と chỉ người cùng làm (nói chuyện với bạn); まで chỉ điểm đến (đi bộ tới tận nhà ga). 駅で sẽ thành 'đi bộ ở nhà ga', sai nghĩa." },
+      { "jp": "{弟|おとうと}[は]まだ{靴|くつ}[を]{履|は}いていません。", "vi": "Em trai tôi vẫn chưa đi giày.",
+        "options": ["は", "を", "で", "に"],
+        "explain": "は nêu chủ đề câu (em trai); を chỉ đồ được mặc/đi vào (giày). Với 履く, 着る, 脱ぐ đồ vật luôn đi với を." },
+      { "jp": "{先生|せんせい}はギター[を]{弾|ひ}きながら、{教室|きょうしつ}[で]{歌|うた}いました。", "vi": "Thầy giáo vừa chơi ghi-ta vừa hát trong lớp học.",
+        "options": ["を", "で", "に", "が"],
+        "explain": "ギターを弾く: nhạc cụ là đối tượng nên dùng を; 教室で: nơi diễn ra hành động hát dùng で, không dùng に (に dùng cho nơi tồn tại hoặc điểm đến)." },
+      { "jp": "{新|あたら}しい{言葉|ことば}[を]{辞書|じしょ}[で]{引|ひ}きます。", "vi": "Tôi tra từ mới bằng từ điển.",
+        "options": ["を", "で", "に", "が"],
+        "explain": "言葉を引く: từ cần tra là đối tượng nên dùng を; 辞書で: phương tiện, công cụ dùng で." }
+    ],
+    "composition": {
+      "topic": "Chuẩn bị đi chơi",
+      "task": "Viết 5–7 câu kể về lúc bạn chuẩn bị đi chơi: bạn đi đâu, việc gì đã làm xong rồi, việc gì vẫn chưa làm, và bạn vừa làm gì vừa làm gì.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Hôm nay bạn đi đâu, với ai? (〜へ いきます)",
+        "Câu 2–3: Những việc đã xong rồi (もう 〜ました): ăn sáng, mặc áo, đi giày…",
+        "Câu 4: Việc vẫn chưa làm (まだ 〜て いません)",
+        "Câu 5–6: Bây giờ bạn vừa làm gì vừa làm gì? (〜ながら 〜ます) Ở đó bạn muốn làm gì?"
+      ],
+      "checks": [
+        { "label": "Dùng もう (đã… rồi)", "any": ["もう"] },
+        { "label": "Dùng まだ 〜て いません (vẫn chưa…)", "all": ["まだ", "ていません"] },
+        { "label": "Dùng Vながら (vừa… vừa…)", "any": ["ながら"] }
+      ],
+      "model": [
+        { "jp": "{今日|きょう}は{友達|ともだち}と{海|うみ}へ{行|い}きます。", "vi": "Hôm nay tôi đi biển với bạn." },
+        { "jp": "{私|わたし}はもう{朝|あさ}ごはんを{食|た}べました。", "vi": "Tôi đã ăn sáng rồi." },
+        { "jp": "{青|あお}いシャツを{着|き}て、{黒|くろ}いズボンを{履|は}きました。", "vi": "Tôi đã mặc áo sơ mi xanh và mặc quần đen." },
+        { "jp": "でも、まだかばんに{荷物|にもつ}を{入|い}れていません。", "vi": "Nhưng tôi vẫn chưa cho đồ vào túi." },
+        { "jp": "{今|いま}、{音楽|おんがく}を{聞|き}きながら、{水|みず}やお{菓子|かし}をかばんに{入|い}れます。", "vi": "Bây giờ tôi vừa nghe nhạc vừa cho nước, bánh kẹo vào túi." },
+        { "jp": "{海|うみ}でたくさん{写真|しゃしん}を{撮|と}りたいです。", "vi": "Tôi muốn chụp thật nhiều ảnh ở biển." }
+      ],
+      "tips": [
+        "Phủ định của もう 〜ました là まだ 〜て いません, không phải 〜ませんでした.",
+        "Với ながら, động từ phía sau là hành động chính và quyết định thì của câu."
+      ]
+    }
+  },
+  "L42": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Tôi đóng cửa giúp bạn nhé?", "jp": "ドアを{閉|し}めましょうか。",
+        "acceptJp": ["私がドアを閉めましょうか"], "hint": "ドア ＋ を ＋ しめましょうか" },
+      { "level": 1, "dir": "jv", "jp": "あそこで{待|ま}っている{人|ひと}は{兄|あに}です。", "vi": "Người đang đợi ở đằng kia là anh trai tôi.",
+        "acceptVi": ["Người đang chờ ở đằng kia là anh tôi", "Người đang đợi ở chỗ kia là anh trai mình", "Người đứng đợi đằng kia là anh trai tôi"] },
+      { "level": 1, "dir": "vj", "vi": "Tôi xếp đĩa giúp nhé?", "jp": "お{皿|さら}を{並|なら}べましょうか。",
+        "acceptJp": ["私がお皿を並べましょうか"], "hint": "おさら ＋ を ＋ ならべましょうか" },
+      { "level": 1, "dir": "jv", "jp": "{歌|うた}っている{人|ひと}はだれですか。", "vi": "Người đang hát là ai?",
+        "acceptVi": ["Ai đang hát vậy?", "Người đang hát là ai vậy", "Người đang hát kia là ai"] },
+      { "level": 2, "dir": "jv", "jp": "{公園|こうえん}のベンチに{座|すわ}っている{女|おんな}の{人|ひと}は{私|わたし}の{母|はは}です。",
+        "vi": "Người phụ nữ đang ngồi trên ghế băng ở công viên là mẹ tôi.",
+        "acceptVi": ["Người phụ nữ ngồi trên ghế đá ở công viên là mẹ tôi", "Người phụ nữ đang ngồi ở ghế băng trong công viên là mẹ của tôi", "Bà đang ngồi trên ghế công viên là mẹ tôi"] },
+      { "level": 2, "dir": "vj", "vi": "Để tôi viết tên và số điện thoại lên giấy cho bạn nhé?", "jp": "{紙|かみ}に{名前|なまえ}と{電話番号|でんわばんごう}を{書|か}きましょうか。",
+        "acceptJp": ["名前と電話番号を紙に書きましょうか", "私が紙に名前と電話番号を書きましょうか"], "hint": "かみ ＋ に ＋ なまえ と でんわばんごう ＋ を ＋ かきましょうか" },
+      { "level": 2, "dir": "jv", "jp": "{入口|いりぐち}の{前|まえ}に{立|た}っている{男|おとこ}の{人|ひと}に{切符|きっぷ}を{見|み}せてください。",
+        "vi": "Hãy cho người đàn ông đang đứng trước lối vào xem vé.",
+        "acceptVi": ["Hãy đưa vé cho người đàn ông đứng trước lối vào xem", "Xin cho người đàn ông đang đứng ở trước cửa vào xem vé", "Hãy xuất trình vé cho người đàn ông đang đứng trước lối vào"] },
+      { "level": 3, "dir": "vj", "vi": "Trời đang mưa nên tôi cho bạn mượn ô nhé?", "jp": "{雨|あめ}が{降|ふ}っていますから、{傘|かさ}を{貸|か}しましょうか。",
+        "acceptJp": ["雨が降っているから、傘を貸しましょうか", "雨が降っていますから、私の傘を貸しましょうか"], "hint": "あめが ふって いますから、＋ かさ ＋ を ＋ かしましょうか" },
+      { "level": 3, "dir": "jv", "jp": "{公園|こうえん}で{遊|あそ}んでいる{子|こ}どもたちを{見|み}ながら、{母|はは}とお{茶|ちゃ}を{飲|の}みました。",
+        "vi": "Tôi vừa ngắm bọn trẻ đang chơi ở công viên vừa uống trà với mẹ.",
+        "acceptVi": ["Tôi đã vừa uống trà với mẹ vừa xem bọn trẻ chơi trong công viên", "Tôi vừa nhìn lũ trẻ đang chơi ở công viên vừa uống trà cùng mẹ", "Tôi cùng mẹ vừa uống trà vừa ngắm những đứa trẻ đang chơi ở công viên"] },
+      { "level": 3, "dir": "vj", "vi": "Bạn có biết người đang ngồi cạnh thầy giáo không?", "jp": "{先生|せんせい}の{隣|となり}に{座|すわ}っている{人|ひと}を{知|し}っていますか。",
+        "acceptJp": ["先生の横に座っている人を知っていますか", "先生の隣に座っている方を知っていますか"], "hint": "せんせいの となりに すわって いる ひと ＋ を ＋ しって いますか" }
+    ],
+    "particles": [
+      { "jp": "あそこ[で]{歌|うた}っている{人|ひと}[は]だれですか。", "vi": "Người đang hát ở đằng kia là ai?",
+        "options": ["で", "は", "に", "が"],
+        "explain": "で chỉ nơi diễn ra hành động hát (に chỉ dùng cho nơi tồn tại như いる/ある). は nêu chủ đề 'người đang hát'; câu hỏi với だれ ở vị ngữ dùng は, không dùng が." },
+      { "jp": "ベッド[に]{座|すわ}っている{女|おんな}の{子|こ}[は]{妹|いもうと}です。", "vi": "Bé gái đang ngồi trên giường là em gái tôi.",
+        "options": ["に", "は", "で", "を"],
+        "explain": "座る đi với に (ngồi VÀO/LÊN chỗ nào), không dùng で hay を. は đánh dấu chủ đề của câu 'bé gái đang ngồi trên giường'." },
+      { "jp": "{空|そら}[を]{飛|と}んでいる{鳥|とり}を{見|み}てください。", "vi": "Hãy nhìn con chim đang bay trên bầu trời.",
+        "options": ["を", "が", "と", "の"],
+        "explain": "Với động từ di chuyển như 飛ぶ, không gian mà vật bay qua dùng を (空を飛ぶ). が, と, の không diễn tả được 'bay qua bầu trời'." },
+      { "jp": "お{皿|さら}[を]テーブル[に]{並|なら}べましょうか。", "vi": "Tôi bày đĩa lên bàn giúp nhé?",
+        "options": ["を", "に", "が", "へ"],
+        "explain": "並べる là tha động từ: vật được xếp (đĩa) dùng を, chỗ đặt (lên bàn) dùng に. Khác với 並ぶ (tự động từ) đi với が." },
+      { "jp": "{駅|えき}[で]{友達|ともだち}[を]{待|ま}っています。", "vi": "Tôi đang đợi bạn ở nhà ga.",
+        "options": ["で", "に", "を", "が"],
+        "explain": "で chỉ nơi diễn ra hành động chờ; 待つ nhận người được chờ bằng を (友達を待つ), không dùng に như tiếng Việt 'chờ cho bạn'." },
+      { "jp": "{明日|あした}{友達|ともだち}[に]{会|あ}います。", "vi": "Ngày mai tôi gặp bạn.",
+        "options": ["に", "を", "で", "が"],
+        "explain": "会う đi với に: người được gặp + に 会う. Người Việt hay nhầm thành を vì 'gặp bạn' giống như tân ngữ." },
+      { "jp": "{私|わたし}[が]タクシー[を]{呼|よ}びましょうか。", "vi": "Để tôi gọi taxi cho nhé?",
+        "options": ["が", "を", "に", "で"],
+        "explain": "Khi đề nghị giúp và nhấn mạnh 'chính tôi sẽ làm', người làm dùng が (私が〜ましょうか). タクシー là đối tượng được gọi nên dùng を." },
+      { "jp": "{庭|にわ}[で]{遊|あそ}んでいる{犬|いぬ}の{名前|なまえ}[は]ポチです。", "vi": "Con chó đang chơi ngoài vườn tên là Pochi.",
+        "options": ["で", "に", "は", "を"],
+        "explain": "遊ぶ là hành động nên nơi chơi dùng で, không dùng に. は nêu chủ đề 'tên của con chó đang chơi ngoài vườn'." }
+    ],
+    "composition": {
+      "topic": "Giới thiệu một bức ảnh",
+      "task": "Viết 5–7 câu giới thiệu một bức ảnh (gia đình, bạn bè, công viên…): trong ảnh ai đang làm gì, dùng mẫu 'người đang V là …'. Câu cuối, đề nghị cho người nghe xem thêm ảnh khác.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Đây là ảnh gì, chụp khi nào? (これは 〜の しゃしんです)",
+        "Câu 2–4: Người đang làm gì là ai? (〜て いる ひとは 〜です)",
+        "Câu 5: Còn có gì khác trong ảnh? (〜も います／あります)",
+        "Câu 6: Đề nghị cho xem thêm ảnh (〜ましょうか)"
+      ],
+      "checks": [
+        { "label": "Dùng Vて いる ＋ danh từ (người/vật đang…)", "any": ["ている人", "ているひと", "ている子", "ているこ", "ている男", "ている女", "ている犬", "ているいぬ"] },
+        { "label": "Đề nghị với Vましょうか", "any": ["ましょうか"] },
+        { "label": "Giới thiệu bằng 〜は 〜です", "any": ["です"] }
+      ],
+      "model": [
+        { "jp": "これは{先週|せんしゅう}の{日曜日|にちようび}の{写真|しゃしん}です。", "vi": "Đây là ảnh chụp hôm chủ nhật tuần trước." },
+        { "jp": "{木|き}の{下|した}に{立|た}っている{人|ひと}は{私|わたし}の{父|ちち}です。", "vi": "Người đang đứng dưới gốc cây là bố tôi." },
+        { "jp": "ベンチに{座|すわ}って{本|ほん}を{読|よ}んでいる{人|ひと}は{母|はは}です。", "vi": "Người đang ngồi trên ghế đọc sách là mẹ tôi." },
+        { "jp": "{犬|いぬ}と{遊|あそ}んでいる{男|おとこ}の{子|こ}は{弟|おとうと}です。", "vi": "Cậu bé đang chơi với con chó là em trai tôi." },
+        { "jp": "{空|そら}には{白|しろ}い{鳥|とり}も{飛|と}んでいます。", "vi": "Trên trời còn có những con chim trắng đang bay." },
+        { "jp": "ほかの{写真|しゃしん}も{見|み}せましょうか。", "vi": "Tôi cho bạn xem cả những ảnh khác nhé?" }
+      ],
+      "tips": [
+        "Mệnh đề bổ nghĩa đứng TRƯỚC danh từ: 立って いる 人 (người đang đứng), không nói 人 立って いる.",
+        "Trong mệnh đề bổ nghĩa, chủ thể dùng が hoặc の, không dùng は."
+      ]
+    }
+  },
+  "L43": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Cái áo khoác này rất nhẹ.", "jp": "この{上着|うわぎ}はとても{軽|かる}いです。",
+        "acceptJp": ["このコートはとても軽いです"], "hint": "この うわぎ ＋ は ＋ とても かるいです" },
+      { "level": 1, "dir": "jv", "jp": "このスカートはあまり{長|なが}くないです。", "vi": "Cái váy này không dài lắm.",
+        "acceptVi": ["Chiếc váy này không dài lắm", "Váy này không dài lắm đâu", "Cái chân váy này không dài lắm"] },
+      { "level": 1, "dir": "vj", "vi": "Trường của tôi không mới.", "jp": "{私|わたし}の{学校|がっこう}は{新|あたら}しくないです。",
+        "acceptJp": ["私の学校は新しくありません", "学校は新しくないです"], "hint": "わたしの がっこう ＋ は ＋ あたらしくないです" },
+      { "level": 1, "dir": "jv", "jp": "{今日|きょう}は{宿題|しゅくだい}が{少|すく}ないです。", "vi": "Hôm nay bài tập ít.",
+        "acceptVi": ["Hôm nay có ít bài tập", "Hôm nay bài tập về nhà ít", "Bài tập hôm nay ít"] },
+      { "level": 2, "dir": "jv", "jp": "{駅|えき}の{前|まえ}のデパートはとても{大|おお}きいです。", "vi": "Cửa hàng bách hóa trước nhà ga rất lớn.",
+        "acceptVi": ["Trung tâm thương mại trước ga rất to", "Bách hóa ở trước nhà ga rất lớn", "Cửa hàng bách hóa ở trước ga to lắm"] },
+      { "level": 2, "dir": "vj", "vi": "Thư viện trường tôi không có nhiều sách tiếng Nhật lắm.", "jp": "{学校|がっこう}の{図書館|としょかん}は{日本語|にほんご}の{本|ほん}があまり{多|おお}くないです。",
+        "acceptJp": ["学校の図書館には日本語の本があまり多くないです", "学校の図書館は日本語の本があまり多くありません"], "hint": "がっこうの としょかん ＋ は ＋ にほんごの ほん ＋ が ＋ あまり おおくないです" },
+      { "level": 2, "dir": "jv", "jp": "{冬|ふゆ}は{昼|ひる}が{短|みじか}くて、{夜|よる}が{長|なが}いです。", "vi": "Mùa đông ngày ngắn, đêm dài.",
+        "acceptVi": ["Vào mùa đông ban ngày ngắn và ban đêm dài", "Mùa đông thì ngày ngắn còn đêm dài", "Mùa đông ngày ngắn và đêm dài"] },
+      { "level": 3, "dir": "vj", "vi": "Hôm qua trời không lạnh lắm. Nhưng hôm nay rất lạnh.", "jp": "{昨日|きのう}はあまり{寒|さむ}くなかったです。でも、{今日|きょう}はとても{寒|さむ}いです。",
+        "acceptJp": ["昨日はあまり寒くありませんでした。でも、今日はとても寒いです"], "hint": "きのう ＋ は ＋ あまり さむくなかったです。でも、＋ きょう ＋ は ＋ とても さむいです" },
+      { "level": 3, "dir": "jv", "jp": "この{古|ふる}い{辞書|じしょ}は{重|おも}いですから、{新|あたら}しいのが{欲|ほ}しいです。",
+        "vi": "Cuốn từ điển cũ này nặng nên tôi muốn có cuốn mới.",
+        "acceptVi": ["Từ điển cũ này nặng nên tôi muốn một cuốn mới", "Vì cuốn từ điển cũ này nặng, tôi muốn có cuốn mới", "Quyển từ điển cũ này nặng nên tôi muốn có quyển mới"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi muốn mua một cái túi nhỏ và nhẹ.", "jp": "{小|ちい}さくて{軽|かる}いかばんを{買|か}いたいです。",
+        "acceptJp": ["軽くて小さいかばんを買いたいです", "小さくて軽いかばんが買いたいです"], "hint": "ちいさくて かるい かばん ＋ を ＋ かいたいです" }
+    ],
+    "particles": [
+      { "jp": "{私|わたし}の{村|むら}[は]{子|こ}ども[が]{少|すく}ないです。", "vi": "Làng tôi có ít trẻ con.",
+        "options": ["は", "が", "を", "に"],
+        "explain": "Mẫu N1 は N2 が Adj: は nêu chủ đề (làng tôi), が chỉ cái được miêu tả (trẻ con ít). 少ない là tính từ nên không dùng を." },
+      { "jp": "{田中|たなか}さん[の]かばんはとても{大|おお}きいです。", "vi": "Cái túi của anh Tanaka rất to.",
+        "options": ["の", "を", "に", "で"],
+        "explain": "の nối hai danh từ chỉ sở hữu: túi CỦA anh Tanaka. Các trợ từ khác không nối được hai danh từ." },
+      { "jp": "この{本|ほん}はあの{本|ほん}[より]{古|ふる}いです。", "vi": "Cuốn sách này cũ hơn cuốn sách kia.",
+        "options": ["より", "から", "まで", "と"],
+        "explain": "より đứng sau vật đem ra so sánh: 'cũ hơn cuốn kia'. から／まで chỉ điểm bắt đầu / kết thúc, không dùng để so sánh." },
+      { "jp": "{兄|あに}は{手|て}[が]{大|おお}きいです。", "vi": "Anh trai tôi có bàn tay to.",
+        "options": ["が", "を", "に", "で"],
+        "explain": "Bộ phận cơ thể được miêu tả bằng tính từ dùng が (手が大きい). Tính từ không có tân ngữ nên không dùng を." },
+      { "jp": "{今年|ことし}の{夏休|なつやす}み[は]とても{短|みじか}いです。", "vi": "Kỳ nghỉ hè năm nay rất ngắn.",
+        "options": ["は", "を", "に", "で"],
+        "explain": "は nêu chủ đề được nói đến (kỳ nghỉ hè năm nay) trong câu tính từ ～は Adj です." },
+      { "jp": "{箱|はこ}[の]{中|なか}[に]{小|ちい}さな{猫|ねこ}がいます。", "vi": "Trong hộp có một con mèo nhỏ.",
+        "options": ["の", "に", "で", "を"],
+        "explain": "箱の中: の nối danh từ với từ chỉ vị trí. いる/ある chỉ sự tồn tại nên nơi chốn dùng に, không dùng で." },
+      { "jp": "{古|ふる}い{服|ふく}[を]{箱|はこ}[に]{入|い}れました。", "vi": "Tôi đã cho quần áo cũ vào hộp.",
+        "options": ["を", "に", "で", "が"],
+        "explain": "入れる: (vật) を (chỗ) に 入れる — cho cái gì VÀO đâu. Chỗ chứa dùng に, không dùng で." },
+      { "jp": "この{町|まち}[には]{古|ふる}い{建物|たてもの}が{多|おお}いです。", "vi": "Thị trấn này có nhiều tòa nhà cũ.",
+        "options": ["には", "を", "へ", "から"],
+        "explain": "には = に (nơi có) + は (chủ đề): 'ở thị trấn này thì…'. を, へ, から không chỉ nơi tồn tại." }
+    ],
+    "composition": {
+      "topic": "Chiếc túi của tôi",
+      "task": "Viết 5–7 câu miêu tả một đồ vật của bạn (túi, xe đạp, điện thoại…): mới hay cũ, to hay nhỏ, nặng hay nhẹ. Dùng とても và あまり 〜ない.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Giới thiệu đồ vật (これは わたしの 〜です)",
+        "Câu 2: Mới hay cũ? (あまり あたらしくないです…)",
+        "Câu 3–4: Màu gì, to hay nhỏ, bạn để gì trong đó? (とても おおきいです)",
+        "Câu 5–6: Nặng hay nhẹ? Bạn có thích nó không?"
+      ],
+      "checks": [
+        { "label": "Tính từ い phủ định 〜くない", "any": ["くない", "くありません"] },
+        { "label": "Dùng とても (rất)", "any": ["とても"] },
+        { "label": "Dùng あまり (không… lắm)", "any": ["あまり"] }
+      ],
+      "model": [
+        { "jp": "これは{私|わたし}のかばんです。", "vi": "Đây là cái túi của tôi." },
+        { "jp": "{去年|きょねん}{買|か}いましたから、あまり{新|あたら}しくないです。", "vi": "Tôi mua năm ngoái nên nó không mới lắm." },
+        { "jp": "{色|いろ}は{黒|くろ}で、とても{大|おお}きいです。", "vi": "Nó màu đen và rất to." },
+        { "jp": "{毎日|まいにち}、{本|ほん}や{辞書|じしょ}をたくさん{入|い}れます。", "vi": "Ngày nào tôi cũng bỏ nhiều sách, từ điển vào đó." },
+        { "jp": "ですから、いつも{重|おも}いです。", "vi": "Vì vậy lúc nào nó cũng nặng." },
+        { "jp": "でも、{私|わたし}はこのかばんが{好|す}きです。", "vi": "Nhưng tôi thích cái túi này." }
+      ],
+      "tips": [
+        "Phủ định tính từ い: bỏ い thêm くない（おおきい → おおきくない）. Riêng いい → よくない.",
+        "あまり luôn đi với phủ định: あまり おもくないです, không nói あまり おもいです."
+      ]
+    }
+  },
+  "L44": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Hãy đi bộ nhanh lên.", "jp": "{速|はや}く{歩|ある}いてください。",
+        "acceptJp": ["早く歩いてください"], "hint": "はやく ＋ あるいて ください" },
+      { "level": 1, "dir": "jv", "jp": "{風|かぜ}が{強|つよ}く{吹|ふ}いています。", "vi": "Gió đang thổi mạnh.",
+        "acceptVi": ["Gió thổi mạnh", "Trời đang có gió thổi mạnh", "Gió đang thổi rất mạnh"] },
+      { "level": 1, "dir": "vj", "vi": "Căn phòng này rộng nhưng cũ.", "jp": "この{部屋|へや}は{広|ひろ}いですが、{古|ふる}いです。",
+        "acceptJp": ["この部屋は広いですが古いです"], "hint": "この へや ＋ は ＋ ひろいですが、＋ ふるいです" },
+      { "level": 1, "dir": "jv", "jp": "{弟|おとうと}は{毎晩|まいばん}{遅|おそ}く{寝|ね}ます。", "vi": "Em trai tôi tối nào cũng ngủ muộn.",
+        "acceptVi": ["Mỗi tối em trai tôi đi ngủ muộn", "Em trai mình tối nào cũng ngủ trễ", "Em tôi mỗi tối đều đi ngủ muộn"] },
+      { "level": 2, "dir": "jv", "jp": "{夏|なつ}は{毎朝|まいあさ}{早|はや}く{起|お}きて、{公園|こうえん}を{走|はし}ります。",
+        "vi": "Mùa hè, sáng nào tôi cũng dậy sớm và chạy bộ ở công viên.",
+        "acceptVi": ["Vào mùa hè, mỗi sáng tôi dậy sớm rồi chạy bộ trong công viên", "Mùa hè sáng nào tôi cũng dậy sớm và chạy ở công viên", "Mùa hè mỗi sáng tôi đều dậy sớm rồi chạy quanh công viên"] },
+      { "level": 2, "dir": "vj", "vi": "Hôm qua tôi đã làm việc ở công ty đến muộn.", "jp": "{昨日|きのう}は{会社|かいしゃ}で{遅|おそ}くまで{働|はたら}きました。",
+        "acceptJp": ["昨日、会社で遅くまで働きました", "昨日は遅くまで会社で働きました"], "hint": "きのう ＋ は ＋ かいしゃ ＋ で ＋ おそくまで ＋ はたらきました" },
+      { "level": 2, "dir": "jv", "jp": "このアパートは{少|すこ}し{狭|せま}いですが、{駅|えき}から{近|ちか}いです。", "vi": "Căn hộ này hơi chật nhưng gần ga.",
+        "acceptVi": ["Căn hộ này hơi hẹp nhưng gần nhà ga", "Chung cư này hơi chật, nhưng ở gần ga", "Căn hộ này hơi chật nhưng ở gần ga tàu"] },
+      { "level": 3, "dir": "vj", "vi": "Ngày mai có bài kiểm tra nên tối nay tôi sẽ ngủ sớm.", "jp": "{明日|あした}はテストがありますから、{今晩|こんばん}は{早|はや}く{寝|ね}ます。",
+        "acceptJp": ["明日テストがありますから、今晩は早く寝ます", "明日はテストがあるから、今晩は早く寝ます"], "hint": "あした ＋ は ＋ テスト ＋ が ＋ ありますから、＋ こんばん ＋ は ＋ はやく ねます" },
+      { "level": 3, "dir": "jv", "jp": "{雨|あめ}が{強|つよ}く{降|ふ}っていますが、{傘|かさ}を{持|も}っていません。",
+        "vi": "Mưa đang rơi to nhưng tôi không mang ô.",
+        "acceptVi": ["Trời đang mưa to nhưng tôi không có ô", "Mưa rất to mà tôi lại không mang theo ô", "Trời mưa to nhưng tôi không mang dù"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi đã mua giày nhẹ nên có thể chạy nhanh.", "jp": "{軽|かる}い{靴|くつ}を{買|か}いましたから、{速|はや}く{走|はし}ることができます。",
+        "acceptJp": ["軽い靴を買ったから、速く走ることができます"], "hint": "かるい くつ ＋ を ＋ かいましたから、＋ はやく はしる こと ＋ が ＋ できます" }
+    ],
+    "particles": [
+      { "jp": "{私|わたし}の{家|いえ}は{駅|えき}[から]{遠|とお}いです。", "vi": "Nhà tôi xa nhà ga.",
+        "options": ["から", "で", "を", "と"],
+        "explain": "Nói 'xa (cách) nơi nào' dùng から: 駅から遠い. で, を, と không dùng với 遠い." },
+      { "jp": "この{部屋|へや}は{狭|せま}いです[が]、{新|あたら}しいです。", "vi": "Căn phòng này chật nhưng mới.",
+        "options": ["が", "から", "と", "も"],
+        "explain": "が nối hai vế trái ý: chật NHƯNG mới. から nghĩa là 'vì' — 'chật nên mới' không hợp lý." },
+      { "jp": "{風|かぜ}[が]{強|つよ}く{吹|ふ}いています。", "vi": "Gió đang thổi mạnh.",
+        "options": ["が", "を", "に", "で"],
+        "explain": "吹く là tự động từ; chủ thể (gió) dùng が khi miêu tả hiện tượng đang xảy ra. Không có tân ngữ nên không dùng を." },
+      { "jp": "{兄|あに}は{弟|おとうと}[より]{速|はや}く{走|はし}ります。", "vi": "Anh trai chạy nhanh hơn em trai.",
+        "options": ["より", "から", "まで", "が"],
+        "explain": "より đánh dấu đối tượng so sánh: nhanh HƠN em trai. Tính từ 速い chuyển thành 速く để bổ nghĩa cho động từ 走ります." },
+      { "jp": "この{道|みち}は{細|ほそ}いです[から]、{自転車|じてんしゃ}で{行|い}きましょう。", "vi": "Con đường này hẹp nên chúng ta đi bằng xe đạp nhé.",
+        "options": ["から", "まで", "と", "より"],
+        "explain": "から sau vế đầu nêu lý do: VÌ đường hẹp nên đi xe đạp. まで, と, より không nối được hai vế theo quan hệ nguyên nhân." },
+      { "jp": "{昨日|きのう}は{図書館|としょかん}[で]{遅|おそ}く[まで]{勉強|べんきょう}しました。", "vi": "Hôm qua tôi đã học ở thư viện đến muộn.",
+        "options": ["で", "に", "まで", "を"],
+        "explain": "図書館で: nơi diễn ra hành động học dùng で (không phải に). 遅くまで: 'cho đến muộn' — まで chỉ giới hạn thời gian." },
+      { "jp": "この{本|ほん}は{厚|あつ}いです[が]、{軽|かる}いです。", "vi": "Cuốn sách này dày nhưng nhẹ.",
+        "options": ["が", "から", "と", "を"],
+        "explain": "Dày mà lại nhẹ là hai ý trái ngược → nối bằng が (nhưng). から (vì) không hợp nghĩa." },
+      { "jp": "{飛行機|ひこうき}[で]{行|い}きますから、{早|はや}く{東京|とうきょう}[に]{着|つ}きます。", "vi": "Tôi đi bằng máy bay nên sẽ đến Tokyo sớm.",
+        "options": ["で", "に", "を", "と"],
+        "explain": "飛行機で: phương tiện dùng で. 着く (đến nơi) đi với に chỉ điểm đến: 東京に着く." }
+    ],
+    "composition": {
+      "topic": "Nơi tôi đang sống",
+      "task": "Viết 5–7 câu giới thiệu nhà / căn hộ bạn đang sống: gần hay xa ga, trường, rộng hay chật, bạn đi lại thế nào. Dùng 〜が、(nhưng) và tính từ làm trạng từ (はやく, おそく…).",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Nhà bạn gần hay xa ga / trường? (〜から ちかいです／とおいです)",
+        "Câu 2: Vì vậy mỗi sáng bạn làm gì? (はやく おきて…)",
+        "Câu 3: Phòng rộng hay chật? Dùng 〜ですが、〜",
+        "Câu 4–5: Gần nhà có gì? Bạn có thích nơi đó không?"
+      ],
+      "checks": [
+        { "label": "Dùng 〜が、(nhưng)", "any": ["ですが", "ますが"] },
+        { "label": "Tính từ い làm trạng từ (〜く ＋ V)", "any": ["はやく", "早く", "速く", "おそく", "遅く", "つよく", "強く", "おおきく", "大きく"] },
+        { "label": "Dùng tính từ chỉ khoảng cách / rộng hẹp", "any": ["ちかい", "近い", "とおい", "遠い", "ひろい", "広い", "せまい", "狭い"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}のアパートは{駅|えき}から{遠|とお}いです。", "vi": "Căn hộ của tôi xa nhà ga." },
+        { "jp": "ですから、{毎朝|まいあさ}{早|はや}く{起|お}きて、バスで{会社|かいしゃ}へ{行|い}きます。", "vi": "Vì thế sáng nào tôi cũng dậy sớm và đi xe buýt đến công ty." },
+        { "jp": "{部屋|へや}は{狭|せま}いですが、{窓|まど}が{大|おお}きいです。", "vi": "Phòng thì chật nhưng cửa sổ to." },
+        { "jp": "{近|ちか}くに{公園|こうえん}がありますから、{日曜日|にちようび}はそこで{散歩|さんぽ}します。", "vi": "Gần nhà có công viên nên chủ nhật tôi đi dạo ở đó." },
+        { "jp": "{夜|よる}は{少|すこ}し{寒|さむ}いですが、{私|わたし}はこのアパートが{好|す}きです。", "vi": "Buổi tối hơi lạnh nhưng tôi thích căn hộ này." }
+      ],
+      "tips": [
+        "Tính từ い làm trạng từ: bỏ い thêm く（はやい → はやく おきます）.",
+        "早い (sớm, về thời gian) khác 速い (nhanh, về tốc độ), dù cùng đọc là はやい."
+      ]
+    }
+  },
+  "L45": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Căn phòng này không yên tĩnh.", "jp": "この{部屋|へや}は{静|しず}かじゃありません。",
+        "acceptJp": ["この部屋は静かではありません", "この部屋は静かじゃないです"], "hint": "この へや ＋ は ＋ しずか じゃ ありません" },
+      { "level": 1, "dir": "jv", "jp": "{子|こ}どもたちは{元気|げんき}に{歌|うた}いました。", "vi": "Bọn trẻ đã hát thật hăng hái.",
+        "acceptVi": ["Lũ trẻ đã hát một cách vui vẻ", "Các em nhỏ đã hát thật khỏe khoắn", "Bọn trẻ đã hát một cách sôi nổi"] },
+      { "level": 1, "dir": "vj", "vi": "Hãy lau bàn cho sạch.", "jp": "{机|つくえ}をきれいにしてください。",
+        "acceptJp": ["テーブルをきれいにしてください"], "hint": "つくえ ＋ を ＋ きれいに ＋ して ください" },
+      { "level": 1, "dir": "jv", "jp": "あの{店|みせ}の{人|ひと}はとても{親切|しんせつ}です。", "vi": "Người ở cửa hàng kia rất tốt bụng.",
+        "acceptVi": ["Nhân viên cửa hàng kia rất tử tế", "Người bán ở tiệm đó rất thân thiện", "Người của cửa hàng kia rất tốt bụng"] },
+      { "level": 2, "dir": "jv", "jp": "{図書館|としょかん}では{静|しず}かに{本|ほん}を{読|よ}みましょう。", "vi": "Ở thư viện, chúng ta hãy đọc sách thật trật tự.",
+        "acceptVi": ["Chúng ta hãy đọc sách yên lặng trong thư viện", "Ở thư viện hãy đọc sách một cách yên tĩnh", "Trong thư viện mình hãy đọc sách trật tự nhé"] },
+      { "level": 2, "dir": "vj", "vi": "Ở bữa tiệc hôm qua, mọi người đã nói chuyện rôm rả.", "jp": "{昨日|きのう}のパーティーで、みんなはにぎやかに{話|はな}しました。",
+        "acceptJp": ["昨日のパーティーでみんなにぎやかに話しました", "昨日、パーティーでみんながにぎやかに話しました"], "hint": "きのうの パーティー ＋ で、＋ みんな ＋ は ＋ にぎやかに ＋ はなしました" },
+      { "level": 2, "dir": "jv", "jp": "{駅|えき}の{近|ちか}くのレストランは{有名|ゆうめい}ですが、あまりおいしくないです。",
+        "vi": "Nhà hàng gần ga thì nổi tiếng nhưng không ngon lắm.",
+        "acceptVi": ["Nhà hàng gần nhà ga nổi tiếng nhưng không ngon lắm", "Cái nhà hàng ở gần ga có tiếng nhưng không ngon mấy", "Nhà hàng gần ga nổi tiếng, nhưng đồ ăn không ngon lắm"] },
+      { "level": 3, "dir": "vj", "vi": "Thầy giáo của chúng tôi trẻ và rất tốt bụng nên giờ học rất vui.", "jp": "{私|わたし}たちの{先生|せんせい}は{若|わか}くて、とても{親切|しんせつ}ですから、{授業|じゅぎょう}が{楽|たの}しいです。",
+        "acceptJp": ["先生は若くて、とても親切ですから、授業が楽しいです", "私たちの先生は若くてとても親切だから、授業は楽しいです"], "hint": "せんせい ＋ は ＋ わかくて、とても しんせつですから、＋ じゅぎょう ＋ が ＋ たのしいです" },
+      { "level": 3, "dir": "jv", "jp": "{弟|おとうと}が{寝|ね}ていますから、{静|しず}かにドアを{閉|し}めてください。",
+        "vi": "Em trai tôi đang ngủ nên hãy đóng cửa nhẹ nhàng.",
+        "acceptVi": ["Em trai tôi đang ngủ, vì vậy hãy đóng cửa khẽ thôi", "Vì em tôi đang ngủ nên xin hãy đóng cửa thật nhẹ", "Em trai mình đang ngủ nên hãy đóng cửa nhẹ nhàng nhé"] },
+      { "level": 3, "dir": "vj", "vi": "Tối nay tôi phải làm bài tập nên không rảnh.", "jp": "{今晩|こんばん}は{宿題|しゅくだい}をしなければなりませんから、{暇|ひま}じゃありません。",
+        "acceptJp": ["今晩は宿題をしなければなりませんから、暇ではありません", "宿題をしなければなりませんから、今晩は暇じゃありません"], "hint": "こんばん ＋ は ＋ しゅくだいを しなければ なりませんから、＋ ひま じゃ ありません" }
+    ],
+    "particles": [
+      { "jp": "{庭|にわ}[で]{犬|いぬ}[が]{元気|げんき}に{走|はし}っています。", "vi": "Con chó đang chạy nhảy khỏe khoắn ngoài vườn.",
+        "options": ["で", "に", "が", "を"],
+        "explain": "庭で: nơi diễn ra hành động chạy dùng で. 犬が: miêu tả cảnh đang thấy, chủ thể hành động dùng が." },
+      { "jp": "この{町|まち}[は]あまり{有名|ゆうめい}じゃありません。", "vi": "Thị trấn này không nổi tiếng lắm.",
+        "options": ["は", "が", "を", "に"],
+        "explain": "Câu phủ định miêu tả chủ đề (thị trấn này) dùng は. 有名 là tính từ な nên không có tân ngữ を." },
+      { "jp": "{部屋|へや}[を]きれい[に]しました。", "vi": "Tôi đã dọn phòng sạch sẽ.",
+        "options": ["を", "に", "で", "が"],
+        "explain": "Mẫu N を Adj な に します: làm cho N trở nên… Phòng là đối tượng nên dùng を; きれい + に để thành trạng từ / kết quả." },
+      { "jp": "{図書館|としょかん}[で]{静|しず}か[に]{勉強|べんきょう}します。", "vi": "Tôi học bài một cách yên lặng ở thư viện.",
+        "options": ["で", "に", "を", "が"],
+        "explain": "図書館で: nơi hành động. 静かに: tính từ な + に thành trạng từ bổ nghĩa cho động từ 勉強します (học một cách yên lặng)." },
+      { "jp": "{母|はは}[に]{手紙|てがみ}をきれい[に]{書|か}きました。", "vi": "Tôi đã viết thư cho mẹ thật đẹp.",
+        "options": ["に", "を", "で", "が"],
+        "explain": "母に: người nhận thư dùng に. きれいに: tính từ な + に làm trạng từ (viết một cách đẹp đẽ)." },
+      { "jp": "この{店|みせ}のカレーは{辛|から}いです[が]、おいしいです。", "vi": "Cà ri ở quán này cay nhưng ngon.",
+        "options": ["が", "と", "を", "で"],
+        "explain": "が nối hai vế mang ý đối lập: cay NHƯNG ngon. と nối danh từ, không nối hai câu tính từ." },
+      { "jp": "ここ[で]{静|しず}かに{待|ま}ってください。", "vi": "Xin hãy đợi yên lặng ở đây.",
+        "options": ["で", "に", "を", "が"],
+        "explain": "待つ là hành động nên nơi chờ dùng で (ここで待つ). に dùng cho nơi tồn tại hoặc điểm đến." },
+      { "jp": "{駅|えき}[の]{近|ちか}く[に]{有名|ゆうめい}な{店|みせ}があります。", "vi": "Gần nhà ga có một cửa hàng nổi tiếng.",
+        "options": ["の", "に", "で", "を"],
+        "explain": "駅の近く: の nối danh từ với từ chỉ vị trí. あります chỉ sự tồn tại nên nơi chốn dùng に, không dùng で." }
+    ],
+    "composition": {
+      "topic": "Quán cà phê tôi hay đến",
+      "task": "Viết 5–7 câu giới thiệu một quán ăn / quán cà phê bạn hay đến: ở đâu, có nổi tiếng không, yên tĩnh hay nhộn nhịp, đồ ăn thế nào, bạn thường làm gì ở đó.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Quán ở đâu? (〜に 〜が あります)",
+        "Câu 2: Quán có nổi tiếng / yên tĩnh không? (〜じゃ ありませんが、〜です)",
+        "Câu 3–4: Đồ ăn, đồ uống, nhân viên thế nào?",
+        "Câu 5: Bạn thường làm gì ở đó và làm như thế nào? (しずかに よみます…)"
+      ],
+      "checks": [
+        { "label": "Tính từ な phủ định (〜じゃ ありません)", "any": ["じゃありません", "ではありません", "じゃないです", "ではないです"] },
+        { "label": "Tính từ な làm trạng từ (〜に ＋ V)", "any": ["しずかに", "静かに", "きれいに", "げんきに", "元気に", "にぎやかに"] },
+        { "label": "Dùng 〜が、(nhưng)", "any": ["ですが", "ませんが"] }
+      ],
+      "model": [
+        { "jp": "{駅|えき}の{近|ちか}くに{小|ちい}さな{喫茶店|きっさてん}があります。", "vi": "Gần nhà ga có một quán cà phê nhỏ." },
+        { "jp": "{店|みせ}はあまり{有名|ゆうめい}じゃありませんが、とても{静|しず}かです。", "vi": "Quán không nổi tiếng lắm nhưng rất yên tĩnh." },
+        { "jp": "コーヒーは{安|やす}くて、おいしいです。", "vi": "Cà phê rẻ và ngon." },
+        { "jp": "{店|みせ}の{人|ひと}もいつも{親切|しんせつ}です。", "vi": "Người trong quán cũng lúc nào cũng tử tế." },
+        { "jp": "{私|わたし}は{毎週|まいしゅう}{土曜日|どようび}にここで{静|しず}かに{本|ほん}を{読|よ}みます。", "vi": "Thứ bảy hằng tuần tôi đọc sách yên tĩnh ở đây." },
+        { "jp": "ケーキも{甘|あま}くて、おいしいです。", "vi": "Bánh ngọt cũng ngọt và ngon." }
+      ],
+      "tips": [
+        "Phủ định tính từ な: 〜じゃ ありません (không đổi sang くない như tính từ い). きれい là tính từ な: きれいじゃ ありません.",
+        "Tính từ な làm trạng từ thêm に: しずか → しずかに よみます."
+      ]
+    }
+  },
+  "L46": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Cái áo sơ mi này to quá.", "jp": "このシャツは{大|おお}きすぎます。",
+        "acceptJp": ["このワイシャツは大きすぎます"], "hint": "この シャツ ＋ は ＋ おおき ＋ すぎます" },
+      { "level": 1, "dir": "jv", "jp": "{雨|あめ}のとき、バスで{行|い}きます。", "vi": "Khi trời mưa, tôi đi bằng xe buýt.",
+        "acceptVi": ["Lúc trời mưa thì tôi đi xe buýt", "Khi mưa tôi đi bằng xe buýt", "Những lúc trời mưa, tôi đi xe buýt"] },
+      { "level": 1, "dir": "vj", "vi": "Nước này lạnh quá.", "jp": "この{水|みず}は{冷|つめ}たすぎます。",
+        "acceptJp": [], "hint": "この みず ＋ は ＋ つめた ＋ すぎます" },
+      { "level": 1, "dir": "jv", "jp": "{弟|おとうと}の{部屋|へや}は{汚|きたな}すぎます。", "vi": "Phòng của em trai tôi bẩn quá.",
+        "acceptVi": ["Phòng em trai tôi quá bẩn", "Căn phòng của em trai tôi bẩn quá mức", "Phòng của em trai mình bẩn quá"] },
+      { "level": 2, "dir": "jv", "jp": "{子|こ}どものとき、{毎年|まいとし}{夏|なつ}に{家族|かぞく}と{海|うみ}へ{行|い}きました。",
+        "vi": "Hồi nhỏ, mùa hè năm nào tôi cũng đi biển với gia đình.",
+        "acceptVi": ["Khi còn nhỏ, hè năm nào tôi cũng cùng gia đình đi biển", "Lúc nhỏ, mỗi mùa hè tôi đều đi biển với gia đình", "Hồi bé, năm nào vào mùa hè tôi cũng đi biển cùng gia đình"] },
+      { "level": 2, "dir": "vj", "vi": "Khi bận, tôi ăn trưa ở nhà ăn của công ty.", "jp": "{忙|いそが}しいとき、{会社|かいしゃ}の{食堂|しょくどう}で{昼|ひる}ごはんを{食|た}べます。",
+        "acceptJp": ["忙しいときは、会社の食堂で昼ごはんを食べます", "忙しい時、会社の食堂で昼ご飯を食べます"], "hint": "いそがしい とき、＋ かいしゃの しょくどう ＋ で ＋ ひるごはん ＋ を ＋ たべます" },
+      { "level": 2, "dir": "jv", "jp": "{駅|えき}の{前|まえ}の{店|みせ}のカレーは{辛|から}すぎます。", "vi": "Món cà ri ở quán trước nhà ga cay quá.",
+        "acceptVi": ["Cà ri của tiệm trước ga quá cay", "Món cà ri ở cửa hàng trước nhà ga cay quá mức", "Cà ri ở quán trước ga cay quá"] },
+      { "level": 3, "dir": "vj", "vi": "Khi đến Nhật, tôi đã không hiểu tiếng Nhật lắm.", "jp": "{日本|にほん}に{来|き}たとき、{日本語|にほんご}があまり{分|わ}かりませんでした。",
+        "acceptJp": ["日本へ来たとき、日本語があまり分かりませんでした", "日本に来た時、日本語はあまり分かりませんでした"], "hint": "にほんに きた とき、＋ にほんご ＋ が ＋ あまり わかりませんでした" },
+      { "level": 3, "dir": "jv", "jp": "{昨日|きのう}の{夜|よる}は{隣|となり}の{部屋|へや}がうるさすぎましたから、あまり{寝|ね}ませんでした。",
+        "vi": "Tối qua phòng bên cạnh ồn quá nên tôi không ngủ được mấy.",
+        "acceptVi": ["Đêm qua phòng bên quá ồn nên tôi hầu như không ngủ", "Tối hôm qua phòng bên cạnh ồn ào quá nên tôi ngủ không được nhiều", "Tối qua phòng kế bên ồn quá nên tôi không ngủ nhiều"] },
+      { "level": 3, "dir": "vj", "vi": "Khi đau bụng, xin đừng ăn đồ cay.", "jp": "おなかが{痛|いた}いとき、{辛|から}い{物|もの}を{食|た}べないでください。",
+        "acceptJp": ["おなかが痛い時、辛い物を食べないでください", "おなかが痛いときは、辛いものを食べないでください"], "hint": "おなか ＋ が ＋ いたい とき、＋ からい もの ＋ を ＋ たべないで ください" }
+    ],
+    "particles": [
+      { "jp": "{子|こ}ども[の]とき、よく{川|かわ}[で]{遊|あそ}びました。", "vi": "Hồi nhỏ tôi hay chơi ở sông.",
+        "options": ["の", "で", "に", "を"],
+        "explain": "Danh từ + とき phải có の: 子どものとき. 遊ぶ là hành động nên nơi chơi dùng で, không dùng に." },
+      { "jp": "この{靴|くつ}は{私|わたし}[には]{小|ちい}さすぎます。", "vi": "Đôi giày này quá nhỏ đối với tôi.",
+        "options": ["には", "では", "へ", "を"],
+        "explain": "には ở đây nghĩa là 'đối với (ai)': với tôi thì quá nhỏ. では chỉ nơi chốn / phạm vi, không dùng cho người như vậy." },
+      { "jp": "{歯|は}[が]{痛|いた}いとき、{病院|びょういん}[へ]{行|い}きます。", "vi": "Khi đau răng, tôi đi bệnh viện.",
+        "options": ["が", "へ", "を", "で"],
+        "explain": "Bộ phận đau dùng が (歯が痛い). へ chỉ hướng đi đến bệnh viện; で chỉ nơi diễn ra hành động nên không dùng với 行く." },
+      { "jp": "{道|みち}[を]{渡|わた}るとき、{右|みぎ}と{左|ひだり}を{見|み}てください。", "vi": "Khi băng qua đường, hãy nhìn bên phải và bên trái.",
+        "options": ["を", "で", "に", "が"],
+        "explain": "渡る (băng qua) lấy nơi được đi qua làm đối tượng bằng を: 道を渡る, 橋を渡る. Không dùng で hay に." },
+      { "jp": "{寒|さむ}いとき、{家|いえ}[で]{熱|あつ}いお{茶|ちゃ}[を]{飲|の}みます。", "vi": "Khi trời lạnh, tôi uống trà nóng ở nhà.",
+        "options": ["で", "を", "に", "が"],
+        "explain": "家で: nơi diễn ra hành động uống. お茶を: thứ được uống là đối tượng của 飲みます." },
+      { "jp": "{国|くに}[へ]{帰|かえ}るとき、{大|おお}きいかばん[を]{持|も}っていきます。", "vi": "Khi về nước, tôi mang theo một cái túi to.",
+        "options": ["へ", "を", "で", "が"],
+        "explain": "国へ帰る: へ chỉ hướng về nước. かばんを持っていく: vật mang theo là đối tượng nên dùng を." },
+      { "jp": "{電車|でんしゃ}の{中|なか}[は]{人|ひと}[が]{多|おお}すぎます。", "vi": "Trong tàu điện người đông quá.",
+        "options": ["は", "が", "を", "に"],
+        "explain": "Mẫu N1 は N2 が Adj: は nêu chủ đề (trong tàu), が chỉ cái được miêu tả (người quá nhiều). 多い là tính từ nên không dùng を." },
+      { "jp": "{手|て}[が]{汚|きたな}いとき、せっけん[で]{洗|あら}います。", "vi": "Khi tay bẩn, tôi rửa bằng xà phòng.",
+        "options": ["が", "で", "を", "に"],
+        "explain": "Trong mệnh đề とき, cái được miêu tả dùng が (手が汚い). せっけんで: dụng cụ, phương tiện dùng で; せっけんを洗う sẽ thành 'rửa xà phòng'." }
+    ],
+    "composition": {
+      "topic": "Lúc bận và lúc rảnh",
+      "task": "Viết 5–7 câu kể về cuộc sống của bạn: khi bận bạn thế nào, khi mệt / khi rảnh / khi trời đẹp bạn làm gì. Dùng 〜とき và ít nhất một lần 〜すぎます.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Bây giờ công việc / việc học của bạn thế nào? (いそがしいです…)",
+        "Câu 2: Có gì 'quá…' không? (〜すぎましたから、〜)",
+        "Câu 3–4: Khi mệt, khi rảnh bạn làm gì? (つかれた とき、〜／ひまな とき、〜)",
+        "Câu 5–6: Khi trời đẹp / trời nóng bạn làm gì?"
+      ],
+      "checks": [
+        { "label": "Dùng 〜とき (khi…)", "any": ["とき", "時"] },
+        { "label": "Dùng 〜すぎます (quá…)", "any": ["すぎ"] },
+        { "label": "Nêu lý do với 〜から", "any": ["から"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}は{今|いま}、{会社|かいしゃ}の{仕事|しごと}がとても{忙|いそが}しいです。", "vi": "Hiện giờ công việc ở công ty của tôi rất bận." },
+        { "jp": "{先週|せんしゅう}は{仕事|しごと}が{多|おお}すぎましたから、{毎晩|まいばん}{遅|おそ}く{帰|かえ}りました。", "vi": "Tuần trước việc nhiều quá nên tối nào tôi cũng về muộn." },
+        { "jp": "{疲|つか}れたとき、{熱|あつ}いシャワーを{浴|あ}びて、{早|はや}く{寝|ね}ます。", "vi": "Khi mệt, tôi tắm nước nóng rồi đi ngủ sớm." },
+        { "jp": "{暇|ひま}なとき、{好|す}きな{音楽|おんがく}を{聞|き}きます。", "vi": "Khi rảnh, tôi nghe nhạc mình thích." },
+        { "jp": "{天気|てんき}がいいとき、{公園|こうえん}を{散歩|さんぽ}します。", "vi": "Khi trời đẹp, tôi đi dạo trong công viên." },
+        { "jp": "でも、{夏|なつ}は{暑|あつ}すぎますから、あまり{外|そと}へ{出|で}ません。", "vi": "Nhưng mùa hè nóng quá nên tôi ít ra ngoài." }
+      ],
+      "tips": [
+        "Trước とき: tính từ な thêm な (ひまな とき), danh từ thêm の (こどもの とき), tính từ い giữ nguyên (いそがしい とき).",
+        "〜すぎます: tính từ い bỏ い（たかい → たかすぎます）, tính từ な bỏ な（しずかすぎます）. いい → よすぎます."
+      ]
+    }
+  },
+  "L47": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Mẹ tôi thích hoa.", "jp": "{母|はは}は{花|はな}が{好|す}きです。",
+        "acceptJp": ["私の母は花が好きです"], "hint": "はは ＋ は ＋ はな ＋ が ＋ すきです" },
+      { "level": 1, "dir": "jv", "jp": "{兄|あに}はギターが{上手|じょうず}です。", "vi": "Anh trai tôi chơi ghi-ta giỏi.",
+        "acceptVi": ["Anh tôi giỏi ghi-ta", "Anh trai tôi chơi đàn ghi-ta hay", "Anh trai mình đánh guitar giỏi"] },
+      { "level": 1, "dir": "vj", "vi": "Tôi không thích đi bộ.", "jp": "{私|わたし}は{歩|ある}くのが{好|す}きじゃありません。",
+        "acceptJp": ["歩くのが好きではありません", "私は歩くのが嫌いです"], "hint": "わたし ＋ は ＋ あるく の ＋ が ＋ すき じゃ ありません" },
+      { "level": 1, "dir": "jv", "jp": "{妹|いもうと}は{犬|いぬ}が{大好|だいす}きです。", "vi": "Em gái tôi rất thích chó.",
+        "acceptVi": ["Em gái tôi cực kỳ thích chó", "Em gái mình rất thích chó", "Em gái tôi rất mê chó"] },
+      { "level": 2, "dir": "jv", "jp": "{父|ちち}は{休|やす}みの{日|ひ}に{台所|だいどころ}で{料理|りょうり}を{作|つく}るのが{好|す}きです。",
+        "vi": "Bố tôi thích nấu ăn trong bếp vào ngày nghỉ.",
+        "acceptVi": ["Vào ngày nghỉ, bố tôi thích nấu ăn ở nhà bếp", "Ngày nghỉ bố tôi thích nấu nướng trong bếp", "Bố tôi thích vào bếp nấu ăn những ngày nghỉ"] },
+      { "level": 2, "dir": "vj", "vi": "Tôi thích đi dạo bên bờ sông vào buổi sáng.", "jp": "{朝|あさ}、{川|かわ}のそばを{散歩|さんぽ}するのが{好|す}きです。",
+        "acceptJp": ["私は朝、川のそばを散歩するのが好きです", "朝、川のそばで散歩するのが好きです"], "hint": "あさ、＋ かわの そば ＋ を ＋ さんぽする の ＋ が ＋ すきです" },
+      { "level": 2, "dir": "jv", "jp": "{田中|たなか}さんの{奥|おく}さんは{日本|にほん}の{歌|うた}を{歌|うた}うのがとても{上手|じょうず}です。",
+        "vi": "Vợ anh Tanaka hát các bài hát Nhật rất hay.",
+        "acceptVi": ["Vợ của anh Tanaka hát bài hát tiếng Nhật rất giỏi", "Vợ anh Tanaka hát nhạc Nhật rất hay", "Vợ của anh Tanaka rất giỏi hát bài hát Nhật"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi thích nấu ăn nhưng không giỏi lắm.", "jp": "{料理|りょうり}を{作|つく}るのが{好|す}きですが、あまり{上手|じょうず}じゃありません。",
+        "acceptJp": ["料理を作るのは好きですが、あまり上手じゃありません", "私は料理を作るのが好きですが、あまり上手ではありません"], "hint": "りょうりを つくる の ＋ が ＋ すきですが、＋ あまり じょうず じゃ ありません" },
+      { "level": 3, "dir": "jv", "jp": "{私|わたし}はにぎやかな{町|まち}より{静|しず}かな{村|むら}が{好|す}きです。",
+        "vi": "Tôi thích ngôi làng yên tĩnh hơn thị trấn náo nhiệt.",
+        "acceptVi": ["So với thị trấn nhộn nhịp, tôi thích ngôi làng yên tĩnh hơn", "Tôi thích làng quê yên tĩnh hơn là phố xá náo nhiệt", "Tôi thích những ngôi làng yên bình hơn thị trấn náo nhiệt"] },
+      { "level": 3, "dir": "vj", "vi": "Anh trai tôi giỏi tiếng Anh nên tôi đang học tiếng Anh với anh ấy.", "jp": "{兄|あに}は{英語|えいご}が{上手|じょうず}ですから、{兄|あに}に{英語|えいご}を{習|なら}っています。",
+        "acceptJp": ["兄は英語が上手だから、兄に英語を習っています"], "hint": "あに ＋ は ＋ えいご ＋ が ＋ じょうずですから、＋ あに ＋ に ＋ えいご ＋ を ＋ ならって います" }
+    ],
+    "particles": [
+      { "jp": "{私|わたし}は{肉|にく}[が]{好|す}きです。", "vi": "Tôi thích thịt.",
+        "options": ["が", "を", "に", "で"],
+        "explain": "好き là tính từ な, đối tượng được thích dùng が, không dùng を như động từ 'thích' trong tiếng Việt." },
+      { "jp": "{姉|あね}はピアノ[が]{上手|じょうず}です。", "vi": "Chị gái tôi chơi piano giỏi.",
+        "options": ["が", "を", "に", "で"],
+        "explain": "上手／下手 cũng như 好き: lĩnh vực giỏi / kém dùng が (ピアノが上手). Người Việt hay nhầm thành を." },
+      { "jp": "{絵|え}を{見|み}る[の][が]{好|す}きです。", "vi": "Tôi thích ngắm tranh.",
+        "options": ["の", "が", "を", "に"],
+        "explain": "Muốn nói 'thích LÀM gì', biến động từ thành danh từ bằng の: 見るの, rồi thêm が 好きです. Không nói 見るが hay 見るのを好き." },
+      { "jp": "{母|はは}[と]{買|か}い{物|もの}[に]{行|い}くのが{好|す}きです。", "vi": "Tôi thích đi mua sắm cùng mẹ.",
+        "options": ["と", "に", "を", "で"],
+        "explain": "母と: người cùng làm dùng と. 買い物に行く: に chỉ mục đích của việc đi (đi để mua sắm)." },
+      { "jp": "{日本語|にほんご}[で]{話|はな}すのが{上手|じょうず}になりたいです。", "vi": "Tôi muốn trở nên giỏi nói bằng tiếng Nhật.",
+        "options": ["で", "に", "が", "と"],
+        "explain": "で chỉ phương tiện, ngôn ngữ dùng để nói: 日本語で話す (nói bằng tiếng Nhật). に, が, と không diễn tả 'bằng'." },
+      { "jp": "{子|こ}どもたちは{公園|こうえん}[で]{遊|あそ}ぶのが{大好|だいす}きです。", "vi": "Bọn trẻ rất thích chơi ở công viên.",
+        "options": ["で", "に", "を", "へ"],
+        "explain": "遊ぶ là hành động nên nơi chơi dùng で. に chỉ nơi tồn tại, へ chỉ hướng di chuyển." },
+      { "jp": "{朝|あさ}{早|はや}く{起|お}きる[の]は{嫌|いや}です。", "vi": "Tôi ghét phải dậy sớm vào buổi sáng.",
+        "options": ["の", "を", "が", "に"],
+        "explain": "Động từ đứng trước は phải được danh từ hoá bằng の: 起きるのは. Không gắn trợ từ trực tiếp sau động từ." },
+      { "jp": "うちの{犬|いぬ}は{散歩|さんぽ}[が]{大好|だいす}きです。", "vi": "Con chó nhà tôi rất thích đi dạo.",
+        "options": ["が", "を", "に", "で"],
+        "explain": "大好き (rất thích) giống 好き: đối tượng được thích dùng が." }
+    ],
+    "composition": {
+      "topic": "Sở thích của tôi",
+      "task": "Viết 5–7 câu về sở thích của bạn: bạn thích gì, thích làm gì, giỏi hay chưa giỏi việc gì, người trong gia đình / bạn bè giỏi gì.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1: Bạn thích gì? (〜が すきです／だいすきです)",
+        "Câu 2: Bạn thích làm gì, khi nào? (〜るのが すきです)",
+        "Câu 3: Ai đó trong gia đình / bạn bè giỏi gì? (〜が じょうずです)",
+        "Câu 4–5: Việc bạn thích nhưng chưa giỏi (〜が、あまり じょうず じゃ ありません)",
+        "Câu 6: Cảm nghĩ của bạn"
+      ],
+      "checks": [
+        { "label": "Dùng N が すき／じょうず", "any": ["がすき", "が好き", "がだいすき", "が大好き", "がじょうず", "が上手"] },
+        { "label": "Dùng Vる の が すき (thích làm…)", "any": ["のがすき", "のが好き", "のがだいすき", "のが大好き", "のがじょうず", "のが上手"] },
+        { "label": "Có câu phủ định hoặc nói điều mình kém / không thích", "any": ["じゃありません", "ではありません", "へた", "下手", "きらい", "嫌い"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}は{音楽|おんがく}が{大好|だいす}きです。", "vi": "Tôi rất thích âm nhạc." },
+        { "jp": "{毎晩|まいばん}、{日本|にほん}の{歌|うた}を{聞|き}くのが{好|す}きです。", "vi": "Tối nào tôi cũng thích nghe nhạc Nhật." },
+        { "jp": "{兄|あに}はギターが{上手|じょうず}です。", "vi": "Anh trai tôi chơi ghi-ta giỏi." },
+        { "jp": "{私|わたし}は{歌|うた}を{歌|うた}うのが{好|す}きですが、あまり{上手|じょうず}じゃありません。", "vi": "Tôi thích hát nhưng hát không hay lắm." },
+        { "jp": "{日曜日|にちようび}は{兄|あに}がギターを{弾|ひ}いて、{私|わたし}が{歌|うた}います。", "vi": "Chủ nhật anh tôi chơi ghi-ta, còn tôi hát." },
+        { "jp": "{母|はは}は「うるさい！」と{言|い}いますが、{私|わたし}たちはとても{楽|たの}しいです。", "vi": "Mẹ tôi kêu \"Ồn quá!\" nhưng chúng tôi rất vui." }
+      ],
+      "tips": [
+        "好き／嫌い／上手／下手 đi với が, không đi với を.",
+        "Thích LÀM gì: động từ thể từ điển + のが すきです（およぐのが すきです）."
+      ]
+    }
+  },
+  "L48": {
+    "sentences": [
+      { "level": 1, "dir": "vj", "vi": "Bài kiểm tra hôm qua không đơn giản.", "jp": "{昨日|きのう}のテストは{簡単|かんたん}じゃありませんでした。",
+        "acceptJp": ["昨日のテストは簡単ではありませんでした", "昨日のテストは簡単じゃなかったです"], "hint": "きのうの テスト ＋ は ＋ かんたん じゃ ありませんでした" },
+      { "level": 1, "dir": "jv", "jp": "{先週|せんしゅう}の{旅行|りょこう}は{大変|たいへん}でした。", "vi": "Chuyến du lịch tuần trước vất vả.",
+        "acceptVi": ["Chuyến đi tuần trước vất vả", "Chuyến du lịch tuần trước đã vất vả", "Chuyến du lịch tuần rồi thật vất vả"] },
+      { "level": 1, "dir": "vj", "vi": "Cái áo sơ mi này giống của chị tôi.", "jp": "このシャツは{姉|あね}のと{同|おな}じです。",
+        "acceptJp": ["このシャツは姉のシャツと同じです"], "hint": "この シャツ ＋ は ＋ あねの ＋ と ＋ おなじです" },
+      { "level": 1, "dir": "jv", "jp": "この{町|まち}は{前|まえ}は{不便|ふべん}でした。", "vi": "Thị trấn này trước đây bất tiện.",
+        "acceptVi": ["Trước kia thị trấn này bất tiện", "Thành phố này trước đây không tiện lợi", "Ngày trước khu phố này bất tiện"] },
+      { "level": 2, "dir": "jv", "jp": "{先月|せんげつ}、{友達|ともだち}と{同|おな}じ{店|みせ}でセーターを{買|か}いました。",
+        "vi": "Tháng trước tôi đã mua áo len ở cùng cửa hàng với bạn.",
+        "acceptVi": ["Tháng trước tôi mua áo len ở cùng một cửa hàng với bạn tôi", "Tháng trước, tôi đã mua áo len tại cùng cửa hàng với bạn mình", "Tháng trước tôi mua áo len ở cùng tiệm với bạn"] },
+      { "level": 2, "dir": "vj", "vi": "Ở khách sạn tuần trước, phòng không sạch sẽ.", "jp": "{先週|せんしゅう}のホテルは{部屋|へや}がきれいじゃありませんでした。",
+        "acceptJp": ["先週のホテルは部屋がきれいではありませんでした", "先週のホテルは部屋がきれいじゃなかったです"], "hint": "せんしゅうの ホテル ＋ は ＋ へや ＋ が ＋ きれい じゃ ありませんでした" },
+      { "level": 2, "dir": "jv", "jp": "ベトナムと{日本|にほん}では{食|た}べ{物|もの}がいろいろ{違|ちが}います。",
+        "vi": "Đồ ăn ở Việt Nam và Nhật Bản khác nhau nhiều.",
+        "acceptVi": ["Món ăn của Việt Nam và Nhật Bản khác nhau nhiều điều", "Giữa Việt Nam và Nhật Bản, đồ ăn có nhiều điểm khác nhau", "Ở Việt Nam và Nhật, đồ ăn khác nhau nhiều"] },
+      { "level": 3, "dir": "vj", "vi": "Hồi nhỏ em trai tôi không khỏe, nhưng bây giờ rất khỏe.", "jp": "{弟|おとうと}は{子|こ}どものとき、{元気|げんき}じゃありませんでしたが、{今|いま}はとても{元気|げんき}です。",
+        "acceptJp": ["弟は子どものとき、元気ではありませんでしたが、今はとても元気です", "子どものとき、弟は元気じゃありませんでしたが、今はとても元気です"], "hint": "おとうと ＋ は ＋ こどもの とき、げんき じゃ ありませんでしたが、＋ いま ＋ は ＋ とても げんきです" },
+      { "level": 3, "dir": "jv", "jp": "{前|まえ}のアパートは{駅|えき}から{遠|とお}くて{不便|ふべん}でしたが、{今|いま}のアパートはとても{便利|べんり}です。",
+        "vi": "Căn hộ trước xa ga và bất tiện, nhưng căn hộ bây giờ rất tiện lợi.",
+        "acceptVi": ["Căn hộ cũ xa nhà ga nên bất tiện, nhưng căn hộ hiện tại rất tiện", "Chung cư trước đây xa ga và bất tiện, còn căn bây giờ thì rất tiện lợi", "Căn hộ trước cách xa ga, bất tiện, nhưng căn hiện giờ rất tiện"] },
+      { "level": 3, "dir": "vj", "vi": "Tôi muốn mua cái túi giống của bạn tôi.", "jp": "{友達|ともだち}のと{同|おな}じかばんを{買|か}いたいです。",
+        "acceptJp": ["友達のかばんと同じかばんを買いたいです", "私は友達のと同じかばんが買いたいです"], "hint": "ともだちの ＋ と ＋ おなじ かばん ＋ を ＋ かいたいです" }
+    ],
+    "particles": [
+      { "jp": "{学生|がくせい}のとき、{英語|えいご}[は]{簡単|かんたん}でしたが、{漢字|かんじ}[は]{大変|たいへん}でした。", "vi": "Hồi đi học, tiếng Anh thì dễ nhưng chữ Hán thì vất vả.",
+        "options": ["は", "を", "に"],
+        "explain": "Khi so sánh đối lập hai thứ (tiếng Anh thì…, chữ Hán thì…), cả hai dùng は để nhấn mạnh sự tương phản." },
+      { "jp": "{姉|あね}[と]{同|おな}じ{会社|かいしゃ}[で]{働|はたら}いています。", "vi": "Tôi đang làm việc ở cùng công ty với chị gái.",
+        "options": ["と", "で", "に", "の"],
+        "explain": "N と 同じ: giống / cùng với N. 働く là hành động nên nơi làm việc dùng で (khác với 会社に勤める)." },
+      { "jp": "{公園|こうえん}[で]{会|あ}った{人|ひと}[は]とても{親切|しんせつ}でした。", "vi": "Người tôi gặp ở công viên rất tốt bụng.",
+        "options": ["で", "に", "を", "は"],
+        "explain": "公園で: nơi xảy ra việc gặp dùng で. は nêu chủ đề của câu 'người tôi đã gặp ở công viên'." },
+      { "jp": "{大切|たいせつ}な{本|ほん}[を]{友達|ともだち}[に]{貸|か}しました。", "vi": "Tôi đã cho bạn mượn cuốn sách quý.",
+        "options": ["を", "に", "で", "が"],
+        "explain": "貸す: (vật) を (người) に 貸す. Sách quý là vật cho mượn → を; bạn là người nhận → に." },
+      { "jp": "{兄|あに}[と]{同|おな}じ{色|いろ}[の]シャツを{買|か}いました。", "vi": "Tôi đã mua cái áo sơ mi cùng màu với anh trai.",
+        "options": ["と", "の", "に", "が"],
+        "explain": "兄と同じ: giống với anh trai (と). 同じ色のシャツ: の nối 'cùng màu' với danh từ シャツ." },
+      { "jp": "{日本|にほん}の{夏|なつ}はベトナムの{夏|なつ}[と]{違|ちが}います。", "vi": "Mùa hè ở Nhật khác với mùa hè ở Việt Nam.",
+        "options": ["と", "に", "が", "を"],
+        "explain": "違う (khác) đi với と: N と 違います. Không nói に違います hay を違います." },
+      { "jp": "{前|まえ}の{家|いえ}は{駅|えき}[から]{遠|とお}くて、{不便|ふべん}でした。", "vi": "Nhà cũ xa ga nên bất tiện.",
+        "options": ["から", "に", "で", "を"],
+        "explain": "Xa nơi nào dùng から (駅から遠い). に dùng với 近い (駅に近い), không dùng với 遠い." },
+      { "jp": "{一人|ひとり}[で]{旅行|りょこう}するのは{大変|たいへん}でした。", "vi": "Đi du lịch một mình thật vất vả.",
+        "options": ["で", "に", "と", "を"],
+        "explain": "一人で = một mình (で chỉ trạng thái, số người làm). 一人と sẽ thành 'với một người'." }
+    ],
+    "composition": {
+      "topic": "Trước đây và bây giờ",
+      "task": "Viết 5–7 câu so sánh cuộc sống trước đây và bây giờ của bạn (khi mới đến Nhật, khi còn đi học…): trước kia thế nào, bây giờ thế nào, cái gì giống, cái gì khác.",
+      "minSentences": 5,
+      "frame": [
+        "Câu 1–2: Trước đây bạn ở đâu, cuộc sống thế nào? (〜でした／〜じゃ ありませんでした)",
+        "Câu 3: Bây giờ thế nào? (いまは 〜です)",
+        "Câu 4–5: Cái gì khác, cái gì giống? (〜と ちがいます／〜と おなじです)",
+        "Câu 6: Cảm nghĩ hiện tại của bạn"
+      ],
+      "checks": [
+        { "label": "Tính từ な ở quá khứ (〜でした)", "any": ["でした"] },
+        { "label": "Phủ định quá khứ (〜じゃ ありませんでした)", "any": ["じゃありませんでした", "ではありませんでした", "じゃなかった", "ではなかった"] },
+        { "label": "Dùng 〜と おなじ／〜と ちがいます", "any": ["とおなじ", "と同じ", "とちがい", "と違い"] }
+      ],
+      "model": [
+        { "jp": "{私|わたし}は{去年|きょねん}{日本|にほん}へ{来|き}ました。", "vi": "Tôi đến Nhật vào năm ngoái." },
+        { "jp": "{来|き}たとき、{日本語|にほんご}が{分|わ}かりませんでしたから、{毎日|まいにち}{大変|たいへん}でした。", "vi": "Lúc mới đến, tôi không hiểu tiếng Nhật nên ngày nào cũng vất vả." },
+        { "jp": "{前|まえ}のアパートは{駅|えき}から{遠|とお}くて、{便利|べんり}じゃありませんでした。", "vi": "Căn hộ trước xa ga, không tiện lợi." },
+        { "jp": "{今|いま}のアパートは{駅|えき}から{近|ちか}くて、とても{便利|べんり}です。", "vi": "Căn hộ bây giờ gần ga, rất tiện lợi." },
+        { "jp": "{日本|にほん}の{料理|りょうり}はベトナムの{料理|りょうり}と{違|ちが}いますが、とてもおいしいです。", "vi": "Món ăn Nhật khác món ăn Việt Nam nhưng rất ngon." },
+        { "jp": "でも、{日本|にほん}にもベトナムと{同|おな}じ{果物|くだもの}がたくさんあります。", "vi": "Nhưng ở Nhật cũng có nhiều loại trái cây giống ở Việt Nam." },
+        { "jp": "{今|いま}は{友達|ともだち}もたくさんいますから、{毎日|まいにち}が{楽|たの}しいです。", "vi": "Bây giờ tôi cũng có nhiều bạn nên ngày nào cũng vui." }
+      ],
+      "tips": [
+        "Tính từ な quá khứ: 〜でした / 〜じゃ ありませんでした (không nói しずかかった — đó là cách của tính từ い).",
+        "Giống / khác với N: N と おなじです, N と ちがいます (dùng と, không dùng に)."
+      ]
+    }
+  }
+}

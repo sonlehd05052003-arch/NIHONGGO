@@ -2,15 +2,16 @@
 //   言語知識（文字・語彙）  問題1 漢字読み · 問題2 表記 · 問題3 文脈規定 · 問題4 言い換え類義
 //   言語知識（文法）・読解  問題1 文法形式 · 問題2 文の組み立て · 問題3 文章の文法 · 問題4–6 読解
 //   聴解                    問題1 課題理解 · 問題2 ポイント理解 · 問題3 発話表現 · 問題4 即時応答
-// 漢字読み / 表記 được sinh từ câu ví dụ của từ; các dạng khác lấy ngẫu nhiên từ ngân hàng câu hỏi (src/data/jlpt.json).
+// 漢字読み / 表記 được sinh từ câu ví dụ của từ; các dạng khác lấy ngẫu nhiên từ ngân hàng câu hỏi (src/data/courses/n5/jlpt.json).
 // Mỗi lần ghép là một đề mới: ưu tiên câu chưa gặp ở các lần trước, xáo thứ tự phương án.
 import { wordForms } from '@/services/conjugate'
 import { LESSONS, UNITS, lessonWords, parseRuby, rubyPlain } from '@/services/lessons'
 import { shuffle } from '@/services/vocabularyService'
+import { COURSE, MOCK_KEY, loadActiveFile, unitKey } from '@/services/course'
 import type { StudyContent, VocabularyItem } from '@/types'
 
 // ---------------------------------------------------------------------------
-// Ngân hàng câu hỏi (src/data/jlpt.json)
+// Ngân hàng câu hỏi (src/data/courses/n5/jlpt.json)
 // ---------------------------------------------------------------------------
 type Speaker = 'M' | 'F'
 interface Choice {
@@ -40,9 +41,7 @@ export interface JlptBank {
   units: Record<string, UnitBank>
 }
 
-let bankPromise: Promise<JlptBank> | null = null
-export const loadJlptBank = () =>
-  (bankPromise ??= import('@/data/jlpt.json').then((m) => m.default as unknown as JlptBank))
+export const loadJlptBank = () => loadActiveFile<JlptBank>('jlpt')
 
 // ---------------------------------------------------------------------------
 // Đề thi
@@ -105,8 +104,11 @@ export interface Exam {
   practice?: PracticeKey
 }
 
-/** Thang điểm JLPT N5: 言語知識（文字・語彙・文法）・読解 0–120, 聴解 0–60; đỗ khi tổng ≥ 80 và không phần nào dưới điểm liệt */
-export const JLPT_SCALE = { language: 120, listening: 60, pass: 80, minLanguage: 38, minListening: 19 }
+/** Thang điểm JLPT N5 / N4: 言語知識（文字・語彙・文法）・読解 0–120, 聴解 0–60; đỗ khi tổng ≥ 80 (N4: 90) và không phần nào dưới điểm liệt */
+/** Giờ làm từng phần của đề thi thử (phút): 文字・語彙 · 文法・読解 · 聴解 */
+export const MOCK_MINUTES = COURSE.mockMinutes
+
+export const JLPT_SCALE = { language: 120, listening: 60, pass: COURSE.passMark, minLanguage: 38, minListening: 19 }
 
 // ---------------------------------------------------------------------------
 // Tránh lặp câu giữa các lần làm
@@ -399,7 +401,8 @@ const numbered = (opts: string[]) => opts.map((o, i) => `${i + 1}. ${o}`)
 
 /** `only`: chỉ lấy một dạng câu (luyện tập theo dạng bài); 'mixed' = mọi dạng, gộp thành một mạch */
 export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyContent, unitIndex = 0, only?: PracticeKey): Exam {
-  const scope = kind === 'mock' ? 'mock' : `u${unitIndex + 1}`
+  // scope: khoá tiến độ (N4 có tiền tố n4:); id chủ đề trong ngân hàng câu hỏi luôn là u1, u2…
+  const scope = kind === 'mock' ? MOCK_KEY : unitKey(unitIndex)
   const seen = loadSeen(scope)
   const N: Counts = only && only !== 'mixed'
     ? { ...(Object.fromEntries(Object.keys(UNIT).map((key) => [key, 0])) as Counts), [only]: PRACTICE_SIZE[only] }
@@ -407,7 +410,7 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
       ? MOCK
       : UNIT
   const lessons = kind === 'mock' ? LESSONS : (UNITS[unitIndex]?.lessons ?? [])
-  const unitIds = kind === 'mock' ? Object.keys(bank.units) : [scope]
+  const unitIds = kind === 'mock' ? Object.keys(bank.units) : [`u${unitIndex + 1}`]
   const words = lessons.flatMap(lessonWords)
 
   /** Lấy các mục của một dạng từ ngân hàng của các bài, gắn khoá */
@@ -432,7 +435,7 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
     id: 'moji',
     title: 'げんごちしき（もじ・ごい）',
     titleVi: 'Kiến thức ngôn ngữ: chữ & từ vựng',
-    minutes: kind === 'mock' ? 20 : 12,
+    minutes: kind === 'mock' ? MOCK_MINUTES[0] : 12,
     groups: [
       group('read', 1, kanjiQuestions('read', words, content, N.read, seen)),
       group('write', 2, kanjiQuestions('write', words, content, N.write, seen)),
@@ -488,7 +491,7 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
     id: 'bunpou',
     title: 'げんごちしき（ぶんぽう）・どっかい',
     titleVi: 'Kiến thức ngôn ngữ: ngữ pháp & đọc hiểu',
-    minutes: kind === 'mock' ? 40 : 20,
+    minutes: kind === 'mock' ? MOCK_MINUTES[1] : 20,
     groups: [
       group('grammar', 1, fromLessons('grammar', N.grammar).map(choice)),
       group('order', 2, orderQs),
@@ -517,7 +520,7 @@ export function buildExam(kind: 'unit' | 'mock', bank: JlptBank, content: StudyC
     id: 'choukai',
     title: 'ちょうかい',
     titleVi: 'Nghe hiểu',
-    minutes: kind === 'mock' ? 30 : 15,
+    minutes: kind === 'mock' ? MOCK_MINUTES[2] : 15,
     groups: [
       group('task', 1, fromLessons('task', N.task).map(dialogueQ)),
       group('point', 2, fromLessons('point', N.point).map(dialogueQ)),

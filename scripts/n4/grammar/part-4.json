@@ -1,0 +1,212 @@
+{
+  "N4L15": {
+    "points": [
+      {
+        "pattern": "Vて います（きて／はいて／かけて います）",
+        "meaning": "Đang mặc / đang đeo (trạng thái)",
+        "structure": "N ＋ を ＋ きて／はいて／かぶって／かけて／して ＋ います",
+        "explain": "Với các động từ mặc, đeo, \"Vて います\" chỉ trạng thái đồ vật đang ở trên người (kết quả của việc mặc), không phải hành động đang mặc vào. Mỗi loại đồ đi với một động từ riêng: きる (áo, vest, váy liền), はく (quần, chân váy, giày, tất), かぶる (mũ), かける (kính), する (cà vạt, khăn quàng, găng tay, đồng hồ, nhẫn), つける (trang sức). Mẫu này rất hay dùng để tả người: めがねを かけている 人 (người đeo kính).",
+        "note": "Cởi quần áo, giày: ぬぐ; tháo kính, nhẫn, đồng hồ: はずす.",
+        "examples": [
+          { "jp": "{田中|たなか}さんはスーツを{着|き}ています。", "vi": "Anh Tanaka đang mặc vest." },
+          { "jp": "{赤|あか}いブーツをはいている{人|ひと}は{姉|あね}です。", "vi": "Người đang đi bốt đỏ là chị tôi." },
+          { "jp": "{父|ちち}はいつも{眼鏡|めがね}をかけています。", "vi": "Bố tôi lúc nào cũng đeo kính." }
+        ]
+      },
+      {
+        "pattern": "Nが Vて あります",
+        "meaning": "Đã được làm sẵn (trạng thái do ai đó làm)",
+        "structure": "（ばしょ に）N ＋ が ＋ V (thể て, tha động từ) ＋ あります",
+        "explain": "Diễn tả trạng thái của đồ vật là kết quả của một hành động có chủ ý mà ai đó đã làm (thường là để chuẩn bị), nhưng không nói ra người làm. Chỉ dùng tha động từ như かく, おく, はる, かける, あける. So sánh: まどが あいています (cửa sổ đang mở, chỉ tả trạng thái) và まどが あけて あります (có người đã mở sẵn, có mục đích).",
+        "note": "Không dùng tự động từ trước てあります: ×ドアが あいて あります → ドアが あけて あります.",
+        "examples": [
+          { "jp": "{机|つくえ}の{上|うえ}に{花|はな}が{置|お}いてあります。", "vi": "Trên bàn có đặt sẵn hoa." },
+          { "jp": "{店|みせ}の{前|まえ}に{値段|ねだん}が{書|か}いてあります。", "vi": "Trước cửa hàng có ghi giá." },
+          { "jp": "{窓|まど}が{開|あ}けてあります。", "vi": "Cửa sổ đã được mở sẵn." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{山田|やまだ}さんは{白|しろ}いマフラーをしています。", "vi": "Chị Yamada đang quàng khăn trắng.",
+        "acceptVi": ["Chị Yamada quàng khăn màu trắng", "Yamada đang quàng chiếc khăn trắng", "Anh Yamada đang quàng khăn trắng"] },
+      { "dir": "vj", "vi": "Người đang đi giày thể thao là anh Kimura.", "jp": "スニーカーをはいている{人|ひと}は{木村|きむら}さんです。",
+        "acceptJp": ["スニーカーをはいているのは木村さんです"], "hint": "スニーカーを はいている ＋ ひと ＋ は きむらさんです" },
+      { "dir": "jv", "jp": "{壁|かべ}にカレンダーがかけてあります。", "vi": "Trên tường có treo sẵn tờ lịch.",
+        "acceptVi": ["Lịch được treo trên tường", "Có tờ lịch treo trên tường", "Trên tường có treo lịch"] },
+      { "dir": "vj", "vi": "Trên bàn có đặt sẵn tấm bản đồ.", "jp": "{机|つくえ}の{上|うえ}に{地図|ちず}が{置|お}いてあります。",
+        "acceptJp": ["机に地図が置いてあります", "テーブルの上に地図が置いてあります"], "hint": "つくえの うえに ＋ ちず が ＋ おいて あります" },
+      { "dir": "jv", "jp": "{姉|あね}は{銀色|ぎんいろ}の{指輪|ゆびわ}をしています。", "vi": "Chị tôi đang đeo chiếc nhẫn màu bạc.",
+        "acceptVi": ["Chị tôi đeo nhẫn màu bạc", "Chị gái tôi đang đeo nhẫn màu bạc", "Chị mình đeo chiếc nhẫn màu bạc"] },
+      { "dir": "vj", "vi": "Trên hộp có viết sẵn tên của tôi.", "jp": "{箱|はこ}に{私|わたし}の{名前|なまえ}が{書|か}いてあります。",
+        "acceptJp": ["箱に名前が書いてあります"], "hint": "はこに ＋ わたしの なまえ が ＋ かいて あります" }
+    ]
+  },
+  "N4L16": {
+    "points": [
+      {
+        "pattern": "Vる と、〜",
+        "meaning": "Hễ… thì… (kết quả tất yếu)",
+        "structure": "V (thể từ điển／thể ない) ＋ と、 ＋ kết quả",
+        "explain": "と nối một điều kiện với kết quả luôn luôn, tự nhiên xảy ra: quy luật tự nhiên, cách dùng máy móc, chỉ đường, thói quen. Vế sau là sự việc khách quan, KHÔNG dùng câu ý chí, mời rủ, nhờ vả (～ましょう, ～てください, ～たい). Khi chỉ đường: まっすぐ いくと、みぎに えきが あります (đi thẳng là thấy ga bên phải).",
+        "note": "×やすいと、かいましょう → vế sau là ý chí thì dùng たら: やすかったら、かいましょう.",
+        "examples": [
+          { "jp": "このボタンを{押|お}すと、{水|みず}が{出|で}ます。", "vi": "Hễ ấn nút này là nước chảy ra." },
+          { "jp": "{春|はる}になると、{花|はな}が{咲|さ}きます。", "vi": "Cứ sang xuân là hoa nở." },
+          { "jp": "{右|みぎ}へ{曲|ま}がると、{銀行|ぎんこう}があります。", "vi": "Rẽ phải là có ngân hàng." }
+        ]
+      },
+      {
+        "pattern": "〜か どうか／ぎもんし 〜か",
+        "meaning": "Có… hay không / câu hỏi lồng",
+        "structure": "ふつうけい ＋ か どうか ／ ぎもんし … ふつうけい ＋ か ＋ わかりません・しっています・おしえてください",
+        "explain": "Dùng để lồng một câu hỏi vào trong câu lớn. Câu hỏi có / không → thể thông thường + かどうか. Câu hỏi có từ để hỏi (なに, どこ, いつ, だれ…) → thể thông thường + か (không thêm どうか). Với danh từ và tính từ な thì bỏ だ: ゆうめい かどうか, なん か.",
+        "note": "×ゆうめいだかどうか → ゆうめいかどうか; ×どこだか → どこか.",
+        "examples": [
+          { "jp": "{彼|かれ}が{来|く}るかどうか、わかりません。", "vi": "Tôi không biết anh ấy có đến hay không." },
+          { "jp": "{駅|えき}がどこにあるか{教|おし}えてください。", "vi": "Hãy chỉ cho tôi nhà ga ở đâu." },
+          { "jp": "{何|なに}を{買|か}うか、まだ{決|き}めていません。", "vi": "Tôi vẫn chưa quyết định sẽ mua gì." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{春|はる}になると、{暖|あたた}かくなります。", "vi": "Hễ sang xuân là trời ấm lên.",
+        "acceptVi": ["Khi mùa xuân đến thì trời ấm lên", "Đến mùa xuân thì trời ấm", "Cứ sang xuân là trời ấm lên"] },
+      { "dir": "vj", "vi": "Rẽ trái ở góc đường kia là có hiệu sách.", "jp": "あの{角|かど}を{左|ひだり}へ{曲|ま}がると、{本屋|ほんや}があります。",
+        "acceptJp": ["あの角を左に曲がると、本屋があります"], "hint": "あの かど（góc đường）を ひだりへ まがる ＋ と、ほんや が あります" },
+      { "dir": "jv", "jp": "このスカートが{私|わたし}に{合|あ}うかどうか、わかりません。", "vi": "Tôi không biết chiếc váy này có hợp với tôi hay không.",
+        "acceptVi": ["Không biết cái váy này có hợp với tôi không", "Tôi không biết váy này có vừa với mình không", "Mình không biết chiếc váy này có hợp với mình hay không"] },
+      { "dir": "vj", "vi": "Tôi không biết cái ví đã được tìm thấy hay chưa.", "jp": "{財布|さいふ}が{見|み}つかったかどうか、わかりません。",
+        "acceptJp": ["財布が見つかったかどうか知りません"], "hint": "さいふが みつかった ＋ かどうか、わかりません" },
+      { "dir": "jv", "jp": "{誕生日|たんじょうび}に{何|なに}が{欲|ほ}しいか{教|おし}えてください。", "vi": "Hãy cho tôi biết bạn muốn gì vào ngày sinh nhật.",
+        "acceptVi": ["Hãy nói cho tôi biết sinh nhật bạn muốn gì", "Cho mình biết sinh nhật bạn muốn quà gì nhé", "Làm ơn cho tôi biết bạn muốn gì vào sinh nhật"] },
+      { "dir": "vj", "vi": "Hễ ăn nhiều đồ ngọt là sẽ béo lên.", "jp": "{甘|あま}いものをたくさん{食|た}べると、{太|ふと}ります。",
+        "acceptJp": ["甘い物をたくさん食べると、太ります"], "hint": "あまい もの を たくさん たべる ＋ と、ふとります（béo lên）" }
+    ]
+  },
+  "N4L17": {
+    "points": [
+      {
+        "pattern": "Vて も／Aくて も",
+        "meaning": "Dù… cũng…",
+        "structure": "V (thể て) ＋ も ／ Aい → Aくて ＋ も ／ Aな・N ＋ でも",
+        "explain": "Diễn tả vế sau vẫn xảy ra bất kể điều kiện ở vế trước (thường là giả định). Cách tạo: いっても, たかくても, べんりでも, あめでも. Hay đi kèm いくら／どんなに (dù… đến mấy). Phủ định: Vなくても (dù không V).",
+        "note": "いい → よくても (không nói ×いくても).",
+        "examples": [
+          { "jp": "{雨|あめ}が{降|ふ}っても、{試合|しあい}はあります。", "vi": "Dù trời mưa, trận đấu vẫn diễn ra." },
+          { "jp": "{高|たか}くても、{新幹線|しんかんせん}で{行|い}きます。", "vi": "Dù đắt tôi cũng đi bằng Shinkansen." },
+          { "jp": "いくら{考|かんが}えても、わかりません。", "vi": "Nghĩ mãi mà tôi vẫn không hiểu." }
+        ]
+      },
+      {
+        "pattern": "〜のに",
+        "meaning": "Vậy mà… (trái mong đợi)",
+        "structure": "ふつうけい ＋ のに ／ Aな・N ＋ な ＋ のに",
+        "explain": "Nối hai sự việc có thật, trong đó vế sau trái với điều lẽ ra phải xảy ra theo vế trước, kèm cảm xúc bất mãn, tiếc nuối hoặc ngạc nhiên. Khác ても: ても là giả định, còn のに nói về việc đã thực sự xảy ra. Danh từ và tính từ な thêm な: にちようびなのに, しずかなのに. Vế sau không dùng câu ý chí hay nhờ vả.",
+        "note": "Đừng nhầm với ので (vì… nên): あめなので (vì mưa nên) ↔ あめなのに (mưa vậy mà).",
+        "examples": [
+          { "jp": "{急|いそ}いだのに、{間|ま}に{合|あ}いませんでした。", "vi": "Đã vội vậy mà vẫn không kịp." },
+          { "jp": "{日曜日|にちようび}なのに、{会社|かいしゃ}へ{行|い}きます。", "vi": "Chủ nhật vậy mà vẫn phải đi làm." },
+          { "jp": "{約束|やくそく}したのに、{彼|かれ}は{来|き}ませんでした。", "vi": "Đã hứa rồi vậy mà anh ấy không đến." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{道|みち}が{込|こ}んでいても、{車|くるま}で{行|い}きます。", "vi": "Dù đường đông, tôi vẫn đi bằng ô tô.",
+        "acceptVi": ["Đường có đông thì tôi vẫn đi ô tô", "Dù đường tắc tôi cũng đi xe hơi", "Dù đường đông mình vẫn đi bằng ô tô"] },
+      { "dir": "vj", "vi": "Dù đắt tôi cũng muốn đi tàu Shinkansen.", "jp": "{高|たか}くても、{新幹線|しんかんせん}に{乗|の}りたいです。",
+        "acceptJp": ["高くても、新幹線で行きたいです"], "hint": "たかい → たかくても、しんかんせんに のりたいです" },
+      { "dir": "jv", "jp": "{朝|あさ}{早|はや}く{出|で}たのに、{遅刻|ちこく}しました。", "vi": "Tôi đã ra khỏi nhà từ sáng sớm vậy mà vẫn bị muộn.",
+        "acceptVi": ["Sáng tôi đi sớm vậy mà vẫn đến muộn", "Đã đi từ sáng sớm vậy mà vẫn trễ", "Mình đi từ sáng sớm thế mà vẫn bị muộn"] },
+      { "dir": "vj", "vi": "Hôm nay là chủ nhật vậy mà tàu điện vẫn đông.", "jp": "{今日|きょう}は{日曜日|にちようび}なのに、{電車|でんしゃ}が{込|こ}んでいます。",
+        "acceptJp": ["日曜日なのに、電車が込んでいます"], "hint": "にちようび ＋ な のに、でんしゃが こんで います" },
+      { "dir": "jv", "jp": "{特急|とっきゅう}に{乗|の}っても、{三時間|さんじかん}かかります。", "vi": "Dù đi tàu tốc hành đặc biệt cũng mất ba tiếng.",
+        "acceptVi": ["Dù đi tàu tốc hành đặc biệt thì vẫn mất 3 tiếng", "Có đi tàu tốc hành cũng mất ba tiếng", "Kể cả đi tàu tốc hành đặc biệt cũng mất 3 giờ"] },
+      { "dir": "vj", "vi": "Tôi đã mua vé rồi vậy mà không đi được.", "jp": "{切符|きっぷ}を{買|か}ったのに、{行|い}けませんでした。",
+        "acceptJp": ["チケットを買ったのに、行けませんでした"], "hint": "きっぷを かった ＋ のに、いけませんでした（không đi được）" }
+    ]
+  },
+  "N4L18": {
+    "points": [
+      {
+        "pattern": "Vろ／Vな（めいれい・きんし）",
+        "meaning": "Thể mệnh lệnh / cấm chỉ (biển báo)",
+        "structure": "Mệnh lệnh: nhóm 1 đuôi う → え（とまる → とまれ）／ nhóm 2 る → ろ（みる → みろ）／ する → しろ, くる → こい ・ Cấm chỉ: V (thể từ điển) ＋ な",
+        "explain": "Thể mệnh lệnh ra lệnh rất mạnh, nghe thô nếu nói trực tiếp với người khác. Thường gặp trên biển báo giao thông, khẩu hiệu, khi cổ vũ thể thao (がんばれ！), hoặc trong lúc khẩn cấp. Thể cấm chỉ = thể từ điển + な: はいるな (cấm vào), はしるな (cấm chạy). Khi nói lịch sự hằng ngày nên dùng ～てください／～ないでください.",
+        "note": "がんばれ！ (Cố lên!) là thể mệnh lệnh dùng để cổ vũ, hoàn toàn không thô.",
+        "examples": [
+          { "jp": "{危|あぶ}ない！{止|と}まれ！", "vi": "Nguy hiểm! Dừng lại!" },
+          { "jp": "ここに{車|くるま}を{止|と}めるな。", "vi": "Cấm đỗ xe ở đây." },
+          { "jp": "{早|はや}く{起|お}きろ！", "vi": "Dậy mau!" }
+        ]
+      },
+      {
+        "pattern": "〜と よみます／〜と いう いみです",
+        "meaning": "Đọc là… / có nghĩa là…",
+        "structure": "N は ＋ 「…」と ＋ よみます ／ N は ＋ 「…」と いう いみです",
+        "explain": "と đánh dấu nội dung được trích dẫn. Hỏi cách đọc: この かんじは なんと よみますか (なん, không phải なに). Hỏi nghĩa: これは どういう いみですか. Trả lời: 「…」と よみます／「…」と いう いみです. Rất hữu ích khi gặp biển báo, chữ Hán lạ trên đường.",
+        "note": "Hỏi nghĩa thường dùng どういう いみですか.",
+        "examples": [
+          { "jp": "この{漢字|かんじ}は{何|なん}と{読|よ}みますか。", "vi": "Chữ Hán này đọc là gì?" },
+          { "jp": "「{出口|でぐち}」は「でぐち」と{読|よ}みます。", "vi": "「出口」 đọc là deguchi." },
+          { "jp": "「{禁煙|きんえん}」はたばこを{吸|す}うなという{意味|いみ}です。", "vi": "「禁煙」 có nghĩa là cấm hút thuốc." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "あの{字|じ}は「とまれ」と{読|よ}みます。", "vi": "Chữ kia đọc là tomare.",
+        "acceptVi": ["Chữ đó đọc là tomare", "Chữ kia được đọc là tomare", "Chữ ấy đọc là tomare"] },
+      { "dir": "vj", "vi": "Ký hiệu này có nghĩa là 「cấm vào」.", "jp": "このマークは「{入|はい}るな」という{意味|いみ}です。",
+        "acceptJp": ["このマークは「入ってはいけない」という意味です"], "hint": "この マーク は 「はいるな」 という いみです" },
+      { "dir": "jv", "jp": "{危|あぶ}ないから、{道路|どうろ}で{遊|あそ}ぶな。", "vi": "Nguy hiểm, cấm chơi ngoài đường.",
+        "acceptVi": ["Nguy hiểm nên đừng chơi ở ngoài đường", "Không được chơi trên đường vì nguy hiểm", "Nguy hiểm đấy, không được chơi dưới lòng đường"] },
+      { "dir": "vj", "vi": "Chữ Hán này đọc là kiken.", "jp": "この{漢字|かんじ}は「きけん」と{読|よ}みます。",
+        "acceptJp": ["この字は「きけん」と読みます"], "hint": "この かんじ は 「きけん」 と よみます" },
+      { "dir": "jv", "jp": "「{工事中|こうじちゅう}」は{今|いま}{工事|こうじ}をしているという{意味|いみ}です。", "vi": "「工事中」 có nghĩa là bây giờ đang thi công.",
+        "acceptVi": ["工事中 nghĩa là hiện đang thi công", "Kojichu có nghĩa là đang thi công", "工事中 có nghĩa là bây giờ đang làm công trình"] },
+      { "dir": "vj", "vi": "Nguy hiểm, cấm chạy! (thể cấm chỉ)", "jp": "{危|あぶ}ないから、{走|はし}るな。",
+        "acceptJp": ["危ない、走るな"], "hint": "あぶないから、＋ はしる ＋ な（cấm chỉ）" }
+    ]
+  },
+  "N4L19": {
+    "points": [
+      {
+        "pattern": "Vて いきます／Vて きます",
+        "meaning": "Làm V rồi đi / làm V rồi đến",
+        "structure": "V (thể て) ＋ いきます／きます",
+        "explain": "Vて きます: làm V rồi quay lại (ちょっと かって きます = đi mua chút rồi về) hoặc làm V xong mới đến đây (たべて きました = ăn rồi mới đến). Vて いきます: làm V rồi mới đi, mang theo trạng thái đó khi đi (かさを もって いきます = mang ô đi). Ngoài ra còn chỉ hướng di chuyển: きます hướng về phía người nói (はしって きました = chạy lại đây), いきます hướng rời xa người nói (つれて いきます = dẫn đi).",
+        "note": "Câu chào khi ra khỏi nhà いって きます (Tôi đi rồi sẽ về) chính là mẫu này.",
+        "examples": [
+          { "jp": "ちょっとコンビニで{買|か}ってきます。", "vi": "Tôi ra cửa hàng tiện lợi mua chút đồ rồi về." },
+          { "jp": "{雨|あめ}ですから、{傘|かさ}を{持|も}っていきます。", "vi": "Trời mưa nên tôi mang ô đi." },
+          { "jp": "{友達|ともだち}をパーティーに{連|つ}れてきました。", "vi": "Tôi đã dẫn bạn đến bữa tiệc." }
+        ]
+      },
+      {
+        "pattern": "Vた ばかりです",
+        "meaning": "Vừa mới làm V",
+        "structure": "V (thể た) ＋ ばかりです ／ Vた ばかりの ＋ N",
+        "explain": "Diễn tả việc vừa mới xảy ra cách đây không lâu theo cảm nhận của người nói; khoảng thời gian thực tế có thể khá dài (にほんに きた ばかりです = mới sang Nhật, có thể vài tháng). Thường dùng để nêu lý do: きた ばかりなので、まだ よく わかりません. Bổ nghĩa danh từ: かった ばかりの くつ (đôi giày vừa mới mua).",
+        "note": "Vた ところです là vừa xong đúng lúc này (sát thời điểm); Vた ばかりです nhấn mạnh cảm giác còn mới.",
+        "examples": [
+          { "jp": "{日本|にほん}に{来|き}たばかりです。", "vi": "Tôi vừa mới đến Nhật." },
+          { "jp": "{今|いま}、{起|お}きたばかりです。", "vi": "Tôi vừa mới ngủ dậy." },
+          { "jp": "{買|か}ったばかりの{靴|くつ}が{汚|よご}れました。", "vi": "Đôi giày vừa mới mua đã bị bẩn." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{駅|えき}まで{友達|ともだち}を{迎|むか}えに{行|い}ってきます。", "vi": "Tôi ra ga đón bạn rồi về.",
+        "acceptVi": ["Tôi đi đón bạn ở ga rồi về", "Mình ra ga đón bạn rồi quay về", "Tôi đi đến ga đón bạn rồi về"] },
+      { "dir": "vj", "vi": "Tôi vừa mới đến Nhật nên vẫn chưa hiểu tiếng Nhật.", "jp": "{日本|にほん}に{来|き}たばかりなので、まだ{日本語|にほんご}がわかりません。",
+        "acceptJp": ["日本に来たばかりですから、まだ日本語がわかりません", "日本に来たばかりなので、日本語がまだわかりません"], "hint": "にほんに きた ＋ ばかりなので、まだ にほんごが わかりません" },
+      { "dir": "jv", "jp": "このホテルは{去年|きょねん}できたばかりです。", "vi": "Khách sạn này vừa mới xây xong năm ngoái.",
+        "acceptVi": ["Khách sạn này mới được xây năm ngoái", "Khách sạn này năm ngoái mới khai trương", "Khách sạn này vừa mới xây năm ngoái"] },
+      { "dir": "vj", "vi": "Trời nóng nên tôi sẽ mang nước theo.", "jp": "{暑|あつ}いので、{水|みず}を{持|も}っていきます。",
+        "acceptJp": ["暑いですから、水を持っていきます", "暑いから、水を持っていきます"], "hint": "あついので、みずを もって ＋ いきます" },
+      { "dir": "jv", "jp": "さっき{昼|ひる}ご{飯|はん}を{食|た}べたばかりです。", "vi": "Tôi vừa mới ăn trưa lúc nãy.",
+        "acceptVi": ["Lúc nãy tôi vừa ăn cơm trưa", "Mình vừa mới ăn trưa xong", "Tôi mới ăn cơm trưa lúc nãy"] },
+      { "dir": "vj", "vi": "Tôi đã mua bánh kẹo ở Kyoto mang về.", "jp": "{京都|きょうと}でお{菓子|かし}を{買|か}ってきました。",
+        "acceptJp": ["京都でおかしを買って来ました"], "hint": "きょうとで おかしを かって ＋ きました" }
+    ]
+  }
+}

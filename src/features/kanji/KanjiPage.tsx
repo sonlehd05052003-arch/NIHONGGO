@@ -9,6 +9,7 @@ import { foldVi } from '@/services/vocabularyService'
 import { KanjiQuiz } from './KanjiQuiz'
 import { KanjiDetail, KanjiTile } from './KanjiDetail'
 import './KanjiPage.css'
+import { LEVEL } from '@/services/course'
 
 interface QuizSpec {
   title: string
@@ -69,9 +70,9 @@ export const KanjiPage: React.FC = () => {
       <header>
         <h1 className="kj-title">Tra cứu chữ Hán</h1>
         <p className="kj-sub">
-          <b>{n5.length}</b> chữ Hán N5 xếp theo bài đầu tiên có từ chứa chữ đó — đã nhớ tốt <b>{n5Good}</b> / {n5.length}.
+          <b>{n5.length}</b> chữ Hán {LEVEL} xếp theo bài đầu tiên có từ chứa chữ đó — đã nhớ tốt <b>{n5Good}</b> / {n5.length}.
           Chữ Hán được học ở bước <b>Chữ Hán</b> trong từng bài và ôn cùng từ vựng ở mục <b>Ôn tập hôm nay</b>; trang này để
-          tra cứu. Chữ ngoài N5 trong từ vựng ({all.length - n5.length} chữ) chỉ để tham khảo.
+          tra cứu. Chữ ngoài {LEVEL} trong từ vựng ({all.length - n5.length} chữ) chỉ để tham khảo.
         </p>
       </header>
 
@@ -86,7 +87,7 @@ export const KanjiPage: React.FC = () => {
         </label>
         <label className="kj-check">
           <input type="checkbox" checked={showOthers} onChange={(e) => setShowOthers(e.target.checked)} />
-          Hiện chữ ngoài N5
+          Hiện chữ ngoài {LEVEL}
         </label>
       </div>
 
@@ -94,7 +95,7 @@ export const KanjiPage: React.FC = () => {
         <span className="st-new">Chưa học</span>
         <span className="st-learning">Đang học</span>
         <span className="st-good">Nhớ tốt</span>
-        <span className="other">Ngoài N5</span>
+        <span className="other">Ngoài {LEVEL}</span>
       </div>
 
       {filtered ? (

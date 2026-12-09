@@ -1,4 +1,4 @@
-// Gộp dữ liệu chữ Hán → src/data/kanji.json (tải lười ở tab Kanji)
+// Gộp dữ liệu chữ Hán → src/data/courses/n5/kanji.json (tải lười ở tab Kanji)
 //  - Âm On/Kun, số nét: scripts/kanji/kanjidic.json (trích từ kanji-data / KANJIDIC — xem extract-kanjidic.mjs)
 //  - Âm Hán Việt, nghĩa, mẹo nhớ, từ ví dụ thêm: scripts/kanji/hv-*.json (tự soạn, quy cách SPEC.md)
 // Chạy: node scripts/build-kanji.mjs
@@ -13,7 +13,7 @@ if (errors.length) {
 }
 
 const kd = JSON.parse(readFileSync('scripts/kanji/kanjidic.json', 'utf8'))
-const words = JSON.parse(readFileSync('src/data/n5.json', 'utf8'))
+const words = JSON.parse(readFileSync('src/data/courses/n5/vocab.json', 'utf8'))
 const hv = Object.assign({}, ...[1, 2, 3, 4].map((n) => JSON.parse(readFileSync(`scripts/kanji/hv-${n}.json`, 'utf8'))))
 const first = kanjiOrder()
 
@@ -47,5 +47,5 @@ const list = Object.keys(first)
     return item
   })
 
-writeFileSync('src/data/kanji.json', JSON.stringify(list) + '\n')
-console.log(`Chữ Hán: ${list.length} chữ (${list.filter((k) => k.n5).length} chữ N5) → src/data/kanji.json`)
+writeFileSync('src/data/courses/n5/kanji.json', JSON.stringify(list) + '\n')
+console.log(`Chữ Hán: ${list.length} chữ (${list.filter((k) => k.n5).length} chữ N5) → src/data/courses/n5/kanji.json`)

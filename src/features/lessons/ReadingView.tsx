@@ -24,6 +24,7 @@ import { sfx } from '@/services/sound'
 import { speakSentence } from '@/services/vocabularyService'
 import type { Reading } from '@/types'
 import { useReadingPlayer } from './useReadingPlayer'
+import { LEVEL } from '@/services/course'
 
 type RateId = 'slow' | 'normal' | 'fast'
 const RATES: Record<RateId, number> = { slow: 0.65, normal: 0.85, fast: 1.05 }
@@ -290,7 +291,7 @@ export const ReadingView: React.FC<{
                   if (playing) player.pause()
                   speakSentence(rubySpeech(w.jp))
                 }}
-                title={w.lesson ? `Từ N5 — học ở Bài ${w.lesson}` : 'Nghe'}
+                title={w.lesson ? `Từ ${LEVEL} — học ở Bài ${w.lesson}` : 'Nghe'}
               >
                 <span className="g-jp" lang="ja">
                   {rubyPlain(w.jp)}

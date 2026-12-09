@@ -1,0 +1,212 @@
+{
+  "N4L5": {
+    "points": [
+      {
+        "pattern": "あげます／くれます／もらいます",
+        "meaning": "Cho, tặng / được cho, nhận (đồ vật)",
+        "structure": "A は B に N を あげます ／ B が（わたしに）N を くれます ／ わたし は B に（から）N を もらいます",
+        "explain": "Ba động từ cho – nhận đồ vật, chọn theo hướng di chuyển của món đồ. あげます: tôi (hoặc người khác) cho một người không phải \"tôi\". くれます: người khác cho tôi hoặc người trong nhà tôi – người nhận luôn ở phía \"tôi\". もらいます: nói từ phía người nhận, \"nhận được\"; người cho đi với に hoặc から.",
+        "note": "Khi người nhận là mình thì không dùng あげます: ×友だちは私に本をあげました → 友だちは私に本をくれました.",
+        "examples": [
+          { "jp": "{父|ちち}にネクタイをあげました。", "vi": "Tôi đã tặng bố một chiếc cà vạt." },
+          { "jp": "{伯母|おば}が{本|ほん}をくれました。", "vi": "Bác gái đã cho tôi một quyển sách." },
+          { "jp": "{友|とも}だちに{花|はな}をもらいました。", "vi": "Tôi đã nhận được hoa từ bạn." }
+        ]
+      },
+      {
+        "pattern": "Vて あげます／Vて くれます／Vて もらいます",
+        "meaning": "Làm giúp ai / được ai làm giúp",
+        "structure": "V (thể て) ＋ あげます ／ くれます ／ もらいます",
+        "explain": "Giống ba động từ cho – nhận, nhưng thứ được cho – nhận là một hành động. Vて あげます: tôi làm gì đó cho người khác. Vて くれます: người khác làm cho tôi, thể hiện lòng biết ơn. Vて もらいます: tôi được ai đó làm cho (người làm đi với に). 兄が手伝ってくれました và 兄に手伝ってもらいました cùng nghĩa, chỉ khác chủ ngữ.",
+        "note": "Nói Vて あげます trực tiếp với người trên dễ nghe như ban ơn, nên tránh dùng với thầy cô, cấp trên.",
+        "examples": [
+          { "jp": "{息子|むすこ}に{本|ほん}を{読|よ}んであげました。", "vi": "Tôi đã đọc sách cho con trai nghe." },
+          { "jp": "{夫|おっと}が{料理|りょうり}を{作|つく}ってくれました。", "vi": "Chồng tôi đã nấu ăn cho tôi." },
+          { "jp": "{兄|あに}に{駅|えき}まで{送|おく}ってもらいました。", "vi": "Tôi được anh trai đưa ra ga." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{孫|まご}が{誕生日|たんじょうび}に{手紙|てがみ}をくれました。", "vi": "Vào ngày sinh nhật, cháu đã gửi thư cho tôi.",
+        "acceptVi": ["Cháu tôi đã cho tôi một lá thư vào ngày sinh nhật", "Sinh nhật tôi, cháu đã tặng tôi một lá thư", "Cháu đã gửi thư cho tôi vào sinh nhật"] },
+      { "dir": "vj", "vi": "Tôi đã tặng hoa cho mẹ.", "jp": "{母|はは}に{花|はな}をあげました。",
+        "acceptJp": ["私は母に花をあげました"], "hint": "はは ＋ に ＋ はな ＋ を ＋ あげます (quá khứ)" },
+      { "dir": "jv", "jp": "{夫|おっと}に{写真|しゃしん}を{撮|と}ってもらいました。", "vi": "Tôi đã được chồng chụp ảnh cho.",
+        "acceptVi": ["Chồng đã chụp ảnh cho tôi", "Chồng tôi chụp ảnh giúp tôi", "Tôi nhờ chồng chụp ảnh cho"] },
+      { "dir": "vj", "vi": "Con gái đã dọn phòng giúp tôi.", "jp": "{娘|むすめ}が{部屋|へや}を{掃除|そうじ}してくれました。",
+        "acceptJp": ["娘に部屋を掃除してもらいました"], "hint": "むすめ が へや を そうじする → Vて くれました" },
+      { "dir": "jv", "jp": "{祖母|そぼ}の{荷物|にもつ}を{持|も}ってあげました。", "vi": "Tôi đã xách đồ giúp bà.",
+        "acceptVi": ["Tôi xách hành lý giúp bà", "Tôi mang đồ hộ bà", "Tôi đã cầm hành lý cho bà"] },
+      { "dir": "vj", "vi": "Tôi đã nhận được đồng hồ từ bố.", "jp": "{父|ちち}に{時計|とけい}をもらいました。",
+        "acceptJp": ["父から時計をもらいました", "私は父に時計をもらいました", "父が時計をくれました"], "hint": "ちち ＋ に（から）＋ とけい ＋ を ＋ もらいます (quá khứ)" }
+    ]
+  },
+  "N4L6": {
+    "points": [
+      {
+        "pattern": "Vる／Vた／Aい／Nな んです",
+        "meaning": "Giải thích, hỏi lý do (んです)",
+        "structure": "V／Aい (thể thông thường) ＋ んです ／ Aな・N ＋ な ＋ んです",
+        "explain": "んです (văn viết: のです) dùng khi giải thích lý do, hoàn cảnh, hoặc khi thấy điều gì đó và muốn hỏi để biết rõ hơn. Câu hỏi どうしたんですか nghĩa là \"Có chuyện gì vậy?\", trả lời bằng 〜んです để giải thích: 頭が痛いんです. Danh từ và tính từ な phải thêm な: 病気なんです, 暇なんです.",
+        "note": "Không nên dùng んです cho mọi câu; chỉ dùng khi có ý giải thích hoặc hỏi lý do, dùng quá nhiều nghe nặng nề.",
+        "examples": [
+          { "jp": "どうしたんですか。", "vi": "Có chuyện gì vậy?" },
+          { "jp": "{首|くび}が{痛|いた}いんです。", "vi": "Tôi bị đau cổ." },
+          { "jp": "{昨日|きのう}、{骨|ほね}を{折|お}ったんです。", "vi": "Hôm qua tôi bị gãy xương." }
+        ]
+      },
+      {
+        "pattern": "Nが します（おと／こえ／においが します）",
+        "meaning": "Nghe thấy / ngửi thấy / cảm thấy (cảm giác)",
+        "structure": "おと／こえ／におい／あじ ＋ が します",
+        "explain": "Diễn tả cảm nhận tự nhiên đến qua giác quan: nghe thấy âm thanh (音がします), giọng nói (声がします), ngửi thấy mùi (においがします), cảm nhận vị (味がします). Người cảm nhận thường không nói ra. Hay có từ bổ nghĩa đứng trước: いいにおいがします, 変な音がします.",
+        "note": "Âm thanh tự nghe thấy thì nói 音がします, không nói ×音を聞きます.",
+        "examples": [
+          { "jp": "{隣|となり}の{部屋|へや}で{音|おと}がします。", "vi": "Có tiếng động ở phòng bên cạnh." },
+          { "jp": "{台所|だいどころ}からいいにおいがします。", "vi": "Có mùi thơm từ trong bếp." },
+          { "jp": "{外|そと}で{子|こ}どもの{声|こえ}がします。", "vi": "Ngoài kia có tiếng trẻ con." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{昨日|きのう}から{喉|のど}が{痛|いた}いんです。", "vi": "Tôi bị đau họng từ hôm qua.",
+        "acceptVi": ["Từ hôm qua tôi đau họng", "Họng tôi đau từ hôm qua", "Tôi đau họng từ hôm qua rồi"] },
+      { "dir": "vj", "vi": "Sao bạn không ăn vậy?", "jp": "どうして{食|た}べないんですか。",
+        "acceptJp": ["なぜ食べないんですか", "どうして食べないのですか"], "hint": "どうして ＋ たべない ＋ んですか" },
+      { "dir": "jv", "jp": "この{部屋|へや}は{変|へん}なにおいがします。", "vi": "Phòng này có mùi lạ.",
+        "acceptVi": ["Căn phòng này có mùi lạ", "Phòng này có mùi kỳ lạ", "Tôi ngửi thấy mùi lạ trong phòng này"] },
+      { "dir": "vj", "vi": "Tôi nghe thấy tiếng mưa.", "jp": "{雨|あめ}の{音|おと}がします。",
+        "acceptJp": [], "hint": "あめ の おと ＋ が します" },
+      { "dir": "jv", "jp": "{背中|せなか}が{痛|いた}いんです。{昨日|きのう}テニスをしたんです。", "vi": "Tôi bị đau lưng. Hôm qua tôi đã chơi tennis.",
+        "acceptVi": ["Lưng tôi đau. Hôm qua tôi chơi quần vợt", "Tôi đau lưng vì hôm qua chơi tennis", "Tôi đau lưng, hôm qua tôi đã chơi quần vợt"] },
+      { "dir": "vj", "vi": "Ở ngoài có tiếng ai đó.", "jp": "{外|そと}で{誰|だれ}かの{声|こえ}がします。",
+        "acceptJp": ["外から誰かの声がします"], "hint": "そと で だれか の こえ ＋ が します" }
+    ]
+  },
+  "N4L7": {
+    "points": [
+      {
+        "pattern": "Vる ように なりました／Vなく なりました",
+        "meaning": "Đã trở nên (có thể) làm V / không còn làm V",
+        "structure": "V (thể từ điển / thể khả năng) ＋ ように なりました ／ V (thể ない, bỏ い) ＋ く なりました",
+        "explain": "Diễn tả sự thay đổi về thói quen hay khả năng theo thời gian. Vる ように なりました: trước kia không làm, nay đã làm (食べるようになりました); hay đi với động từ khả năng sẽ học ở bài sau (話せるようになりました – đã nói được). Vなく なりました: trước kia có làm, nay không còn làm nữa (飲まなくなりました).",
+        "note": "Phủ định thường dùng Vなく なりました, ít nói Vない ように なりました.",
+        "examples": [
+          { "jp": "{野菜|やさい}を{食|た}べるようになりました。", "vi": "Tôi đã bắt đầu ăn rau." },
+          { "jp": "{最近|さいきん}、{咳|せき}が{出|で}なくなりました。", "vi": "Dạo này tôi không còn ho nữa." },
+          { "jp": "{毎朝|まいあさ}{走|はし}るようになりました。", "vi": "Tôi đã có thói quen chạy mỗi sáng." }
+        ]
+      },
+      {
+        "pattern": "Vます／Aい／Aな そうです（ようす）",
+        "meaning": "Trông có vẻ… (nhìn bề ngoài)",
+        "structure": "V (bỏ ます) ／ Aい (bỏ い) ／ Aな (bỏ な) ＋ そうです",
+        "explain": "Nói ấn tượng có được khi nhìn bề ngoài: \"trông có vẻ…\". Với động từ còn có nghĩa \"sắp…\" (雨が降りそうです – trời sắp mưa). Biến đổi đặc biệt: いい → よさそう, ない → なさそう. Bổ nghĩa cho danh từ dùng そうな (おいしそうなケーキ), cho động từ dùng そうに (楽しそうに話す).",
+        "note": "Không dùng cho tính chất nhìn là thấy ngay như màu sắc (×赤そうです). そうです \"nghe nói\" là mẫu khác, sẽ học sau.",
+        "examples": [
+          { "jp": "{眠|ねむ}そうですね。", "vi": "Trông bạn có vẻ buồn ngủ nhỉ." },
+          { "jp": "このケーキはおいしそうです。", "vi": "Cái bánh này trông ngon quá." },
+          { "jp": "{雨|あめ}が{降|ふ}りそうです。", "vi": "Trời sắp mưa rồi." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{日本|にほん}に{来|き}てから、{朝|あさ}ご{飯|はん}を{食|た}べるようになりました。", "vi": "Từ khi sang Nhật, tôi đã bắt đầu ăn sáng.",
+        "acceptVi": ["Sau khi đến Nhật tôi đã ăn sáng thường xuyên", "Từ lúc đến Nhật tôi bắt đầu ăn sáng", "Kể từ khi sang Nhật tôi đã có thói quen ăn sáng"] },
+      { "dir": "vj", "vi": "Gần đây tôi không còn bị cảm nữa.", "jp": "{最近|さいきん}、{風邪|かぜ}を{引|ひ}かなくなりました。",
+        "acceptJp": ["最近は風邪を引かなくなりました"], "hint": "かぜを ひく → ひかない → ひかなく なりました" },
+      { "dir": "jv", "jp": "{田中|たなか}さんは{気分|きぶん}が{悪|わる}そうです。", "vi": "Anh Tanaka trông có vẻ không khoẻ.",
+        "acceptVi": ["Chị Tanaka có vẻ không được khoẻ", "Anh Tanaka trông như đang khó chịu", "Tanaka trông có vẻ mệt"] },
+      { "dir": "vj", "vi": "Cái áo sơ mi này trông có vẻ hợp với chị Linh.", "jp": "このシャツはリンさんに{似合|にあ}いそうです。",
+        "acceptJp": ["このシャツはリンさんによく似合いそうです"], "hint": "にあう → にあい ＋ そうです" },
+      { "dir": "jv", "jp": "ダイエットして、{甘|あま}いものを{食|た}べなくなりました。", "vi": "Tôi ăn kiêng nên không còn ăn đồ ngọt nữa.",
+        "acceptVi": ["Vì ăn kiêng nên tôi không ăn đồ ngọt nữa", "Tôi giảm cân nên đã thôi ăn đồ ngọt", "Ăn kiêng xong tôi không còn ăn đồ ngọt"] },
+      { "dir": "vj", "vi": "Đứa trẻ trông có vẻ buồn ngủ.", "jp": "{子|こ}どもは{眠|ねむ}そうです。",
+        "acceptJp": ["子どもが眠そうです", "その子は眠そうです"], "hint": "ねむい → ねむ ＋ そうです" }
+    ]
+  },
+  "N4L8": {
+    "points": [
+      {
+        "pattern": "Vます／Aい／Aな すぎます",
+        "meaning": "Quá… (mức độ quá đà)",
+        "structure": "V (bỏ ます) ／ Aい (bỏ い) ／ Aな (bỏ な) ＋ すぎます",
+        "explain": "Diễn tả mức độ vượt quá giới hạn bình thường, thường mang ý không tốt: \"quá…\". 食べすぎました (ăn quá nhiều), 高すぎます (đắt quá), 真面目すぎます (nghiêm túc quá). Đặc biệt: いい → よすぎます. すぎます chia như động từ nhóm 2: すぎた, すぎて, すぎない.",
+        "note": "とても高いです chỉ là \"rất đắt\"; 高すぎます là \"đắt quá mức (đến nỗi không mua được)\".",
+        "examples": [
+          { "jp": "{昨日|きのう}は{飲|の}みすぎました。", "vi": "Hôm qua tôi uống quá nhiều." },
+          { "jp": "この{靴|くつ}は{大|おお}きすぎます。", "vi": "Đôi giày này to quá." },
+          { "jp": "{課長|かちょう}は{厳|きび}しすぎます。", "vi": "Trưởng nhóm nghiêm khắc quá." }
+        ]
+      },
+      {
+        "pattern": "Vます やすいです／にくいです",
+        "meaning": "Dễ / khó làm V",
+        "structure": "V (bỏ ます) ＋ やすいです ／ にくいです",
+        "explain": "Vやすい: dễ làm V (thao tác dễ dàng), hoặc dễ xảy ra (風邪を引きやすい – dễ bị cảm). Vにくい: khó làm V. Cả hai chia như tính từ い: 読みやすくて, 使いにくかった.",
+        "note": "Nội dung phức tạp thì dùng 難しい (この問題は難しい); にくい nói việc thực hiện hành động khó (この字は読みにくい – chữ này khó đọc).",
+        "examples": [
+          { "jp": "この{辞書|じしょ}は{使|つか}いやすいです。", "vi": "Cuốn từ điển này dễ dùng." },
+          { "jp": "{先輩|せんぱい}の{字|じ}は{読|よ}みにくいです。", "vi": "Chữ của tiền bối khó đọc." },
+          { "jp": "{冬|ふゆ}は{風邪|かぜ}を{引|ひ}きやすいです。", "vi": "Mùa đông dễ bị cảm." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{部長|ぶちょう}の{説明|せつめい}はわかりやすいです。", "vi": "Lời giải thích của trưởng phòng dễ hiểu.",
+        "acceptVi": ["Trưởng phòng giải thích dễ hiểu", "Phần giải thích của trưởng phòng dễ hiểu", "Cách giải thích của trưởng phòng dễ hiểu"] },
+      { "dir": "vj", "vi": "Anh ấy hiền quá.", "jp": "{彼|かれ}は{優|やさ}しすぎます。",
+        "acceptJp": [], "hint": "やさしい → やさし ＋ すぎます" },
+      { "dir": "jv", "jp": "この{靴|くつ}は{小|ちい}さくて、{歩|ある}きにくいです。", "vi": "Đôi giày này nhỏ nên khó đi.",
+        "acceptVi": ["Giày này nhỏ nên khó đi", "Đôi giày này nhỏ, đi khó", "Đôi giày này chật nên khó đi"] },
+      { "dir": "vj", "vi": "Tôi đã ăn quá nhiều.", "jp": "{食|た}べすぎました。",
+        "acceptJp": ["私は食べすぎました"], "hint": "たべます → たべ ＋ すぎました" },
+      { "dir": "jv", "jp": "この{部屋|へや}は{狭|せま}すぎて、{住|す}みにくいです。", "vi": "Căn phòng này chật quá nên khó sống.",
+        "acceptVi": ["Phòng này hẹp quá, khó ở", "Căn phòng này quá chật nên ở không thoải mái", "Phòng này chật quá nên khó sinh hoạt"] },
+      { "dir": "vj", "vi": "Cái bút này dễ viết.", "jp": "このペンは{書|か}きやすいです。",
+        "acceptJp": [], "hint": "かきます → かき ＋ やすいです" }
+    ]
+  },
+  "N4L9": {
+    "points": [
+      {
+        "pattern": "Vえる／Vられる（かのうけい）",
+        "meaning": "Có thể làm V (thể khả năng)",
+        "structure": "Nhóm 1: う → える（かく → かける）／ Nhóm 2: る → られる（たべる → たべられる）／ する → できる、くる → こられる",
+        "explain": "Thể khả năng diễn tả \"có thể làm V\" (do năng lực hoặc do hoàn cảnh cho phép), nghĩa giống Vる ことが できます nhưng ngắn gọn hơn. Tân ngữ thường đổi を thành が: 漢字を読む → 漢字が読める. Động từ khả năng chia như nhóm 2: 読めます, 読めない, 読めた.",
+        "note": "見える／聞こえる (tự nhìn thấy, nghe thấy) khác 見られる／聞ける (có điều kiện để xem, để nghe).",
+        "examples": [
+          { "jp": "{私|わたし}は{車|くるま}が{運転|うんてん}できます。", "vi": "Tôi lái được ô tô." },
+          { "jp": "{漢字|かんじ}が{少|すこ}し{読|よ}めます。", "vi": "Tôi đọc được một ít chữ Hán." },
+          { "jp": "{明日|あした}は{来|こ}られますか。", "vi": "Ngày mai bạn đến được không?" }
+        ]
+      },
+      {
+        "pattern": "N しか Vない",
+        "meaning": "Chỉ… (đi với phủ định)",
+        "structure": "N（＋ trợ từ）＋ しか ＋ V (thể phủ định)",
+        "explain": "しか luôn đi với động từ phủ định, nghĩa \"chỉ… thôi\", nhấn mạnh là ít, không đủ. 千円しかありません = chỉ có 1000 yên (ít quá). しか thay thế が và を; các trợ từ khác giữ lại trước しか: 日曜日にしか休めません.",
+        "note": "Khác だけ (chỉ, trung tính, đi với khẳng định): 千円だけあります. しか mang cảm giác \"ít, tiếc\".",
+        "examples": [
+          { "jp": "{財布|さいふ}に{千円|せんえん}しかありません。", "vi": "Trong ví chỉ có 1000 yên." },
+          { "jp": "{朝|あさ}はコーヒーしか{飲|の}みません。", "vi": "Buổi sáng tôi chỉ uống cà phê." },
+          { "jp": "ひらがなしか{書|か}けません。", "vi": "Tôi chỉ viết được hiragana." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{兄|あに}は{英語|えいご}と{中国語|ちゅうごくご}が{話|はな}せます。", "vi": "Anh trai tôi nói được tiếng Anh và tiếng Trung.",
+        "acceptVi": ["Anh tôi có thể nói tiếng Anh và tiếng Trung", "Anh trai tôi biết nói tiếng Anh và tiếng Trung Quốc", "Anh tôi nói được tiếng Anh với tiếng Trung"] },
+      { "dir": "vj", "vi": "Tôi không bơi được.", "jp": "{私|わたし}は{泳|およ}げません。",
+        "acceptJp": ["泳げません", "私は泳ぐことができません"], "hint": "およぐ → およげる → およげません" },
+      { "dir": "jv", "jp": "この{会社|かいしゃ}には{女性|じょせい}の{社員|しゃいん}が{二人|ふたり}しかいません。", "vi": "Công ty này chỉ có hai nhân viên nữ.",
+        "acceptVi": ["Ở công ty này chỉ có 2 nhân viên nữ", "Công ty này chỉ có hai nữ nhân viên thôi", "Công ty này chỉ có 2 nhân viên nữ"] },
+      { "dir": "vj", "vi": "Hôm qua tôi chỉ ngủ được bốn tiếng.", "jp": "{昨日|きのう}は{四時間|よじかん}しか{寝|ね}られませんでした。",
+        "acceptJp": ["昨日は4時間しか寝られませんでした", "昨日は四時間しか眠れませんでした", "昨日は4時間しか眠れませんでした"], "hint": "よじかん ＋ しか ＋ ねられる (phủ định, quá khứ)" },
+      { "dir": "jv", "jp": "{日曜日|にちようび}しか{休|やす}めません。", "vi": "Tôi chỉ được nghỉ vào Chủ nhật.",
+        "acceptVi": ["Tôi chỉ nghỉ được ngày Chủ nhật", "Chỉ có Chủ nhật tôi mới nghỉ được", "Tôi chỉ có thể nghỉ vào Chủ nhật"] },
+      { "dir": "vj", "vi": "Bạn có thể đến lúc 3 giờ không?", "jp": "{三時|さんじ}に{来|こ}られますか。",
+        "acceptJp": ["3時に来られますか", "三時に来ることができますか"], "hint": "くる → こられる ＋ ますか" }
+    ]
+  }
+}

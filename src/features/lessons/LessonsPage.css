@@ -29,63 +29,6 @@
 }
 
 /* ---------- Ôn tập + học tiếp ---------- */
-.lessons-top {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 16px;
-}
-
-.review-card,
-.continue-card {
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.review-card {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  background: linear-gradient(135deg, var(--color-accent-light), transparent 70%), var(--bg-surface);
-}
-
-.review-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: var(--color-accent);
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.review-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.review-body h2,
-.continue-card h2 {
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-
-.review-body p,
-.continue-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-.review-body b {
-  color: var(--color-accent);
-  font-size: 1.05rem;
-}
 
 .review-muted {
   display: inline-flex;
@@ -170,132 +113,7 @@
   }
 }
 
-.review-card > .app-btn {
-  align-self: center;
-}
-
-.continue-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-start;
-  background: linear-gradient(135deg, var(--color-primary-light), transparent 70%), var(--bg-surface);
-}
-
-.continue-label {
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--color-primary);
-}
-
-.continue-card .app-btn {
-  margin-top: 6px;
-}
-
-.srs-explain {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  background: var(--bg-surface);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-}
-
 /* ---------- Danh sách bài ---------- */
-.unit-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
-
-.lesson-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
-}
-
-.lesson-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-main);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.lesson-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.lesson-card.next {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-light);
-}
-
-.lc-num {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  background: var(--bg-page);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.lesson-card.next .lc-num {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.lesson-card.done .lc-num {
-  background: rgba(34, 197, 94, 0.15);
-  color: #16a34a;
-}
-
-.lc-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.lc-title {
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.lc-meta {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lc-badge {
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 1px 8px;
-  border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: #fff;
-}
 
 .lc-bar,
 .ld-progress-bar {
@@ -312,20 +130,6 @@
   border-radius: inherit;
   background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   transition: width 0.4s ease;
-}
-
-.lesson-card.done .lc-bar span {
-  background: #22c55e;
-}
-
-.lc-stars {
-  display: flex;
-  gap: 1px;
-  color: var(--border-strong);
-}
-
-.lc-stars .on {
-  color: #f59e0b;
 }
 
 .all-done {
@@ -1140,17 +944,6 @@
 }
 
 @media (max-width: 768px) {
-  .lessons-top {
-    grid-template-columns: 1fr;
-  }
-
-  .review-card {
-    flex-wrap: wrap;
-  }
-
-  .review-card > .app-btn {
-    width: 100%;
-  }
 
   .ld-steps {
     top: 64px;
@@ -1723,84 +1516,6 @@
 }
 
 /* ---------- Kiểm tra theo chủ đề ---------- */
-.unit-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.unit-head .unit-title {
-  margin-bottom: 0;
-}
-.unit-test-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--text-main);
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition: all var(--transition-fast);
-}
-.unit-test-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-.unit-test-btn b {
-  padding: 1px 7px;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-  font-size: 0.78rem;
-}
-.unit-test-btn.pass b {
-  background: rgba(34, 197, 94, 0.15);
-  color: #16a34a;
-}
-
-.mock-card {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: linear-gradient(135deg, var(--color-accent-light), var(--bg-surface));
-}
-.mock-icon {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  display: grid;
-  place-items: center;
-  background: var(--color-accent);
-  color: #fff;
-}
-.mock-body {
-  flex: 1;
-  min-width: 0;
-}
-.mock-body h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-.mock-body p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-@media (max-width: 640px) {
-  .mock-card {
-    flex-wrap: wrap;
-  }
-}
 
 /* ---------- Bước Chữ Hán ---------- */
 .lk-list {
@@ -1925,7 +1640,6 @@
   justify-content: center;
   margin-top: 4px;
 }
-
 
 @media (max-width: 480px) {
   .lk-char {

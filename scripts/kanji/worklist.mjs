@@ -2,8 +2,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 export const EXTRA_LESSON = { 円: 38, 高: 43 } // chữ N5 chưa có trong từ vựng → gắn vào bài (số thứ tự 1..48)
 const kd = JSON.parse(readFileSync('scripts/kanji/kanjidic.json', 'utf8'))
-const words = JSON.parse(readFileSync('src/data/n5.json', 'utf8'))
-const lessons = JSON.parse(readFileSync('src/data/lessons.json', 'utf8'))
+const words = JSON.parse(readFileSync('src/data/courses/n5/vocab.json', 'utf8'))
+const lessons = JSON.parse(readFileSync('src/data/courses/n5/lessons.json', 'utf8'))
 export function kanjiOrder() {
   const first = {}
   lessons.forEach((l, i) => l.words.forEach((id) => {

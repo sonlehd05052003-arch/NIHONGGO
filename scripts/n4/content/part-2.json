@@ -1,0 +1,172 @@
+{
+  "examples": {
+    "n4-53": { "jp": "{大学|だいがく}を{出|で}たら、{親|おや}と{一緒|いっしょ}に{住|す}むつもりです。", "vi": "Ra trường xong, tôi định sống cùng bố mẹ.", "tip": "親 chỉ bố mẹ nói chung (một hoặc cả hai người). Ghép: 両親 (りょうしん – cả bố lẫn mẹ), 親子 (おやこ – bố mẹ và con). Nói về bố mẹ người khác một cách lịch sự: ご両親." },
+    "n4-54": { "jp": "{母親|ははおや}が{子|こ}どもに{絵本|えほん}を{読|よ}んでいます。", "vi": "Người mẹ đang đọc truyện tranh cho con.", "tip": "母親 là cách nói khách quan \"người mẹ\" (kể chuyện, văn viết). Kể về mẹ mình với người ngoài dùng 母, gọi mẹ thì dùng お母さん." },
+    "n4-55": { "jp": "{父親|ちちおや}が{息子|むすこ}に{自転車|じてんしゃ}の{乗|の}り{方|かた}を{教|おし}えています。", "vi": "Người bố đang dạy con trai cách đi xe đạp.", "tip": "父親 = người bố (cách nói khách quan), cặp với 母親. Kể về bố mình dùng 父, gọi bố dùng お父さん." },
+    "n4-56": { "jp": "{夫|おっと}は{料理|りょうり}が{上手|じょうず}で、{毎晩|まいばん}{晩|ばん}ご{飯|はん}を{作|つく}ってくれます。", "vi": "Chồng tôi nấu ăn giỏi, tối nào cũng nấu cơm cho tôi.", "tip": "夫 = chồng mình (khi kể với người khác). Nhiều người cũng nói 主人 (bỏ ご). Chồng của người khác thì gọi là ご主人." },
+    "n4-57": { "jp": "ご{主人|しゅじん}はお{元気|げんき}ですか。", "vi": "Chồng chị có khoẻ không?", "tip": "ご主人 = chồng của người khác (lịch sự). Không dùng ご主人 cho chồng mình. 主人 còn có nghĩa là \"chủ\" (chủ nhà, chủ tiệm)." },
+    "n4-58": { "jp": "{妻|つま}の{誕生日|たんじょうび}に{花|はな}をあげました。", "vi": "Tôi đã tặng hoa cho vợ vào ngày sinh nhật cô ấy.", "tip": "妻 = vợ mình (khi nói với người khác). Vợ của người khác: 奥さん (おくさん). Cặp từ: 夫 – 妻 (chồng – vợ)." },
+    "n4-59": { "jp": "{息子|むすこ}が{皿|さら}を{洗|あら}ってくれました。", "vi": "Con trai đã rửa bát giúp tôi.", "tip": "息子 = con trai mình; con trai người khác: 息子さん. Cách đọc đặc biệt むすこ, nên học thuộc cả cụm." },
+    "n4-60": { "jp": "{娘|むすめ}は{来年|らいねん}{小学校|しょうがっこう}に{入|はい}ります。", "vi": "Năm sau con gái tôi vào tiểu học.", "tip": "娘 = con gái mình; con gái người khác: 娘さん hoặc お嬢さん (おじょうさん, lịch sự hơn). Mẹo nhớ: 娘 = 女 (nữ) + 良 (tốt)." },
+    "n4-61": { "jp": "{伯父|おじ}は{大阪|おおさか}でレストランをやっています。", "vi": "Bác trai tôi mở nhà hàng ở Osaka.", "tip": "伯父 = anh trai của bố hoặc mẹ (bác trai). Em trai của bố/mẹ (chú, cậu) viết 叔父, cùng đọc おじ. Gọi trực tiếp: おじさん. Đừng nhầm với おじいさん (ông)." },
+    "n4-62": { "jp": "{伯母|おば}が{入学|にゅうがく}のお{祝|いわ}いに{時計|とけい}をくれました。", "vi": "Bác gái tặng tôi chiếc đồng hồ để mừng nhập học.", "tip": "伯母 = chị gái của bố hoặc mẹ (bác gái). Em gái của bố/mẹ (cô, dì) viết 叔母, cùng đọc おば. Phân biệt おばさん (cô, dì) và おばあさん (bà)." },
+    "n4-63": { "jp": "{祖母|そぼ}は{孫|まご}と{遊|あそ}ぶのが{一番|いちばん}{楽|たの}しいと{言|い}っています。", "vi": "Bà tôi nói chơi với cháu là vui nhất.", "tip": "孫 = cháu (con của con mình). Cháu của người khác: お孫さん. Cháu gọi bằng chú/bác (con của anh chị em) là từ khác: 甥 (おい), 姪 (めい)." },
+    "n4-64": { "jp": "{先月|せんげつ}、{姉|あね}に{男|おとこ}の{子|こ}が{産|う}まれました。", "vi": "Tháng trước, chị gái tôi đã sinh một bé trai.", "tip": "Nói chung thường viết 生まれる; 産まれる nhấn mạnh việc sinh nở. Mẫu: 〜に子どもが産まれる (ai đó có con). Tha động từ: 産む (sinh con)." },
+    "n4-65": { "jp": "{祖父|そふ}は{去年|きょねん}{亡|な}くなりました。", "vi": "Ông tôi đã qua đời năm ngoái.", "tip": "Cách nói nhẹ nhàng, lịch sự của 死ぬ (chết). Đừng nhầm với 無くなる (mất, hết – dùng cho đồ vật), cùng đọc なくなる." },
+    "n4-66": { "jp": "{両親|りょうしん}は{私|わたし}が{十歳|じゅっさい}のときに{離婚|りこん}しました。", "vi": "Bố mẹ tôi ly hôn khi tôi mười tuổi.", "tip": "Hán Việt: LY HÔN. Mẫu: 〜と離婚する (ly hôn với ai). Trái nghĩa: 結婚する (kết hôn); tái hôn: 再婚する (さいこんする)." },
+
+    "n4-67": { "jp": "{毎朝|まいあさ}{走|はし}っているので、{体|からだ}の{調子|ちょうし}がいいです。", "vi": "Sáng nào tôi cũng chạy nên cơ thể rất khoẻ.", "tip": "Cụm hay dùng: 体にいい／悪い (tốt / có hại cho sức khoẻ), 体に気をつける (giữ gìn sức khoẻ). Âm Hán Việt THỂ, như trong 体育 (たいいく – thể dục)." },
+    "n4-68": { "jp": "{朝|あさ}{起|お}きたら、すぐ{顔|かお}を{洗|あら}います。", "vi": "Sáng dậy là tôi rửa mặt ngay.", "tip": "顔を洗う (rửa mặt), 顔色が悪い (sắc mặt kém). 顔を出す = ghé qua, có mặt. Phần bên phải của chữ 顔 là bộ 頁 (HIỆT – cái đầu)." },
+    "n4-69": { "jp": "{暑|あつ}いので、{髪|かみ}を{短|みじか}く{切|き}りました。", "vi": "Vì trời nóng nên tôi đã cắt tóc ngắn.", "tip": "髪 hoặc 髪の毛 (かみのけ) = tóc. 髪を切る dùng cả khi đi tiệm cắt tóc. Đừng nhầm với 紙 (かみ – giấy)." },
+    "n4-70": { "jp": "{父|ちち}は{毎朝|まいあさ}ひげをそります。", "vi": "Sáng nào bố tôi cũng cạo râu.", "tip": "ひげをそる (cạo râu), ひげを生やす (はやす – để râu). Chữ Hán 髭 ít dùng nên thường viết bằng kana." },
+    "n4-71": { "jp": "{長|なが}い{時間|じかん}パソコンを{使|つか}って、{首|くび}が{痛|いた}くなりました。", "vi": "Dùng máy tính lâu nên tôi bị đau cổ.", "tip": "首 = cổ (phần bên ngoài). Họng bên trong là 喉. Mở rộng: 手首 (cổ tay), 足首 (cổ chân). 首になる còn có nghĩa là bị đuổi việc." },
+    "n4-72": { "jp": "{喉|のど}が{渇|かわ}いたので、{水|みず}を{飲|の}みました。", "vi": "Tôi khát nên đã uống nước.", "tip": "喉が渇く (khát nước) là cách nói hay dùng nhất. 喉が痛い = đau họng. Chữ 喉 khó nên hay viết kana のど." },
+    "n4-73": { "jp": "{重|おも}い{荷物|にもつ}を{運|はこ}んだので、{腕|うで}が{痛|いた}いです。", "vi": "Vì đã khuân đồ nặng nên tôi bị đau tay.", "tip": "腕 = cánh tay (từ vai đến cổ tay). Nghĩa bóng: tay nghề – 腕がいい (giỏi nghề). 腕時計 (うでどけい) = đồng hồ đeo tay." },
+    "n4-74": { "jp": "{包丁|ほうちょう}で{指|ゆび}を{切|き}りました。", "vi": "Tôi bị dao cắt vào tay.", "tip": "指 = ngón tay (ngón chân: 足の指). 親指 (ngón cái), 指輪 (ゆびわ – nhẫn). Động từ 指す (さす) = chỉ, trỏ." },
+    "n4-75": { "jp": "{走|はし}ったあとで、{胸|むね}がどきどきしました。", "vi": "Sau khi chạy, tim tôi đập thình thịch.", "tip": "胸 = ngực. 胸がどきどきする (tim đập thình thịch, hồi hộp). 胸が痛い vừa là đau ngực, vừa có nghĩa đau lòng." },
+    "n4-76": { "jp": "{重|おも}い{物|もの}を{持|も}って、{腰|こし}が{痛|いた}くなりました。", "vi": "Tôi xách đồ nặng nên bị đau thắt lưng.", "tip": "腰 = vùng thắt lưng, hông (phía dưới lưng). Đau lưng dưới người Nhật nói 腰が痛い; còn 背中 là lưng trên. 腰をかける = ngồi xuống." },
+    "n4-77": { "jp": "{長|なが}い{時間|じかん}バスに{乗|の}っていたので、お{尻|しり}が{痛|いた}いです。", "vi": "Ngồi xe buýt lâu nên tôi bị đau mông.", "tip": "尻 thường thêm お cho lịch sự: お尻. 尻 cũng có nghĩa \"phần đuôi\": 尻尾 (しっぽ – đuôi con vật)." },
+    "n4-78": { "jp": "{背中|せなか}がかゆいので、かいてくれませんか。", "vi": "Lưng tôi ngứa, gãi giúp tôi được không?", "tip": "背中 = lưng (mặt sau của thân). 背 (せ) đứng riêng còn có nghĩa là chiều cao: 背が高い. Vùng lưng dưới là 腰." },
+    "n4-79": { "jp": "スキーで{転|ころ}んで、{足|あし}の{骨|ほね}を{折|お}りました。", "vi": "Tôi ngã khi trượt tuyết và bị gãy xương chân.", "tip": "骨を折る = gãy xương (danh từ: 骨折 こっせつ). Nghĩa bóng: dốc sức, vất vả vì việc gì. Cá nhiều xương: 骨が多い." },
+
+    "n4-80": { "jp": "{昨日|きのう}から{咳|せき}が{止|と}まりません。", "vi": "Từ hôm qua tôi ho mãi không dứt.", "tip": "咳が出る (bị ho), 咳が止まらない (ho không dứt), 咳をする (ho). Thường viết kana せき." },
+    "n4-81": { "jp": "{風邪|かぜ}を{引|ひ}いて、{学校|がっこう}を{休|やす}みました。", "vi": "Tôi bị cảm nên đã nghỉ học.", "tip": "Luôn dùng động từ 引く: 風邪を引く (không nói ×風邪になる). 風邪 (cảm) và 風 (gió) cùng đọc かぜ. Chúc người bị ốm: お大事に." },
+    "n4-82": { "jp": "バスの{中|なか}で{気分|きぶん}が{悪|わる}くなりました。", "vi": "Tôi thấy khó chịu trong xe buýt.", "tip": "気分が悪い = thấy khó chịu, buồn nôn (cơ thể) hoặc bực bội (tâm trạng). Trái nghĩa: 気分がいい. Gần nghĩa 具合が悪い (tình trạng sức khoẻ không tốt)." },
+    "n4-83": { "jp": "{昨夜|ゆうべ}あまり{寝|ね}なかったので、とても{眠|ねむ}いです。", "vi": "Đêm qua tôi ngủ ít nên giờ buồn ngủ lắm.", "tip": "眠い là tính từ い (buồn ngủ). Động từ 眠る (ねむる – ngủ, ngủ say) gần nghĩa 寝る. \"Trông có vẻ buồn ngủ\" = 眠そうです." },
+    "n4-84": { "jp": "{毎日|まいにち}{走|はし}って、{三|さん}キロ{痩|や}せました。", "vi": "Nhờ chạy mỗi ngày, tôi đã gầy đi 3 cân.", "tip": "痩せる = gầy đi (thay đổi). Trạng thái gầy dùng 痩せている (không nói ×痩せです). Trái nghĩa: 太る (béo lên) / 太っている." },
+    "n4-85": { "jp": "{夏|なつ}までにダイエットするつもりです。", "vi": "Tôi định giảm cân trước mùa hè.", "tip": "ダイエット trong tiếng Nhật thường là ăn kiêng để giảm cân. Cụm hay gặp: ダイエット中 (đang ăn kiêng)." },
+    "n4-86": { "jp": "{姉|あね}は{出|で}かける{前|まえ}に、{三十分|さんじゅっぷん}ぐらい{化粧|けしょう}します。", "vi": "Chị tôi trang điểm khoảng 30 phút trước khi ra ngoài.", "tip": "Hán Việt: HOÁ TRANG. Cũng nói お化粧をする hoặc メイクする. Tẩy trang: 化粧を落とす. 化粧室 (けしょうしつ) là cách nói lịch sự của nhà vệ sinh." },
+    "n4-87": { "jp": "{汗|あせ}をかいたので、シャツを{着替|きが}えます。", "vi": "Tôi ra mồ hôi nên sẽ thay áo.", "tip": "着替える = thay quần áo: 服を着替える hoặc chỉ nói 着替える. Cũng đọc là きかえる. Danh từ 着替え = bộ quần áo để thay." },
+    "n4-88": { "jp": "その{帽子|ぼうし}、よく{似合|にあ}いますね。", "vi": "Cái mũ đó hợp với bạn lắm.", "tip": "Mẫu: N が（người）に似合う – 赤いシャツが田中さんに似合う. Lời khen quen thuộc: よく似合いますね / よく似合っていますね." },
+    "n4-89": { "jp": "{娘|むすめ}は{母親|ははおや}によく{似|に}ています。", "vi": "Con gái tôi rất giống mẹ.", "tip": "Hầu như luôn dùng dạng 似ている: A は B に似ている (A giống B). Đừng nhầm với 似合う (hợp, vừa với)." },
+    "n4-90": { "jp": "{弟|おとうと}は{頭|あたま}がいいので、{難|むずか}しい{問題|もんだい}もすぐわかります。", "vi": "Em trai tôi thông minh nên bài khó cũng hiểu ngay.", "tip": "頭がいい = thông minh. Quá khứ: 頭がよかった (いい → よ). Trái nghĩa: 頭が悪い. Còn 頭が痛い là đau đầu." },
+    "n4-91": { "jp": "{朝|あさ}の{散歩|さんぽ}は{気持|きも}ちがいいです。", "vi": "Đi dạo buổi sáng thật dễ chịu.", "tip": "気持ちがいい = dễ chịu, sảng khoái (cảm giác cơ thể). Trái nghĩa: 気持ちが悪い (khó chịu, ghê). Văn nói hay rút gọn: 気持ちいい！" },
+
+    "n4-92": { "jp": "{会社|かいしゃ}の{先輩|せんぱい}が{仕事|しごと}のやり{方|かた}を{教|おし}えてくれました。", "vi": "Tiền bối ở công ty đã chỉ cho tôi cách làm việc.", "tip": "先輩 = người vào trước (ở trường, công ty, câu lạc bộ), không nhất thiết lớn tuổi hơn. Hán Việt: TIỀN BỐI. Gọi: 田中先輩 hoặc 田中さん." },
+    "n4-93": { "jp": "{後輩|こうはい}に{日本語|にほんご}の{本|ほん}をあげました。", "vi": "Tôi đã tặng hậu bối một cuốn sách tiếng Nhật.", "tip": "後輩 = người vào sau (HẬU BỐI), đối lập với 先輩. Ở Nhật quan hệ 先輩・後輩 rất quan trọng: hậu bối thường nói lịch sự với tiền bối." },
+    "n4-94": { "jp": "この{会社|かいしゃ}は{男性|だんせい}より{女性|じょせい}のほうが{多|おお}いです。", "vi": "Công ty này nữ nhiều hơn nam.", "tip": "男性 = nam giới (cách nói lịch sự, khách quan; hay gặp trên biển báo, đơn từ). Âm Hán Việt NAM TÍNH nhưng nghĩa là \"người nam\". Thân mật hơn: 男の人." },
+    "n4-95": { "jp": "あの{髪|かみ}の{長|なが}い{女性|じょせい}は{私|わたし}の{先輩|せんぱい}です。", "vi": "Người phụ nữ tóc dài kia là tiền bối của tôi.", "tip": "女性 = nữ giới, phụ nữ (lịch sự). Thân mật: 女の人. Trái nghĩa: 男性. Trên biển nhà vệ sinh hay ghi 女性用 / 男性用." },
+    "n4-96": { "jp": "{祖母|そぼ}はいつも{優|やさ}しくて、{一度|いちど}も{怒|おこ}ったことがありません。", "vi": "Bà tôi lúc nào cũng hiền, chưa từng nổi giận lần nào.", "tip": "優しい = hiền, dịu dàng, tốt bụng. Đồng âm khác chữ: 易しい (やさしい) = dễ (bài tập dễ). Cụm: 人に優しい (tử tế với mọi người)." },
+    "n4-97": { "jp": "{父|ちち}は{時間|じかん}に{厳|きび}しいです。", "vi": "Bố tôi rất nghiêm khắc về giờ giấc.", "tip": "N に厳しい = nghiêm khắc với / về N: 子どもに厳しい, 時間に厳しい. Cũng dùng cho thời tiết, tình hình: 厳しい寒さ (cái lạnh khắc nghiệt)." },
+    "n4-98": { "jp": "{彼|かれ}は{真面目|まじめ}で、{一度|いちど}も{授業|じゅぎょう}を{休|やす}んだことがありません。", "vi": "Anh ấy rất chăm chỉ, chưa từng nghỉ buổi học nào.", "tip": "真面目な = nghiêm túc, chăm chỉ, đứng đắn. Phó từ: 真面目に働く (làm việc nghiêm túc). Cách đọc đặc biệt: 真面目 = まじめ." },
+    "n4-99": { "jp": "{駅員|えきいん}さんが{親切|しんせつ}に{道|みち}を{教|おし}えてくれました。", "vi": "Nhân viên nhà ga đã tử tế chỉ đường cho tôi.", "tip": "親切な = tử tế, tốt bụng, sẵn lòng giúp người khác. Âm Hán Việt THÂN THIẾT nhưng nghĩa là \"tử tế\". Phó từ: 親切に教える." },
+    "n4-100": { "jp": "{兄|あに}は{子|こ}どものころ{意地悪|いじわる}で、よく{私|わたし}のおもちゃを{隠|かく}しました。", "vi": "Hồi nhỏ anh tôi hay chơi xấu, thường giấu đồ chơi của tôi.", "tip": "意地悪な = xấu tính, hay chơi xấu, trêu chọc người khác. 意地悪をする (chơi xấu ai). Trái nghĩa: 優しい, 親切な." },
+    "n4-101": { "jp": "あの{人|ひと}はけちで、{百円|ひゃくえん}も{貸|か}してくれません。", "vi": "Người đó keo kiệt, đến 100 yên cũng không cho mượn.", "tip": "けちな = keo kiệt, bủn xỉn: けちな人, けちですね. Trái nghĩa: 気前がいい (きまえがいい – hào phóng)." },
+    "n4-102": { "jp": "リンさんは{毎晩|まいばん}{熱心|ねっしん}に{日本語|にほんご}を{勉強|べんきょう}しています。", "vi": "Tối nào Linh cũng chăm chỉ học tiếng Nhật.", "tip": "熱心な = nhiệt tình, hăng say (với công việc, học tập). Phó từ: 熱心に. Mẫu: 〜に熱心だ (仕事に熱心だ). Hán Việt: NHIỆT TÂM." },
+    "n4-103": { "jp": "{先生|せんせい}は{丁寧|ていねい}に{説明|せつめい}してくれました。", "vi": "Thầy giáo đã giải thích cho tôi rất cẩn thận.", "tip": "丁寧な có hai nghĩa: lịch sự (丁寧な言葉 – lời lẽ lịch sự) và cẩn thận, kỹ lưỡng (丁寧に書く – viết cẩn thận)." },
+    "n4-104": { "jp": "{人|ひと}の{話|はなし}を{聞|き}かないのは{失礼|しつれい}です。", "vi": "Không nghe người khác nói là bất lịch sự.", "tip": "失礼な = thất lễ, bất lịch sự: 失礼な人. Còn dùng trong câu chào: 失礼します (xin phép), 失礼ですが… (xin lỗi cho tôi hỏi…)." },
+    "n4-105": { "jp": "{兄|あに}は{優|やさ}しいので、{女性|じょせい}にもてます。", "vi": "Anh tôi hiền nên được phụ nữ yêu mến.", "tip": "もてる = được (người khác giới) thích, đào hoa. Mẫu: 〜にもてる (女の子にもてる). Hay dùng dạng もてている để nói tình trạng hiện tại." },
+
+    "n4-106": { "jp": "{社長|しゃちょう}は{毎朝|まいあさ}{七時|しちじ}に{会社|かいしゃ}に{来|き}ます。", "vi": "Sáng nào giám đốc cũng đến công ty lúc 7 giờ.", "tip": "社長 = giám đốc, người đứng đầu công ty (XÃ TRƯỞNG). Ở Nhật hay gọi bằng chức danh: 社長、おはようございます. Không thêm さん sau 社長." },
+    "n4-107": { "jp": "{部長|ぶちょう}に{報告書|ほうこくしょ}を{出|だ}しました。", "vi": "Tôi đã nộp bản báo cáo cho trưởng phòng.", "tip": "部長 = trưởng phòng, trưởng bộ phận. Thứ bậc thường gặp: 社長 > 部長 > 課長. Ở trường, 部長 là trưởng câu lạc bộ. Bộ trưởng chính phủ là 大臣 (だいじん)." },
+    "n4-108": { "jp": "{課長|かちょう}は{今|いま}、{会議|かいぎ}に{出|で}ています。", "vi": "Trưởng nhóm bây giờ đang đi họp.", "tip": "課長 = trưởng ban, trưởng nhóm, dưới 部長. Gọi: 山田課長 hoặc chỉ 課長. Hán Việt: KHOA TRƯỞNG." },
+    "n4-109": { "jp": "{仕事|しごと}のあとで、{同僚|どうりょう}と{晩|ばん}ご{飯|はん}を{食|た}べに{行|い}きました。", "vi": "Sau giờ làm, tôi đi ăn tối với đồng nghiệp.", "tip": "同僚 = đồng nghiệp ngang cấp (ĐỒNG LIÊU). Cấp trên: 上司 (じょうし); cấp dưới: 部下 (ぶか)." },
+    "n4-110": { "jp": "{歯|は}が{痛|いた}いので、{明日|あした}{歯医者|はいしゃ}に{行|い}きます。", "vi": "Tôi đau răng nên mai sẽ đi nha sĩ.", "tip": "歯医者 vừa là nha sĩ vừa là phòng khám nha: 歯医者に行く = đi khám răng. Lịch sự hơn: 歯医者さん. Ghép từ 歯 (răng) + 医者 (bác sĩ)." },
+    "n4-111": { "jp": "{財布|さいふ}を{落|お}としたので、{警察|けいさつ}に{行|い}きました。", "vi": "Tôi đánh rơi ví nên đã đến chỗ cảnh sát.", "tip": "警察 = cảnh sát (cơ quan). Người cảnh sát: 警察官 hoặc お巡りさん (おまわりさん). Đồn nhỏ: 交番 (こうばん). Số gọi cảnh sát ở Nhật: 110." },
+    "n4-112": { "jp": "{店員|てんいん}さんにトイレの{場所|ばしょ}を{聞|き}きました。", "vi": "Tôi đã hỏi nhân viên cửa hàng chỗ nhà vệ sinh.", "tip": "店員 = nhân viên cửa hàng, quán (ĐIẾM VIÊN). Gọi: 店員さん hoặc すみません. Hậu tố 〜員 = người làm: 駅員, 会社員, 銀行員." },
+    "n4-113": { "jp": "{切符|きっぷ}をなくしたので、{駅員|えきいん}さんに{相談|そうだん}しました。", "vi": "Tôi làm mất vé nên đã hỏi ý kiến nhân viên nhà ga.", "tip": "駅員 = nhân viên nhà ga (駅 + 員). Người lái tàu: 運転士 (うんてんし); nhân viên phục vụ trên tàu: 車掌 (しゃしょう)." },
+    "n4-114": { "jp": "{兄|あに}は{東京|とうきょう}で{会社員|かいしゃいん}をしています。", "vi": "Anh tôi làm nhân viên công ty ở Tokyo.", "tip": "会社員 = nhân viên công ty (cách nói chung khi giới thiệu nghề): 会社員です. Gần nghĩa: サラリーマン (thường chỉ nam giới)." },
+    "n4-115": { "jp": "{姉|あね}は{銀行員|ぎんこういん}なので、お{金|かね}の{計算|けいさん}が{速|はや}いです。", "vi": "Chị tôi là nhân viên ngân hàng nên tính tiền rất nhanh.", "tip": "銀行員 = 銀行 (ngân hàng) + 員 (nhân viên). Danh từ + な + ので: 銀行員なので (vì là nhân viên ngân hàng)." },
+    "n4-116": { "jp": "タクシーの{運転手|うんてんしゅ}さんは{道|みち}をよく{知|し}っています。", "vi": "Bác tài taxi rất thông thạo đường.", "tip": "運転手 = tài xế (taxi, xe buýt, xe riêng). 運転する = lái xe. Người lái tàu điện thường gọi là 運転士." },
+    "n4-117": { "jp": "{妹|いもうと}は{将来|しょうらい}{歌手|かしゅ}になりたいと{言|い}っています。", "vi": "Em gái tôi nói sau này muốn trở thành ca sĩ.", "tip": "歌手 = ca sĩ (CA THỦ). 手 ở cuối từ = người làm việc gì: 運転手 (tài xế), 選手 (せんしゅ – vận động viên)." },
+    "n4-118": { "jp": "{父|ちち}はパーティーで{司会|しかい}を{務|つと}めました。", "vi": "Bố tôi đã làm người dẫn chương trình ở bữa tiệc.", "tip": "務める = đảm nhiệm vai trò: 〜を務める (司会を務める – làm MC). Đồng âm khác chữ: 勤める (làm việc tại: 会社に勤める). Chú ý trợ từ: を務める / に勤める." }
+  },
+  "readings": {
+    "N4L5": {
+      "title": "{家族|かぞく}の{写真|しゃしん}",
+      "titleVi": "Ảnh gia đình",
+      "lines": [
+        { "jp": "これは{去年|きょねん}のお{正月|しょうがつ}に{撮|と}った{家族|かぞく}の{写真|しゃしん}です。", "vi": "Đây là bức ảnh gia đình chụp vào dịp Tết năm ngoái." },
+        { "jp": "{真|ま}ん{中|なか}にいるのが{祖母|そぼ}です。{祖父|そふ}は{五年前|ごねんまえ}に{亡|な}くなりました。", "vi": "Người ở giữa là bà tôi. Ông tôi đã mất cách đây năm năm." },
+        { "jp": "{祖母|そぼ}の{隣|となり}にいるのは{伯父|おじ}と{伯母|おば}です。{伯父|おじ}は{母|はは}の{兄|あに}です。", "vi": "Người đứng cạnh bà là bác trai và bác gái. Bác trai là anh của mẹ tôi." },
+        { "jp": "{私|わたし}の{両親|りょうしん}は{後|うし}ろに{立|た}っています。", "vi": "Bố mẹ tôi đứng ở phía sau." },
+        { "jp": "{姉|あね}は{三年前|さんねんまえ}に{結婚|けっこん}して、{去年|きょねん}の{秋|あき}に{娘|むすめ}が{産|う}まれました。{両親|りょうしん}の{初|はじ}めての{孫|まご}です。", "vi": "Chị tôi lấy chồng ba năm trước, và mùa thu năm ngoái chị sinh một bé gái. Đó là đứa cháu đầu tiên của bố mẹ tôi." },
+        { "jp": "{姉|あね}の{夫|おっと}はとても{優|やさ}しい{人|ひと}で、{毎晩|まいばん}{娘|むすめ}をお{風呂|ふろ}に{入|い}れてあげています。", "vi": "Chồng của chị tôi là người rất hiền, tối nào cũng tắm cho con gái." },
+        { "jp": "お{正月|しょうがつ}に、{私|わたし}は{姉|あね}の{娘|むすめ}にかわいい{服|ふく}をあげました。{伯母|おば}は{私|わたし}にお{年玉|としだま}をくれました。", "vi": "Dịp Tết, tôi tặng con gái của chị một bộ quần áo dễ thương. Bác gái thì cho tôi tiền mừng tuổi." },
+        { "jp": "{今年|ことし}のお{正月|しょうがつ}も、みんなで{集|あつ}まりたいです。", "vi": "Tết năm nay tôi cũng muốn cả nhà tụ họp." }
+      ],
+      "questions": [
+        { "q": "Ông của người viết hiện nay thế nào?", "options": ["Đang sống cùng bà", "Đã mất cách đây năm năm", "Đã ly hôn với bà"], "answer": 1 },
+        { "q": "Bác trai (伯父) là ai?", "options": ["Anh trai của bố", "Anh trai của mẹ", "Chồng của chị gái"], "answer": 1 },
+        { "q": "Người viết đã tặng gì cho con gái của chị?", "options": ["Quần áo dễ thương", "Tiền mừng tuổi", "Đồ chơi"], "answer": 0 }
+      ]
+    },
+    "N4L6": {
+      "title": "マッサージの{店|みせ}で",
+      "titleVi": "Ở tiệm mát-xa",
+      "lines": [
+        { "jp": "{店員|てんいん}：いらっしゃいませ。{今日|きょう}はどこが{痛|いた}いんですか。", "vi": "Nhân viên: Xin mời vào. Hôm nay anh đau ở đâu ạ?" },
+        { "jp": "キム：{首|くび}と{肩|かた}が{痛|いた}いんです。{毎日|まいにち}{遅|おそ}くまでパソコンを{使|つか}っているんです。", "vi": "Kim: Tôi bị đau cổ và vai. Ngày nào tôi cũng dùng máy tính đến khuya." },
+        { "jp": "{店員|てんいん}：そうですか。{背中|せなか}も{硬|かた}いですね。{腰|こし}はどうですか。", "vi": "Nhân viên: Vậy ạ. Lưng anh cũng cứng quá. Còn thắt lưng thì sao ạ?" },
+        { "jp": "キム：{腰|こし}は{大丈夫|だいじょうぶ}です。でも、{最近|さいきん}は{腕|うで}と{指|ゆび}もよく{疲|つか}れます。", "vi": "Kim: Thắt lưng thì không sao. Nhưng dạo này tay và ngón tay tôi cũng hay mỏi." },
+        { "jp": "{店員|てんいん}：じゃあ、{首|くび}から{背中|せなか}まで、ゆっくりマッサージしますね。……はい、{終|お}わりました。", "vi": "Nhân viên: Vậy tôi sẽ mát-xa thong thả từ cổ đến lưng nhé. …Xong rồi ạ." },
+        { "jp": "キム：ああ、{体|からだ}が{軽|かる}くなった{感|かん}じがします。", "vi": "Kim: À, tôi cảm thấy người nhẹ hẳn." },
+        { "jp": "{店員|てんいん}：よかったです。{時々|ときどき}{立|た}って、{首|くび}を{回|まわ}したほうがいいですよ。", "vi": "Nhân viên: Thế thì tốt quá. Thỉnh thoảng anh nên đứng dậy và xoay cổ nhé." },
+        { "jp": "キム：わかりました。ところで、この{店|みせ}はいいにおいがしますね。", "vi": "Kim: Tôi hiểu rồi. Mà tiệm này thơm thật đấy." },
+        { "jp": "{店員|てんいん}：ハーブのお{茶|ちゃ}です。どうぞ{飲|の}んでください。", "vi": "Nhân viên: Đó là trà thảo mộc ạ. Mời anh dùng." }
+      ],
+      "questions": [
+        { "q": "Vì sao Kim bị đau cổ và vai?", "options": ["Vì ngày nào cũng dùng máy tính đến khuya", "Vì đã khuân đồ nặng", "Vì bị ngã"], "answer": 0 },
+        { "q": "Chỗ nào của Kim KHÔNG bị đau?", "options": ["Cổ", "Thắt lưng", "Vai"], "answer": 1 },
+        { "q": "Nhân viên khuyên Kim điều gì?", "options": ["Uống trà thảo mộc mỗi ngày", "Thỉnh thoảng đứng dậy và xoay cổ", "Không dùng máy tính nữa"], "answer": 1 }
+      ]
+    },
+    "N4L7": {
+      "title": "{新|あたら}しい{生活|せいかつ}",
+      "titleVi": "Cuộc sống mới",
+      "lines": [
+        { "jp": "{去年|きょねん}まで、{私|わたし}は{毎晩|まいばん}{遅|おそ}くまでゲームをしていました。", "vi": "Cho đến năm ngoái, tối nào tôi cũng chơi game đến khuya." },
+        { "jp": "{朝|あさ}はいつも{眠|ねむ}くて、よく{風邪|かぜ}も{引|ひ}きました。", "vi": "Buổi sáng lúc nào tôi cũng buồn ngủ, lại hay bị cảm." },
+        { "jp": "それで、{今年|ことし}から{早|はや}く{寝|ね}て、{毎朝|まいあさ}{公園|こうえん}を{走|はし}るようにしています。", "vi": "Vì vậy, từ năm nay tôi cố gắng ngủ sớm và sáng nào cũng chạy ở công viên." },
+        { "jp": "{朝|あさ}の{空気|くうき}はとても{気持|きも}ちがいいです。", "vi": "Không khí buổi sáng rất dễ chịu." },
+        { "jp": "{三|さん}か{月|げつ}で{五|ご}キロ{痩|や}せました。{朝|あさ}ご{飯|はん}もちゃんと{食|た}べるようになりました。", "vi": "Trong ba tháng tôi đã gầy đi 5 cân. Tôi cũng đã bắt đầu ăn sáng đầy đủ." },
+        { "jp": "{風邪|かぜ}もあまり{引|ひ}かなくなりました。", "vi": "Tôi cũng không còn hay bị cảm nữa." },
+        { "jp": "この{間|あいだ}、{久|ひさ}しぶりに{会|あ}った{友|とも}だちが「{元気|げんき}そうだね。その{服|ふく}もよく{似合|にあ}うね」と{言|い}ってくれました。", "vi": "Hôm trước, một người bạn lâu rồi mới gặp nói với tôi: \"Trông cậu khoẻ nhỉ. Bộ đồ đó cũng hợp lắm.\"" },
+        { "jp": "とてもうれしかったです。これからも{続|つづ}けようと{思|おも}っています。", "vi": "Tôi rất vui. Tôi định từ nay sẽ tiếp tục duy trì." }
+      ],
+      "questions": [
+        { "q": "Trước đây, buổi sáng người viết thường thế nào?", "options": ["Lúc nào cũng buồn ngủ", "Chạy bộ ở công viên", "Ăn sáng đầy đủ"], "answer": 0 },
+        { "q": "Trong ba tháng, người viết đã gầy đi bao nhiêu cân?", "options": ["3 cân", "5 cân", "10 cân"], "answer": 1 },
+        { "q": "Người bạn đã nói gì với người viết?", "options": ["Trông cậu có vẻ mệt", "Trông cậu khoẻ, bộ đồ cũng hợp", "Cậu nên ăn kiêng"], "answer": 1 }
+      ]
+    },
+    "N4L8": {
+      "title": "{会社|かいしゃ}の{先輩|せんぱい}たち",
+      "titleVi": "Những tiền bối ở công ty",
+      "lines": [
+        { "jp": "{友|とも}だち：リンさん、{新|あたら}しい{会社|かいしゃ}はどうですか。", "vi": "Bạn: Linh này, công ty mới thế nào?" },
+        { "jp": "リン：{仕事|しごと}は{大変|たいへん}ですが、{先輩|せんぱい}たちがみんな{親切|しんせつ}です。", "vi": "Linh: Công việc vất vả nhưng các tiền bối ai cũng tử tế." },
+        { "jp": "リン：{田中|たなか}さんという{女性|じょせい}の{先輩|せんぱい}は{優|やさ}しくて、{説明|せつめい}もわかりやすいです。", "vi": "Linh: Chị tiền bối tên Tanaka rất hiền, giải thích cũng dễ hiểu." },
+        { "jp": "{友|とも}だち：いいですね。{厳|きび}しい{人|ひと}はいませんか。", "vi": "Bạn: Tốt quá nhỉ. Không có ai khó tính à?" },
+        { "jp": "リン：{課長|かちょう}は{少|すこ}し{厳|きび}しいです。でも、とても{真面目|まじめ}で{熱心|ねっしん}な{人|ひと}です。", "vi": "Linh: Trưởng nhóm thì hơi nghiêm khắc. Nhưng là người rất nghiêm túc và nhiệt tình." },
+        { "jp": "リン：ただ、{山本|やまもと}さんという{男性|だんせい}の{先輩|せんぱい}は{話|はな}すのが{速|はや}すぎて、ちょっと{聞|き}き{取|と}りにくいです。", "vi": "Linh: Có điều anh tiền bối tên Yamamoto nói nhanh quá nên hơi khó nghe." },
+        { "jp": "{友|とも}だち：「もう{少|すこ}しゆっくり{話|はな}してください」と{頼|たの}んだほうがいいですよ。", "vi": "Bạn: Cậu nên nhờ anh ấy \"Xin anh nói chậm hơn một chút\" đi." },
+        { "jp": "リン：そうですね。{今度|こんど}{頼|たの}もうと{思|おも}います。", "vi": "Linh: Ừ nhỉ. Lần tới mình sẽ nhờ anh ấy." }
+      ],
+      "questions": [
+        { "q": "Chị Tanaka là người thế nào?", "options": ["Hiền và giải thích dễ hiểu", "Nghiêm khắc và khó tính", "Nói quá nhanh"], "answer": 0 },
+        { "q": "Trưởng nhóm là người như thế nào?", "options": ["Keo kiệt nhưng tử tế", "Hơi nghiêm khắc nhưng nghiêm túc và nhiệt tình", "Hiền và đào hoa"], "answer": 1 },
+        { "q": "Vì sao Linh thấy khó nghe anh Yamamoto nói?", "options": ["Vì anh ấy nói quá nhỏ", "Vì anh ấy nói quá nhanh", "Vì anh ấy dùng nhiều từ khó"], "answer": 1 }
+      ]
+    },
+    "N4L9": {
+      "title": "{私|わたし}の{仕事|しごと}",
+      "titleVi": "Công việc của tôi",
+      "lines": [
+        { "jp": "{私|わたし}は{銀行員|ぎんこういん}です。{大学|だいがく}を{出|で}てから、ずっとこの{銀行|ぎんこう}で{働|はたら}いています。", "vi": "Tôi là nhân viên ngân hàng. Từ khi ra trường, tôi làm việc ở ngân hàng này suốt." },
+        { "jp": "{同僚|どうりょう}は{二十人|にじゅうにん}ぐらいいますが、ベトナム{人|じん}は{私|わたし}しかいません。", "vi": "Có khoảng hai mươi đồng nghiệp, nhưng người Việt thì chỉ có mình tôi." },
+        { "jp": "{課長|かちょう}はとても{親切|しんせつ}で、わからないことは{何|なん}でも{教|おし}えてくれます。", "vi": "Trưởng nhóm rất tử tế, điều gì tôi không hiểu anh ấy cũng chỉ cho." },
+        { "jp": "{最初|さいしょ}は{日本語|にほんご}の{書類|しょるい}が{読|よ}めませんでしたが、{今|いま}は{一人|ひとり}で{読|よ}めるようになりました。", "vi": "Lúc đầu tôi không đọc được giấy tờ tiếng Nhật, nhưng bây giờ tôi đã tự đọc được." },
+        { "jp": "{来月|らいげつ}、ベトナムから{来|く}るお{客|きゃく}さんとの{会議|かいぎ}で、{私|わたし}が{通訳|つうやく}を{務|つと}めます。", "vi": "Tháng sau, trong cuộc họp với khách từ Việt Nam sang, tôi sẽ đảm nhận việc phiên dịch." },
+        { "jp": "{部長|ぶちょう}が「これはリンさんにしかできない{仕事|しごと}です」と{言|い}ってくれました。", "vi": "Trưởng phòng đã nói với tôi: \"Đây là việc chỉ chị Linh mới làm được.\"" },
+        { "jp": "{今月|こんげつ}は{忙|いそが}しくて、{休|やす}みが{三日|みっか}しかありませんでしたが、{仕事|しごと}は{楽|たの}しいです。", "vi": "Tháng này bận nên tôi chỉ được nghỉ có ba ngày, nhưng công việc rất vui." },
+        { "jp": "これからも{日本語|にほんご}をもっと{勉強|べんきょう}して、{頑張|がんば}りたいと{思|おも}います。", "vi": "Từ nay tôi muốn học tiếng Nhật nhiều hơn nữa và cố gắng hơn." }
+      ],
+      "questions": [
+        { "q": "Trong số đồng nghiệp có bao nhiêu người Việt?", "options": ["Chỉ có người viết", "Khoảng hai mươi người", "Hai người"], "answer": 0 },
+        { "q": "Bây giờ người viết có thể làm gì?", "options": ["Nói được tiếng Anh", "Tự đọc được giấy tờ tiếng Nhật", "Dạy tiếng Việt cho trưởng nhóm"], "answer": 1 },
+        { "q": "Tháng sau người viết sẽ làm gì?", "options": ["Về Việt Nam", "Làm phiên dịch trong cuộc họp", "Chuyển sang ngân hàng khác"], "answer": 1 }
+      ]
+    }
+  }
+}

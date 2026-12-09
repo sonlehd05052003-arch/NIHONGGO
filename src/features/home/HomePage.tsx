@@ -3,17 +3,20 @@ import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, 
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
-import { N5_VOCABULARY, shuffle, speak } from '@/services/vocabularyService'
+import { VOCABULARY, shuffle, speak } from '@/services/vocabularyService'
 import { useProgress } from '@/hooks/useProgress'
 import { LESSONS } from '@/services/lessons'
 import { StudyReport } from './StudyReport'
 import './HomePage.css'
+import { COURSE, LEVEL } from '@/services/course'
 
 interface HomePageProps {
   onNavigateToVocab: () => void
   onNavigateToQuiz: () => void
   onNavigateToLessons: () => void
   onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
+  /** Về trang Giáo trình để đổi khoá */
+  onOpenCatalog: () => void
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -21,10 +24,15 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToQuiz,
   onNavigateToLessons,
   onNavigate,
+  onOpenCatalog,
 }) => {
   const { knownCount, streak, todayCount, dueIds } = useProgress()
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
-  const [previewCards] = useState(() => shuffle(N5_VOCABULARY.filter((w) => w.image)).slice(0, 12))
+  // Ưu tiên từ có ảnh; khoá chưa có ảnh (N4) thì lấy từ bất kỳ
+  const [previewCards] = useState(() => {
+    const withImage = VOCABULARY.filter((w) => w.image)
+    return shuffle(withImage.length >= 12 ? withImage : VOCABULARY).slice(0, 12)
+  })
   const goalPct = Math.min(1, todayCount / goal)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [isFlipped, setIsFlipped] = useState(false)
@@ -52,13 +60,18 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="hero-section">
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-content">
-          <div className="hero-tag">
-            <Sparkles size={16} />
-            <span>Nền tảng học tiếng Nhật thông minh</span>
+          <div className="hero-course">
+            <span className="hero-tag">
+              <Sparkles size={16} />
+              <span>Đang học: {COURSE.name}</span>
+            </span>
+            <button className="hero-course-switch" onClick={onOpenCatalog}>
+              Đổi khoá
+            </button>
           </div>
           <h1 className="hero-heading">
             Chinh phục <br />
-            <span className="hero-highlight">{N5_VOCABULARY.length} từ vựng JLPT N5</span>
+            <span className="hero-highlight">{VOCABULARY.length} từ vựng JLPT {LEVEL}</span>
           </h1>
           <p className="hero-description">
             {LESSONS.length} bài nhỏ theo chủ đề, có ảnh, câu ví dụ, mẹo nhớ và bài đọc. Ôn tập ngắt quãng giúp nhớ lâu.
@@ -169,13 +182,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
           <div className="stat-main">
             <div className="stat-value">
-              {knownCount} <span className="stat-of">/ {N5_VOCABULARY.length}</span>
+              {knownCount} <span className="stat-of">/ {VOCABULARY.length}</span>
             </div>
             <div className="stat-label" title="Tự tính theo lịch ôn: trả lời đúng 3 lần liên tiếp vào các ngày khác nhau">
-              Từ đã thuộc ({Math.round((knownCount / N5_VOCABULARY.length) * 100)}%)
+              Từ đã thuộc ({Math.round((knownCount / VOCABULARY.length) * 100)}%)
             </div>
             <div className="stat-bar">
-              <i style={{ width: `${(knownCount / N5_VOCABULARY.length) * 100}%` }} />
+              <i style={{ width: `${(knownCount / VOCABULARY.length) * 100}%` }} />
             </div>
           </div>
         </div>

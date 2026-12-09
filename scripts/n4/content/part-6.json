@@ -1,0 +1,424 @@
+{
+  "examples": {
+    "n4-314": {
+      "jp": "{母|はは}はいつも{私|わたし}の{健康|けんこう}を{心配|しんぱい}しています。",
+      "vi": "Mẹ lúc nào cũng lo lắng cho sức khỏe của tôi.",
+      "tip": "Dùng ～を心配する hoặc ～のことを心配する. 心配 còn là tính từ đuôi な: 試験が心配です. Câu trấn an: 心配しないでください."
+    },
+    "n4-315": {
+      "jp": "{歯|は}が{痛|いた}かったですが、{朝|あさ}まで{我慢|がまん}しました。",
+      "vi": "Răng đau nhưng tôi đã cố chịu đến sáng.",
+      "tip": "～を我慢する = nhịn, cố chịu (甘い物を我慢する = nhịn đồ ngọt). 我慢できない = không chịu nổi."
+    },
+    "n4-316": {
+      "jp": "{遠慮|えんりょ}しないで、たくさん{食|た}べてください。",
+      "vi": "Đừng khách sáo, cứ ăn nhiều vào nhé.",
+      "tip": "遠慮 = giữ ý, ngại không dám làm theo ý mình. ご遠慮なく = xin cứ tự nhiên. Biển báo ～はご遠慮ください = xin vui lòng không…"
+    },
+    "n4-317": {
+      "jp": "{私|わたし}は{父|ちち}をとても{尊敬|そんけい}しています。",
+      "vi": "Tôi rất kính trọng bố.",
+      "tip": "Hán Việt: TÔN KÍNH. Thường dùng thể ている: ～を尊敬している. 尊敬語 = tôn kính ngữ (ngữ pháp của bài này)."
+    },
+    "n4-318": {
+      "jp": "{先生|せんせい}に{作文|さくぶん}を{褒|ほ}められて、うれしかったです。",
+      "vi": "Được thầy khen bài văn, tôi rất vui.",
+      "tip": "(người)を褒める = khen ai. Được khen: 褒められる (bị động). Trái nghĩa: 叱る (mắng)."
+    },
+    "n4-319": {
+      "jp": "{宿題|しゅくだい}を{忘|わす}れて、{先生|せんせい}に{叱|しか}られました。",
+      "vi": "Tôi quên bài tập nên bị thầy mắng.",
+      "tip": "叱る = mắng để dạy bảo (người trên với người dưới). Khác 怒る = nổi giận vì cảm xúc của bản thân."
+    },
+    "n4-320": {
+      "jp": "{約束|やくそく}を{守|まも}らなかったので、{友達|ともだち}が{怒|おこ}っています。",
+      "vi": "Vì tôi không giữ lời hứa nên bạn tôi đang giận.",
+      "tip": "Hán Việt: NỘ. Đang giận: 怒っている. 怒られる (bị mắng) trong văn nói dùng gần giống 叱られる."
+    },
+    "n4-321": {
+      "jp": "{遅|おく}れたことを{部長|ぶちょう}に{謝|あやま}りました。",
+      "vi": "Tôi đã xin lỗi trưởng phòng vì đến muộn.",
+      "tip": "(người)に謝る. Khi xin lỗi trực tiếp thì nói すみません／申し訳ありません; 謝る là động từ dùng để kể lại việc xin lỗi."
+    },
+    "n4-322": {
+      "jp": "{子|こ}どもの{時|とき}、{母|はは}に{嘘|うそ}をついたことがあります。",
+      "vi": "Hồi nhỏ tôi đã từng nói dối mẹ.",
+      "tip": "Đi với động từ つく, không dùng 言う: 嘘をつく. Trong hội thoại, 嘘！ còn có nghĩa \"Thật á?!\" (ngạc nhiên)."
+    },
+    "n4-323": {
+      "jp": "{彼|かれ}の{話|はなし}は{信|しん}じられません。",
+      "vi": "Tôi không thể tin chuyện của anh ấy.",
+      "tip": "～を信じる = tin (người, lời nói). 信じられない = không thể tin nổi, còn dùng khi quá ngạc nhiên."
+    },
+    "n4-324": {
+      "jp": "{兄|あに}は{大学|だいがく}の{時|とき}から{彼女|かのじょ}と{付|つ}き{合|あ}っています。",
+      "vi": "Anh trai tôi hẹn hò với bạn gái từ hồi đại học.",
+      "tip": "(người)と付き合う = hẹn hò, quen nhau. Nghĩa khác: đi cùng ai cho có bạn — 買い物に付き合ってください (đi mua sắm cùng tôi nhé)."
+    },
+    "n4-325": {
+      "jp": "{弱|よわ}い{人|ひと}をいじめてはいけません。",
+      "vi": "Không được bắt nạt người yếu hơn.",
+      "tip": "Thường viết bằng kana: いじめる. Bị bắt nạt: いじめられる. Danh từ いじめ = nạn bắt nạt (ở trường học)."
+    },
+    "n4-326": {
+      "jp": "{昨日|きのう}はひどい{雨|あめ}でしたね。",
+      "vi": "Hôm qua mưa dữ dội thật nhỉ.",
+      "tip": "ひどい = nặng, dữ dội (ひどい風邪 = cảm nặng) hoặc quá đáng, tàn nhẫn (ひどい人). Kêu lên ひどい！ = Quá đáng thật!"
+    },
+    "n4-327": {
+      "jp": "{弟|おとうと}は{来年|らいねん}の{四月|しがつ}に{大学|だいがく}に{入学|にゅうがく}します。",
+      "vi": "Em trai tôi sẽ nhập học đại học vào tháng 4 năm sau.",
+      "tip": "Dùng ～に入学する. Năm học ở Nhật bắt đầu tháng 4 nên lễ nhập học (入学式) rơi vào mùa hoa anh đào. Trái nghĩa: 卒業."
+    },
+    "n4-328": {
+      "jp": "{去年|きょねん}、{大学|だいがく}を{卒業|そつぎょう}しました。",
+      "vi": "Năm ngoái tôi đã tốt nghiệp đại học.",
+      "tip": "Chú ý trợ từ を: 大学を卒業する (rời khỏi trường). Lễ tốt nghiệp: 卒業式. Hán Việt: TỐT NGHIỆP."
+    },
+    "n4-329": {
+      "jp": "{家|いえ}に{帰|かえ}ったら、{今日|きょう}{習|なら}ったことを{復習|ふくしゅう}します。",
+      "vi": "Về đến nhà, tôi sẽ ôn lại những gì học hôm nay.",
+      "tip": "復習 = ôn lại bài đã học; 予習 = xem trước bài sắp học. Hán Việt: PHỤC TẬP."
+    },
+    "n4-330": {
+      "jp": "{大学院|だいがくいん}で{日本|にほん}の{経済|けいざい}を{研究|けんきゅう}しています。",
+      "vi": "Tôi đang nghiên cứu kinh tế Nhật Bản ở trường cao học.",
+      "tip": "Hán Việt: NGHIÊN CỨU. Người nghiên cứu: 研究者; phòng nghiên cứu của giáo sư ở đại học: 研究室."
+    },
+    "n4-331": {
+      "jp": "わからない{言葉|ことば}は{辞書|じしょ}で{調|しら}べてください。",
+      "vi": "Từ nào không hiểu thì hãy tra từ điển nhé.",
+      "tip": "～を調べる = tra cứu, tìm hiểu, kiểm tra. Tra trên mạng: インターネットで調べる."
+    },
+    "n4-332": {
+      "jp": "{将来|しょうらい}のことをよく{考|かんが}えてください。",
+      "vi": "Hãy suy nghĩ kỹ về tương lai của mình.",
+      "tip": "考える = suy nghĩ, cân nhắc bằng lý trí. 思う thiên về cảm nghĩ, ý kiến chủ quan. Danh từ: 考え (ý nghĩ, ý tưởng)."
+    },
+    "n4-333": {
+      "jp": "この{文|ぶん}をベトナム{語|ご}に{訳|やく}してください。",
+      "vi": "Hãy dịch câu này sang tiếng Việt.",
+      "tip": "AをBに訳す = dịch A sang B. Danh từ liên quan: 翻訳 (biên dịch), 通訳 (phiên dịch nói)."
+    },
+    "n4-334": {
+      "jp": "{名前|なまえ}の{漢字|かんじ}を{間違|まちが}えました。",
+      "vi": "Tôi viết nhầm chữ Hán trong tên.",
+      "tip": "間違える là tha động từ: ～を間違える (làm sai, nhầm). Danh từ: 間違い (lỗi sai). 間違っている = đang sai."
+    },
+    "n4-335": {
+      "jp": "{正|ただ}しい{答|こた}えを{一|ひと}つ{選|えら}んでください。",
+      "vi": "Hãy chọn một câu trả lời đúng.",
+      "tip": "Tính từ đuôi い: 正しくない (không đúng). Hán Việt: CHÍNH. Câu hỏi trắc nghiệm hay gặp: 正しいものを選んでください."
+    },
+    "n4-336": {
+      "jp": "この{問題|もんだい}は{複雑|ふくざつ}で、よくわかりません。",
+      "vi": "Vấn đề này phức tạp nên tôi không hiểu rõ.",
+      "tip": "Hán Việt: PHỨC TẠP. Tính từ đuôi な: 複雑な問題. Trái nghĩa: 簡単な (đơn giản)."
+    },
+    "n4-337": {
+      "jp": "{一回|いっかい}{失敗|しっぱい}しても、あきらめないでください。",
+      "vi": "Dù thất bại một lần cũng đừng bỏ cuộc nhé.",
+      "tip": "Hán Việt: THẤT BẠI. ～に失敗する (試験に失敗する = thi trượt). Trái nghĩa: 成功する (thành công)."
+    },
+    "n4-338": {
+      "jp": "{新|あたら}しい{仕事|しごと}にもう{慣|な}れましたか。",
+      "vi": "Bạn đã quen với công việc mới chưa?",
+      "tip": "Luôn dùng trợ từ に: 仕事に慣れる (không dùng を). Trạng thái đã quen: 慣れている."
+    },
+    "n4-339": {
+      "jp": "この{本|ほん}は{日本語|にほんご}の{勉強|べんきょう}にとても{役|やく}に{立|た}ちます。",
+      "vi": "Cuốn sách này rất có ích cho việc học tiếng Nhật.",
+      "tip": "～に役に立つ / ～の役に立つ = có ích cho… Hay dùng: 人の役に立ちたい = muốn giúp ích cho mọi người."
+    },
+    "n4-340": {
+      "jp": "{弟|おとうと}が{私|わたし}のパソコンを{壊|こわ}しました。",
+      "vi": "Em trai làm hỏng máy tính của tôi.",
+      "tip": "Tha động từ: (ai)が～を壊す. Tự động từ tương ứng: 壊れる. お腹を壊す = bị đau bụng, rối loạn tiêu hóa."
+    },
+    "n4-341": {
+      "jp": "{冷蔵庫|れいぞうこ}が{壊|こわ}れて、{冷|つめ}たくなりません。",
+      "vi": "Tủ lạnh bị hỏng nên không lạnh được.",
+      "tip": "Tự động từ: ～が壊れる (tự hỏng, không nói ai làm). Khác 壊す (tha động từ, có người làm hỏng)."
+    },
+    "n4-342": {
+      "jp": "{駅|えき}で{財布|さいふ}を{落|お}としました。",
+      "vi": "Tôi đánh rơi ví ở nhà ga.",
+      "tip": "Tha động từ: ～を落とす (đánh rơi). Tự động từ: 落ちる (rơi). Đồ đánh rơi: 落とし物."
+    },
+    "n4-343": {
+      "jp": "{子|こ}どもが{新|あたら}しい{服|ふく}を{汚|よご}しました。",
+      "vi": "Con tôi làm bẩn bộ quần áo mới.",
+      "tip": "Tha động từ: ～を汚す (làm bẩn). Tự động từ: 汚れる. Tính từ: 汚い (bẩn)."
+    },
+    "n4-344": {
+      "jp": "{雨|あめ}の{中|なか}を{歩|ある}いたので、{靴|くつ}が{汚|よご}れました。",
+      "vi": "Vì đi bộ dưới mưa nên giày bị bẩn.",
+      "tip": "Tự động từ: ～が汚れる. Trạng thái đang bẩn: 汚れている. Đừng nhầm với tính từ 汚い."
+    },
+    "n4-345": {
+      "jp": "{電車|でんしゃ}の{中|なか}で{財布|さいふ}を{盗|ぬす}まれました。",
+      "vi": "Tôi bị móc mất ví trên tàu điện.",
+      "tip": "Hay dùng bị động: (người)に～を盗まれる = bị ai lấy trộm cái gì. Kẻ trộm: 泥棒 (どろぼう)."
+    },
+    "n4-346": {
+      "jp": "{人|ひと}を{殴|なぐ}ってはいけません。",
+      "vi": "Không được đánh người.",
+      "tip": "～を殴る = đấm, đánh (bằng nắm tay, gậy). Bị đánh: 殴られる. Đánh nhẹ, vỗ, gõ: たたく."
+    },
+    "n4-347": {
+      "jp": "{大切|たいせつ}な{指輪|ゆびわ}がなくなりました。",
+      "vi": "Chiếc nhẫn quý của tôi bị mất rồi.",
+      "tip": "なくなる = mất, hết (お金がなくなる = hết tiền). Tha động từ: なくす (làm mất). Cùng âm: 亡くなる = qua đời."
+    },
+    "n4-348": {
+      "jp": "{強|つよ}い{風|かぜ}で{木|き}が{倒|たお}れました。",
+      "vi": "Cây bị đổ vì gió mạnh.",
+      "tip": "Tự động từ: ～が倒れる (đổ, ngã). Người ngất quỵ hay đổ bệnh cũng nói 倒れる. Tha động từ: 倒す (làm đổ)."
+    },
+    "n4-349": {
+      "jp": "{川|かわ}に{落|お}ちた{子|こ}どもを{助|たす}けました。",
+      "vi": "Tôi đã cứu đứa bé bị rơi xuống sông.",
+      "tip": "～を助ける = cứu, giúp người đang gặp nguy, khó khăn. Kêu cứu: 助けて！ Khác 手伝う (phụ giúp một việc)."
+    },
+    "n4-350": {
+      "jp": "{手伝|てつだ}ってくれて、{本当|ほんとう}に{助|たす}かりました。",
+      "vi": "Bạn giúp tôi, thật là đỡ quá.",
+      "tip": "Tự động từ của 助ける. Câu cảm ơn rất hay dùng: 助かりました／助かります = nhờ bạn mà tôi đỡ vất vả, may quá."
+    },
+    "n4-351": {
+      "jp": "{近所|きんじょ}に{迷惑|めいわく}ですから、{夜|よる}は{騒|さわ}がないでください。",
+      "vi": "Vì làm phiền hàng xóm nên buổi tối đừng làm ồn nhé.",
+      "tip": "騒ぐ = làm ồn, ầm ĩ. Tính từ liên quan: うるさい (ồn ào). Dễ nhầm âm với 触る (さわる, chạm)."
+    },
+    "n4-352": {
+      "jp": "{冷蔵庫|れいぞうこ}から{変|へん}な{音|おと}がします。",
+      "vi": "Có tiếng động lạ phát ra từ tủ lạnh.",
+      "tip": "変な + danh từ = kỳ lạ, khác thường. 変ですね = lạ nhỉ. Hán Việt: BIẾN."
+    },
+    "n4-353": {
+      "jp": "{台風|たいふう}で{庭|にわ}がめちゃくちゃになりました。",
+      "vi": "Vì bão mà khu vườn tan hoang hết cả.",
+      "tip": "めちゃくちゃ = lộn xộn, tan nát; trong văn nói còn là phó từ \"cực kỳ\" (めちゃくちゃおいしい). Thân mật, tránh dùng khi trang trọng."
+    },
+    "n4-354": {
+      "jp": "{鍵|かぎ}はいつも{机|つくえ}の{上|うえ}に{置|お}いています。",
+      "vi": "Tôi lúc nào cũng để chìa khóa trên bàn.",
+      "tip": "(chỗ)に～を置く. Mẫu ～ておく (làm sẵn) viết bằng kana. 置いてある = được đặt sẵn ở đó."
+    },
+    "n4-355": {
+      "jp": "{出|で}かける{前|まえ}に、ドアに{鍵|かぎ}を{掛|か}けてください。",
+      "vi": "Trước khi ra ngoài hãy khóa cửa nhé.",
+      "tip": "かける rất nhiều nghĩa: 鍵をかける (khóa), 壁に絵をかける (treo tranh), 電話をかける (gọi điện), 眼鏡をかける (đeo kính). Thường viết kana."
+    },
+    "n4-356": {
+      "jp": "このボタンを{押|お}すと、お{湯|ゆ}が{出|で}ます。",
+      "vi": "Hễ ấn nút này là nước nóng chảy ra.",
+      "tip": "～を押す = ấn, đẩy. Trái nghĩa: 引く (kéo) — hai chữ hay thấy trên cửa ra vào."
+    },
+    "n4-357": {
+      "jp": "{展示|てんじ}してある{物|もの}に{触|さわ}らないでください。",
+      "vi": "Xin đừng chạm vào đồ trưng bày.",
+      "tip": "Dùng trợ từ に: ～に触る (chạm vào). Dễ nhầm âm với 騒ぐ (さわぐ, làm ồn)."
+    },
+    "n4-358": {
+      "jp": "{道|みち}でお{金|かね}を{拾|ひろ}って、{交番|こうばん}に{届|とど}けました。",
+      "vi": "Tôi nhặt được tiền trên đường và mang nộp đồn cảnh sát.",
+      "tip": "～を拾う = nhặt lên. Trái nghĩa: 捨てる (vứt). タクシーを拾う = bắt taxi dọc đường."
+    },
+    "n4-359": {
+      "jp": "ごみはここに{捨|す}ててください。",
+      "vi": "Hãy vứt rác vào đây.",
+      "tip": "(chỗ)に～を捨てる. Ở Nhật phải phân loại rác: 燃えるごみ (rác cháy được), 燃えないごみ (rác không cháy)…"
+    },
+    "n4-360": {
+      "jp": "{父|ちち}が{壊|こわ}れた{椅子|いす}を{直|なお}してくれました。",
+      "vi": "Bố đã sửa giúp tôi cái ghế bị hỏng.",
+      "tip": "～を直す = sửa đồ hỏng, chữa lỗi sai (間違いを直す). Tự động từ: 直る. Đừng nhầm 治す (chữa bệnh)."
+    },
+    "n4-361": {
+      "jp": "{寝|ね}る{前|まえ}に{歯|は}を{磨|みが}きます。",
+      "vi": "Tôi đánh răng trước khi đi ngủ.",
+      "tip": "歯を磨く = đánh răng; 靴を磨く = đánh giày. Nghĩa bóng: 技術を磨く = mài giũa kỹ năng."
+    },
+    "n4-362": {
+      "jp": "{銀行|ぎんこう}でお{金|かね}を{下|お}ろしました。",
+      "vi": "Tôi đã rút tiền ở ngân hàng.",
+      "tip": "お金を下ろす = rút tiền; 荷物を下ろす = hạ hành lý xuống. Tự động từ: 下りる (xuống)."
+    },
+    "n4-363": {
+      "jp": "{両親|りょうしん}は{田舎|いなか}に{家|いえ}を{建|た}てました。",
+      "vi": "Bố mẹ tôi đã xây nhà ở quê.",
+      "tip": "～を建てる = xây (nhà, tòa nhà). Tự động từ: 建つ. Khác 立てる (dựng lên: 計画を立てる = lập kế hoạch)."
+    },
+    "n4-364": {
+      "jp": "{週末|しゅうまつ}は{母|はは}の{料理|りょうり}を{手伝|てつだ}います。",
+      "vi": "Cuối tuần tôi phụ mẹ nấu ăn.",
+      "tip": "(người)を手伝う hoặc (việc)を手伝う. Danh từ: お手伝い. Khác 助ける (cứu giúp lúc nguy cấp)."
+    },
+    "n4-365": {
+      "jp": "{友達|ともだち}が{誕生日|たんじょうび}にケーキをくれました。",
+      "vi": "Bạn tôi đã tặng tôi bánh kem vào ngày sinh nhật.",
+      "tip": "Người khác cho TÔI (hoặc người nhà tôi): (người)が私に～をくれる. Tôi cho người khác thì dùng あげる."
+    },
+    "n4-366": {
+      "jp": "{電車|でんしゃ}の{中|なか}で{足|あし}を{踏|ふ}まれました。",
+      "vi": "Tôi bị giẫm vào chân trên tàu điện.",
+      "tip": "～を踏む = giẫm lên. Hay dùng bị động: 足を踏まれる. ブレーキを踏む = đạp phanh."
+    },
+    "n4-367": {
+      "jp": "{家|いえ}を{出|で}てから、{財布|さいふ}を{忘|わす}れたことに{気|き}がつきました。",
+      "vi": "Ra khỏi nhà rồi tôi mới nhận ra mình quên ví.",
+      "tip": "～に気がつく = nhận ra, để ý thấy (cũng nói 気づく). Người chu đáo, tinh ý: よく気がつく人."
+    },
+    "n4-368": {
+      "jp": "この{町|まち}は{十年|じゅうねん}でずいぶん{変|か}わりました。",
+      "vi": "Thị trấn này đã thay đổi nhiều trong mười năm.",
+      "tip": "Tự động từ: ～が変わる (tự thay đổi). Tha động từ: 変える. 信号が変わる = đèn giao thông đổi màu."
+    },
+    "n4-369": {
+      "jp": "{部屋|へや}の{机|つくえ}の{場所|ばしょ}を{変|か}えました。",
+      "vi": "Tôi đã đổi chỗ đặt cái bàn trong phòng.",
+      "tip": "Tha động từ: ～を変える. AをBに変える = đổi A thành B. Đừng nhầm với 帰る (かえる, về nhà)."
+    },
+    "n4-370": {
+      "jp": "{泥棒|どろぼう}が{警察|けいさつ}に{捕|つか}まりました。",
+      "vi": "Tên trộm đã bị cảnh sát bắt.",
+      "tip": "Tự động từ: ～に捕まる = bị bắt. Nghĩa \"bám vào\" (thường viết つかまる): 手すりにつかまる. Tha động từ: 捕まえる (bắt)."
+    },
+    "n4-371": {
+      "jp": "ここで{写真|しゃしん}を{撮|と}っては{駄目|だめ}ですよ。",
+      "vi": "Không được chụp ảnh ở đây đâu.",
+      "tip": "Thường viết kana: だめ／ダメ. ～てはだめ = không được làm (thân mật hơn ～てはいけない). だめになる = hỏng, hết dùng được."
+    },
+    "n4-372": {
+      "jp": "{明日|あした}はきっと{晴|は}れるでしょう。",
+      "vi": "Ngày mai chắc chắn trời sẽ nắng.",
+      "tip": "きっと = chắc chắn (dự đoán, niềm tin của người nói), hay đi với でしょう／と思う. Khi mời, nhờ thì dùng ぜひ."
+    },
+    "n4-373": {
+      "jp": "{三十分|さんじゅっぷん}{待|ま}って、やっとバスが{来|き}ました。",
+      "vi": "Đợi ba mươi phút, cuối cùng xe buýt cũng đến.",
+      "tip": "やっと = cuối cùng thì (sau khi chờ đợi, vất vả), cho kết quả mình mong muốn. とうとう có thể dùng cả cho kết quả xấu."
+    },
+    "n4-374": {
+      "jp": "さっき{田中|たなか}さんから{電話|でんわ}がありましたよ。",
+      "vi": "Lúc nãy có điện thoại của anh Tanaka đấy.",
+      "tip": "さっき = lúc nãy, vừa nãy (văn nói). Cách nói trang trọng: 先ほど."
+    },
+    "n4-375": {
+      "jp": "もうすぐ{夏休|なつやす}みです。",
+      "vi": "Sắp đến kỳ nghỉ hè rồi.",
+      "tip": "もうすぐ = sắp, sắp sửa (việc sắp đến gần). Khác もう (đã… rồi) và すぐ (ngay lập tức)."
+    },
+    "n4-376": {
+      "jp": "{日曜日|にちようび}はたいてい{家|いえ}で{休|やす}んでいます。",
+      "vi": "Chủ nhật tôi thường nghỉ ở nhà.",
+      "tip": "たいてい = thường thì, phần lớn. Mức độ thường xuyên: いつも > たいてい > よく > ときどき."
+    },
+    "n4-377": {
+      "jp": "{宿題|しゅくだい}はほとんど{終|お}わりました。",
+      "vi": "Bài tập tôi làm gần xong hết rồi.",
+      "tip": "ほとんど = hầu hết, gần như. Với phủ định: ほとんど～ない = hầu như không (ほとんど食べない)."
+    }
+  },
+  "readings": {
+    "N4L25": {
+      "title": "{部長|ぶちょう}に{叱|しか}られて",
+      "titleVi": "Bị trưởng phòng mắng",
+      "lines": [
+        { "jp": "リン：{田中|たなか}さん、ちょっと{相談|そうだん}してもいいですか。", "vi": "Linh: Anh Tanaka, em xin hỏi ý kiến anh một chút được không ạ?" },
+        { "jp": "{田中|たなか}：いいですよ。{遠慮|えんりょ}しないで、{何|なん}でも{話|はな}してください。", "vi": "Tanaka: Được chứ. Đừng ngại, chuyện gì em cứ nói đi." },
+        { "jp": "リン：{昨日|きのう}、{仕事|しごと}で{間違|まちが}えて、{部長|ぶちょう}に{叱|しか}られました。{部長|ぶちょう}はとても{怒|おこ}っていらっしゃいました。", "vi": "Linh: Hôm qua em làm sai trong công việc nên bị trưởng phòng mắng. Trưởng phòng đã rất giận ạ." },
+        { "jp": "{田中|たなか}：そうですか。{部長|ぶちょう}に{謝|あやま}りましたか。", "vi": "Tanaka: Thế à. Em đã xin lỗi trưởng phòng chưa?" },
+        { "jp": "リン：はい、すぐ{謝|あやま}りました。でも、まだ{心配|しんぱい}で…。", "vi": "Linh: Vâng, em xin lỗi ngay rồi ạ. Nhưng em vẫn còn lo…" },
+        { "jp": "{田中|たなか}：{大丈夫|だいじょうぶ}ですよ。{部長|ぶちょう}は{厳|きび}しいですが、よく{頑張|がんば}る{人|ひと}はちゃんと{褒|ほ}めてくださいます。{私|わたし}は{部長|ぶちょう}を{尊敬|そんけい}しています。", "vi": "Tanaka: Không sao đâu. Trưởng phòng nghiêm khắc nhưng luôn khen những người chăm chỉ. Anh rất kính trọng trưởng phòng." },
+        { "jp": "リン：そうなんですか。{部長|ぶちょう}は{明日|あした}も{会社|かいしゃ}にいらっしゃいますか。", "vi": "Linh: Vậy ạ. Ngày mai trưởng phòng có đến công ty không ạ?" },
+        { "jp": "{田中|たなか}：ええ、{九時|くじ}ごろお{着|つ}きになりますよ。{一緒|いっしょ}にもう{一度|いちど}お{話|はな}ししましょうか。", "vi": "Tanaka: Có, khoảng 9 giờ trưởng phòng sẽ đến. Hay là anh em mình cùng nói chuyện lại với trưởng phòng một lần nữa nhé?" },
+        { "jp": "リン：ありがとうございます。{田中|たなか}さんを{信|しん}じて、{頑張|がんば}ります。", "vi": "Linh: Em cảm ơn anh. Em tin lời anh và sẽ cố gắng ạ." }
+      ],
+      "questions": [
+        { "q": "Vì sao Linh bị trưởng phòng mắng?", "options": ["Vì đi làm muộn", "Vì làm sai trong công việc", "Vì nói dối"], "answer": 1 },
+        { "q": "Theo anh Tanaka, trưởng phòng là người thế nào?", "options": ["Nghiêm khắc nhưng biết khen người chăm chỉ", "Hiền lành, không bao giờ mắng ai", "Hay giận và không tin ai"], "answer": 0 },
+        { "q": "Ngày mai trưởng phòng đến công ty lúc mấy giờ?", "options": ["Khoảng 8 giờ", "Khoảng 10 giờ", "Khoảng 9 giờ"], "answer": 2 }
+      ]
+    },
+    "N4L26": {
+      "title": "{卒業|そつぎょう}の{後|あと}で",
+      "titleVi": "Sau khi tốt nghiệp",
+      "lines": [
+        { "jp": "{私|わたし}は{三年前|さんねんまえ}に{日本|にほん}の{大学|だいがく}に{入学|にゅうがく}しました。", "vi": "Ba năm trước tôi đã nhập học một trường đại học ở Nhật." },
+        { "jp": "{最初|さいしょ}は{日本語|にほんご}の{授業|じゅぎょう}が{難|むずか}しくて、{何度|なんど}も{失敗|しっぱい}しました。", "vi": "Lúc đầu các giờ học bằng tiếng Nhật rất khó, tôi đã thất bại nhiều lần." },
+        { "jp": "でも、{毎日|まいにち}{復習|ふくしゅう}して、わからないことは{自分|じぶん}で{調|しら}べるようにしました。", "vi": "Nhưng tôi ôn bài mỗi ngày và cố gắng tự tìm hiểu những điều mình chưa hiểu." },
+        { "jp": "{今|いま}はもう{大学|だいがく}の{生活|せいかつ}に{慣|な}れました。", "vi": "Bây giờ tôi đã quen với cuộc sống đại học rồi." },
+        { "jp": "{来年|らいねん}の{三月|さんがつ}に{卒業|そつぎょう}しますが、{卒業|そつぎょう}の{後|あと}どうするか、よく{考|かんが}えました。", "vi": "Tháng 3 năm sau tôi sẽ tốt nghiệp, nên tôi đã suy nghĩ kỹ xem sau khi tốt nghiệp sẽ làm gì." },
+        { "jp": "そして、{大学院|だいがくいん}で{日本|にほん}とベトナムの{文化|ぶんか}を{研究|けんきゅう}することにしました。", "vi": "Và tôi đã quyết định học cao học để nghiên cứu văn hóa Nhật Bản và Việt Nam." },
+        { "jp": "{先生|せんせい}は{私|わたし}に、{日本語|にほんご}の{本|ほん}をたくさん{読|よ}むように{言|い}いました。", "vi": "Thầy giáo bảo tôi hãy đọc thật nhiều sách tiếng Nhật." },
+        { "jp": "{将来|しょうらい}は{日本語|にほんご}を{訳|やく}す{仕事|しごと}をして、{二|ふた}つの{国|くに}の{役|やく}に{立|た}ちたいです。", "vi": "Sau này tôi muốn làm công việc dịch tiếng Nhật để giúp ích cho cả hai đất nước." }
+      ],
+      "questions": [
+        { "q": "Lúc đầu, người viết gặp khó khăn vì sao?", "options": ["Vì giờ học bằng tiếng Nhật khó", "Vì không có bạn bè", "Vì nhớ nhà"], "answer": 0 },
+        { "q": "Sau khi tốt nghiệp, người viết quyết định làm gì?", "options": ["Về nước đi làm", "Vào làm ở công ty Nhật", "Học cao học, nghiên cứu văn hóa Nhật – Việt"], "answer": 2 },
+        { "q": "Thầy giáo bảo người viết làm gì?", "options": ["Ôn bài mỗi ngày", "Đọc nhiều sách tiếng Nhật", "Dịch sách sang tiếng Việt"], "answer": 1 }
+      ]
+    },
+    "N4L27": {
+      "title": "{大変|たいへん}な{一日|いちにち}",
+      "titleVi": "Một ngày vất vả",
+      "lines": [
+        { "jp": "{昨日|きのう}は{本当|ほんとう}に{大変|たいへん}な{一日|いちにち}でした。", "vi": "Hôm qua thật là một ngày vất vả." },
+        { "jp": "{朝|あさ}、{急|いそ}いでいたので、{駅|えき}の{階段|かいだん}でスマホを{落|お}としてしまいました。{画面|がめん}が{壊|こわ}れて、{何|なに}も{見|み}えません。", "vi": "Buổi sáng vì vội nên tôi lỡ đánh rơi điện thoại ở cầu thang nhà ga. Màn hình vỡ, chẳng nhìn thấy gì nữa." },
+        { "jp": "{電車|でんしゃ}の{中|なか}では、{隣|となり}の{人|ひと}にコーヒーをかけられて、シャツが{汚|よご}れてしまいました。", "vi": "Trên tàu điện, tôi bị người bên cạnh làm đổ cà phê lên người, áo sơ mi bị bẩn mất." },
+        { "jp": "{会社|かいしゃ}に{着|つ}いてから、かばんの{中|なか}を{見|み}ると、{財布|さいふ}がなくなっていました。", "vi": "Đến công ty, tôi xem trong túi thì thấy ví đã mất." },
+        { "jp": "{誰|だれ}かに{盗|ぬす}まれたのかもしれません。すぐ{警察|けいさつ}に{電話|でんわ}しました。", "vi": "Có lẽ đã bị ai đó lấy trộm. Tôi gọi ngay cho cảnh sát." },
+        { "jp": "{夜|よる}、{家|いえ}に{帰|かえ}ると、{部屋|へや}がめちゃくちゃでした。{猫|ねこ}が{騒|さわ}いで、{花瓶|かびん}を{倒|たお}してしまったんです。", "vi": "Tối về nhà thì căn phòng bừa bộn hết cả. Con mèo nghịch phá ầm ĩ, làm đổ cả bình hoa." },
+        { "jp": "でも、{十時|じゅうじ}ごろ{警察|けいさつ}から{電話|でんわ}があって、{財布|さいふ}が{見|み}つかったそうです。", "vi": "Nhưng khoảng 10 giờ cảnh sát gọi điện, nói là đã tìm thấy chiếc ví." },
+        { "jp": "{親切|しんせつ}な{人|ひと}が{拾|ひろ}って、{届|とど}けてくれたんです。{本当|ほんとう}に{助|たす}かりました。", "vi": "Một người tốt bụng đã nhặt được và mang đến nộp. Thật là may quá." }
+      ],
+      "questions": [
+        { "q": "Vì sao áo sơ mi của người viết bị bẩn?", "options": ["Vì bị ngã ở cầu thang", "Vì bị người bên cạnh làm đổ cà phê lên", "Vì con mèo làm bẩn"], "answer": 1 },
+        { "q": "Khi về đến nhà, căn phòng thế nào?", "options": ["Bừa bộn, lộn xộn", "Rất sạch sẽ", "Bị kẻ trộm vào"], "answer": 0 },
+        { "q": "Cuối cùng chiếc ví ra sao?", "options": ["Bị kẻ trộm lấy mất", "Vẫn chưa tìm thấy", "Có người tốt bụng nhặt được và mang nộp"], "answer": 2 }
+      ]
+    },
+    "N4L28": {
+      "title": "{大掃除|おおそうじ}",
+      "titleVi": "Tổng vệ sinh",
+      "lines": [
+        { "jp": "ハナ：リンさん、{今日|きょう}は{一緒|いっしょ}に{部屋|へや}を{大掃除|おおそうじ}しませんか。", "vi": "Hana: Linh ơi, hôm nay mình cùng tổng vệ sinh phòng nhé?" },
+        { "jp": "リン：いいですね。じゃあ、{私|わたし}は{窓|まど}を{磨|みが}きます。{窓|まど}を{開|あ}けてもいいですか。", "vi": "Linh: Hay đấy. Vậy mình sẽ lau cửa sổ. Mình mở cửa sổ ra được không?" },
+        { "jp": "ハナ：ええ。あれ、{机|つくえ}の{上|うえ}に{古|ふる}い{雑誌|ざっし}がたくさん{置|お}いたままですね。もう{捨|す}ててもいいですか。", "vi": "Hana: Được. Ơ, trên bàn có nhiều tạp chí cũ để nguyên đó nhỉ. Vứt đi được chưa?" },
+        { "jp": "リン：あ、すみません。{全部|ぜんぶ}{捨|す}ててください。…あれ、{床|ゆか}に{何|なに}か{落|お}ちていますよ。{拾|ひろ}いますね。", "vi": "Linh: À, xin lỗi nhé. Bạn vứt hết đi. … Ơ, có cái gì rơi trên sàn kìa. Để mình nhặt lên." },
+        { "jp": "ハナ：あ、{先週|せんしゅう}なくしたイヤリングです！{全然|ぜんぜん}{気|き}がつきませんでした。ありがとうございます。", "vi": "Hana: A, đôi bông tai mình làm mất tuần trước! Mình hoàn toàn không để ý. Cảm ơn bạn." },
+        { "jp": "リン：よかったですね。ところで、エアコンが{壊|こわ}れたままですが、どうしますか。", "vi": "Linh: May quá nhỉ. Mà này, máy lạnh vẫn hỏng nguyên đó, tính sao đây?" },
+        { "jp": "ハナ：{大家|おおや}さんが{明日|あした}{直|なお}しに{来|き}てくれるそうです。", "vi": "Hana: Nghe nói ngày mai chủ nhà sẽ đến sửa giúp." },
+        { "jp": "リン：じゃあ、{今日|きょう}は{窓|まど}を{開|あ}けたまま{掃除|そうじ}しましょう。", "vi": "Linh: Vậy hôm nay mình cứ để cửa sổ mở mà dọn dẹp nhé." },
+        { "jp": "ハナ：ええ。でも、{終|お}わったら、{窓|まど}を{閉|し}めて{鍵|かぎ}を{掛|か}けるのを{忘|わす}れないでくださいね。", "vi": "Hana: Ừ. Nhưng dọn xong thì nhớ đóng cửa sổ và khóa lại nhé." }
+      ],
+      "questions": [
+        { "q": "Linh làm việc gì trong buổi tổng vệ sinh?", "options": ["Lau cửa sổ", "Sửa máy lạnh", "Vứt tạp chí cũ"], "answer": 0 },
+        { "q": "Linh nhặt được gì trên sàn?", "options": ["Chìa khóa", "Đôi bông tai Hana làm mất", "Quyển tạp chí cũ"], "answer": 1 },
+        { "q": "Ai sẽ sửa máy lạnh?", "options": ["Linh", "Hana", "Chủ nhà"], "answer": 2 }
+      ]
+    },
+    "N4L29": {
+      "title": "{久|ひさ}しぶりの{電話|でんわ}",
+      "titleVi": "Cuộc điện thoại sau bao lâu",
+      "lines": [
+        { "jp": "ナム：もしもし、リンさん？ナムです。{今|いま}、{話|はな}しても{大丈夫|だいじょうぶ}ですか。", "vi": "Nam: Alô, Linh à? Nam đây. Bây giờ nói chuyện được không?" },
+        { "jp": "リン：あ、ナムさん。ちょうど{今|いま}、{仕事|しごと}が{終|お}わったところです。{大丈夫|だいじょうぶ}ですよ。", "vi": "Linh: A, Nam. Mình vừa mới xong việc. Được chứ." },
+        { "jp": "ナム：{日本|にほん}の{生活|せいかつ}はどうですか。", "vi": "Nam: Cuộc sống ở Nhật thế nào?" },
+        { "jp": "リン：{最初|さいしょ}は{大変|たいへん}でしたが、やっと{慣|な}れてきました。{生活|せいかつ}もずいぶん{変|か}わりましたよ。{日本語|にほんご}も{少|すこ}しずつ{上手|じょうず}になってきました。", "vi": "Linh: Lúc đầu vất vả lắm, nhưng cuối cùng mình cũng dần quen rồi. Cuộc sống cũng thay đổi nhiều lắm. Tiếng Nhật cũng khá lên từng chút một." },
+        { "jp": "ナム：すごいですね。{東京|とうきょう}はもう{寒|さむ}いですか。", "vi": "Nam: Giỏi thật. Tokyo đã lạnh chưa?" },
+        { "jp": "リン：ええ、{最近|さいきん}{寒|さむ}くなってきました。{朝|あさ}はたいてい{五度|ごど}ぐらいで、{木|き}の{葉|は}もほとんど{落|お}ちてしまいました。", "vi": "Linh: Ừ, dạo này trời lạnh dần lên rồi. Buổi sáng thường khoảng 5 độ, lá cây cũng rụng gần hết rồi." },
+        { "jp": "ナム：そうですか。{実|じつ}は、{私|わたし}ももうすぐ{日本|にほん}へ{行|い}くんです。さっき、ビザが{取|と}れたところです。", "vi": "Nam: Vậy à. Thật ra mình cũng sắp sang Nhật đấy. Lúc nãy mình vừa lấy được visa." },
+        { "jp": "リン：{本当|ほんとう}ですか！{日本|にほん}に{来|き}たら、きっと{楽|たの}しいですよ。", "vi": "Linh: Thật á! Sang Nhật rồi chắc chắn sẽ vui lắm đấy." },
+        { "jp": "ナム：ありがとう。{今|いま}、{荷物|にもつ}を{準備|じゅんび}しているところです。{日本|にほん}で{会|あ}いましょう。", "vi": "Nam: Cảm ơn nhé. Bây giờ mình đang chuẩn bị hành lý. Hẹn gặp ở Nhật nhé." }
+      ],
+      "questions": [
+        { "q": "Khi Nam gọi điện, Linh đang thế nào?", "options": ["Đang làm việc", "Vừa mới làm xong việc", "Sắp đi ngủ"], "answer": 1 },
+        { "q": "Dạo này thời tiết ở Tokyo thế nào?", "options": ["Nóng dần lên", "Lạnh dần đi", "Không thay đổi"], "answer": 1 },
+        { "q": "Nam vừa mới làm được việc gì?", "options": ["Lấy được visa", "Sang đến Nhật", "Chuẩn bị xong hành lý"], "answer": 0 }
+      ]
+    }
+  }
+}

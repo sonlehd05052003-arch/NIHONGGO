@@ -1,0 +1,47 @@
+.lookup-bar {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.lookup-switch {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.lookup-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lookup-switch button:hover {
+  color: var(--text-main);
+}
+
+.lookup-switch button.on {
+  background: var(--course-soft, var(--color-primary-light));
+  color: var(--course-accent, var(--color-primary));
+}
+
+.lookup-kanji-icon {
+  font-family: var(--font-japanese);
+  font-size: 16px;
+}

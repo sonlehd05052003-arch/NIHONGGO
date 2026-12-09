@@ -2,13 +2,14 @@
 //   node scripts/check-jlpt.mjs                      → kiểm tra tất cả scripts/jlpt/*.json
 //   node scripts/check-jlpt.mjs scripts/jlpt/lessons-1.json
 import { readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkRuby } from './check-grammar.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-export const JLPT_DIR = resolve(ROOT, 'scripts/jlpt')
-const lessons = JSON.parse(readFileSync(resolve(ROOT, 'src/data/lessons.json'), 'utf8'))
+import { LESSONS_FILE, SRC_DIR } from './level.mjs'
+
+export const JLPT_DIR = resolve(SRC_DIR, 'jlpt')
+const lessons = JSON.parse(readFileSync(LESSONS_FILE, 'utf8'))
 export const UNIT_IDS = [...new Set(lessons.map((l) => l.unit))].map((_, i) => `u${i + 1}`)
 
 /** Số mục mỗi bài / mỗi chủ đề */

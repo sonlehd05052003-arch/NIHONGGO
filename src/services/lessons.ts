@@ -1,11 +1,12 @@
-import lessonData from '@/data/lessons.json'
-import { N5_VOCABULARY } from '@/services/vocabularyService'
+import { courseLessons, loadActiveFile } from '@/services/course'
+import { VOCABULARY } from '@/services/vocabularyService'
 import { isLearned } from '@/services/srs'
 import type { Lesson, StudyContent, VocabularyItem, WordProgress } from '@/types'
 
-export const LESSONS = lessonData as Lesson[]
+/** Bài học của khoá đang chọn */
+export const LESSONS = courseLessons<Lesson>()
 
-const BY_ID = new Map(N5_VOCABULARY.map((w) => [w.id, w]))
+const BY_ID = new Map(VOCABULARY.map((w) => [w.id, w]))
 export const wordById = (id: string) => BY_ID.get(id)
 
 export const lessonWords = (lesson: Lesson): VocabularyItem[] =>
@@ -58,9 +59,7 @@ export function reachedWordIds(get: (id: string) => WordProgress): Set<string> {
 // ---------------------------------------------------------------------------
 // Nội dung câu ví dụ / mẹo nhớ / bài đọc: file lớn nên chỉ tải khi cần
 // ---------------------------------------------------------------------------
-let contentPromise: Promise<StudyContent> | null = null
-export const loadContent = () =>
-  (contentPromise ??= import('@/data/content.json').then((m) => m.default as unknown as StudyContent))
+export const loadContent = () => loadActiveFile<StudyContent>('content')
 
 // ---------------------------------------------------------------------------
 // Furigana dạng {漢字|かな}

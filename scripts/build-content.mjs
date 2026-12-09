@@ -1,15 +1,14 @@
-// Gộp các file scripts/content/part-*.json thành src/data/content.json và kiểm tra lỗi.
-// Chạy: node scripts/build-content.mjs
+// Gộp các file scripts/content/part-*.json thành src/data/courses/<khoá>/content.json và kiểm tra lỗi.
+// Chạy: node scripts/build-content.mjs   (khoá khác: COURSE=n4 node scripts/build-content.mjs)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { checkLesson } from './check-grammar.mjs'
 import { checkExtra } from './check-reading-extra.mjs'
 import { UNIT_IDS, checkJlpt, loadJlpt } from './check-jlpt.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIR = resolve(ROOT, 'scripts/content')
-const lessons = JSON.parse(readFileSync(resolve(ROOT, 'src/data/lessons.json'), 'utf8'))
+import { DATA_DIR, LESSONS_FILE, SRC_DIR } from './level.mjs'
+const DIR = resolve(SRC_DIR, 'content')
+const lessons = JSON.parse(readFileSync(LESSONS_FILE, 'utf8'))
 
 const examples = {}
 const readings = {}
@@ -49,7 +48,7 @@ for (const l of lessons) {
 }
 
 // Ngữ pháp & bài tập viết câu: scripts/grammar/part-*.json
-const GDIR = resolve(ROOT, 'scripts/grammar')
+const GDIR = resolve(SRC_DIR, 'grammar')
 const grammar = {}
 for (const f of readdirSync(GDIR).filter((f) => /^part-\d+\.json$/.test(f)).sort())
   Object.assign(grammar, JSON.parse(readFileSync(resolve(GDIR, f), 'utf8')))
@@ -59,7 +58,7 @@ for (const l of lessons) {
 }
 
 // Từ mới trong đoạn văn + câu hỏi đọc hiểu tiếng Nhật: scripts/reading-extra/part-*.json
-const XDIR = resolve(ROOT, 'scripts/reading-extra')
+const XDIR = resolve(SRC_DIR, 'reading-extra')
 const extra = {}
 for (const f of readdirSync(XDIR).filter((f) => /^part-\d+\.json$/.test(f)).sort())
   Object.assign(extra, JSON.parse(readFileSync(resolve(XDIR, f), 'utf8')))
@@ -83,14 +82,14 @@ const out = {
   readings: Object.fromEntries(lessons.filter((l) => readings[l.id]).map((l) => [l.id, readings[l.id]])),
   grammar: Object.fromEntries(lessons.filter((l) => grammar[l.id]).map((l) => [l.id, grammar[l.id]])),
 }
-writeFileSync(resolve(ROOT, 'src/data/content.json'), JSON.stringify(out) + '\n')
+writeFileSync(resolve(DATA_DIR, 'content.json'), JSON.stringify(out) + '\n')
 
-// Ngân hàng câu hỏi dạng đề JLPT N5: scripts/jlpt/*.json → src/data/jlpt.json (tải riêng khi làm bài kiểm tra)
+// Ngân hàng câu hỏi dạng đề JLPT N5: scripts/jlpt/*.json → src/data/courses/n5/jlpt.json (tải riêng khi làm bài kiểm tra)
 const jlpt = loadJlpt()
 checkJlpt(jlpt, errors)
 for (const l of lessons) if (!jlpt.lessons[l.id]) errors.push(`${l.id}: thiếu ngân hàng câu hỏi JLPT`)
 for (const u of UNIT_IDS) if (!jlpt.units[u]) errors.push(`${u}: thiếu bài văn JLPT của chủ đề`)
-writeFileSync(resolve(ROOT, 'src/data/jlpt.json'), JSON.stringify(jlpt) + '\n')
+writeFileSync(resolve(DATA_DIR, 'jlpt.json'), JSON.stringify(jlpt) + '\n')
 console.log(
   `Câu ví dụ: ${Object.keys(out.examples).length}/${ids.size} · Bài đọc: ${Object.keys(out.readings).length}/${lessons.length}` +
     ` · Ngữ pháp: ${Object.keys(out.grammar).length}/${lessons.length}` +

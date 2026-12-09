@@ -1,0 +1,182 @@
+{
+  "N4L10": {
+    "points": [
+      {
+        "pattern": "Vる ために／Nの ために",
+        "meaning": "Để… / vì… (mục đích)",
+        "structure": "V (thể từ điển) ＋ ために ／ N ＋ の ＋ ために",
+        "explain": "Diễn tả mục đích: làm việc ở vế sau để đạt được điều ở vế trước. Vế trước dùng động từ thể từ điển chỉ hành động có chủ ý (働く, 買う, 合格する…), và chủ ngữ hai vế thường là một người. Với danh từ, Nのために có nghĩa là \"vì N, cho N\": 家族のために (vì gia đình), 健康のために (vì sức khỏe).",
+        "note": "Không dùng ために sau thể khả năng hay động từ không chủ ý: ×話せるために → 話せるように.",
+        "examples": [
+          { "jp": "{家|いえ}を{買|か}うために、お{金|かね}をためています。", "vi": "Tôi đang để dành tiền để mua nhà." },
+          { "jp": "{日本|にほん}で{働|はたら}くために、{日本語|にほんご}を{勉強|べんきょう}しています。", "vi": "Tôi đang học tiếng Nhật để làm việc ở Nhật." },
+          { "jp": "{家族|かぞく}のために{毎日|まいにち}{頑張|がんば}っています。", "vi": "Tôi cố gắng mỗi ngày vì gia đình." }
+        ]
+      },
+      {
+        "pattern": "Vば／Aければ（じょうけんけい）",
+        "meaning": "Nếu… (thể điều kiện ば)",
+        "structure": "V: đuôi う → え ＋ ば ／ Aい: bỏ い ＋ ければ ／ Aな・N ＋ なら",
+        "explain": "Thể điều kiện nêu điều kiện cần để vế sau xảy ra: \"nếu… thì…\". Cách chia: nhóm 1 đổi đuôi u → e rồi thêm ば (行く → 行けば, 待つ → 待てば); nhóm 2 bỏ る thêm れば (見る → 見れば); する → すれば, 来る → 来れば (くれば). Tính từ い bỏ い thêm ければ (安い → 安ければ). Phủ định: ない → なければ (行かなければ). Tính từ な và danh từ dùng なら (暇なら).",
+        "note": "いい → よければ (không nói ×いければ). Khi vế trước là động từ hành động, vế sau thường không phải lời nhờ hay mệnh lệnh.",
+        "examples": [
+          { "jp": "{毎日|まいにち}{練習|れんしゅう}すれば、{上手|じょうず}になります。", "vi": "Nếu luyện tập mỗi ngày thì sẽ giỏi lên." },
+          { "jp": "{安|やす}ければ、{買|か}います。", "vi": "Nếu rẻ thì tôi sẽ mua." },
+          { "jp": "{急|いそ}げば、{間|ま}に{合|あ}いますよ。", "vi": "Nếu nhanh lên thì sẽ kịp đấy." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{試験|しけん}に{合格|ごうかく}するために、{毎晩|まいばん}{勉強|べんきょう}しています。", "vi": "Để đỗ kỳ thi, tối nào tôi cũng học.", "acceptVi": ["Tôi học mỗi tối để đỗ kỳ thi", "Để thi đỗ mỗi tối tôi đều học bài", "Để đậu kỳ thi tối nào mình cũng học"] },
+      { "dir": "vj", "vi": "Nếu cố gắng thì bạn có thể đỗ đấy.", "jp": "{頑張|がんば}れば、{合格|ごうかく}できますよ。", "acceptJp": ["頑張れば、合格できます", "頑張れば、合格しますよ"], "hint": "がんばる → がんばれば ＋ ごうかくできます" },
+      { "dir": "jv", "jp": "{給料|きゅうりょう}が{高|たか}ければ、この{仕事|しごと}をしたいです。", "vi": "Nếu lương cao thì tôi muốn làm công việc này.", "acceptVi": ["Nếu lương cao tôi muốn làm việc này", "Lương mà cao thì tôi muốn làm công việc này", "Nếu lương cao thì mình muốn làm công việc này"] },
+      { "dir": "vj", "vi": "Tôi đã viết sơ yếu lý lịch để chuẩn bị cho buổi phỏng vấn.", "jp": "{面接|めんせつ}のために、{履歴書|りれきしょ}を{書|か}きました。", "acceptJp": ["面接を受けるために、履歴書を書きました", "私は面接のために、履歴書を書きました"], "hint": "めんせつ ＋ の ＋ ために、りれきしょ（sơ yếu lý lịch）を かきました" },
+      { "dir": "jv", "jp": "{分|わ}からなければ、{先生|せんせい}に{聞|き}いてください。", "vi": "Nếu không hiểu thì hãy hỏi thầy cô.", "acceptVi": ["Không hiểu thì hãy hỏi giáo viên", "Nếu không hiểu hãy hỏi thầy giáo", "Nếu không hiểu thì hỏi cô giáo nhé"] },
+      { "dir": "vj", "vi": "Tôi đang làm thêm để đi du lịch Nhật Bản.", "jp": "{日本|にほん}へ{旅行|りょこう}に{行|い}くために、アルバイトをしています。", "acceptJp": ["日本に旅行に行くために、アルバイトをしています", "日本を旅行するために、アルバイトをしています"], "hint": "にほんへ りょこうに いく ＋ ために、アルバイトを しています" }
+    ]
+  },
+  "N4L11": {
+    "points": [
+      {
+        "pattern": "Vて いただけませんか",
+        "meaning": "Nhờ người khác một cách lịch sự",
+        "structure": "V (thể て) ＋ いただけませんか",
+        "explain": "Cách nhờ vả rất lịch sự, lịch sự hơn Vてください và Vてくれませんか. Dùng với cấp trên, thầy cô, khách hàng hay người lạ. Nghĩa đen là \"tôi có thể được anh/chị làm V cho không?\" (いただく là khiêm nhường ngữ của もらう, chia ở thể khả năng phủ định nghi vấn).",
+        "note": "Mức độ lịch sự tăng dần: Vてください → Vてくれませんか → Vてもらえませんか → Vていただけませんか.",
+        "examples": [
+          { "jp": "もう{一度|いちど}{説明|せつめい}していただけませんか。", "vi": "Anh/chị có thể giải thích lại một lần nữa được không ạ?" },
+          { "jp": "この{漢字|かんじ}の{読|よ}み{方|かた}を{教|おし}えていただけませんか。", "vi": "Anh/chị có thể chỉ cho tôi cách đọc chữ Hán này được không ạ?" },
+          { "jp": "{写真|しゃしん}を{撮|と}っていただけませんか。", "vi": "Anh/chị chụp giúp tôi tấm ảnh được không ạ?" }
+        ]
+      },
+      {
+        "pattern": "Vて おきます",
+        "meaning": "Làm sẵn, làm trước (chuẩn bị)",
+        "structure": "V (thể て) ＋ おきます",
+        "explain": "Diễn tả làm trước một việc để chuẩn bị cho việc sau (会議の前に資料をコピーしておく), hoặc cứ để nguyên trạng thái như thế (窓を開けておいてください = cứ để cửa sổ mở nhé). Nhờ người khác chuẩn bị thì dùng Vておいてください. Trong hội thoại thân mật, ておく hay rút gọn thành とく: 買っとく.",
+        "note": "おく ở đây viết bằng hiragana, không mang nghĩa \"đặt\" (置く).",
+        "examples": [
+          { "jp": "{旅行|りょこう}の{前|まえ}に、ホテルを{予約|よやく}しておきます。", "vi": "Trước chuyến du lịch, tôi đặt sẵn khách sạn." },
+          { "jp": "{会議|かいぎ}の{資料|しりょう}をコピーしておきました。", "vi": "Tôi đã photo sẵn tài liệu cho cuộc họp." },
+          { "jp": "{窓|まど}を{開|あ}けておいてください。", "vi": "Hãy cứ để cửa sổ mở nhé." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "すみませんが、この{書類|しょるい}を{確認|かくにん}していただけませんか。", "vi": "Xin lỗi, anh/chị có thể kiểm tra giúp tôi giấy tờ này được không ạ?", "acceptVi": ["Xin lỗi, anh có thể xác nhận tài liệu này giúp tôi không", "Xin lỗi, chị kiểm tra giúp tôi giấy tờ này được không ạ", "Phiền anh xem giúp tôi tài liệu này được không"] },
+      { "dir": "vj", "vi": "Tôi đã liên lạc trước với khách hàng rồi.", "jp": "お{客|きゃく}さんに{連絡|れんらく}しておきました。", "acceptJp": ["お客様に連絡しておきました", "もうお客さんに連絡しておきました"], "hint": "おきゃくさん（khách hàng）に れんらくする → thể て ＋ おきました" },
+      { "dir": "jv", "jp": "{出張|しゅっちょう}の{前|まえ}に、{新幹線|しんかんせん}の{切符|きっぷ}を{買|か}っておきます。", "vi": "Trước chuyến công tác, tôi sẽ mua sẵn vé tàu Shinkansen.", "acceptVi": ["Trước khi đi công tác tôi mua vé tàu cao tốc trước", "Tôi sẽ mua sẵn vé Shinkansen trước chuyến công tác", "Trước chuyến công tác mình sẽ mua vé shinkansen trước"] },
+      { "dir": "vj", "vi": "Anh/chị có thể chỉ cho tôi đường đến nhà ga được không ạ?", "jp": "{駅|えき}までの{道|みち}を{教|おし}えていただけませんか。", "acceptJp": ["駅までの道を教えてくださいませんか", "駅への行き方を教えていただけませんか", "駅までの行き方を教えていただけませんか"], "hint": "えきまでの みち を おしえる → thể て ＋ いただけませんか" },
+      { "dir": "jv", "jp": "{会議|かいぎ}の{時間|じかん}をみんなに{伝|つた}えておいてください。", "vi": "Hãy báo trước giờ họp cho mọi người nhé.", "acceptVi": ["Hãy truyền đạt giờ họp cho mọi người", "Nhờ bạn báo giờ họp cho mọi người trước nhé", "Hãy nói trước cho mọi người biết giờ họp"] },
+      { "dir": "vj", "vi": "Anh/chị có thể nói chậm hơn một chút được không ạ?", "jp": "もう{少|すこ}しゆっくり{話|はな}していただけませんか。", "acceptJp": ["もう少しゆっくり話してくださいませんか", "少しゆっくり話していただけませんか"], "hint": "もう すこし ゆっくり（chậm）はなす → thể て ＋ いただけませんか" }
+    ]
+  },
+  "N4L12": {
+    "points": [
+      {
+        "pattern": "Vられます（うけみ）",
+        "meaning": "Bị / được làm V (thể bị động)",
+        "structure": "Nhóm 1: đuôi う → あ ＋ れます ／ Nhóm 2: る → られます ／ する → されます, くる → こられます",
+        "explain": "Thể bị động dùng khi lấy người hay vật chịu tác động làm chủ ngữ: \"A bị / được B làm V\". Người thực hiện hành động đi với に: 先生に褒められました (được thầy khen). Cách chia: 書く → 書かれる, 呼ぶ → 呼ばれる, 見る → 見られる, する → される. Khi không cần nói ai làm (sản phẩm, sự kiện, tin tức), bị động rất hay dùng: この車は世界中に輸出されています.",
+        "note": "Đuôi う của nhóm 1 đổi thành わ chứ không phải あ: 使う → 使われる, 言う → 言われる.",
+        "examples": [
+          { "jp": "{先生|せんせい}に{褒|ほ}められました。", "vi": "Tôi được thầy giáo khen." },
+          { "jp": "{電車|でんしゃ}で{足|あし}を{踏|ふ}まれました。", "vi": "Tôi bị giẫm vào chân trên tàu điện." },
+          { "jp": "この{車|くるま}は{世界中|せかいじゅう}に{輸出|ゆしゅつ}されています。", "vi": "Loại xe này được xuất khẩu đi khắp thế giới." }
+        ]
+      },
+      {
+        "pattern": "Nは Nで／Nから つくられます",
+        "meaning": "Được làm bằng / từ (bị động)",
+        "structure": "N (sản phẩm) ＋ は ＋ N (nguyên liệu) ＋ で／から ＋ つくられます",
+        "explain": "Nói sản phẩm được làm từ gì. Dùng で khi nhìn vào vẫn thấy nguyên liệu (木で作られた机: bàn làm bằng gỗ). Dùng から khi nguyên liệu đã biến đổi, không còn nhận ra (日本酒は米から作られます: rượu sake làm từ gạo). Có thể nói thêm nơi sản xuất: このかばんはイタリアで作られました (で = nơi chốn).",
+        "note": "で có hai nghĩa (nguyên liệu: 木で / nơi chốn: 日本で); hãy dựa vào danh từ đi trước để phân biệt.",
+        "examples": [
+          { "jp": "この{机|つくえ}は{木|き}で{作|つく}られています。", "vi": "Cái bàn này được làm bằng gỗ." },
+          { "jp": "{日本酒|にほんしゅ}は{米|こめ}から{作|つく}られます。", "vi": "Rượu sake được làm từ gạo." },
+          { "jp": "このかばんは{紙|かみ}で{作|つく}られています。", "vi": "Chiếc túi này được làm bằng giấy." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "この{車|くるま}はアジアやヨーロッパに{輸出|ゆしゅつ}されています。", "vi": "Loại xe này được xuất khẩu sang châu Á và châu Âu.", "acceptVi": ["Xe này được xuất khẩu sang châu Á và châu Âu", "Chiếc xe này được xuất sang châu Á và châu Âu", "Loại ô tô này được xuất khẩu đi châu Á và châu Âu"] },
+      { "dir": "vj", "vi": "Bơ được làm từ sữa.", "jp": "バターは{牛乳|ぎゅうにゅう}から{作|つく}られます。", "acceptJp": ["バターはミルクから作られます", "バターは牛乳から作られています"], "hint": "バター（bơ）は ぎゅうにゅう から つくられます" },
+      { "dir": "jv", "jp": "{私|わたし}は{部長|ぶちょう}に{呼|よ}ばれました。", "vi": "Tôi được trưởng phòng gọi.", "acceptVi": ["Trưởng phòng đã gọi tôi", "Mình bị trưởng phòng gọi lên", "Tôi bị trưởng phòng gọi"] },
+      { "dir": "vj", "vi": "Ngôi chùa này được xây cách đây 400 năm.", "jp": "このお{寺|てら}は{四百年前|よんひゃくねんまえ}に{建|た}てられました。", "acceptJp": ["この寺は四百年前に建てられました", "このお寺は400年前に建てられました"], "hint": "たてる（xây）→ たてられる; よんひゃくねん まえ に" },
+      { "dir": "jv", "jp": "{日本|にほん}の{家|いえ}は{昔|むかし}、{木|き}と{紙|かみ}で{作|つく}られていました。", "vi": "Ngày xưa nhà Nhật được làm bằng gỗ và giấy.", "acceptVi": ["Nhà của Nhật ngày xưa được làm bằng gỗ và giấy", "Ngày trước nhà ở Nhật được làm từ gỗ và giấy", "Xưa kia nhà Nhật làm bằng gỗ và giấy"] },
+      { "dir": "vj", "vi": "Tôi đã bị mẹ mắng.", "jp": "{私|わたし}は{母|はは}に{叱|しか}られました。", "acceptJp": ["母に叱られました", "私は母に怒られました", "母に怒られました"], "hint": "しかる（mắng）→ しかられる; người làm hành động đi với に" }
+    ]
+  },
+  "N4L13": {
+    "points": [
+      {
+        "pattern": "〜し、〜し",
+        "meaning": "Liệt kê lý do: vừa… lại vừa…",
+        "structure": "Thể thông thường ＋ し、〜 ＋ し、〜 (Aな／N ＋ だし)",
+        "explain": "Dùng để nêu nhiều lý do hoặc nhiều đặc điểm cùng chiều, ngụ ý \"không chỉ thế mà còn…\". Trước し thường dùng thể thông thường: 安いし、おいしいし; 静かだし; 学生だし. Vế cuối là kết luận. Có thể chỉ nêu một lý do với し để ngụ ý còn lý do khác: 雨も降っているし、今日は出かけません.",
+        "note": "Tính từ な và danh từ phải có だ: 便利だし (không nói ×便利し).",
+        "examples": [
+          { "jp": "この{店|みせ}は{安|やす}いし、おいしいです。", "vi": "Quán này vừa rẻ vừa ngon." },
+          { "jp": "{雨|あめ}も{降|ふ}っているし、{今日|きょう}は{出|で}かけません。", "vi": "Trời lại đang mưa nữa, nên hôm nay tôi không ra ngoài." },
+          { "jp": "{部屋|へや}は{広|ひろ}いし、{駅|えき}にも{近|ちか}いし、{便利|べんり}です。", "vi": "Phòng vừa rộng lại gần ga nữa, nên rất tiện." }
+        ]
+      },
+      {
+        "pattern": "Vます ながら V",
+        "meaning": "Vừa làm V1 vừa làm V2",
+        "structure": "V1 (thể ます bỏ ます) ＋ ながら ＋ V2",
+        "explain": "Diễn tả một người làm hai việc cùng lúc. Hành động chính đặt ở vế sau (V2), vế trước là hành động phụ: 音楽を聞きながら勉強します (học là chính). Thì của câu do V2 quyết định. Cũng dùng cho hai việc song song trong thời gian dài: 働きながら大学に通っています.",
+        "note": "Hai hành động phải do cùng một người làm.",
+        "examples": [
+          { "jp": "{音楽|おんがく}を{聞|き}きながら{勉強|べんきょう}します。", "vi": "Tôi vừa nghe nhạc vừa học." },
+          { "jp": "{歩|ある}きながらスマホを{見|み}ないでください。", "vi": "Đừng vừa đi vừa xem điện thoại." },
+          { "jp": "{働|はたら}きながら{大学|だいがく}に{通|かよ}っています。", "vi": "Tôi vừa đi làm vừa học đại học." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{和食|わしょく}はおいしいし、{体|からだ}にもいいです。", "vi": "Món Nhật vừa ngon vừa tốt cho sức khỏe.", "acceptVi": ["Đồ ăn Nhật vừa ngon lại tốt cho cơ thể", "Món ăn Nhật ngon mà còn tốt cho sức khỏe", "Món Nhật vừa ngon vừa tốt cho cơ thể"] },
+      { "dir": "vj", "vi": "Tôi thường vừa xem tivi vừa ăn tối.", "jp": "テレビを{見|み}ながら{夕食|ゆうしょく}を{食|た}べます。", "acceptJp": ["テレビを見ながら晩ご飯を食べます", "私はよくテレビを見ながら夕食を食べます", "よくテレビを見ながら夕食を食べます"], "hint": "テレビを みる → みながら ＋ ゆうしょくを たべます" },
+      { "dir": "jv", "jp": "コーヒーを{飲|の}みながら{友達|ともだち}と{話|はな}しました。", "vi": "Tôi đã vừa uống cà phê vừa nói chuyện với bạn.", "acceptVi": ["Tôi vừa uống cà phê vừa trò chuyện với bạn", "Mình vừa uống cà phê vừa nói chuyện với bạn", "Vừa uống cà phê tôi vừa nói chuyện với bạn bè"] },
+      { "dir": "vj", "vi": "Quán này vừa rẻ vừa gần nên tôi hay đi.", "jp": "この{店|みせ}は{安|やす}いし、{近|ちか}いし、よく{行|い}きます。", "acceptJp": ["この店は安いし、近いし、よく来ます", "この店は近いし、安いし、よく行きます", "この店は安いし近いから、よく行きます"], "hint": "やすい し、ちかい し、よく いきます" },
+      { "dir": "jv", "jp": "{今日|きょう}は{雨|あめ}だし、{寒|さむ}いし、{家|いえ}にいます。", "vi": "Hôm nay trời vừa mưa lại vừa lạnh nên tôi ở nhà.", "acceptVi": ["Hôm nay mưa mà lại lạnh nên tôi ở nhà", "Hôm nay trời mưa lại lạnh nên mình ở nhà", "Hôm nay vừa mưa vừa lạnh nên tôi ở nhà"] },
+      { "dir": "vj", "vi": "Đừng vừa ăn vừa nói chuyện.", "jp": "{食|た}べながら{話|はな}さないでください。", "acceptJp": ["食べながら話してはいけません", "食べながら話さないで"], "hint": "たべる → たべながら ＋ はなさないでください" }
+    ]
+  },
+  "N4L14": {
+    "points": [
+      {
+        "pattern": "Vて みます",
+        "meaning": "Thử làm V",
+        "structure": "V (thể て) ＋ みます",
+        "explain": "Diễn tả làm thử một việc để xem kết quả hay cảm giác thế nào, thường là việc lần đầu làm: 食べてみます (ăn thử), 着てみてもいいですか (mặc thử được không). Muốn nói \"muốn thử\" thì dùng Vてみたいです. みる ở đây viết bằng hiragana.",
+        "note": "Đừng hiểu theo nghĩa đen 見る (nhìn): 食べてみる là \"ăn thử\", không phải \"ăn rồi nhìn\".",
+        "examples": [
+          { "jp": "この{服|ふく}を{着|き}てみてもいいですか。", "vi": "Tôi mặc thử bộ đồ này được không?" },
+          { "jp": "{日本|にほん}の{料理|りょうり}を{作|つく}ってみました。", "vi": "Tôi đã thử nấu món ăn Nhật." },
+          { "jp": "いつか{富士山|ふじさん}に{登|のぼ}ってみたいです。", "vi": "Một ngày nào đó tôi muốn thử leo núi Phú Sĩ." }
+        ]
+      },
+      {
+        "pattern": "Vたら／Aかったら",
+        "meaning": "Nếu… / khi… thì (たら)",
+        "structure": "V (thể た) ＋ ら ／ Aい: bỏ い ＋ かったら ／ Aな・N ＋ だったら",
+        "explain": "Thêm ら vào thể quá khứ thông thường để tạo câu điều kiện. Có hai nghĩa chính: (1) \"nếu…\" (giả định): 雨が降ったら、家にいます; (2) \"khi / sau khi… thì…\" với việc chắc chắn sẽ xảy ra: 駅に着いたら、電話してください. Khác với ば, vế sau của たら có thể là lời nhờ, lời mời, ý định nên たら được dùng nhiều nhất trong hội thoại.",
+        "note": "Phủ định: Vなかったら (行かなかったら). いい → よかったら: よかったら、どうぞ (nếu được thì mời bạn).",
+        "examples": [
+          { "jp": "{雨|あめ}が{降|ふ}ったら、{家|いえ}にいます。", "vi": "Nếu trời mưa thì tôi sẽ ở nhà." },
+          { "jp": "{駅|えき}に{着|つ}いたら、{電話|でんわ}してください。", "vi": "Khi đến ga thì hãy gọi điện cho tôi." },
+          { "jp": "{高|たか}かったら、{買|か}いません。", "vi": "Nếu đắt thì tôi không mua." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "お{湯|ゆ}が{沸|わ}いたら、{野菜|やさい}を{入|い}れてください。", "vi": "Khi nước sôi thì hãy cho rau vào.", "acceptVi": ["Nước sôi thì cho rau vào", "Khi nước sôi hãy bỏ rau vào", "Sau khi nước sôi thì cho rau vào nhé"] },
+      { "dir": "vj", "vi": "Tôi đã thử ăn natto.", "jp": "{納豆|なっとう}を{食|た}べてみました。", "acceptJp": ["私は納豆を食べてみました"], "hint": "なっとう を たべる → thể て ＋ みました" },
+      { "dir": "jv", "jp": "お{金|かね}が{足|た}りなかったら、{言|い}ってください。", "vi": "Nếu không đủ tiền thì hãy nói với tôi.", "acceptVi": ["Nếu thiếu tiền thì hãy nói nhé", "Không đủ tiền thì cứ nói với tôi", "Nếu tiền không đủ hãy nói cho tôi biết"] },
+      { "dir": "vj", "vi": "Nếu đồ ăn còn thừa thì tôi sẽ mang về.", "jp": "{料理|りょうり}が{残|のこ}ったら、{持|も}って{帰|かえ}ります。", "acceptJp": ["食べ物が残ったら、持って帰ります", "料理が残ったら、うちに持って帰ります"], "hint": "のこる（còn lại）→ のこったら、もって かえります" },
+      { "dir": "jv", "jp": "このお{茶|ちゃ}は{苦|にが}いですが、{飲|の}んでみてください。", "vi": "Trà này đắng nhưng bạn hãy uống thử xem.", "acceptVi": ["Trà này hơi đắng nhưng hãy uống thử", "Loại trà này đắng nhưng bạn thử uống xem", "Trà này đắng nhưng hãy thử uống nhé"] },
+      { "dir": "vj", "vi": "Nếu được nghỉ thì tôi muốn thử đi Kyoto.", "jp": "{休|やす}みが{取|と}れたら、{京都|きょうと}へ{行|い}ってみたいです。", "acceptJp": ["休みが取れたら、京都に行ってみたいです", "休みになったら、京都へ行ってみたいです"], "hint": "やすみが とれる → とれたら、きょうと へ いって みたいです" }
+    ]
+  }
+}

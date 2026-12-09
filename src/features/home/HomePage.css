@@ -84,7 +84,28 @@
   color: var(--home-accent-text);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.hero-course {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
   margin-bottom: 18px;
+}
+
+.hero-course-switch {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--home-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .hero-heading {

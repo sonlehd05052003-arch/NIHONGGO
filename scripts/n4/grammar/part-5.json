@@ -1,0 +1,212 @@
+{
+  "N4L20": {
+    "points": [
+      {
+        "pattern": "ふつうけい そうです（でんぶん）",
+        "meaning": "Nghe nói… (truyền đạt lại thông tin)",
+        "structure": "V／Aい (thể thông thường) ＋ そうです；Aな／N ＋ だ ＋ そうです",
+        "explain": "Dùng để truyền đạt lại thông tin mình nghe hoặc đọc được từ nguồn khác (tin tức, dự báo thời tiết, lời người khác), không phải điều mình tự thấy. Nguồn tin thường đi với ～によると (theo…). Trước そうです dùng thể thông thường; tính từ な và danh từ phải có だ: 静かだそうです, 雨だそうです. Bản thân そうです không chia phủ định hay quá khứ; muốn nói phủ định/quá khứ thì chia phần đứng trước: 来ないそうです, 来たそうです.",
+        "note": "Phân biệt với そうです 'trông có vẻ' (bài N4L7): 降りそうです = trông như sắp mưa (tự nhìn thấy); 降るそうです = nghe nói sẽ mưa.",
+        "examples": [
+          { "jp": "{天気予報|てんきよほう}によると、{明日|あした}は{雪|ゆき}だそうです。", "vi": "Theo dự báo thời tiết, nghe nói ngày mai có tuyết." },
+          { "jp": "{田中|たなか}さんは{来月|らいげつ}{結婚|けっこん}するそうです。", "vi": "Nghe nói tháng sau anh Tanaka kết hôn." },
+          { "jp": "あの{湖|みずうみ}はとても{深|ふか}いそうです。", "vi": "Nghe nói cái hồ đó rất sâu." }
+        ]
+      },
+      {
+        "pattern": "ふつうけい ようです",
+        "meaning": "Hình như… (phán đoán dựa trên điều mình thấy, nghe)",
+        "structure": "V／Aい (thể thông thường) ＋ ようです；Aな ＋ な ＋ ようです；N ＋ の ＋ ようです",
+        "explain": "Người nói tự suy đoán dựa trên những gì chính mình thấy, nghe, cảm nhận được: 'hình như, có vẻ như'. Tính từ な giữ な (静かなようです), danh từ thêm の (雨のようです). Khác そうです (truyền đạt) ở chỗ ようです là phán đoán của chính người nói từ bằng chứng trước mắt. Trong hội thoại thân mật hay dùng みたいです với nghĩa tương tự.",
+        "note": "Nのようです còn có nghĩa so sánh 'giống như N': 雪のように白い (trắng như tuyết).",
+        "examples": [
+          { "jp": "{外|そと}で{音|おと}がします。だれか{来|き}たようです。", "vi": "Bên ngoài có tiếng động. Hình như có ai đến." },
+          { "jp": "{道|みち}がぬれています。{雨|あめ}が{降|ふ}ったようです。", "vi": "Đường bị ướt. Hình như trời đã mưa." },
+          { "jp": "{山田|やまだ}さんは{風邪|かぜ}のようです。", "vi": "Hình như anh Yamada bị cảm." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{天気予報|てんきよほう}によると、{明日|あした}は{晴|は}れるそうです。", "vi": "Theo dự báo thời tiết, nghe nói ngày mai trời nắng.",
+        "acceptVi": ["Theo dự báo thời tiết thì ngày mai trời sẽ nắng", "Dự báo thời tiết nói ngày mai trời sẽ nắng", "Nghe dự báo thời tiết nói mai trời nắng"] },
+      { "dir": "vj", "vi": "Nghe nói anh Tanaka đã về nước.", "jp": "{田中|たなか}さんは{国|くに}へ{帰|かえ}ったそうです。",
+        "acceptJp": ["田中さんは国に帰ったそうです", "田中さんは帰国したそうです"], "hint": "くにへ かえった（thể た）＋ そうです" },
+      { "dir": "jv", "jp": "{部屋|へや}の{電気|でんき}が{消|き}えています。だれもいないようです。", "vi": "Đèn phòng đã tắt. Hình như không có ai.",
+        "acceptVi": ["Đèn trong phòng tắt rồi. Có vẻ không có ai", "Đèn phòng tắt. Hình như không có ai ở đó", "Đèn phòng đang tắt, có vẻ như không có ai"] },
+      { "dir": "vj", "vi": "Nghe nói cái hồ đó không sâu.", "jp": "あの{湖|みずうみ}は{深|ふか}くないそうです。",
+        "acceptJp": ["あの湖は浅いそうです", "その湖は深くないそうです", "その湖は浅いそうです"], "hint": "みずうみ（hồ）は ふかくない ＋ そうです" },
+      { "dir": "jv", "jp": "{外|そと}は{寒|さむ}いようですね。", "vi": "Bên ngoài hình như lạnh nhỉ.",
+        "acceptVi": ["Có vẻ bên ngoài lạnh nhỉ", "Hình như ngoài trời lạnh nhỉ", "Bên ngoài có vẻ lạnh"] },
+      { "dir": "vj", "vi": "Đường bị ướt. Hình như đêm qua trời đã mưa.", "jp": "{道|みち}がぬれています。ゆうべ{雨|あめ}が{降|ふ}ったようです。",
+        "acceptJp": ["道がぬれています。昨日の夜雨が降ったようです", "道がぬれています。ゆうべ雨が降ったみたいです", "道がぬれていますね。ゆうべ雨が降ったようです"], "hint": "ぬれています（bị ướt）。ゆうべ（đêm qua）＋ ふった ＋ ようです" }
+    ]
+  },
+  "N4L21": {
+    "points": [
+      {
+        "pattern": "Vさせます（しえき）",
+        "meaning": "Bắt / cho ai làm V (thể sai khiến)",
+        "structure": "Nhóm 1: う → あ ＋ せます（行く → 行かせます）；Nhóm 2: Vます → させます（食べる → 食べさせます）；する → させます、来る → 来させます（こさせます）",
+        "explain": "Thể sai khiến diễn tả người trên (bố mẹ, thầy cô, cấp trên) bắt hoặc cho phép người dưới làm gì; nghĩa 'bắt' hay 'cho phép' tùy ngữ cảnh. Nếu động từ đã có tân ngữ を thì người bị sai khiến đánh dấu bằng に (子どもに野菜を食べさせます); nếu động từ không có tân ngữ thì dùng を (子どもを公園で遊ばせます). Với động từ cảm xúc, thể sai khiến là 'làm cho ai…': 友だちを笑わせる (làm bạn cười).",
+        "note": "Không dùng thể sai khiến với người trên (không nói 先生に…させます); muốn nhờ người trên thì dùng ～ていただけませんか.",
+        "examples": [
+          { "jp": "{母|はは}は{弟|おとうと}に{部屋|へや}を{掃除|そうじ}させます。", "vi": "Mẹ bắt em trai dọn phòng." },
+          { "jp": "{先生|せんせい}は{学生|がくせい}を{家|いえ}に{帰|かえ}らせました。", "vi": "Thầy giáo đã cho học sinh về nhà." },
+          { "jp": "{子|こ}どもに{犬|いぬ}の{世話|せわ}をさせています。", "vi": "Tôi giao cho con việc chăm sóc con chó." }
+        ]
+      },
+      {
+        "pattern": "Vさせて いただけませんか",
+        "meaning": "Xin phép được làm V (rất lịch sự)",
+        "structure": "V (thể sai khiến, thể て) ＋ いただけませんか",
+        "explain": "Dùng khi xin phép người trên một cách rất lịch sự cho mình được làm gì: 'Cho phép tôi… được không ạ?'. Đây là thể sai khiến (nghĩa cho phép) ghép với いただけませんか. Thường mở đầu bằng すみませんが và nói lý do bằng ～ので／～んですが. Cách nói nhẹ hơn: ～させてください.",
+        "note": "So sánh: 帰っていただけませんか = (nhờ) anh về giúp được không; 帰らせていただけませんか = cho tôi về được không.",
+        "examples": [
+          { "jp": "{気分|きぶん}が{悪|わる}いので、{早|はや}く{帰|かえ}らせていただけませんか。", "vi": "Tôi thấy không khỏe, cho phép tôi về sớm được không ạ?" },
+          { "jp": "この{写真|しゃしん}を{使|つか}わせていただけませんか。", "vi": "Cho phép tôi dùng bức ảnh này được không ạ?" },
+          { "jp": "{明日|あした}{休|やす}ませていただけませんか。", "vi": "Ngày mai cho phép tôi nghỉ được không ạ?" }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{父|ちち}は{私|わたし}に{車|くるま}を{運転|うんてん}させてくれません。", "vi": "Bố không cho tôi lái xe ô tô.",
+        "acceptVi": ["Bố tôi không cho tôi lái xe", "Bố không cho mình lái ô tô", "Bố không để tôi lái xe"] },
+      { "dir": "vj", "vi": "Mẹ bắt tôi ăn rau.", "jp": "{母|はは}は{私|わたし}に{野菜|やさい}を{食|た}べさせます。",
+        "acceptJp": ["母は野菜を食べさせます", "母は私に野菜を食べさせています"], "hint": "わたしに やさいを たべさせます（thể sai khiến của たべる）" },
+      { "dir": "jv", "jp": "すみませんが、ここで{写真|しゃしん}を{撮|と}らせていただけませんか。", "vi": "Xin lỗi, cho phép tôi chụp ảnh ở đây được không ạ?",
+        "acceptVi": ["Xin lỗi, tôi chụp ảnh ở đây có được không ạ", "Xin lỗi, cho tôi chụp ảnh ở đây được không", "Xin lỗi, xin phép cho tôi chụp ảnh ở đây"] },
+      { "dir": "vj", "vi": "Cho phép tôi suy nghĩ thêm một chút được không ạ?", "jp": "もう{少|すこ}し{考|かんが}えさせていただけませんか。",
+        "acceptJp": ["少し考えさせていただけませんか", "もう少し考えさせてください"], "hint": "かんがえる → かんがえさせて ＋ いただけませんか" },
+      { "dir": "jv", "jp": "{先生|せんせい}は{学生|がくせい}に{作文|さくぶん}を{書|か}かせました。", "vi": "Thầy giáo đã bắt học sinh viết bài văn.",
+        "acceptVi": ["Cô giáo bắt học sinh viết bài văn", "Giáo viên đã cho học sinh viết văn", "Thầy giáo bắt các học sinh viết bài luận"] },
+      { "dir": "vj", "vi": "Hôm qua tôi đã cho con trai chơi ở công viên.", "jp": "{昨日|きのう}、{息子|むすこ}を{公園|こうえん}で{遊|あそ}ばせました。",
+        "acceptJp": ["昨日息子に公園で遊ばせました", "昨日、息子を公園で遊ばせてあげました"], "hint": "むすこ（con trai）を こうえんで あそばせました" }
+    ]
+  },
+  "N4L22": {
+    "points": [
+      {
+        "pattern": "ふつうけい でしょう",
+        "meaning": "Có lẽ… (phỏng đoán)",
+        "structure": "V／Aい (thể thông thường) ＋ でしょう；Aな／N ＋ でしょう (bỏ だ)",
+        "explain": "Diễn tả phỏng đoán của người nói với độ chắc chắn khá cao: 'có lẽ, chắc là'. Hay đi với たぶん (có lẽ), きっと (chắc chắn). Rất hay gặp trong dự báo thời tiết: 明日は雨でしょう. Tính từ な và danh từ bỏ だ: 静かでしょう. Nói lên giọng ở cuối (～でしょう？) thì là hỏi để xác nhận: '…đúng không?'.",
+        "note": "Dạng thân mật là だろう. Hỏi ý kiến người khác lịch sự: ～でしょうか.",
+        "examples": [
+          { "jp": "{明日|あした}は{雨|あめ}が{降|ふ}るでしょう。", "vi": "Ngày mai có lẽ trời sẽ mưa." },
+          { "jp": "{山田|やまだ}さんはたぶん{来|こ}ないでしょう。", "vi": "Anh Yamada có lẽ sẽ không đến." },
+          { "jp": "コンサートはきっと{楽|たの}しいでしょう。", "vi": "Buổi hòa nhạc chắc chắn sẽ vui." }
+        ]
+      },
+      {
+        "pattern": "ふつうけい かもしれません",
+        "meaning": "Có thể… (không chắc chắn)",
+        "structure": "V／Aい (thể thông thường) ＋ かもしれません；Aな／N ＋ かもしれません (bỏ だ)",
+        "explain": "Diễn tả một khả năng có thể xảy ra nhưng người nói không chắc chắn: 'có thể, không chừng'. Độ chắc chắn thấp hơn でしょう. Tính từ な và danh từ bỏ だ: 暇かもしれません, 雨かもしれません. Dạng thân mật: かもしれない, nói tắt là かも.",
+        "note": "Thường đi với もしかしたら (biết đâu): もしかしたら、間に合わないかもしれません.",
+        "examples": [
+          { "jp": "{午後|ごご}から{雪|ゆき}が{降|ふ}るかもしれません。", "vi": "Từ chiều có thể sẽ có tuyết." },
+          { "jp": "{結婚式|けっこんしき}に{間|ま}に{合|あ}わないかもしれません。", "vi": "Có thể tôi sẽ không kịp đến lễ cưới." },
+          { "jp": "あの{人|ひと}は{先生|せんせい}かもしれません。", "vi": "Người kia có thể là giáo viên." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{今夜|こんや}は{星|ほし}がきれいに{見|み}えるでしょう。", "vi": "Tối nay có lẽ sẽ nhìn thấy sao rất đẹp.",
+        "acceptVi": ["Tối nay chắc sẽ thấy sao đẹp", "Đêm nay có lẽ sẽ nhìn thấy sao rõ", "Tối nay có lẽ sao sẽ rất đẹp"] },
+      { "dir": "vj", "vi": "Ngày mai có lẽ trời sẽ nắng.", "jp": "{明日|あした}は{晴|は}れるでしょう。",
+        "acceptJp": ["明日はたぶん晴れるでしょう", "明日は晴れでしょう"], "hint": "はれる ＋ でしょう" },
+      { "dir": "jv", "jp": "{道|みち}が{込|こ}んでいるので、{遅|おく}れるかもしれません。", "vi": "Đường đông nên có thể tôi sẽ đến muộn.",
+        "acceptVi": ["Vì đường tắc nên có thể tôi sẽ trễ", "Đường đang đông nên có khi tôi đến muộn", "Do kẹt đường nên có thể tôi bị muộn"] },
+      { "dir": "vj", "vi": "Có thể anh Tanaka không biết chuyện đó.", "jp": "{田中|たなか}さんはそのことを{知|し}らないかもしれません。",
+        "acceptJp": ["田中さんはその話を知らないかもしれません", "田中さんはそれを知らないかもしれません"], "hint": "しらない（thể ない của しる）＋ かもしれません" },
+      { "dir": "jv", "jp": "{彼女|かのじょ}は{結婚式|けっこんしき}でたぶん{泣|な}くでしょう。", "vi": "Có lẽ cô ấy sẽ khóc ở lễ cưới.",
+        "acceptVi": ["Chắc cô ấy sẽ khóc trong đám cưới", "Cô ấy có lẽ sẽ khóc tại lễ cưới", "Có lẽ cô ấy sẽ khóc trong lễ kết hôn"] },
+      { "dir": "vj", "vi": "Chủ nhật, bảo tàng mỹ thuật có thể sẽ đông người.", "jp": "{日曜日|にちようび}は{美術館|びじゅつかん}が{込|こ}んでいるかもしれません。",
+        "acceptJp": ["日曜日は美術館が込むかもしれません", "日曜日は美術館が混んでいるかもしれません", "日曜日は美術館が混むかもしれません"], "hint": "びじゅつかん（bảo tàng mỹ thuật）が こんでいる ＋ かもしれません" }
+    ]
+  },
+  "N4L23": {
+    "points": [
+      {
+        "pattern": "ふつうけい はずです",
+        "meaning": "Chắc chắn là… (theo lý lẽ, căn cứ)",
+        "structure": "V／Aい (thể thông thường) ＋ はずです；Aな ＋ な ＋ はずです；N ＋ の ＋ はずです",
+        "explain": "Người nói tin chắc một điều dựa trên căn cứ, lý lẽ hoặc thông tin đã biết (lịch trình, kiến thức, lời người khác): 'chắc chắn là, lẽ ra là'. Phủ định: Vないはずです (chắc chắn không…) hoặc ～はずがありません (không thể nào…). Không dùng để nói về ý định của bản thân (muốn nói ý định thì dùng つもりです).",
+        "note": "でしょう là phỏng đoán chung chung; はずです có căn cứ rõ ràng: 7時に出たから、もう着いたはずです.",
+        "examples": [
+          { "jp": "{電車|でんしゃ}は{九時|くじ}に{着|つ}くはずです。", "vi": "Tàu chắc chắn sẽ đến lúc 9 giờ." },
+          { "jp": "{彼|かれ}は{毎日|まいにち}{練習|れんしゅう}しているから、{勝|か}つはずです。", "vi": "Anh ấy ngày nào cũng tập luyện nên chắc chắn sẽ thắng." },
+          { "jp": "{日曜日|にちようび}ですから、{銀行|ぎんこう}は{休|やす}みのはずです。", "vi": "Hôm nay là Chủ nhật nên chắc chắn ngân hàng nghỉ." }
+        ]
+      },
+      {
+        "pattern": "Vる／Vない ように して ください",
+        "meaning": "Hãy cố gắng (không) làm V",
+        "structure": "V (thể từ điển) ／ V (thể ない) ＋ ように ＋ して ください",
+        "explain": "Lời dặn dò, yêu cầu người khác cố gắng tạo thói quen hoặc chú ý làm (không làm) việc gì: 'hãy cố gắng…, nhớ đừng…'. Nhẹ nhàng, gián tiếp hơn Vてください／Vないでください; hay dùng khi bác sĩ, thầy cô, cấp trên dặn dò. Khác với ようにしています (bài N4L2) là chính mình đang cố gắng.",
+        "note": "Không dùng cho việc làm một lần ngay lúc đó: nhờ mở cửa sổ thì nói 窓を開けてください, không dùng ように.",
+        "examples": [
+          { "jp": "{毎日|まいにち}{運動|うんどう}するようにしてください。", "vi": "Hãy cố gắng tập thể dục mỗi ngày." },
+          { "jp": "{授業|じゅぎょう}に{遅|おく}れないようにしてください。", "vi": "Hãy cố gắng đừng đến lớp muộn." },
+          { "jp": "{夜|よる}は{早|はや}く{寝|ね}るようにしてください。", "vi": "Buổi tối hãy cố gắng đi ngủ sớm." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{田中|たなか}さんは{今|いま}{会議中|かいぎちゅう}のはずです。", "vi": "Bây giờ chắc chắn anh Tanaka đang họp.",
+        "acceptVi": ["Anh Tanaka chắc chắn bây giờ đang họp", "Bây giờ chắc là anh Tanaka đang trong cuộc họp", "Chắc chắn anh Tanaka đang họp lúc này"] },
+      { "dir": "vj", "vi": "Anh ấy là người Nhật nên chắc chắn đọc được chữ Hán này.", "jp": "{彼|かれ}は{日本人|にほんじん}だから、この{漢字|かんじ}が{読|よ}めるはずです。",
+        "acceptJp": ["彼は日本人ですから、この漢字が読めるはずです", "彼は日本人なので、この漢字を読めるはずです", "彼は日本人だから、この漢字を読めるはずです"], "hint": "よめる（thể khả năng）＋ はずです" },
+      { "dir": "jv", "jp": "{試合|しあい}の{前|まえ}はたくさん{水|みず}を{飲|の}むようにしてください。", "vi": "Trước trận đấu hãy cố gắng uống nhiều nước.",
+        "acceptVi": ["Trước trận đấu nhớ uống nhiều nước nhé", "Hãy cố uống thật nhiều nước trước khi thi đấu", "Trước khi thi đấu hãy cố gắng uống nhiều nước"] },
+      { "dir": "vj", "vi": "Hãy cố gắng đừng chơi game đến khuya.", "jp": "{夜|よる}{遅|おそ}くまでゲームをしないようにしてください。",
+        "acceptJp": ["遅くまでゲームをしないようにしてください", "夜遅くまでゲームしないようにしてください"], "hint": "よる おそくまで（đến khuya）ゲームを しない ＋ ように して ください" },
+      { "dir": "jv", "jp": "{鈴木|すずき}さんは{東京|とうきょう}に{十年|じゅうねん}{住|す}んでいたから、{道|みち}に{詳|くわ}しいはずです。", "vi": "Anh Suzuki đã sống ở Tokyo mười năm nên chắc chắn rành đường.",
+        "acceptVi": ["Anh Suzuki sống ở Tokyo 10 năm nên chắc chắn biết rõ đường", "Chị Suzuki từng sống ở Tokyo mười năm nên chắc rành đường lắm", "Vì anh Suzuki đã sống ở Tokyo 10 năm nên chắc chắn thông thạo đường sá"] },
+      { "dir": "vj", "vi": "Hãy cố gắng đừng đến buổi tập muộn.", "jp": "{練習|れんしゅう}に{遅|おく}れないようにしてください。",
+        "acceptJp": ["練習に遅刻しないようにしてください"], "hint": "れんしゅう（buổi tập）に おくれない ＋ ように して ください" }
+    ]
+  },
+  "N4L24": {
+    "points": [
+      {
+        "pattern": "Vて／Aくて、〜（かんじょう）",
+        "meaning": "Vì… nên (nguyên nhân dẫn đến cảm xúc)",
+        "structure": "Vて／Aい → くて／Aな → で／N で ＋ (tính từ, động từ chỉ cảm xúc, trạng thái)",
+        "explain": "Thể て nối nguyên nhân với cảm xúc hoặc trạng thái theo sau như 嬉しい, 悲しい, 寂しい, 安心する, 困る, びっくりする…. Vế sau là kết quả tự nhiên, không phải ý chí, vì vậy sau thể て này không dùng mệnh lệnh, lời rủ, ý định (khi đó phải dùng から／ので). Phủ định: Vなくて (会えなくて寂しい = không gặp được nên buồn).",
+        "note": "Sai: 時間がなくて、タクシーで行きましょう → Đúng: 時間がないから、タクシーで行きましょう.",
+        "examples": [
+          { "jp": "{手紙|てがみ}をもらって、{嬉|うれ}しかったです。", "vi": "Nhận được thư, tôi đã rất vui." },
+          { "jp": "{国|くに}の{家族|かぞく}に{会|あ}えなくて、{寂|さび}しいです。", "vi": "Không gặp được gia đình ở quê nhà nên tôi thấy buồn." },
+          { "jp": "{問題|もんだい}が{難|むずか}しくて、わかりませんでした。", "vi": "Bài khó quá nên tôi đã không hiểu." }
+        ]
+      },
+      {
+        "pattern": "Aがります",
+        "meaning": "Ai đó (người khác) tỏ ra cảm thấy / muốn…",
+        "structure": "Aい (bỏ い) ＋ がります；Aな ＋ がります；Vたい → Vたがります",
+        "explain": "Tiếng Nhật không dùng trực tiếp tính từ cảm xúc (嬉しい, 寂しい, 怖い, ほしい, ～たい…) để nói về người khác, vì chỉ người đó mới biết rõ cảm xúc của mình. Khi miêu tả cảm xúc mà người thứ ba thể hiện ra bên ngoài, ta thêm がる: 寂しがる, 怖がる, ほしがる, 行きたがる. Thường dùng dạng がっています (đang tỏ ra…). Đối tượng của cảm xúc đổi が thành を: 犬が怖い → 犬を怖がる.",
+        "note": "Không dùng がる cho bản thân, cũng tránh dùng với người trên (nghe như nhận xét); với người trên nên dùng ～そうです／～ようです.",
+        "examples": [
+          { "jp": "{妹|いもうと}は{犬|いぬ}を{怖|こわ}がっています。", "vi": "Em gái tôi sợ chó." },
+          { "jp": "{息子|むすこ}は{新|あたら}しいゲームをほしがっています。", "vi": "Con trai tôi đang muốn có trò chơi mới." },
+          { "jp": "{子|こ}どもたちは{海|うみ}へ{行|い}きたがっています。", "vi": "Bọn trẻ đang muốn đi biển." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{試験|しけん}に{合格|ごうかく}して、{安心|あんしん}しました。", "vi": "Đỗ kỳ thi nên tôi đã yên tâm.",
+        "acceptVi": ["Tôi đã yên tâm vì đỗ kỳ thi", "Thi đỗ rồi nên tôi yên tâm", "Vì đậu kỳ thi nên tôi thấy yên tâm"] },
+      { "dir": "vj", "vi": "Nghe tin đó, tôi đã rất ngạc nhiên.", "jp": "そのニュースを{聞|き}いて、とても{驚|おどろ}きました。",
+        "acceptJp": ["そのニュースを聞いて、びっくりしました", "その話を聞いて、とても驚きました", "そのニュースを聞いて、驚きました"], "hint": "ニュースを きいて ＋ おどろきました（ngạc nhiên）" },
+      { "dir": "jv", "jp": "{弟|おとうと}は{私|わたし}の{新|あたら}しい{自転車|じてんしゃ}を{羨|うらや}ましがっています。", "vi": "Em trai tôi ghen tị với chiếc xe đạp mới của tôi.",
+        "acceptVi": ["Em trai thèm cái xe đạp mới của tôi", "Em trai mình ghen tị với xe đạp mới của mình", "Em trai tôi đang ghen tị vì chiếc xe đạp mới của tôi"] },
+      { "dir": "vj", "vi": "Con mèo sợ nước.", "jp": "{猫|ねこ}は{水|みず}を{怖|こわ}がります。",
+        "acceptJp": ["猫は水を怖がっています"], "hint": "ねこは みずを こわがります（こわい → こわがる）" },
+      { "dir": "jv", "jp": "{友|とも}だちが{来|こ}なくて、がっかりしました。", "vi": "Bạn không đến nên tôi đã thất vọng.",
+        "acceptVi": ["Tôi thất vọng vì bạn không đến", "Bạn tôi không tới nên tôi thấy thất vọng", "Vì bạn không đến nên tôi thất vọng"] },
+      { "dir": "vj", "vi": "Con gái tôi đang muốn đi Nhật.", "jp": "{娘|むすめ}は{日本|にほん}へ{行|い}きたがっています。",
+        "acceptJp": ["娘は日本に行きたがっています", "娘は日本へ行きたがります"], "hint": "いきたい → いきたがっています" }
+    ]
+  }
+}

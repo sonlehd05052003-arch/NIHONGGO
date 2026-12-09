@@ -1,12 +1,12 @@
 import React from 'react'
-import { Sun, Moon, Flame, BookOpen, Layers, Award, Map } from 'lucide-react'
+import { Sun, Moon, Flame, BookOpen, Search, Award, Map } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { levelInfo } from '@/services/level'
 import './Navbar.css'
 
-export type TabId = 'home' | 'lessons' | 'kanji' | 'vocab' | 'study'
+export type TabId = 'home' | 'lessons' | 'lookup' | 'study'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
@@ -16,14 +16,18 @@ interface NavbarProps {
 }
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
+  { id: 'lessons', label: 'Giáo trình', icon: <Map size={18} /> },
   { id: 'home', label: 'Tổng quan', icon: <BookOpen size={18} /> },
-  { id: 'lessons', label: 'Bài học', icon: <Map size={18} /> },
-  { id: 'kanji', label: 'Tra Kanji', icon: <span className="nav-kanji-icon">字</span> },
-  { id: 'vocab', label: 'Từ vựng', icon: <Layers size={18} /> },
+  { id: 'lookup', label: 'Tra cứu', icon: <Search size={18} /> },
   { id: 'study', label: 'Luyện tập', icon: <Award size={18} /> },
 ]
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab, onSelectTab }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  theme,
+  onToggleTheme,
+  currentTab,
+  onSelectTab,
+}) => {
   const { streak, xp } = useProgress()
   const lv = levelInfo(xp)
 
@@ -42,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
     <>
       <header className="navbar-container">
         <div className="navbar-inner">
-          <div className="navbar-brand" onClick={() => onSelectTab('home')}>
+          <div className="navbar-brand" onClick={() => onSelectTab('lessons')}>
             <div className="logo-icon">日</div>
             <div className="brand-text">
               <span className="brand-title">

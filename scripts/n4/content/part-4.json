@@ -1,0 +1,172 @@
+{
+  "examples": {
+    "n4-186": { "jp": "お{正月|しょうがつ}に{和服|わふく}を{着|き}て{神社|じんじゃ}へ{行|い}きました。", "vi": "Dịp Tết tôi mặc đồ truyền thống Nhật đi viếng đền.", "tip": "和服 (HÒA PHỤC) = trang phục truyền thống Nhật nói chung, đối lập với 洋服 (quần áo kiểu Tây). 着物 cũng thường dùng với nghĩa gần giống. Động từ: 和服を着る." },
+    "n4-187": { "jp": "{面接|めんせつ}の{日|ひ}は{黒|くろ}いスーツを{着|き}ます。", "vi": "Hôm phỏng vấn tôi mặc bộ vest đen.", "tip": "スーツ là cả bộ com-lê (áo vest + quần hoặc chân váy cùng màu). Mặc bằng 着る; đang mặc: スーツを着ています." },
+    "n4-188": { "jp": "{姉|あね}は{結婚式|けっこんしき}で{白|しろ}いドレスを{着|き}ました。", "vi": "Chị tôi mặc chiếc váy trắng trong lễ cưới.", "tip": "ドレス là váy liền, váy dạ hội, váy cưới (mặc bằng 着る). Chân váy thường ngày là スカート, mặc bằng はく." },
+    "n4-189": { "jp": "{旅行|りょこう}のかばんに{下着|したぎ}を{三枚|さんまい}{入|い}れました。", "vi": "Tôi đã cho ba bộ đồ lót vào túi du lịch.", "tip": "下着 (HẠ TRƯỚC) = đồ mặc bên trong. Ngược lại 上着 (うわぎ) = áo khoác ngoài. Đếm quần áo bằng ～枚 (まい)." },
+    "n4-190": { "jp": "{寒|さむ}いので、マフラーをして{出|で}かけます。", "vi": "Trời lạnh nên tôi quàng khăn rồi mới ra ngoài.", "tip": "Quàng khăn: マフラーをする (hoặc マフラーを巻く まく), không dùng 着る. Đang quàng: マフラーをしています." },
+    "n4-191": { "jp": "{寒|さむ}い{日|ひ}は{手袋|てぶくろ}をして{自転車|じてんしゃ}に{乗|の}ります。", "vi": "Những ngày lạnh tôi đeo găng tay khi đi xe đạp.", "tip": "Nghĩa: găng tay. Đeo găng: 手袋をする／はめる; tháo: 手袋を取る. 手 (tay) + 袋 (ふくろ, túi) → đọc biến âm thành てぶくろ." },
+    "n4-192": { "jp": "{雪|ゆき}の{日|ひ}はブーツをはいて{歩|ある}きます。", "vi": "Ngày tuyết rơi tôi đi ủng.", "tip": "ブーツ = giày cổ cao, bốt. Đồ đi ở chân và quần, váy đều dùng はく: ブーツをはく. Ủng cao su đi mưa còn gọi là 長靴 (ながぐつ)." },
+    "n4-193": { "jp": "{歩|ある}きやすいスニーカーを{買|か}いました。", "vi": "Tôi đã mua một đôi giày thể thao dễ đi.", "tip": "スニーカー = giày thể thao, giày vải đế mềm đi hằng ngày. Động từ: スニーカーをはく. Vます bỏ ます + やすい = dễ V (歩きやすい)." },
+    "n4-194": { "jp": "ハイヒールは{足|あし}が{痛|いた}くなるので、あまりはきません。", "vi": "Giày cao gót làm đau chân nên tôi ít khi đi.", "tip": "Còn nói gọn là ヒール. Động từ là はく: ハイヒールをはく; đang đi: ハイヒールをはいています." },
+    "n4-195": { "jp": "{夏|なつ}はサンダルをはいて{海|うみ}へ{行|い}きます。", "vi": "Mùa hè tôi đi dép sandal ra biển.", "tip": "サンダル = dép quai, xăng-đan đi ngoài trời. Dép lê đi trong nhà là スリッパ. Động từ: はく." },
+    "n4-196": { "jp": "{誕生日|たんじょうび}に{彼|かれ}から{指輪|ゆびわ}をもらいました。", "vi": "Vào sinh nhật tôi được anh ấy tặng chiếc nhẫn.", "tip": "指 (ゆび, ngón tay) + 輪 (わ, vòng). Đeo nhẫn: 指輪をする／はめる. 結婚指輪 = nhẫn cưới." },
+    "n4-197": { "jp": "{仕事|しごと}の{時|とき}は、アクセサリーをつけません。", "vi": "Khi làm việc tôi không đeo trang sức.", "tip": "Đeo trang sức, phụ kiện (vòng cổ, khuyên tai…) dùng つける: アクセサリーをつける; tháo ra: 外す (はずす)." },
+    "n4-198": { "jp": "{銀色|ぎんいろ}の{時計|とけい}をしている{人|ひと}が{田中|たなか}さんです。", "vi": "Người đeo chiếc đồng hồ màu bạc là anh Tanaka.", "tip": "銀 (NGÂN) = bạc; ～色 (いろ) = màu…: 金色 (きんいろ) màu vàng kim, 茶色 màu nâu. Bổ nghĩa danh từ cần の: 銀色の車." },
+    "n4-199": { "jp": "{母|はは}の{誕生日|たんじょうび}のプレゼントを{選|えら}んでいます。", "vi": "Tôi đang chọn quà sinh nhật cho mẹ.", "tip": "～を選ぶ = chọn ra từ nhiều thứ. Thể て: 選んで. Câu hỏi hay gặp: AとBと、どちらを選びますか." },
+    "n4-200": { "jp": "{二|ふた}つの{店|みせ}の{値段|ねだん}を{比|くら}べてから{買|か}います。", "vi": "Tôi so sánh giá của hai cửa hàng rồi mới mua.", "tip": "AとBを比べる = so sánh A với B. Mẫu ～に比べて = so với…. Động từ nhóm 2: 比べます, 比べて." },
+    "n4-201": { "jp": "{駅|えき}の{近|ちか}くで{安|やす}いアパートを{探|さが}しています。", "vi": "Tôi đang tìm một căn hộ rẻ gần ga.", "tip": "探す = đi tìm (quá trình, chưa chắc đã thấy). Khi đã tìm ra thì dùng 見つける／見つかる." },
+    "n4-202": { "jp": "{本屋|ほんや}でおもしろい{本|ほん}を{見|み}つけました。", "vi": "Tôi tìm thấy một quyển sách hay ở hiệu sách.", "tip": "Tha động từ: (người が) Nを見つける = tìm ra, phát hiện ra. Khác 探す là đang tìm." },
+    "n4-203": { "jp": "なくした{財布|さいふ}が{見|み}つかりました。", "vi": "Cái ví bị mất đã được tìm thấy.", "tip": "Tự động từ: Nが見つかる (vật được tìm thấy). Cặp tự / tha: 財布が見つかる ↔ 財布を見つける." },
+    "n4-204": { "jp": "プレゼントなので、きれいな{紙|かみ}で{包|つつ}んでください。", "vi": "Đây là quà nên làm ơn gói bằng giấy đẹp giúp tôi.", "tip": "包む = gói, bọc (～を…で包む). Thể て: 包んで. Danh từ liên quan: 包み紙 (giấy gói)." },
+    "n4-205": { "jp": "この{町|まち}で{雪|ゆき}が{降|ふ}るのは{珍|めずら}しいです。", "vi": "Ở thị trấn này tuyết rơi là chuyện hiếm.", "tip": "珍しい = hiếm gặp, lạ. Cũng dùng khi thấy điều khác thường: 珍しいですね (Hiếm thấy nhỉ!). Bổ nghĩa: 珍しい花." },
+    "n4-206": { "jp": "{今日|きょう}は{特別|とくべつ}な{日|ひ}なので、レストランを{予約|よやく}しました。", "vi": "Hôm nay là ngày đặc biệt nên tôi đã đặt bàn ở nhà hàng.", "tip": "Tính từ な: 特別な日. Phó từ: 特別に (một cách đặc biệt). Hán Việt: ĐẶC BIỆT." },
+    "n4-207": { "jp": "{京都|きょうと}は{古|ふる}いお{寺|てら}で{有名|ゆうめい}です。", "vi": "Kyoto nổi tiếng với những ngôi chùa cổ.", "tip": "Nで有名だ = nổi tiếng về N. Bổ nghĩa danh từ: 有名な人. Hán Việt: HỮU DANH." },
+    "n4-208": { "jp": "{一人|ひとり}で{全部|ぜんぶ}{作|つく}ったんですか。すごいですね。", "vi": "Bạn tự làm hết một mình à? Giỏi thật đấy.", "tip": "Văn nói, dùng để khen hoặc chỉ mức độ ghê gớm (すごい雨 = mưa rất to). Phó từ: すごく (rất)." },
+    "n4-209": { "jp": "{田中|たなか}さんのピアノは{本当|ほんとう}に{素晴|すば}らしかったです。", "vi": "Tiếng đàn piano của chị Tanaka thật sự tuyệt vời.", "tip": "Trang trọng hơn すごい và chỉ dùng cho điều tốt (tuyệt vời, xuất sắc). Quá khứ: 素晴らしかった." },
+    "n4-210": { "jp": "{窓|まど}から{美|うつく}しい{海|うみ}が{見|み}えます。", "vi": "Từ cửa sổ có thể nhìn thấy biển rất đẹp.", "tip": "美しい mang sắc thái trang trọng, văn viết hơn きれい. きれい còn có nghĩa sạch sẽ, còn 美しい thì không." },
+    "n4-211": { "jp": "{学生|がくせい}の{時|とき}は{貧乏|びんぼう}で、{毎日|まいにち}ラーメンを{食|た}べていました。", "vi": "Hồi sinh viên tôi nghèo, ngày nào cũng ăn mì ramen.", "tip": "Văn nói, thường dùng khi kể về hoàn cảnh của mình. Tính từ な: 貧乏な学生. Trái nghĩa: お金持ち (người giàu)." },
+    "n4-212": { "jp": "この{仕事|しごと}は{楽|らく}ですが、{給料|きゅうりょう}が{安|やす}いです。", "vi": "Công việc này nhàn nhưng lương thấp.", "tip": "楽 (らく) = nhàn, thoải mái, dễ dàng. Cùng chữ với 楽しい (たのしい, vui) nhưng nghĩa khác. 楽な服 = quần áo thoải mái." },
+    "n4-213": { "jp": "{子供|こども}のころ、{乗|の}り{物|もの}の{本|ほん}が{大好|だいす}きでした。", "vi": "Hồi nhỏ tôi rất thích sách về các loại xe cộ, tàu bè.", "tip": "乗り物 = mọi thứ để ngồi lên đi lại (xe, tàu, máy bay…), ghép từ 乗る + 物. 乗り物に酔う = say xe." },
+    "n4-214": { "jp": "{船|ふね}で{島|しま}へ{行|い}きました。", "vi": "Tôi đã đi tàu thủy ra đảo.", "tip": "船 = tàu thuyền nói chung; thuyền nhỏ chèo tay là ボート. Lên tàu: 船に乗る. Hán Việt: THUYỀN." },
+    "n4-215": { "jp": "{東京|とうきょう}から{大阪|おおさか}まで{新幹線|しんかんせん}で{二時間半|にじかんはん}ぐらいです。", "vi": "Từ Tokyo đến Osaka đi Shinkansen mất khoảng hai tiếng rưỡi.", "tip": "Hán Việt: TÂN CÁN TUYẾN (tuyến đường sắt chính mới). Đi bằng: 新幹線で行く; lên: 新幹線に乗る." },
+    "n4-216": { "jp": "この{駅|えき}には{普通|ふつう}しか{止|と}まりません。", "vi": "Ga này chỉ có tàu thường dừng.", "tip": "Trên bảng giờ tàu, 普通 là tàu dừng ở mọi ga. Nghĩa thông thường: bình thường (普通の人); 普通は = thường thì." },
+    "n4-217": { "jp": "{急行|きゅうこう}に{乗|の}ると、{十分|じゅっぷん}{早|はや}く{着|つ}きます。", "vi": "Hễ đi tàu tốc hành là đến sớm hơn 10 phút.", "tip": "急行 (CẤP HÀNH) chỉ dừng ở các ga lớn, thường không mất thêm phí. Độ nhanh: 普通 < 急行 < 特急." },
+    "n4-218": { "jp": "{特急|とっきゅう}は{速|はや}いですが、{特急券|とっきゅうけん}が{必要|ひつよう}です。", "vi": "Tàu tốc hành đặc biệt nhanh nhưng cần vé tốc hành.", "tip": "特急 là viết tắt của 特別急行. Thường phải mua thêm vé 特急券. Đọc là とっきゅう (có っ)." },
+    "n4-219": { "jp": "{友達|ともだち}が{倒|たお}れたので、{救急車|きゅうきゅうしゃ}を{呼|よ}びました。", "vi": "Bạn tôi bị ngã quỵ nên tôi đã gọi xe cấp cứu.", "tip": "Gọi xe cấp cứu: 救急車を呼ぶ (ở Nhật gọi số 119). Hán Việt: CỨU CẤP XA." },
+    "n4-220": { "jp": "{近所|きんじょ}で{火事|かじ}があって、{消防車|しょうぼうしゃ}が{来|き}ました。", "vi": "Gần nhà có cháy nên xe cứu hỏa đã đến.", "tip": "消防 (TIÊU PHÒNG) = phòng cháy chữa cháy; 消防署 = trạm cứu hỏa. Ở Nhật, xe cứu hỏa và xe cấp cứu cùng gọi số 119." },
+    "n4-221": { "jp": "{次|つぎ}の{駅|えき}で{地下鉄|ちかてつ}に{乗|の}り{換|か}えてください。", "vi": "Hãy đổi sang tàu điện ngầm ở ga tiếp theo.", "tip": "Aで Bに乗り換える = đổi sang B tại A. Danh từ: 乗り換え (việc chuyển tàu, chuyển xe)." },
+    "n4-222": { "jp": "{父|ちち}は{毎日|まいにち}{車|くるま}を{運転|うんてん}して{会社|かいしゃ}へ{行|い}きます。", "vi": "Bố tôi ngày nào cũng lái xe ô tô đi làm.", "tip": "Nを運転する = lái N. 運転手 = tài xế; 運転免許 = bằng lái. Hán Việt: VẬN CHUYỂN." },
+    "n4-223": { "jp": "{朝|あさ}の{電車|でんしゃ}はとても{込|こ}んでいます。", "vi": "Tàu điện buổi sáng rất đông.", "tip": "Trạng thái đông, tắc thường dùng thể ている: 込んでいます. Cũng viết là 混む. Trái nghĩa: すいている (vắng)." },
+    "n4-224": { "jp": "{交通渋滞|こうつうじゅうたい}で、バスが{三十分|さんじゅっぷん}{遅|おく}れました。", "vi": "Vì tắc đường, xe buýt đã đến trễ 30 phút.", "tip": "Thường nói gọn là 渋滞: 道が渋滞しています. Hán Việt: GIAO THÔNG SÁP TRỆ." },
+    "n4-225": { "jp": "{信号|しんごう}が{青|あお}になってから{渡|わた}りましょう。", "vi": "Hãy đợi đèn xanh rồi hãy qua đường.", "tip": "Đèn xanh ở Nhật gọi là 青 (青信号), đèn đỏ là 赤信号. 信号を守る = chấp hành đèn tín hiệu." },
+    "n4-226": { "jp": "{雪|ゆき}で{道路|どうろ}が{通|とお}れなくなりました。", "vi": "Vì tuyết mà đường không đi qua được nữa.", "tip": "道路 (ĐẠO LỘ) = đường xá, lòng đường cho xe chạy (mang tính chính thức). 道 dùng rộng hơn: 道を聞く (hỏi đường)." },
+    "n4-227": { "jp": "この{町|まち}は{交通|こうつう}が{便利|べんり}です。", "vi": "Thị trấn này giao thông thuận tiện.", "tip": "交通が便利／不便 = giao thông thuận tiện / bất tiện. 交通事故 = tai nạn giao thông; 交通ルール = luật giao thông." },
+    "n4-228": { "jp": "この{道|みち}は{工事中|こうじちゅう}なので、{通|とお}れません。", "vi": "Con đường này đang thi công nên không đi qua được.", "tip": "工事 (CÔNG SỰ) = thi công; ～中 (ちゅう) = đang…: 会議中, 準備中. Biển 工事中 rất hay gặp trên đường." },
+    "n4-229": { "jp": "{夜|よる}でも{安全|あんぜん}な{町|まち}に{住|す}みたいです。", "vi": "Tôi muốn sống ở một thị trấn an toàn kể cả ban đêm.", "tip": "Tính từ な: 安全な場所. Danh từ: 安全運転 = lái xe an toàn. Trái nghĩa: 危険な." },
+    "n4-230": { "jp": "{台風|たいふう}の{日|ひ}に{海|うみ}へ{行|い}くのは{危険|きけん}です。", "vi": "Đi biển vào ngày có bão là nguy hiểm.", "tip": "危険 (NGUY HIỂM) hay dùng trong văn viết, biển báo; văn nói thường dùng 危ない. Tính từ な: 危険な場所." },
+    "n4-231": { "jp": "この{道|みち}をまっすぐ{進|すす}むと、{駅|えき}があります。", "vi": "Đi thẳng theo con đường này là đến ga.", "tip": "～を進む = tiến theo (con đường). Còn nghĩa tiến triển: 仕事が進む; đồng hồ chạy nhanh: 時計が進んでいる." },
+    "n4-232": { "jp": "{今|いま}、{車|くるま}で{空港|くうこう}に{向|む}かっています。", "vi": "Bây giờ tôi đang trên đường đi ô tô ra sân bay.", "tip": "Nに／へ向かう = hướng tới, đang trên đường tới N. ～に向かって座る = ngồi quay mặt về phía…." },
+    "n4-233": { "jp": "{忘|わす}れ{物|もの}をしたので、{家|いえ}に{戻|もど}りました。", "vi": "Tôi để quên đồ nên đã quay lại nhà.", "tip": "戻る = quay lại chỗ cũ (nơi vừa ở). 帰る = về nơi mình thuộc về (nhà, nước). 席に戻る = về lại chỗ ngồi." },
+    "n4-234": { "jp": "{帰|かえ}りにスーパーに{寄|よ}って、{牛乳|ぎゅうにゅう}を{買|か}いました。", "vi": "Trên đường về tôi ghé siêu thị mua sữa.", "tip": "Nに寄る = tạt vào, ghé qua N (trên đường đi đâu đó). Đừng nhầm với 夜 (よる, buổi tối)." },
+    "n4-235": { "jp": "{初|はじ}めての{町|まち}で{道|みち}に{迷|まよ}いました。", "vi": "Tôi bị lạc đường ở thành phố lần đầu đến.", "tip": "迷う = phân vân, lạc. 道に迷う là cụm cố định = lạc đường. Phân vân: どれにするか迷う (phân vân chọn cái nào)." },
+    "n4-236": { "jp": "{自転車|じてんしゃ}が{車|くるま}にぶつかりました。", "vi": "Chiếc xe đạp đã đâm vào ô tô.", "tip": "Nにぶつかる = đâm vào, va phải (tự động từ). Tha động từ: ぶつける (頭をぶつける = đập đầu vào đâu đó)." },
+    "n4-237": { "jp": "{雪|ゆき}の{日|ひ}は{道|みち}が{滑|すべ}りやすいです。", "vi": "Ngày tuyết rơi đường rất dễ trơn trượt.", "tip": "滑る = trơn, trượt; còn có nghĩa trượt tuyết: スキーで滑る. 滑りやすい = dễ trơn." },
+    "n4-238": { "jp": "{駅|えき}まで{母|はは}を{迎|むか}えに{行|い}きます。", "vi": "Tôi ra ga đón mẹ.", "tip": "Nを迎えに行く = đi đón ai (mình đi tới chỗ người đó). Ngược lại, đưa tiễn là 送る (おくる)." },
+    "n4-239": { "jp": "{雨|あめ}なので、{父|ちち}が{車|くるま}で{迎|むか}えに{来|き}てくれました。", "vi": "Vì trời mưa nên bố đã lái xe đến đón tôi.", "tip": "迎えに来る = (ai đó) đến đón mình. Nhờ đón: 迎えに来てください. Thể て của 来る là 来て (きて)." },
+    "n4-240": { "jp": "{日曜日|にちようび}に{子供|こども}を{動物園|どうぶつえん}へ{連|つ}れて{行|い}きます。", "vi": "Chủ nhật tôi dẫn con đi sở thú.", "tip": "連れて行く dùng cho người, động vật (dẫn đi). Đồ vật thì dùng 持って行く. Hướng ngược lại: 連れて来る (dẫn đến)." },
+    "n4-241": { "jp": "{京都|きょうと}では{古|ふる}い{旅館|りょかん}に{泊|と}まりました。", "vi": "Ở Kyoto tôi đã nghỉ lại ở một nhà trọ kiểu Nhật cổ.", "tip": "Nに泊まる = trọ, ngủ lại qua đêm ở N. Đừng nhầm với 止まる (dừng lại), cùng đọc とまる." },
+    "n4-242": { "jp": "{台風|たいふう}は{北東|ほくとう}へ{進|すす}んでいます。", "vi": "Cơn bão đang di chuyển về phía Đông Bắc.", "tip": "Tiếng Nhật nói Bắc / Nam trước: 北東 (đọc ほくとう) = Đông Bắc, ngược thứ tự với tiếng Việt. 北 đọc ほく trong từ ghép." },
+    "n4-243": { "jp": "{北西|ほくせい}から{冷|つめ}たい{風|かぜ}が{吹|ふ}いています。", "vi": "Gió lạnh đang thổi từ hướng Tây Bắc.", "tip": "北西 = Tây Bắc. 西 đọc せい trong từ ghép (北西, 西洋). Gió mùa đông ở Nhật thường thổi từ hướng 北西." },
+    "n4-244": { "jp": "{町|まち}の{南東|なんとう}に{大|おお}きい{公園|こうえん}があります。", "vi": "Ở phía Đông Nam thị trấn có một công viên lớn.", "tip": "南東 = Đông Nam (南 đọc なん). Cách nói 東南 cũng có, như 東南アジア = Đông Nam Á." },
+    "n4-245": { "jp": "この{部屋|へや}は{窓|まど}が{南西|なんせい}にあるので、{午後|ごご}は{暑|あつ}いです。", "vi": "Căn phòng này có cửa sổ ở phía Tây Nam nên buổi chiều nóng.", "tip": "南西 = Tây Nam. Quy tắc: 北・南 đứng trước, 東・西 đứng sau: 北東, 北西, 南東, 南西." },
+    "n4-246": { "jp": "ホテルの{窓|まど}から{見|み}える{景色|けしき}がとてもきれいでした。", "vi": "Phong cảnh nhìn từ cửa sổ khách sạn rất đẹp.", "tip": "景色 = phong cảnh, quang cảnh. Cách đọc đặc biệt けしき, cần nhớ riêng. 景色がいい = cảnh đẹp." },
+    "n4-247": { "jp": "{旅行|りょこう}の{前|まえ}に、{地図|ちず}とお{金|かね}を{用意|ようい}しました。", "vi": "Trước chuyến du lịch, tôi đã chuẩn bị bản đồ và tiền.", "tip": "用意する ≈ 準備する. 用意 thiên về chuẩn bị đồ vật cụ thể (用意ができました = đã chuẩn bị xong); 準備 rộng hơn (cả kế hoạch, bài vở)." },
+    "n4-248": { "jp": "{日本|にほん}にいる{間|あいだ}、{山田|やまだ}さんの{家族|かぞく}にお{世話|せわ}になりました。", "vi": "Trong thời gian ở Nhật, tôi đã được gia đình anh Yamada giúp đỡ rất nhiều.", "tip": "Nにお世話になる = được N giúp đỡ, chăm sóc. Câu chào quen thuộc: いつもお世話になっています; khi chia tay: 大変お世話になりました." },
+    "n4-249": { "jp": "{夏休|なつやす}みは{海|うみ}で{釣|つ}りを{楽|たの}しみました。", "vi": "Kỳ nghỉ hè tôi đã tận hưởng thú câu cá ở biển.", "tip": "Nを楽しむ = tận hưởng, vui với N. 楽しみにしています = rất mong chờ (việc sắp tới). Tính từ: 楽しい." },
+    "n4-250": { "jp": "{黒板|こくばん}の{字|じ}をノートに{写|うつ}してください。", "vi": "Hãy chép chữ trên bảng vào vở.", "tip": "写す = chép lại, sao lại (ノートに写す); cũng có nghĩa chụp ảnh (写真を写す), nhưng văn nói hay dùng 写真を撮る. Tự động từ: 写る (写真に写る = hiện lên trong ảnh)." }
+  },
+  "readings": {
+    "N4L15": {
+      "title": "パーティーの{服|ふく}",
+      "titleVi": "Trang phục đi tiệc",
+      "lines": [
+        { "jp": "{田中|たなか}：リンさん、{土曜日|どようび}のパーティーに{何|なに}を{着|き}て{行|い}きますか。", "vi": "Tanaka: Linh ơi, bữa tiệc thứ Bảy em định mặc gì đi?" },
+        { "jp": "リン：まだ{決|き}めていません。{田中|たなか}さんは？", "vi": "Linh: Em vẫn chưa quyết. Còn chị Tanaka?" },
+        { "jp": "{田中|たなか}：{私|わたし}は{青|あお}いドレスにします。{去年|きょねん}は{和服|わふく}を{着|き}ましたが、{着|き}るのが{大変|たいへん}でした。", "vi": "Tanaka: Chị sẽ mặc váy xanh. Năm ngoái chị mặc đồ truyền thống Nhật, nhưng mặc vào vất vả lắm." },
+        { "jp": "リン：そうですか。{男|おとこ}の{人|ひと}はスーツを{着|き}て{来|き}ますか。", "vi": "Linh: Vậy ạ. Đàn ông thì mặc vest đến ạ?" },
+        { "jp": "{田中|たなか}：ええ、たいてい。スニーカーはだめですよ。あ、この{写真|しゃしん}を{見|み}てください。{去年|きょねん}のパーティーです。", "vi": "Tanaka: Ừ, thường là vậy. Giày thể thao thì không được đâu nhé. À, em xem ảnh này đi. Bữa tiệc năm ngoái đấy." },
+        { "jp": "リン：{銀色|ぎんいろ}のハイヒールをはいて、{大|おお}きい{指輪|ゆびわ}をしている{人|ひと}はだれですか。", "vi": "Linh: Người đi giày cao gót màu bạc, đeo chiếc nhẫn to kia là ai vậy chị?" },
+        { "jp": "{田中|たなか}：{部長|ぶちょう}の{奥|おく}さんです。アクセサリーが{大好|だいす}きなんですよ。", "vi": "Tanaka: Là vợ của trưởng phòng đấy. Bà ấy rất thích trang sức." },
+        { "jp": "{田中|たなか}：パーティーの{場所|ばしょ}と{時間|じかん}は、{会社|かいしゃ}の{入|い}り{口|ぐち}に{書|か}いてありますよ。", "vi": "Tanaka: Địa điểm và giờ của bữa tiệc có ghi ở lối vào công ty đấy." },
+        { "jp": "リン：わかりました。{私|わたし}も{新|あたら}しいドレスを{買|か}いに{行|い}きます。", "vi": "Linh: Em hiểu rồi. Em cũng sẽ đi mua một chiếc váy mới." }
+      ],
+      "questions": [
+        { "q": "Năm ngoái chị Tanaka đã mặc gì đến bữa tiệc?", "options": ["Váy màu xanh", "Đồ truyền thống Nhật", "Bộ vest"], "answer": 1 },
+        { "q": "Người đi giày cao gót màu bạc trong ảnh là ai?", "options": ["Chị Tanaka", "Trưởng phòng", "Vợ của trưởng phòng"], "answer": 2 },
+        { "q": "Địa điểm và giờ của bữa tiệc được ghi ở đâu?", "options": ["Ở lối vào công ty", "Trong bức ảnh", "Trên tấm thiệp mời"], "answer": 0 }
+      ]
+    },
+    "N4L16": {
+      "title": "プレゼントを{探|さが}す",
+      "titleVi": "Đi tìm quà",
+      "lines": [
+        { "jp": "リン：すみません、{友達|ともだち}の{誕生日|たんじょうび}のプレゼントを{探|さが}しているんですが。", "vi": "Linh: Xin lỗi, tôi đang tìm quà sinh nhật cho bạn." },
+        { "jp": "{店員|てんいん}：どんなものがいいですか。", "vi": "Nhân viên: Quý khách muốn món đồ như thế nào ạ?" },
+        { "jp": "リン：{少|すこ}し{珍|めずら}しいものがいいです。でも、{貧乏|びんぼう}な{学生|がくせい}なので、{高|たか}いものは{買|か}えません。", "vi": "Linh: Tôi muốn thứ gì đó hơi lạ một chút. Nhưng tôi là sinh viên nghèo nên không mua được đồ đắt." },
+        { "jp": "{店員|てんいん}：では、このカップはいかがですか。{有名|ゆうめい}なデザイナーが{作|つく}ったもので、{温|あたた}かいお{茶|ちゃ}を{入|い}れると、{色|いろ}が{変|か}わるんですよ。", "vi": "Nhân viên: Vậy chiếc cốc này thì sao ạ? Do một nhà thiết kế nổi tiếng làm ra, hễ rót trà nóng vào là đổi màu đấy." },
+        { "jp": "リン：わあ、すごい！{色|いろ}も{美|うつく}しいですね。でも、{友達|ともだち}がこういうものが{好|す}きかどうか、わかりません。", "vi": "Linh: Ồ, tuyệt quá! Màu cũng đẹp nữa. Nhưng tôi không biết bạn tôi có thích kiểu đồ này hay không." },
+        { "jp": "{店員|てんいん}：こちらのハンカチと{比|くら}べてみてください。ハンカチも{人気|にんき}がありますよ。", "vi": "Nhân viên: Quý khách thử so sánh với chiếc khăn tay này xem. Khăn tay cũng được ưa chuộng lắm ạ." },
+        { "jp": "リン：うーん…やっぱりカップを{選|えら}びます。{特別|とくべつ}な{日|ひ}ですから。", "vi": "Linh: Ừm… tôi vẫn chọn chiếc cốc. Vì là ngày đặc biệt mà." },
+        { "jp": "{店員|てんいん}：ありがとうございます。プレゼントですから、きれいに{包|つつ}みましょうか。", "vi": "Nhân viên: Cảm ơn quý khách. Vì là quà nên tôi gói đẹp giúp quý khách nhé?" },
+        { "jp": "リン：はい、お{願|ねが}いします。いいものが{見|み}つかって、よかったです。", "vi": "Linh: Vâng, nhờ chị. Tìm được món đồ ưng ý, vui quá." }
+      ],
+      "questions": [
+        { "q": "Linh muốn mua món quà như thế nào?", "options": ["Đồ đắt tiền và nổi tiếng", "Thứ hơi lạ và không đắt", "Quần áo đẹp"], "answer": 1 },
+        { "q": "Chiếc cốc có điểm gì đặc biệt?", "options": ["Rót trà nóng vào thì đổi màu", "Rất nhẹ và bền", "Rẻ nhất cửa hàng"], "answer": 0 },
+        { "q": "Cuối cùng Linh chọn món gì?", "options": ["Chiếc khăn tay", "Cả cốc và khăn tay", "Chiếc cốc"], "answer": 2 }
+      ]
+    },
+    "N4L17": {
+      "title": "{大阪|おおさか}への{旅行|りょこう}",
+      "titleVi": "Chuyến đi Osaka",
+      "lines": [
+        { "jp": "{先週|せんしゅう}の{連休|れんきゅう}に、{友達|ともだち}と{大阪|おおさか}へ{行|い}きました。", "vi": "Kỳ nghỉ dài tuần trước, tôi đã đi Osaka cùng bạn." },
+        { "jp": "{友達|ともだち}は{車|くるま}を{運転|うんてん}したかったのですが、{連休|れんきゅう}は{交通渋滞|こうつうじゅうたい}がひどいので、{新幹線|しんかんせん}にしました。", "vi": "Bạn tôi muốn lái ô tô, nhưng kỳ nghỉ dài đường tắc rất kinh khủng nên chúng tôi chọn đi Shinkansen." },
+        { "jp": "{朝|あさ}{早|はや}く{家|いえ}を{出|で}たのに、{駅|えき}はもう{人|ひと}でとても{込|こ}んでいました。", "vi": "Chúng tôi ra khỏi nhà từ sáng sớm, vậy mà nhà ga đã đông nghịt người." },
+        { "jp": "{新幹線|しんかんせん}は{高|たか}くても{速|はや}いので、{楽|らく}でした。", "vi": "Shinkansen tuy đắt nhưng nhanh nên đi rất nhàn." },
+        { "jp": "{大阪|おおさか}で{普通|ふつう}{電車|でんしゃ}に{乗|の}り{換|か}えて、{港|みなと}まで{行|い}きました。", "vi": "Ở Osaka chúng tôi đổi sang tàu thường để đi đến cảng." },
+        { "jp": "そこから{船|ふね}に{乗|の}って、{海|うみ}の{上|うえ}から{町|まち}を{見|み}ました。", "vi": "Từ đó chúng tôi lên tàu thủy, ngắm thành phố từ trên biển." },
+        { "jp": "{帰|かえ}りは{特急|とっきゅう}に{乗|の}るつもりでしたが、{事故|じこ}で{電車|でんしゃ}が{止|と}まっていました。", "vi": "Lúc về chúng tôi định đi tàu tốc hành đặc biệt, nhưng tàu đã bị dừng vì tai nạn." },
+        { "jp": "{駅|えき}の{前|まえ}には{救急車|きゅうきゅうしゃ}や{消防車|しょうぼうしゃ}が{来|き}ていました。", "vi": "Trước nhà ga có xe cấp cứu và xe cứu hỏa đến." },
+        { "jp": "{少|すこ}し{疲|つか}れましたが、いろいろな{乗|の}り{物|もの}に{乗|の}れて、{楽|たの}しい{旅行|りょこう}でした。", "vi": "Hơi mệt một chút, nhưng được đi nhiều loại phương tiện nên đó là một chuyến đi vui." }
+      ],
+      "questions": [
+        { "q": "Vì sao họ không đi ô tô?", "options": ["Vì không ai biết lái xe", "Vì kỳ nghỉ dài đường tắc nghiêm trọng", "Vì đi ô tô đắt hơn"], "answer": 1 },
+        { "q": "Họ ngắm thành phố từ trên biển bằng phương tiện gì?", "options": ["Tàu thủy", "Tàu tốc hành đặc biệt", "Xe buýt"], "answer": 0 },
+        { "q": "Lúc về đã xảy ra chuyện gì?", "options": ["Hết vé tàu", "Trời mưa to", "Tàu bị dừng vì tai nạn"], "answer": 2 }
+      ]
+    },
+    "N4L18": {
+      "title": "{道|みち}に{迷|まよ}った{日|ひ}",
+      "titleVi": "Ngày bị lạc đường",
+      "lines": [
+        { "jp": "{昨日|きのう}、{自転車|じてんしゃ}で{友達|ともだち}の{家|いえ}に{向|む}かっていました。", "vi": "Hôm qua tôi đạp xe đến nhà bạn." },
+        { "jp": "でも、いつもの{道路|どうろ}が{工事中|こうじちゅう}だったので、{違|ちが}う{道|みち}を{通|とお}って、{道|みち}に{迷|まよ}いました。", "vi": "Nhưng con đường quen thuộc đang thi công nên tôi đi đường khác, và bị lạc." },
+        { "jp": "{交差点|こうさてん}に{大|おお}きい{字|じ}で「{止|と}まれ」と{書|か}いてありました。", "vi": "Ở ngã tư có viết chữ to 「止まれ」." },
+        { "jp": "{近|ちか}くにいたおまわりさんに{聞|き}きました。「すみません、あの{字|じ}は{何|なん}と{読|よ}みますか。」", "vi": "Tôi hỏi một chú cảnh sát đứng gần đó: 「Xin lỗi, chữ kia đọc là gì ạ?」" },
+        { "jp": "「『とまれ』と{読|よ}みます。{車|くるま}も{自転車|じてんしゃ}もここで{止|と}まれという{意味|いみ}です。」", "vi": "「Đọc là tomare. Nghĩa là cả ô tô lẫn xe đạp phải dừng lại ở đây.」" },
+        { "jp": "「この{道|みち}をまっすぐ{進|すす}んで、{二|ふた}つ{目|め}の{信号|しんごう}を{右|みぎ}に{曲|ま}がってください。」", "vi": "「Cháu đi thẳng con đường này, đến đèn tín hiệu thứ hai thì rẽ phải.」" },
+        { "jp": "「{雨|あめ}で{道|みち}が{滑|すべ}りやすいですから、ゆっくり{走|はし}ってくださいね。{急|いそ}ぐと{危険|きけん}ですよ。」", "vi": "「Trời mưa đường dễ trơn nên cháu đi chậm thôi nhé. Vội vàng là nguy hiểm đấy.」" },
+        { "jp": "{途中|とちゅう}でコンビニに{寄|よ}って、{友達|ともだち}にお{菓子|かし}を{買|か}いました。", "vi": "Giữa đường tôi ghé cửa hàng tiện lợi mua bánh kẹo cho bạn." },
+        { "jp": "{日本|にほん}は{交通|こうつう}のルールがきびしいですが、{安全|あんぜん}な{国|くに}だと{思|おも}いました。", "vi": "Tôi thấy luật giao thông ở Nhật nghiêm ngặt, nhưng đây là một đất nước an toàn." }
+      ],
+      "questions": [
+        { "q": "Vì sao Linh bị lạc đường?", "options": ["Vì con đường quen thuộc đang thi công", "Vì trời tối", "Vì xe đạp bị hỏng"], "answer": 0 },
+        { "q": "Chữ 「止まれ」 có nghĩa là gì?", "options": ["Hãy rẽ phải", "Hãy đi chậm", "Hãy dừng lại ở đây"], "answer": 2 },
+        { "q": "Chú cảnh sát dặn điều gì?", "options": ["Hãy đi bộ, đừng đi xe đạp", "Đường trơn nên hãy đi chậm", "Hãy ghé cửa hàng tiện lợi"], "answer": 1 }
+      ]
+    },
+    "N4L19": {
+      "title": "{北海道|ほっかいどう}の{旅行|りょこう}",
+      "titleVi": "Chuyến du lịch Hokkaido",
+      "lines": [
+        { "jp": "{山田|やまだ}：リンさん、{旅行|りょこう}はどうでしたか。", "vi": "Yamada: Linh ơi, chuyến du lịch thế nào?" },
+        { "jp": "リン：{昨日|きのう}の{夜|よる}、{帰|かえ}ってきたばかりなんです。とても{楽|たの}しかったですよ。", "vi": "Linh: Em vừa mới về tối hôm qua. Vui lắm anh ạ." },
+        { "jp": "{山田|やまだ}：どこに{泊|と}まったんですか。", "vi": "Yamada: Em ở lại đâu?" },
+        { "jp": "リン：{北海道|ほっかいどう}の{北東|ほくとう}にある{小|ちい}さい{町|まち}です。{友達|ともだち}の{家|いえ}に{三日|みっか}{泊|と}まりました。", "vi": "Linh: Ở một thị trấn nhỏ phía Đông Bắc Hokkaido. Em ở nhà bạn ba ngày." },
+        { "jp": "リン：{空港|くうこう}まで{友達|ともだち}のお{父|とう}さんが{車|くるま}で{迎|むか}えに{来|き}てくれました。", "vi": "Linh: Bố của bạn em đã lái xe ra sân bay đón em." },
+        { "jp": "リン：{次|つぎ}の{日|ひ}は{湖|みずうみ}に{連|つ}れて{行|い}ってくれました。{景色|けしき}がとてもきれいで、{写真|しゃしん}をたくさん{撮|と}りました。", "vi": "Linh: Hôm sau bác ấy dẫn em đi hồ. Phong cảnh rất đẹp, em chụp nhiều ảnh lắm." },
+        { "jp": "{山田|やまだ}：いいですね。{寒|さむ}くなかったですか。", "vi": "Yamada: Thích nhỉ. Có lạnh không?" },
+        { "jp": "リン：{寒|さむ}かったです。でも、{友達|ともだち}のお{母|かあ}さんが{温|あたた}かいコートを{用意|ようい}してくれました。{本当|ほんとう}にお{世話|せわ}になりました。", "vi": "Linh: Lạnh lắm ạ. Nhưng mẹ của bạn em đã chuẩn bị sẵn áo khoác ấm cho em. Em thật sự được gia đình bạn chăm sóc rất chu đáo." },
+        { "jp": "リン：これ、お{土産|みやげ}です。{北海道|ほっかいどう}のお{菓子|かし}を{買|か}ってきました。どうぞ。", "vi": "Linh: Đây là quà ạ. Em mua bánh kẹo Hokkaido về đấy. Anh dùng đi." },
+        { "jp": "{山田|やまだ}：ありがとう。{旅行|りょこう}を{楽|たの}しめて、よかったですね。", "vi": "Yamada: Cảm ơn em. Em được tận hưởng chuyến đi, thật tốt quá." }
+      ],
+      "questions": [
+        { "q": "Linh đi du lịch về khi nào?", "options": ["Một tuần trước", "Tối hôm qua", "Sáng nay"], "answer": 1 },
+        { "q": "Ai đã ra sân bay đón Linh?", "options": ["Bố của bạn Linh", "Bạn của Linh", "Anh Yamada"], "answer": 0 },
+        { "q": "Linh mua quà gì cho anh Yamada?", "options": ["Áo khoác", "Ảnh phong cảnh", "Bánh kẹo"], "answer": 2 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "examples": {
+    "n4-1": {
+      "jp": "{私|わたし}の{趣味|しゅみ}は{写真|しゃしん}を{撮|と}ることです。",
+      "vi": "Sở thích của tôi là chụp ảnh.",
+      "tip": "Mẫu hay gặp: 趣味は + Vること／N + です. Hỏi người khác: ご趣味は何ですか (lịch sự)."
+    },
+    "n4-2": {
+      "jp": "{日本|にほん}の{歴史|れきし}に{興味|きょうみ}があります。",
+      "vi": "Tôi quan tâm đến lịch sử Nhật Bản.",
+      "tip": "Luôn đi với trợ từ に: ～に興味がある (có hứng thú với…). Khác 趣味 (việc mình làm khi rảnh)."
+    },
+    "n4-3": {
+      "jp": "{古|ふる}い{切手|きって}を{集|あつ}めています。",
+      "vi": "Tôi đang sưu tầm tem cũ.",
+      "tip": "集める là tha động từ (～を集める). Tự động từ tương ứng: 集まる (人が集まる = mọi người tập trung)."
+    },
+    "n4-4": {
+      "jp": "{週末|しゅうまつ}は{父|ちち}と{川|かわ}へ{釣|つ}りに{行|い}きます。",
+      "vi": "Cuối tuần tôi đi câu cá ở sông với bố.",
+      "tip": "Cách nói thường dùng: 釣りをする / 釣りに行く. Động từ gốc là 釣る (câu)."
+    },
+    "n4-5": {
+      "jp": "{妹|いもうと}は{踊|おど}るのがとても{上手|じょうず}です。",
+      "vi": "Em gái tôi nhảy rất giỏi.",
+      "tip": "Danh từ của 踊る là 踊り (điệu múa). Nói về nhảy hiện đại, người Nhật cũng hay dùng ダンスをする."
+    },
+    "n4-6": {
+      "jp": "{寝|ね}る{前|まえ}に{小説|しょうせつ}を{読|よ}むのが{好|す}きです。",
+      "vi": "Tôi thích đọc tiểu thuyết trước khi ngủ.",
+      "tip": "Hán Việt: TIỂU THUYẾT – dễ nhớ vì giống hệt tiếng Việt. Người viết tiểu thuyết: 小説家."
+    },
+    "n4-7": {
+      "jp": "{弟|おとうと}は{毎日|まいにち}{漫画|まんが}を{読|よ}んでいます。",
+      "vi": "Em trai tôi ngày nào cũng đọc truyện tranh.",
+      "tip": "Hán Việt: MẠN HỌA. Trên sách báo thường viết bằng kana: まんが hoặc マンガ."
+    },
+    "n4-8": {
+      "jp": "{日曜日|にちようび}に{美術館|びじゅつかん}へ{行|い}きました。",
+      "vi": "Chủ nhật tôi đã đi bảo tàng mỹ thuật.",
+      "tip": "Hán Việt: MỸ THUẬT. 美術 + 館 (quán = toà nhà) → 美術館 = bảo tàng mỹ thuật."
+    },
+    "n4-9": {
+      "jp": "{毎朝|まいあさ}{少|すこ}し{運動|うんどう}をしています。",
+      "vi": "Mỗi sáng tôi tập thể dục một chút.",
+      "tip": "運動する = vận động, tập thể dục. 運動会 là hội thao ở trường; 運動不足 = thiếu vận động."
+    },
+    "n4-10": {
+      "jp": "{水泳|すいえい}は{体|からだ}にいいです。",
+      "vi": "Bơi lội tốt cho cơ thể.",
+      "tip": "水泳 là danh từ (môn bơi lội). Khi nói hành động \"bơi\" thì dùng động từ 泳ぐ."
+    },
+    "n4-11": {
+      "jp": "{兄|あに}は{料理|りょうり}が{得意|とくい}です。",
+      "vi": "Anh trai tôi giỏi nấu ăn.",
+      "tip": "Dùng với が: ～が得意です. Khác 上手: 得意 có thể dùng để nói về chính mình (私は料理が得意です)."
+    },
+    "n4-12": {
+      "jp": "{人|ひと}の{前|まえ}で{歌|うた}うのが{苦手|にがて}です。",
+      "vi": "Tôi không giỏi (ngại) hát trước mặt người khác.",
+      "tip": "Trái nghĩa với 得意. 苦手 còn có nghĩa \"ngại, không ưa\" (野菜が苦手) và nghe nhẹ nhàng hơn 下手."
+    },
+    "n4-13": {
+      "jp": "{果物|くだもの}の{中|なか}で、{特|とく}にりんごが{好|す}きです。",
+      "vi": "Trong các loại trái cây, tôi đặc biệt thích táo.",
+      "tip": "特に đứng trước phần muốn nhấn mạnh. Trả lời ngắn 特にありません = không có gì đặc biệt."
+    },
+    "n4-14": {
+      "jp": "{毎朝|まいあさ}{散歩|さんぽ}するのが{私|わたし}の{習慣|しゅうかん}です。",
+      "vi": "Đi dạo mỗi sáng là thói quen của tôi.",
+      "tip": "習慣 vừa là thói quen cá nhân, vừa là tập quán xã hội (日本の習慣 = phong tục Nhật)."
+    },
+    "n4-15": {
+      "jp": "{日本|にほん}の{生活|せいかつ}にもう{慣|な}れました。",
+      "vi": "Tôi đã quen với cuộc sống ở Nhật rồi.",
+      "tip": "Hán Việt: SINH HOẠT nhưng nghĩa chính là \"cuộc sống\". Động từ: 生活する (sống, sinh hoạt)."
+    },
+    "n4-16": {
+      "jp": "{明日|あした}{六時|ろくじ}に{起|お}こしてください。",
+      "vi": "Mai hãy đánh thức tôi lúc 6 giờ nhé.",
+      "tip": "起こす (tha động từ: đánh thức ai đó, ～を起こす) khác 起きる (tự mình thức dậy)."
+    },
+    "n4-17": {
+      "jp": "{今朝|けさ}は{寝坊|ねぼう}して、{朝|あさ}ご{飯|はん}を{食|た}べませんでした。",
+      "vi": "Sáng nay tôi ngủ dậy muộn nên không ăn sáng.",
+      "tip": "寝坊する = ngủ quên, dậy muộn hơn dự định. Người hay dậy muộn gọi là 寝坊 / お寝坊さん."
+    },
+    "n4-18": {
+      "jp": "{旅行|りょこう}の{準備|じゅんび}はもうできましたか。",
+      "vi": "Bạn chuẩn bị cho chuyến du lịch xong chưa?",
+      "tip": "Mẫu: ～の準備をする. 準備ができる = chuẩn bị xong, sẵn sàng."
+    },
+    "n4-19": {
+      "jp": "{使|つか}ったら、すぐ{片付|かたづ}けてください。",
+      "vi": "Dùng xong thì hãy dọn dẹp ngay nhé.",
+      "tip": "片付ける = dọn gọn, cất đồ về chỗ cũ (部屋を片付ける). Khác 掃除する (quét dọn, lau chùi)."
+    },
+    "n4-20": {
+      "jp": "{電車|でんしゃ}に{忘|わす}れ{物|もの}をしました。",
+      "vi": "Tôi bỏ quên đồ trên tàu điện.",
+      "tip": "忘れる + 物 = đồ bỏ quên. Dùng với する: 忘れ物をする. Câu nhắc quen thuộc: 忘れ物はありませんか."
+    },
+    "n4-21": {
+      "jp": "{事故|じこ}で{電車|でんしゃ}が{十分|じゅっぷん}{遅|おく}れました。",
+      "vi": "Do tai nạn, tàu điện bị trễ 10 phút.",
+      "tip": "遅れる dùng được cho cả người lẫn tàu xe (授業に遅れる). Đừng nhầm với tính từ 遅い (chậm, muộn)."
+    },
+    "n4-22": {
+      "jp": "{走|はし}って、{電車|でんしゃ}に{間|ま}に{合|あ}いました。",
+      "vi": "Tôi chạy nên đã kịp tàu.",
+      "tip": "Mẫu: ～に間に合う (kịp…). Phủ định 間に合わない = không kịp, trễ mất."
+    },
+    "n4-23": {
+      "jp": "{時間|じかん}がないから、{急|いそ}ぎましょう。",
+      "vi": "Không còn thời gian, nhanh lên nào.",
+      "tip": "急いでください = làm ơn nhanh lên. 急に (phó từ) lại có nghĩa \"đột nhiên\"."
+    },
+    "n4-24": {
+      "jp": "{毎日|まいにち}バスで{学校|がっこう}に{通|かよ}っています。",
+      "vi": "Hằng ngày tôi đi học bằng xe buýt.",
+      "tip": "通う chỉ việc đi đi về về đều đặn, nên hay dùng thể ている: ～に通っています."
+    },
+    "n4-25": {
+      "jp": "{寝|ね}る{前|まえ}に{必|かなら}ず{歯|は}を{磨|みが}きます。",
+      "vi": "Trước khi ngủ tôi nhất định đánh răng.",
+      "tip": "必ず dùng với câu khẳng định (luôn luôn, chắc chắn). Muốn nói \"tuyệt đối không\" thì dùng 絶対に～ない."
+    },
+    "n4-26": {
+      "jp": "{寝坊|ねぼう}して、{会社|かいしゃ}に{遅刻|ちこく}しました。",
+      "vi": "Tôi dậy muộn nên đã đi làm trễ.",
+      "tip": "遅刻する = đến muộn so với giờ quy định (học, làm). 遅れる nghĩa rộng hơn, dùng cả cho tàu xe."
+    },
+    "n4-27": {
+      "jp": "{明日|あした}は{友達|ともだち}と{会|あ}う{予定|よてい}です。",
+      "vi": "Ngày mai tôi có hẹn gặp bạn.",
+      "tip": "Vる予定です = đã có lịch làm V (khá chắc chắn). Vるつもりです nghiêng về ý định của bản thân."
+    },
+    "n4-28": {
+      "jp": "{夏休|なつやす}みの{旅行|りょこう}の{計画|けいかく}を{立|た}てました。",
+      "vi": "Tôi đã lên kế hoạch cho chuyến du lịch nghỉ hè.",
+      "tip": "Cụm cố định: 計画を立てる = lập kế hoạch. Hán Việt: KẾ HOẠCH."
+    },
+    "n4-29": {
+      "jp": "{来年|らいねん}、{日本|にほん}へ{留学|りゅうがく}するつもりです。",
+      "vi": "Năm sau tôi định đi du học Nhật.",
+      "tip": "留学する = đi du học (～へ／に留学する). 留学生 = du học sinh."
+    },
+    "n4-30": {
+      "jp": "{将来|しょうらい}は{日本語|にほんご}の{先生|せんせい}になりたいです。",
+      "vi": "Sau này tôi muốn trở thành giáo viên tiếng Nhật.",
+      "tip": "将来 = tương lai của bản thân (nghề nghiệp, ước mơ). Hay đi với ～になりたい."
+    },
+    "n4-31": {
+      "jp": "どの{大学|だいがく}に{行|い}くか、もう{決|き}めましたか。",
+      "vi": "Bạn đã quyết định học trường đại học nào chưa?",
+      "tip": "決める là tha động từ (～を決める: tự mình quyết). 決まる là tự động từ (予定が決まる: được quyết định)."
+    },
+    "n4-32": {
+      "jp": "レストランを{七時|しちじ}に{予約|よやく}しました。",
+      "vi": "Tôi đã đặt bàn nhà hàng lúc 7 giờ.",
+      "tip": "～を予約する = đặt trước (bàn, phòng, vé). Hán Việt: DỰ ƯỚC."
+    },
+    "n4-33": {
+      "jp": "バスは{九時|くじ}に{出発|しゅっぱつ}します。",
+      "vi": "Xe buýt khởi hành lúc 9 giờ.",
+      "tip": "Rời khỏi một nơi: ～を出発する (東京を出発する). Hán Việt: XUẤT PHÁT."
+    },
+    "n4-34": {
+      "jp": "{来月|らいげつ}、{日本語|にほんご}の{試験|しけん}があります。",
+      "vi": "Tháng sau có kỳ thi tiếng Nhật.",
+      "tip": "試験 ≈ テスト nhưng trang trọng hơn. Hay đi với ある (có thi) hoặc 受ける (dự thi)."
+    },
+    "n4-35": {
+      "jp": "{十二月|じゅうにがつ}にN4の{試験|しけん}を{受|う}けます。",
+      "vi": "Tháng 12 tôi sẽ thi N4.",
+      "tip": "Dự thi là 試験を受ける (không dùng する). 受ける còn có nghĩa \"nhận\" (電話を受ける)."
+    },
+    "n4-36": {
+      "jp": "{毎日|まいにち}{日本語|にほんご}の{勉強|べんきょう}を{続|つづ}けています。",
+      "vi": "Tôi vẫn tiếp tục học tiếng Nhật mỗi ngày.",
+      "tip": "～を続ける (tiếp tục cái gì). Gắn sau Vます: 歩き続ける = đi bộ mãi không nghỉ."
+    },
+    "n4-37": {
+      "jp": "{父|ちち}はたばこをやめました。",
+      "vi": "Bố tôi đã bỏ thuốc lá.",
+      "tip": "やめる = thôi, bỏ (thói quen, việc đang làm). Thôi việc thường viết 辞める; dừng lại viết 止める."
+    },
+    "n4-38": {
+      "jp": "{来週|らいしゅう}、{駅|えき}の{近|ちか}くに{引|ひ}っ{越|こ}します。",
+      "vi": "Tuần sau tôi chuyển nhà đến gần ga.",
+      "tip": "Chuyển đến nơi mới: ～に引っ越す. Danh từ: 引っ越し (việc chuyển nhà)."
+    },
+    "n4-39": {
+      "jp": "すみません、{明日|あした}は{都合|つごう}が{悪|わる}いです。",
+      "vi": "Xin lỗi, ngày mai tôi không tiện.",
+      "tip": "都合がいい／悪い = (thời gian) tiện／không tiện – cách từ chối lịch sự. Hỏi: ご都合はいかがですか."
+    },
+    "n4-40": {
+      "jp": "お{母|かあ}さんの{具合|ぐあい}はどうですか。",
+      "vi": "Tình hình sức khỏe của mẹ bạn thế nào rồi?",
+      "tip": "具合が悪い = thấy không khỏe. 具合 cũng dùng cho máy móc: パソコンの具合が悪い."
+    },
+    "n4-41": {
+      "jp": "{熱|ねつ}があるので、{学校|がっこう}を{休|やす}みます。",
+      "vi": "Vì bị sốt nên tôi nghỉ học.",
+      "tip": "熱がある = bị sốt; 熱が下がる = hạ sốt; 熱を測る = đo nhiệt độ."
+    },
+    "n4-42": {
+      "jp": "{病院|びょういん}で{注射|ちゅうしゃ}をしてもらいました。",
+      "vi": "Tôi đã được tiêm ở bệnh viện.",
+      "tip": "Hán Việt: CHÚ XẠ. Được tiêm: 注射をしてもらう; bác sĩ tiêm: 注射をする／打つ."
+    },
+    "n4-43": {
+      "jp": "{転|ころ}んで、{足|あし}に{怪我|けが}をしました。",
+      "vi": "Tôi bị ngã và bị thương ở chân.",
+      "tip": "Bị thương: 怪我をする (dùng する). Chữ Hán khó nên hay viết bằng kana: けが."
+    },
+    "n4-44": {
+      "jp": "{風邪|かぜ}はもう{治|なお}りました。",
+      "vi": "Tôi đã khỏi cảm rồi.",
+      "tip": "治る (tự: bệnh khỏi) – 治す (tha: chữa bệnh). Sửa máy móc thì viết 直る／直す."
+    },
+    "n4-45": {
+      "jp": "{祖母|そぼ}は{先週|せんしゅう}から{入院|にゅういん}しています。",
+      "vi": "Bà tôi nằm viện từ tuần trước.",
+      "tip": "入院する = nhập viện (vào 入 + viện 院). Đang nằm viện: 入院しています."
+    },
+    "n4-46": {
+      "jp": "{来週|らいしゅう}{退院|たいいん}できるそうです。",
+      "vi": "Nghe nói tuần sau là được xuất viện.",
+      "tip": "Cặp đối nghĩa: 入院 (nhập viện) ↔ 退院 (xuất viện, 退 = lui ra)."
+    },
+    "n4-47": {
+      "jp": "あまり{無理|むり}をしないでくださいね。",
+      "vi": "Đừng cố quá sức nhé.",
+      "tip": "無理をする = cố quá sức. 無理です = không thể được (cách từ chối thẳng)."
+    },
+    "n4-48": {
+      "jp": "{車|くるま}に{気|き}をつけてください。",
+      "vi": "Hãy cẩn thận xe cộ nhé.",
+      "tip": "Chú ý điều gì: ～に気をつける. Khi chia tay: お気をつけて = đi đường cẩn thận nhé."
+    },
+    "n4-49": {
+      "jp": "{旅行|りょこう}にはパスポートが{必要|ひつよう}です。",
+      "vi": "Đi du lịch thì cần hộ chiếu.",
+      "tip": "Mẫu: (～に) ～が必要です. Không cần: 必要ありません／必要ない."
+    },
+    "n4-50": {
+      "jp": "この{寮|りょう}にはいろいろな{規則|きそく}があります。",
+      "vi": "Ký túc xá này có nhiều nội quy.",
+      "tip": "Hán Việt: QUY TẮC. Hay đi với 守る (tuân thủ) hoặc 破る (vi phạm). Nói thường ngày cũng dùng ルール."
+    },
+    "n4-51": {
+      "jp": "{約束|やくそく}は{守|まも}らなければなりません。",
+      "vi": "Phải giữ lời hứa.",
+      "tip": "守る: 約束を守る (giữ lời hứa), 規則を守る (tuân thủ quy tắc); còn nghĩa \"bảo vệ\" (家族を守る)."
+    },
+    "n4-52": {
+      "jp": "{甘|あま}いものを{食|た}べすぎて、{太|ふと}りました。",
+      "vi": "Tôi ăn đồ ngọt nhiều quá nên đã tăng cân.",
+      "tip": "Diễn tả trạng thái \"đang béo\" dùng 太っています. Trái nghĩa: やせる (gầy đi)."
+    }
+  },
+  "readings": {
+    "N4L1": {
+      "title": "{趣味|しゅみ}の{話|はなし}",
+      "titleVi": "Chuyện sở thích",
+      "lines": [
+        { "jp": "{山田|やまだ}：リンさんの{趣味|しゅみ}は{何|なん}ですか。", "vi": "Yamada: Sở thích của Linh là gì vậy?" },
+        { "jp": "リン：{小説|しょうせつ}を{読|よ}むのが{好|す}きです。{特|とく}に{日本|にほん}の{小説|しょうせつ}に{興味|きょうみ}があります。", "vi": "Linh: Mình thích đọc tiểu thuyết. Đặc biệt là mình quan tâm đến tiểu thuyết Nhật." },
+        { "jp": "{山田|やまだ}：へえ。{私|わたし}は{漫画|まんが}を{集|あつ}めるのが{好|す}きです。もう{五百|ごひゃく}{冊|さつ}ぐらいありますよ。", "vi": "Yamada: Ồ. Mình thì thích sưu tầm truyện tranh. Có khoảng 500 cuốn rồi đấy." },
+        { "jp": "リン：すごいですね。{山田|やまだ}さんは{運動|うんどう}もしますか。", "vi": "Linh: Giỏi thật đấy. Yamada có chơi thể thao không?" },
+        { "jp": "{山田|やまだ}：ええ、{水泳|すいえい}が{得意|とくい}です。{泳|およ}ぐのは{楽|たの}しいですよ。", "vi": "Yamada: Có, mình giỏi bơi. Bơi vui lắm đấy." },
+        { "jp": "リン：いいですね。{私|わたし}は{運動|うんどう}が{苦手|にがて}です。でも、{踊|おど}るのは{好|す}きです。", "vi": "Linh: Hay quá. Mình thì kém thể thao. Nhưng mình thích nhảy." },
+        { "jp": "{山田|やまだ}：じゃあ、{今度|こんど}いっしょにダンス{教室|きょうしつ}に{行|い}きませんか。", "vi": "Yamada: Vậy lần tới cùng đi lớp học nhảy không?" },
+        { "jp": "リン：ええ、ぜひ。", "vi": "Linh: Vâng, nhất định rồi." }
+      ],
+      "questions": [
+        { "q": "Linh đặc biệt quan tâm đến gì?", "options": ["Truyện tranh Nhật", "Tiểu thuyết Nhật", "Mỹ thuật Nhật"], "answer": 1 },
+        { "q": "Anh Yamada giỏi môn gì?", "options": ["Bơi lội", "Câu cá", "Nhảy"], "answer": 0 },
+        { "q": "Anh Yamada rủ Linh đi đâu?", "options": ["Bể bơi", "Hiệu sách", "Lớp học nhảy"], "answer": 2 }
+      ]
+    },
+    "N4L2": {
+      "title": "{朝|あさ}の{習慣|しゅうかん}",
+      "titleVi": "Thói quen buổi sáng",
+      "lines": [
+        { "jp": "{田中|たなか}：リンさんが{遅刻|ちこく}するのは{初|はじ}めてですね。どうしたんですか。", "vi": "Tanaka: Lần đầu thấy Linh đi muộn đấy. Có chuyện gì vậy?" },
+        { "jp": "リン：すみません。{寝坊|ねぼう}して、いつもの{電車|でんしゃ}に{間|ま}に{合|あ}いませんでした。", "vi": "Linh: Em xin lỗi. Em ngủ dậy muộn nên không kịp chuyến tàu mọi khi." },
+        { "jp": "{田中|たなか}：{目覚|めざ}まし{時計|どけい}をかけるのを{忘|わす}れたんですか。", "vi": "Tanaka: Em quên đặt đồng hồ báo thức à?" },
+        { "jp": "リン：はい。それに、{急|いそ}いで{家|いえ}を{出|で}たので、お{弁当|べんとう}を{持|も}ってくるのも{忘|わす}れました。", "vi": "Linh: Vâng. Hơn nữa, vì vội ra khỏi nhà nên em cũng quên mang cơm hộp." },
+        { "jp": "{田中|たなか}：{大変|たいへん}でしたね。{私|わたし}は{寝|ね}る{前|まえ}に、{次|つぎ}の{日|ひ}の{準備|じゅんび}をするようにしています。", "vi": "Tanaka: Vất vả nhỉ. Anh thì luôn cố gắng chuẩn bị cho ngày hôm sau trước khi đi ngủ." },
+        { "jp": "リン：だから、{田中|たなか}さんはいつも{忘|わす}れ{物|もの}がないんですね。", "vi": "Linh: Thảo nào anh Tanaka chẳng bao giờ quên đồ." },
+        { "jp": "{田中|たなか}：ええ。それから、{朝|あさ}は{必|かなら}ず{六時|ろくじ}に{起|お}きるようにしています。いい{習慣|しゅうかん}ですよ。", "vi": "Tanaka: Ừ. Ngoài ra, buổi sáng anh cố gắng luôn dậy lúc 6 giờ. Đó là thói quen tốt đấy." },
+        { "jp": "リン：{私|わたし}も{今日|きょう}から{早|はや}く{寝|ね}るようにします。", "vi": "Linh: Từ hôm nay em cũng sẽ cố gắng đi ngủ sớm." }
+      ],
+      "questions": [
+        { "q": "Vì sao Linh không kịp chuyến tàu mọi khi?", "options": ["Vì ngủ dậy muộn", "Vì tàu bị trễ", "Vì quên ví"], "answer": 0 },
+        { "q": "Linh còn quên mang theo cái gì?", "options": ["Ví", "Cơm hộp", "Ô"], "answer": 1 },
+        { "q": "Anh Tanaka cố gắng làm gì trước khi đi ngủ?", "options": ["Đặt đồng hồ báo thức", "Dọn dẹp phòng", "Chuẩn bị cho ngày hôm sau"], "answer": 2 }
+      ]
+    },
+    "N4L3": {
+      "title": "{夏休|なつやす}みの{予定|よてい}",
+      "titleVi": "Dự định nghỉ hè",
+      "lines": [
+        { "jp": "{木村|きむら}：リンさん、{夏休|なつやす}みの{予定|よてい}はもう{決|き}めましたか。", "vi": "Kimura: Linh đã quyết định nghỉ hè làm gì chưa?" },
+        { "jp": "リン：はい。{八月|はちがつ}にベトナムへ{帰|かえ}ろうと{思|おも}っています。もう{飛行機|ひこうき}も{予約|よやく}しました。", "vi": "Linh: Rồi. Mình định tháng 8 về Việt Nam. Mình cũng đặt vé máy bay rồi." },
+        { "jp": "{木村|きむら}：いいですね。いつ{出発|しゅっぱつ}するんですか。", "vi": "Kimura: Thích nhỉ. Khi nào bạn khởi hành?" },
+        { "jp": "リン：{八月|はちがつ}{五日|いつか}です。でも、{七月|しちがつ}に{日本語|にほんご}の{試験|しけん}を{受|う}けるので、それまでは{毎日|まいにち}{勉強|べんきょう}するつもりです。", "vi": "Linh: Ngày 5 tháng 8. Nhưng tháng 7 mình thi tiếng Nhật, nên đến lúc đó mình định ngày nào cũng học." },
+        { "jp": "{木村|きむら}：がんばってください。{将来|しょうらい}も{日本|にほん}で{働|はたら}くつもりですか。", "vi": "Kimura: Cố lên nhé. Sau này bạn cũng định làm việc ở Nhật à?" },
+        { "jp": "リン：ええ、{日本|にほん}の{会社|かいしゃ}で{働|はたら}きながら、{日本語|にほんご}の{勉強|べんきょう}を{続|つづ}けようと{思|おも}っています。", "vi": "Linh: Ừ, mình định vừa làm ở công ty Nhật vừa tiếp tục học tiếng Nhật." },
+        { "jp": "{木村|きむら}：そうですか。{私|わたし}は{来年|らいねん}、アメリカに{留学|りゅうがく}する{計画|けいかく}があるんです。", "vi": "Kimura: Vậy à. Còn mình có kế hoạch năm sau đi du học Mỹ." },
+        { "jp": "リン：すごい！じゃあ、{出発|しゅっぱつ}の{前|まえ}にいっしょにご{飯|はん}を{食|た}べに{行|い}きましょう。{都合|つごう}のいい{日|ひ}を{教|おし}えてください。", "vi": "Linh: Giỏi quá! Vậy trước khi đi, mình cùng đi ăn nhé. Cho mình biết ngày nào bạn tiện nhé." }
+      ],
+      "questions": [
+        { "q": "Linh định về Việt Nam vào tháng nào?", "options": ["Tháng 7", "Tháng 8", "Tháng 12"], "answer": 1 },
+        { "q": "Trước khi về nước, ngày nào Linh cũng định làm gì?", "options": ["Học để thi tiếng Nhật", "Đi làm thêm", "Chuẩn bị chuyển nhà"], "answer": 0 },
+        { "q": "Kimura có kế hoạch gì vào năm sau?", "options": ["Đi Việt Nam", "Chuyển nhà", "Đi du học Mỹ"], "answer": 2 }
+      ]
+    },
+    "N4L4": {
+      "title": "{病院|びょういん}で",
+      "titleVi": "Ở bệnh viện",
+      "lines": [
+        { "jp": "{医者|いしゃ}：どうしましたか。", "vi": "Bác sĩ: Cháu bị sao vậy?" },
+        { "jp": "リン：{昨日|きのう}の{夜|よる}から{具合|ぐあい}が{悪|わる}くて、{熱|ねつ}もあるんです。", "vi": "Linh: Từ tối qua cháu thấy không khỏe, còn bị sốt nữa ạ." },
+        { "jp": "{医者|いしゃ}：…{風邪|かぜ}ですね。{注射|ちゅうしゃ}をしましょう。それから、{薬|くすり}を{出|だ}します。", "vi": "Bác sĩ: … Cháu bị cảm rồi. Tiêm một mũi nhé. Sau đó tôi sẽ kê thuốc." },
+        { "jp": "リン：{入院|にゅういん}しなければなりませんか。", "vi": "Linh: Cháu có phải nhập viện không ạ?" },
+        { "jp": "{医者|いしゃ}：いいえ、{入院|にゅういん}は{必要|ひつよう}ありません。でも、{薬|くすり}は{食事|しょくじ}の{後|あと}で{飲|の}まなければなりませんよ。", "vi": "Bác sĩ: Không, không cần nhập viện. Nhưng phải uống thuốc sau bữa ăn đấy." },
+        { "jp": "リン：{明日|あした}、{仕事|しごと}に{行|い}ってもいいですか。", "vi": "Linh: Ngày mai cháu đi làm có được không ạ?" },
+        { "jp": "{医者|いしゃ}：{無理|むり}をしないほうがいいですよ。{二|に}、{三日|さんにち}{休|やす}めば、{治|なお}ると{思|おも}います。", "vi": "Bác sĩ: Đừng cố quá sức thì hơn. Nghỉ hai, ba ngày là tôi nghĩ sẽ khỏi." },
+        { "jp": "リン：わかりました。お{風呂|ふろ}に{入|はい}ってもいいですか。", "vi": "Linh: Cháu hiểu rồi. Cháu tắm bồn có được không ạ?" },
+        { "jp": "{医者|いしゃ}：{熱|ねつ}が{下|さ}がるまで、{入|はい}らないほうがいいですね。{寒|さむ}いですから、{体|からだ}に{気|き}をつけてください。お{大事|だいじ}に。", "vi": "Bác sĩ: Cho đến khi hạ sốt thì đừng tắm bồn. Trời lạnh nên hãy giữ gìn sức khỏe nhé. Chúc cháu mau khỏe." }
+      ],
+      "questions": [
+        { "q": "Linh bị làm sao?", "options": ["Bị thương ở chân", "Không khỏe và bị sốt", "Đau răng"], "answer": 1 },
+        { "q": "Bác sĩ nói gì về việc nhập viện?", "options": ["Phải nhập viện ngay", "Nhập viện hai, ba ngày", "Không cần nhập viện"], "answer": 2 },
+        { "q": "Theo bác sĩ, cho đến khi hạ sốt Linh không nên làm gì?", "options": ["Tắm bồn", "Uống thuốc", "Ăn cơm"], "answer": 0 }
+      ]
+    }
+  }
+}

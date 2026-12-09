@@ -1,6 +1,6 @@
 import type { DeckFilter, ProgressState, VocabularyItem, WordCategory, WordImage } from '@/types'
 import { isMastered } from '@/services/srs'
-import n5Data from '@/data/n5.json'
+import { courseVocab } from '@/services/course'
 import n5Images from '@/data/n5-images.json'
 import aiImages from '@/data/word-images.json'
 import acceptVi from '@/data/accept-vi.json'
@@ -27,7 +27,8 @@ function aiImage(id: string): WordImage | undefined {
   return v ? { src: `${import.meta.env.BASE_URL}words/${id}.webp?v=${v}` } : undefined
 }
 
-export const N5_VOCABULARY: VocabularyItem[] = (n5Data as VocabularyItem[]).map((w) => {
+/** Từ vựng của khoá đang chọn (N5 hoặc N4) */
+export const VOCABULARY: VocabularyItem[] = courseVocab<VocabularyItem>().map((w) => {
   const old = IMAGES[w.kanji || w.kana]
   const image = aiImage(w.id) ?? (old ? toImage(old) : undefined)
   return image ? { ...w, image } : w
@@ -58,7 +59,7 @@ export function buildDeck(
   progress: ProgressState,
 ): VocabularyItem[] {
   const cats = new Set(categories.length ? categories : CATEGORIES)
-  return N5_VOCABULARY.filter((w) => {
+  return VOCABULARY.filter((w) => {
     if (!cats.has(w.category)) return false
     const p = progress.words[w.id]
     switch (filter) {
@@ -85,8 +86,8 @@ export function pickDistractors(
   const sameMeaning = sharesMeaningWith(word)
   const result: VocabularyItem[] = []
   const pools = [
-    shuffle(N5_VOCABULARY.filter((w) => w.category === word.category && w.id !== word.id)),
-    shuffle(N5_VOCABULARY.filter((w) => w.category !== word.category)),
+    shuffle(VOCABULARY.filter((w) => w.category === word.category && w.id !== word.id)),
+    shuffle(VOCABULARY.filter((w) => w.category !== word.category)),
   ]
   for (const pool of pools) {
     for (const w of pool) {
@@ -123,7 +124,7 @@ function sharesMeaningWith(word: VocabularyItem) {
 export function checkTypedForMeaning(input: string, w: VocabularyItem): boolean {
   if (checkTypedAnswer(input, w)) return true
   const same = sharesMeaningWith(w)
-  return N5_VOCABULARY.some((o) => same(o) && checkTypedAnswer(input, o))
+  return VOCABULARY.some((o) => same(o) && checkTypedAnswer(input, o))
 }
 
 export function checkTypedAnswer(input: string, w: VocabularyItem): boolean {

@@ -1,0 +1,173 @@
+{
+  "examples": {
+    "n4-119": { "jp": "{大学|だいがく}の{近|ちか}くのコンビニでアルバイトをしています。", "vi": "Tôi đang làm thêm ở cửa hàng tiện lợi gần trường đại học.", "tip": "Gốc tiếng Đức (Arbeit), hay nói tắt là バイト. Cách nói: アルバイトをする / アルバイトに行く." },
+    "n4-120": { "jp": "{明日|あした}、{会社|かいしゃ}の{面接|めんせつ}を{受|う}けます。", "vi": "Ngày mai tôi đi phỏng vấn ở công ty.", "tip": "Hán Việt: diện tiếp. Người đi phỏng vấn: 面接を受ける; người phỏng vấn: 面接する." },
+    "n4-121": { "jp": "{履歴書|りれきしょ}に{写真|しゃしん}を{貼|は}ってください。", "vi": "Hãy dán ảnh vào sơ yếu lý lịch.", "tip": "Hán Việt: lý lịch thư. Đi với 書く (viết) và 出す (nộp). Ở Nhật nhiều nơi vẫn muốn 履歴書 viết tay." },
+    "n4-122": { "jp": "{必要|ひつよう}な{書類|しょるい}を{全部|ぜんぶ}{準備|じゅんび}しました。", "vi": "Tôi đã chuẩn bị đầy đủ giấy tờ cần thiết.", "tip": "Hán Việt: thư loại. Chỉ giấy tờ hành chính, hồ sơ nói chung. Khác 資料 (tài liệu tham khảo, tài liệu họp)." },
+    "n4-123": { "jp": "この{会社|かいしゃ}は{給料|きゅうりょう}が{高|たか}いです。", "vi": "Công ty này lương cao.", "tip": "Hán Việt: cấp liệu. Lương cao / thấp: 給料が高い / 安い (không dùng 大きい). 給料日 = ngày nhận lương." },
+    "n4-124": { "jp": "{面接|めんせつ}の{前|まえ}はとても{緊張|きんちょう}します。", "vi": "Trước buổi phỏng vấn tôi rất hồi hộp.", "tip": "Hán Việt: khẩn trương, nhưng nghĩa là căng thẳng, hồi hộp (không phải vội vàng). Đang hồi hộp: 緊張しています." },
+    "n4-125": { "jp": "{兄|あに}は{大学|だいがく}の{試験|しけん}に{合格|ごうかく}しました。", "vi": "Anh trai tôi đã đỗ kỳ thi vào đại học.", "tip": "Hán Việt: hợp cách. Đi với trợ từ に: 試験に合格する. Trái nghĩa: 試験に落ちる." },
+    "n4-126": { "jp": "{去年|きょねん}は{試験|しけん}に{落|お}ちましたが、{今年|ことし}は{合格|ごうかく}しました。", "vi": "Năm ngoái tôi trượt kỳ thi, nhưng năm nay đã đỗ.", "tip": "Nghĩa gốc là rơi (財布が落ちる = ví bị rơi). Trượt thi: 試験に落ちる. Tha động từ: 落とす (đánh rơi)." },
+    "n4-127": { "jp": "{毎日|まいにち}{日本語|にほんご}の{勉強|べんきょう}を{頑張|がんば}っています。", "vi": "Ngày nào tôi cũng cố gắng học tiếng Nhật.", "tip": "Câu cổ vũ: 頑張って！(Cố lên!); đáp lại: はい、頑張ります. Cố gắng việc gì: ～を頑張る." },
+    "n4-128": { "jp": "{一回|いっかい}{落|お}ちましたが、{諦|あきら}めないでまた{受|う}けます。", "vi": "Tôi đã trượt một lần, nhưng tôi sẽ không bỏ cuộc mà thi lại.", "tip": "Từ bỏ điều gì: ～を諦める (夢を諦める). Lời động viên: 諦めないで (đừng bỏ cuộc)." },
+    "n4-129": { "jp": "{新|あたら}しいアルバイトが{決|き}まりました。", "vi": "Tôi đã được nhận vào chỗ làm thêm mới.", "tip": "Tự động từ: ～が決まる (được quyết định, đã chốt). Tha động từ: ～を決める (quyết định). 仕事が決まる = tìm được việc." },
+    "n4-130": { "jp": "{友達|ともだち}に{今|いま}の{仕事|しごと}を{紹介|しょうかい}してもらいました。", "vi": "Tôi được bạn giới thiệu cho công việc hiện tại.", "tip": "Hán Việt: thiệu giới. Giới thiệu A cho B: BにAを紹介する. 自己紹介 = tự giới thiệu bản thân." },
+    "n4-131": { "jp": "{朝|あさ}、{会社|かいしゃ}の{人|ひと}に「おはようございます」と{挨拶|あいさつ}します。", "vi": "Buổi sáng tôi chào mọi người ở công ty: \"Chào buổi sáng\".", "tip": "Chào ai: 人に挨拶する. Danh từ 挨拶 còn có nghĩa là bài phát biểu ngắn (結婚式の挨拶)." },
+
+    "n4-132": { "jp": "{来週|らいしゅう}、{大阪|おおさか}へ{出張|しゅっちょう}します。", "vi": "Tuần sau tôi đi công tác Osaka.", "tip": "Hán Việt: xuất trương. Dùng như danh từ (出張に行く) hoặc động từ (出張する). Công tác nước ngoài: 海外出張." },
+    "n4-133": { "jp": "{午後|ごご}{二時|にじ}から{会議|かいぎ}があります。", "vi": "Từ 2 giờ chiều có cuộc họp.", "tip": "Hán Việt: hội nghị, nhưng dùng cho mọi cuộc họp ở công ty. Có cuộc họp: 会議がある. 会議室 = phòng họp." },
+    "n4-134": { "jp": "{明日|あした}の{会議|かいぎ}に{出席|しゅっせき}します。", "vi": "Tôi sẽ tham dự cuộc họp ngày mai.", "tip": "Hán Việt: xuất tịch. Đi với に: 会議に出席する. Trái nghĩa: 欠席する (vắng mặt). 出席を取る = điểm danh." },
+    "n4-135": { "jp": "{遅|おく}れるときは、{会社|かいしゃ}に{連絡|れんらく}してください。", "vi": "Khi đến muộn, hãy liên lạc với công ty.", "tip": "Hán Việt: liên lạc. Liên lạc với ai: 人に連絡する. 連絡先 = thông tin liên lạc (số điện thoại, email)." },
+    "n4-136": { "jp": "{送|おく}る{前|まえ}に、メールをもう{一度|いちど}{確認|かくにん}します。", "vi": "Trước khi gửi, tôi kiểm tra lại email một lần nữa.", "tip": "Hán Việt: xác nhận. Nghĩa gần với \"kiểm tra lại cho chắc\": ～を確認する. Hỏi lại: 確認してもいいですか." },
+    "n4-137": { "jp": "{仕事|しごと}のことで{部長|ぶちょう}に{相談|そうだん}しました。", "vi": "Tôi đã trao đổi với trưởng phòng về chuyện công việc.", "tip": "Hán Việt: tương đàm. Xin ý kiến ai: 人に相談する; bàn bạc cùng ai: 人と相談する." },
+    "n4-138": { "jp": "{先生|せんせい}が{新|あたら}しい{文法|ぶんぽう}を{説明|せつめい}しました。", "vi": "Thầy giáo đã giải thích ngữ pháp mới.", "tip": "Hán Việt: thuyết minh. Giải thích cho ai: 人に～を説明する. 説明書 = sách hướng dẫn sử dụng." },
+    "n4-139": { "jp": "{新|あたら}しい{社員|しゃいん}に{会社|かいしゃ}の{中|なか}を{案内|あんない}しました。", "vi": "Tôi đã dẫn nhân viên mới đi xem một vòng trong công ty.", "tip": "Hán Việt: án nội. Nghĩa là dẫn đường, đưa đi tham quan. 案内所 = quầy thông tin, quầy hướng dẫn." },
+    "n4-140": { "jp": "{試験|しけん}の{結果|けっか}はメールで{知|し}らせます。", "vi": "Chúng tôi sẽ thông báo kết quả thi qua email.", "tip": "Báo cho ai biết: 人に～を知らせる. Danh từ: お知らせ (thông báo). Đừng nhầm với 知る (biết)." },
+    "n4-141": { "jp": "{田中|たなか}さんに{電話|でんわ}があったと{伝|つた}えてください。", "vi": "Hãy nhắn lại với anh Tanaka là có người gọi điện đến.", "tip": "Nhắn lại lời: 人に～と伝える. Câu hay dùng: よろしくお伝えください (cho tôi gửi lời hỏi thăm)." },
+    "n4-142": { "jp": "この{書類|しょるい}を{社長|しゃちょう}に{届|とど}けてください。", "vi": "Hãy mang giấy tờ này đến cho giám đốc.", "tip": "Tha động từ: ～を届ける (mang, chuyển đến tận nơi). Tự động từ: ～が届く (được gửi tới): 荷物が届きました." },
+    "n4-143": { "jp": "{大切|たいせつ}なことは{手帳|てちょう}にメモします。", "vi": "Những điều quan trọng tôi ghi chép vào sổ tay.", "tip": "Từ tiếng Anh memo. メモする = メモを取る (ghi chú lại). メモ帳 = sổ ghi chú." },
+    "n4-144": { "jp": "{国|くに}の{家族|かぞく}に{写真|しゃしん}を{送|おく}りました。", "vi": "Tôi đã gửi ảnh cho gia đình ở quê nhà.", "tip": "Gửi cho ai: 人に～を送る. Còn có nghĩa là đưa, tiễn: 駅まで送ります (tôi đưa bạn ra ga)." },
+
+    "n4-145": { "jp": "{父|ちち}は{貿易|ぼうえき}の{会社|かいしゃ}で{働|はたら}いています。", "vi": "Bố tôi làm việc ở một công ty xuất nhập khẩu.", "tip": "Hán Việt: mậu dịch. Chỉ việc buôn bán giữa các nước. 貿易会社 = công ty thương mại, xuất nhập khẩu." },
+    "n4-146": { "jp": "{日本|にほん}は{外国|がいこく}から{多|おお}くの{食|た}べ{物|もの}を{輸入|ゆにゅう}しています。", "vi": "Nhật Bản nhập khẩu nhiều thực phẩm từ nước ngoài.", "tip": "Hán Việt: thâu nhập. Nhập từ đâu: ～から輸入する. 輸入品 = hàng nhập khẩu." },
+    "n4-147": { "jp": "この{国|くに}はコーヒーをたくさん{輸出|ゆしゅつ}しています。", "vi": "Nước này xuất khẩu rất nhiều cà phê.", "tip": "Hán Việt: thâu xuất. Xuất sang đâu: ～へ／に輸出する. Đừng nhầm 輸 (thâu) với 輪 (luân: bánh xe)." },
+    "n4-148": { "jp": "この{工場|こうじょう}では{一日|いちにち}に{千台|せんだい}の{車|くるま}を{生産|せいさん}します。", "vi": "Nhà máy này mỗi ngày sản xuất 1.000 chiếc ô tô.", "tip": "Hán Việt: sinh sản, nhưng nghĩa là sản xuất (hàng loạt). Trong hội thoại hằng ngày hay dùng 作る." },
+    "n4-149": { "jp": "たくさんの{会社|かいしゃ}が{値段|ねだん}で{競争|きょうそう}しています。", "vi": "Nhiều công ty đang cạnh tranh nhau về giá.", "tip": "Hán Việt: cạnh tranh. Cạnh tranh với ai: ～と競争する. 競争が激しい = cạnh tranh gay gắt." },
+    "n4-150": { "jp": "{重|おも}い{荷物|にもつ}を{二階|にかい}まで{運|はこ}びました。", "vi": "Tôi đã khiêng hành lý nặng lên tầng hai.", "tip": "Hán Việt: vận. Dùng cho cả người mang vác lẫn tàu xe chở hàng: 船で荷物を運ぶ." },
+    "n4-151": { "jp": "サッカーの{試合|しあい}を{国民|こくみん}みんなが{応援|おうえん}しました。", "vi": "Toàn dân đều cổ vũ cho trận bóng đá.", "tip": "Hán Việt: quốc dân. Người dân của cả một quốc gia. So sánh: 市民 = người dân của một thành phố." },
+    "n4-152": { "jp": "この{図書館|としょかん}は{市民|しみん}なら{誰|だれ}でも{使|つか}えます。", "vi": "Thư viện này thì người dân thành phố ai cũng có thể sử dụng.", "tip": "Hán Việt: thị dân. Dân của một thành phố (市). 市民プール, 市民病院 = bể bơi / bệnh viện của thành phố." },
+    "n4-153": { "jp": "いつか{世界|せかい}を{旅行|りょこう}したいです。", "vi": "Một ngày nào đó tôi muốn đi du lịch vòng quanh thế giới.", "tip": "Hán Việt: thế giới. 世界中 (せかいじゅう) = khắp thế giới; 世界一 = nhất thế giới." },
+    "n4-154": { "jp": "ベトナムは{東南|とうなん}アジアの{国|くに}です。", "vi": "Việt Nam là một nước Đông Nam Á.", "tip": "Người Nhật nói 東南アジア (đông nam). アジア人 = người châu Á." },
+    "n4-155": { "jp": "{夏休|なつやす}みにヨーロッパを{旅行|りょこう}しました。", "vi": "Kỳ nghỉ hè tôi đã đi du lịch châu Âu.", "tip": "Từ katakana. Đi du lịch vòng quanh: ～を旅行する; đi đến: ～へ行く." },
+    "n4-156": { "jp": "カナダは{北|きた}アメリカにあります。", "vi": "Canada nằm ở Bắc Mỹ.", "tip": "北 (きた) + アメリカ, viết gọn là 北米 (ほくべい). Lưu ý アメリカ đứng một mình thường chỉ nước Mỹ." },
+    "n4-157": { "jp": "ブラジルは{南|みなみ}アメリカで{一番|いちばん}{大|おお}きい{国|くに}です。", "vi": "Brazil là nước lớn nhất Nam Mỹ.", "tip": "南 (みなみ) + アメリカ, viết gọn là 南米 (なんべい). Bốn hướng: 東・西・南・北 = ひがし・にし・みなみ・きた." },
+
+    "n4-158": { "jp": "ホテルの{朝食|ちょうしょく}は{七時|しちじ}からです。", "vi": "Bữa sáng ở khách sạn bắt đầu từ 7 giờ.", "tip": "Hán Việt: triêu thực. Cách nói trang trọng (khách sạn, thông báo) của 朝ご飯." },
+    "n4-159": { "jp": "{会議|かいぎ}のあと、みんなで{昼食|ちゅうしょく}をとりました。", "vi": "Sau cuộc họp, mọi người cùng nhau ăn trưa.", "tip": "Hán Việt: trú thực. Trang trọng hơn 昼ご飯. 昼食をとる = dùng bữa trưa." },
+    "n4-160": { "jp": "{今日|きょう}の{夕食|ゆうしょく}はカレーです。", "vi": "Bữa tối hôm nay là cà ri.", "tip": "Hán Việt: tịch thực. Trang trọng hơn 晩ご飯. Chữ 夕 cũng có trong 夕方 (chiều tối)." },
+    "n4-161": { "jp": "{和食|わしょく}は{体|からだ}にいいと{言|い}われています。", "vi": "Người ta nói món Nhật tốt cho sức khỏe.", "tip": "和 = Nhật (和室, 和服). Đồng nghĩa: 日本料理. Trái nghĩa: 洋食." },
+    "n4-162": { "jp": "{子供|こども}のころ、{洋食|ようしょく}のハンバーグが{大好|だいす}きでした。", "vi": "Hồi nhỏ tôi rất thích món hamburger kiểu Tây.", "tip": "洋 = phương Tây (西洋). 洋食 ở Nhật là các món Tây đã được Nhật hóa như ハンバーグ, オムライス." },
+    "n4-163": { "jp": "{日本|にほん}の{米|こめ}はもちもちしていて{甘|あま}いです。", "vi": "Gạo Nhật dẻo và ngọt.", "tip": "米 = gạo (chưa nấu); cơm đã nấu là ご飯. Nói lịch sự: お米. Hán Việt: mễ." },
+    "n4-164": { "jp": "{鶏肉|とりにく}と{野菜|やさい}を{一緒|いっしょ}に{焼|や}きました。", "vi": "Tôi đã nướng thịt gà cùng với rau.", "tip": "鶏 (gà) + 肉 (thịt). Thịt lợn: 豚肉 (ぶたにく); thịt bò: 牛肉 (ぎゅうにく)." },
+    "n4-165": { "jp": "カレーに{玉|たま}ねぎをたくさん{入|い}れます。", "vi": "Tôi cho nhiều hành tây vào cà ri.", "tip": "玉 (viên tròn) + ねぎ (hành). Hành lá thì chỉ gọi là ねぎ." },
+    "n4-166": { "jp": "{人参|にんじん}は{目|め}にいい{野菜|やさい}です。", "vi": "Cà rốt là loại rau tốt cho mắt.", "tip": "Thường viết にんじん. Chữ 人参 vốn chỉ nhân sâm, nhưng trong bếp ăn hằng ngày là cà rốt." },
+    "n4-167": { "jp": "{夏|なつ}の{茄子|なす}はとてもおいしいです。", "vi": "Cà tím mùa hè rất ngon.", "tip": "Chữ Hán khó nên thường viết なす. なす là cà tím; cà chua là トマト." },
+    "n4-168": { "jp": "{寒|さむ}い{日|ひ}は{温|あたた}かいスープが{飲|の}みたいです。", "vi": "Những ngày lạnh tôi muốn ăn súp nóng.", "tip": "Người Nhật nói スープを飲む (dùng động từ uống). Súp miso là 味噌汁 (みそしる)." },
+    "n4-169": { "jp": "{毎朝|まいあさ}、パンとサラダを{食|た}べます。", "vi": "Mỗi sáng tôi ăn bánh mì và salad.", "tip": "Từ tiếng Anh salad. Nước sốt trộn salad là ドレッシング. 野菜サラダ = salad rau." },
+    "n4-170": { "jp": "{公園|こうえん}でサンドイッチを{食|た}べながら{話|はな}しました。", "vi": "Chúng tôi vừa ăn bánh sandwich vừa nói chuyện ở công viên.", "tip": "Hay nói tắt là サンド (卵サンド = sandwich trứng). Bán rất nhiều ở コンビニ." },
+    "n4-171": { "jp": "{誕生日|たんじょうび}にケーキを{作|つく}りました。", "vi": "Tôi đã làm bánh kem vào ngày sinh nhật.", "tip": "ケーキ chỉ bánh ngọt kiểu Tây (bánh kem, bánh bông lan). Bánh truyền thống Nhật gọi là 和菓子 (わがし)." },
+
+    "n4-172": { "jp": "お{湯|ゆ}を{入|い}れて、{三分|さんぷん}{待|ま}ってください。", "vi": "Hãy đổ nước nóng vào rồi đợi 3 phút.", "tip": "Tiếng Nhật phân biệt お湯 (nước nóng) và 水 (nước lạnh, nước thường); không nói 熱い水." },
+    "n4-173": { "jp": "やかんでお{湯|ゆ}を{沸|わ}かします。", "vi": "Tôi đun sôi nước bằng ấm.", "tip": "Tha động từ: ～を沸かす (đun sôi). Cũng dùng cho bồn tắm: お風呂を沸かす (đun nước tắm)." },
+    "n4-174": { "jp": "お{湯|ゆ}が{沸|わ}いたら、{火|ひ}を{止|と}めてください。", "vi": "Khi nước sôi thì hãy tắt bếp.", "tip": "Tự động từ: ～が沸く (sôi lên). Cặp cần nhớ: お湯が沸く ↔ お湯を沸かす." },
+    "n4-175": { "jp": "{魚|さかな}をフライパンで{焼|や}きました。", "vi": "Tôi đã áp chảo cá bằng chảo rán.", "tip": "焼く dùng cho nướng, áp chảo, nướng bánh: パンを焼く. Tự động từ: 焼ける (được nướng chín)." },
+    "n4-176": { "jp": "よく{噛|か}んで{食|た}べてください。", "vi": "Hãy nhai kỹ khi ăn.", "tip": "Vừa là nhai vừa là cắn: 犬に噛まれた (bị chó cắn). Thường viết bằng kana: かむ." },
+    "n4-177": { "jp": "この{薬|くすり}はとても{苦|にが}いです。", "vi": "Thuốc này rất đắng.", "tip": "Cùng chữ 苦 nhưng khác nghĩa: 苦い (にがい: đắng), 苦しい (くるしい: khổ sở), 苦手 (にがて: kém, không thích)." },
+    "n4-178": { "jp": "このパンは{硬|かた}くて{噛|か}めません。", "vi": "Bánh mì này cứng quá, tôi không cắn được.", "tip": "硬い = cứng (đá, bánh mì). Cùng âm かたい còn có 固い (chặt, chắc). Trái nghĩa: 柔らかい." },
+    "n4-179": { "jp": "このお{肉|にく}は{柔|やわ}らかくておいしいです。", "vi": "Miếng thịt này mềm và ngon.", "tip": "Trái nghĩa với 硬い. Dùng cho đồ ăn, giường, vải…: 柔らかいベッド (giường êm)." },
+    "n4-180": { "jp": "すみません、{注文|ちゅうもん}してもいいですか。", "vi": "Xin lỗi, cho tôi gọi món được không?", "tip": "Hán Việt: chú văn. Dùng cho gọi món và đặt hàng: ネットで本を注文する. Nhân viên hỏi: ご注文は？" },
+    "n4-181": { "jp": "カードで{払|はら}ってもいいですか。", "vi": "Tôi trả bằng thẻ có được không?", "tip": "Trả tiền: お金を払う; trả bằng gì: ～で払う. Mỗi người trả riêng: 別々に払う." },
+    "n4-182": { "jp": "{千円|せんえん}で{足|た}りますか。", "vi": "1.000 yên có đủ không?", "tip": "Động từ nhóm 2: 足りない = không đủ, thiếu. Chữ 足 (chân) ở từ này đọc là た." },
+    "n4-183": { "jp": "{昨日|きのう}のパーティーは{料理|りょうり}がたくさん{残|のこ}りました。", "vi": "Bữa tiệc hôm qua còn thừa rất nhiều đồ ăn.", "tip": "Tự động từ: ～が残る (còn lại). Tha động từ: ～を残す (để thừa). 残り物 = đồ ăn thừa." },
+    "n4-184": { "jp": "{時間|じかん}はまだ{十分|じゅうぶん}あります。", "vi": "Vẫn còn đủ thời gian.", "tip": "Dùng như tính từ な (十分な時間) hoặc phó từ (十分寝た = ngủ đủ). Khi chỉ \"10 phút\" thì đọc là じゅっぷん." },
+    "n4-185": { "jp": "{無駄|むだ}なお{金|かね}を{使|つか}わないようにしています。", "vi": "Tôi cố gắng không tiêu tiền lãng phí.", "tip": "Hán Việt: vô đà. 無駄にする = làm phí: 食べ物を無駄にしない. 無駄遣い = tiêu xài hoang phí." }
+  },
+  "readings": {
+    "N4L10": {
+      "title": "{面接|めんせつ}の{日|ひ}",
+      "titleVi": "Ngày phỏng vấn",
+      "lines": [
+        { "jp": "{私|わたし}は{今|いま}、アルバイトを{探|さが}しています。{日本|にほん}の{生活|せいかつ}に{慣|な}れるために、{日本人|にほんじん}と{話|はな}せる{仕事|しごと}がしたいです。", "vi": "Hiện giờ tôi đang tìm việc làm thêm. Để quen với cuộc sống ở Nhật, tôi muốn làm công việc có thể nói chuyện với người Nhật." },
+        { "jp": "{先週|せんしゅう}、{先輩|せんぱい}がレストランのアルバイトを{紹介|しょうかい}してくれました。{給料|きゅうりょう}は{一時間|いちじかん}{千百円|せんひゃくえん}です。", "vi": "Tuần trước, một anh khóa trên đã giới thiệu cho tôi việc làm thêm ở nhà hàng. Lương là 1.100 yên một giờ." },
+        { "jp": "{店|みせ}に{電話|でんわ}をしました。{面接|めんせつ}は{金曜日|きんようび}の{三時|さんじ}に{決|き}まりました。", "vi": "Tôi đã gọi điện cho cửa hàng. Buổi phỏng vấn được định vào 3 giờ thứ Sáu." },
+        { "jp": "{面接|めんせつ}のために、{履歴書|りれきしょ}を{書|か}いて、{必要|ひつよう}な{書類|しょるい}も{準備|じゅんび}しました。", "vi": "Để chuẩn bị cho buổi phỏng vấn, tôi đã viết sơ yếu lý lịch và chuẩn bị cả giấy tờ cần thiết." },
+        { "jp": "{先輩|せんぱい}は「{大|おお}きい{声|こえ}で{挨拶|あいさつ}すれば、{大丈夫|だいじょうぶ}だよ」と{言|い}いました。", "vi": "Anh khóa trên nói: \"Chỉ cần chào hỏi to rõ là ổn thôi\"." },
+        { "jp": "{面接|めんせつ}の{日|ひ}はとても{緊張|きんちょう}しましたが、{頑張|がんば}って{自分|じぶん}のことを{話|はな}しました。", "vi": "Hôm phỏng vấn tôi rất hồi hộp, nhưng đã cố gắng nói về bản thân mình." },
+        { "jp": "{次|つぎ}の{日|ひ}、{店長|てんちょう}から「{合格|ごうかく}です」と{電話|でんわ}がありました。", "vi": "Ngày hôm sau, cửa hàng trưởng gọi điện báo: \"Bạn đã đỗ rồi\"." },
+        { "jp": "{前|まえ}に{一度|いちど}{面接|めんせつ}に{落|お}ちましたが、{諦|あきら}めなくてよかったです。", "vi": "Trước đây tôi từng trượt phỏng vấn một lần, nhưng thật may là tôi đã không bỏ cuộc." }
+      ],
+      "questions": [
+        { "q": "Vì sao \"tôi\" muốn làm công việc có thể nói chuyện với người Nhật?", "options": ["Để kiếm được nhiều tiền", "Để quen với cuộc sống ở Nhật", "Để đỗ kỳ thi tiếng Nhật"], "answer": 1 },
+        { "q": "Anh khóa trên đã khuyên điều gì?", "options": ["Viết sơ yếu lý lịch thật đẹp", "Đừng hồi hộp", "Chào hỏi to rõ"], "answer": 2 },
+        { "q": "Kết quả buổi phỏng vấn thế nào?", "options": ["Đỗ", "Trượt", "Chưa biết"], "answer": 0 }
+      ]
+    },
+    "N4L11": {
+      "title": "{会議|かいぎ}の{準備|じゅんび}",
+      "titleVi": "Chuẩn bị cuộc họp",
+      "lines": [
+        { "jp": "{課長|かちょう}：リンさん、{明日|あした}の{会議|かいぎ}の{資料|しりょう}はもうできましたか。", "vi": "Trưởng phòng: Linh này, tài liệu cho cuộc họp ngày mai xong chưa?" },
+        { "jp": "リン：はい、{作|つく}っておきました。{十人分|じゅうにんぶん}コピーもしておきます。", "vi": "Linh: Vâng, em đã làm sẵn rồi ạ. Em cũng sẽ photo sẵn cho 10 người." },
+        { "jp": "{課長|かちょう}：ありがとう。それから、{大阪|おおさか}の{木村|きむら}さんにも{会議|かいぎ}の{時間|じかん}を{知|し}らせておいてください。", "vi": "Trưởng phòng: Cảm ơn em. Ngoài ra, hãy báo trước giờ họp cho anh Kimura ở Osaka nữa nhé." },
+        { "jp": "リン：わかりました。メールで{連絡|れんらく}しておきます。あのう、{一|ひと}つ{相談|そうだん}してもいいですか。", "vi": "Linh: Em hiểu rồi ạ. Em sẽ liên lạc trước bằng email. À, em có thể hỏi ý kiến anh một chuyện được không ạ?" },
+        { "jp": "{課長|かちょう}：ええ、{何|なん}ですか。", "vi": "Trưởng phòng: Ừ, chuyện gì vậy?" },
+        { "jp": "リン：{来週|らいしゅう}の{出張|しゅっちょう}のことなんですが、{飛行機|ひこうき}の{時間|じかん}がよくわからないんです。もう{一度|いちど}{説明|せつめい}していただけませんか。", "vi": "Linh: Là về chuyến công tác tuần sau ạ, em chưa rõ lắm về giờ bay. Anh có thể giải thích lại cho em một lần nữa được không ạ?" },
+        { "jp": "{課長|かちょう}：いいですよ。じゃ、{午後|ごご}{会議室|かいぎしつ}に{来|き}てください。{大事|だいじ}なことはメモしておいてくださいね。", "vi": "Trưởng phòng: Được thôi. Vậy chiều nay em đến phòng họp nhé. Những điều quan trọng thì nhớ ghi chép lại nhé." },
+        { "jp": "リン：はい。ありがとうございます。", "vi": "Linh: Vâng. Em cảm ơn anh ạ." }
+      ],
+      "questions": [
+        { "q": "Linh sẽ photo tài liệu cho bao nhiêu người?", "options": ["5 người", "10 người", "15 người"], "answer": 1 },
+        { "q": "Linh sẽ liên lạc với anh Kimura bằng cách nào?", "options": ["Gọi điện thoại", "Gửi thư", "Gửi email"], "answer": 2 },
+        { "q": "Linh nhờ trưởng phòng việc gì?", "options": ["Giải thích lại giờ bay", "Đặt vé máy bay", "Đi công tác thay mình"], "answer": 0 }
+      ]
+    },
+    "N4L12": {
+      "title": "ベトナムのコーヒー",
+      "titleVi": "Cà phê Việt Nam",
+      "lines": [
+        { "jp": "{私|わたし}の{国|くに}、ベトナムは{東南|とうなん}アジアにあって、{世界|せかい}で{二番目|にばんめ}にたくさんコーヒーを{生産|せいさん}している{国|くに}です。", "vi": "Đất nước tôi, Việt Nam, nằm ở Đông Nam Á và là nước sản xuất nhiều cà phê thứ hai thế giới." },
+        { "jp": "ベトナムのコーヒーは、{日本|にほん}やヨーロッパ、{北|きた}アメリカなど、いろいろな{国|くに}へ{輸出|ゆしゅつ}されています。", "vi": "Cà phê Việt Nam được xuất khẩu sang nhiều nước như Nhật Bản, châu Âu, Bắc Mỹ…" },
+        { "jp": "コーヒーの{豆|まめ}は{大|おお}きい{船|ふね}で{運|はこ}ばれます。", "vi": "Hạt cà phê được vận chuyển bằng những con tàu lớn." },
+        { "jp": "{南|みなみ}アメリカのブラジルもコーヒーで{有名|ゆうめい}で、{二|ふた}つの{国|くに}はいつも{競争|きょうそう}しています。", "vi": "Brazil ở Nam Mỹ cũng nổi tiếng về cà phê, hai nước luôn cạnh tranh với nhau." },
+        { "jp": "{日本|にほん}の{会社|かいしゃ}もベトナムからコーヒーを{輸入|ゆにゅう}していて、{缶|かん}コーヒーがベトナムの{豆|まめ}から{作|つく}られることもあります。", "vi": "Các công ty Nhật cũng nhập khẩu cà phê từ Việt Nam, và có khi cà phê lon được làm từ hạt cà phê Việt Nam." },
+        { "jp": "ベトナムでは、コーヒーは{甘|あま}いミルクを{入|い}れて{飲|の}まれることが{多|おお}いです。", "vi": "Ở Việt Nam, cà phê thường được uống với sữa đặc ngọt." },
+        { "jp": "コーヒーの{仕事|しごと}をしている{人|ひと}も{多|おお}く、コーヒーは{国民|こくみん}の{生活|せいかつ}に{大切|たいせつ}なものです。", "vi": "Cũng có nhiều người làm nghề cà phê, nên cà phê rất quan trọng đối với đời sống người dân." },
+        { "jp": "{私|わたし}の{町|まち}にも、{毎朝|まいあさ}{店|みせ}でコーヒーを{飲|の}む{市民|しみん}がたくさんいます。", "vi": "Ở thành phố của tôi cũng có rất nhiều người dân sáng nào cũng uống cà phê ở quán." }
+      ],
+      "questions": [
+        { "q": "Theo bài, Việt Nam đứng thứ mấy thế giới về sản xuất cà phê?", "options": ["Thứ nhất", "Thứ hai", "Thứ ba"], "answer": 1 },
+        { "q": "Hạt cà phê được vận chuyển bằng gì?", "options": ["Máy bay", "Xe tải", "Tàu thủy"], "answer": 2 },
+        { "q": "Ở Việt Nam, cà phê thường được uống như thế nào?", "options": ["Với sữa ngọt", "Với đá và chanh", "Không cho đường"], "answer": 0 }
+      ]
+    },
+    "N4L13": {
+      "title": "{日本|にほん}の{食事|しょくじ}",
+      "titleVi": "Bữa ăn ở Nhật",
+      "lines": [
+        { "jp": "{鈴木|すずき}：マイさん、{日本|にほん}の{食事|しょくじ}にはもう{慣|な}れましたか。", "vi": "Suzuki: Mai ơi, bạn đã quen với đồ ăn Nhật chưa?" },
+        { "jp": "マイ：はい。{和食|わしょく}はおいしいし、{体|からだ}にもいいし、{大好|だいす}きです。", "vi": "Mai: Rồi ạ. Món Nhật vừa ngon lại vừa tốt cho sức khỏe nên mình rất thích." },
+        { "jp": "{鈴木|すずき}：{朝食|ちょうしょく}は{何|なに}を{食|た}べていますか。", "vi": "Suzuki: Bữa sáng bạn hay ăn gì?" },
+        { "jp": "マイ：{朝|あさ}は{時間|じかん}がないし、{料理|りょうり}も{上手|じょうず}じゃないし、サンドイッチとサラダだけです。テレビを{見|み}ながら{食|た}べます。", "vi": "Mai: Buổi sáng mình vừa không có thời gian, lại nấu ăn không giỏi nên chỉ ăn sandwich và salad thôi. Mình vừa xem tivi vừa ăn." },
+        { "jp": "{鈴木|すずき}：{昼食|ちゅうしょく}は？", "vi": "Suzuki: Còn bữa trưa?" },
+        { "jp": "マイ：{大学|だいがく}の{食堂|しょくどう}で{食|た}べます。{鶏肉|とりにく}と{玉|たま}ねぎのカレーが{安|やす}くて{人気|にんき}なんですよ。", "vi": "Mai: Mình ăn ở nhà ăn của trường. Món cà ri thịt gà với hành tây rẻ nên được nhiều người thích lắm đấy." },
+        { "jp": "{鈴木|すずき}：{夕食|ゆうしょく}は{自分|じぶん}で{作|つく}りますか。", "vi": "Suzuki: Bữa tối bạn có tự nấu không?" },
+        { "jp": "マイ：ええ。{米|こめ}はベトナムのを{買|か}います。{人参|にんじん}や{茄子|なす}が{入|はい}ったスープもよく{作|つく}ります。", "vi": "Mai: Có ạ. Gạo thì mình mua gạo Việt Nam. Mình cũng hay nấu súp có cà rốt và cà tím." },
+        { "jp": "{鈴木|すずき}：いいですね。{今度|こんど}、{駅前|えきまえ}の{洋食|ようしょく}のお{店|みせ}で、ケーキを{食|た}べながらゆっくり{話|はな}しましょう。", "vi": "Suzuki: Hay quá. Lần tới mình cùng vừa ăn bánh ngọt vừa thong thả trò chuyện ở quán món Tây trước ga nhé." }
+      ],
+      "questions": [
+        { "q": "Vì sao Mai thích món Nhật?", "options": ["Vì rẻ và nhanh", "Vì ngon và tốt cho sức khỏe", "Vì giống món Việt Nam"], "answer": 1 },
+        { "q": "Buổi sáng Mai vừa ăn vừa làm gì?", "options": ["Nghe nhạc", "Đọc báo", "Xem tivi"], "answer": 2 },
+        { "q": "Món nào ở nhà ăn của trường được nhiều người thích?", "options": ["Cà ri thịt gà và hành tây", "Súp cà rốt", "Salad và bánh sandwich"], "answer": 0 }
+      ]
+    },
+    "N4L14": {
+      "title": "お{好|この}み{焼|や}きを{作|つく}ってみました",
+      "titleVi": "Thử làm bánh okonomiyaki",
+      "lines": [
+        { "jp": "{週末|しゅうまつ}、{友達|ともだち}の{家|いえ}でお{好|この}み{焼|や}きを{作|つく}ってみました。", "vi": "Cuối tuần, tôi đã thử làm bánh okonomiyaki ở nhà bạn." },
+        { "jp": "{材料|ざいりょう}が{足|た}りなかったので、まずスーパーへ{買|か}いに{行|い}きました。", "vi": "Vì không đủ nguyên liệu nên trước tiên chúng tôi đi siêu thị mua." },
+        { "jp": "フライパンが{熱|あつ}くなったら、{材料|ざいりょう}を{入|い}れて{焼|や}きます。", "vi": "Khi chảo đã nóng thì cho nguyên liệu vào và nướng." },
+        { "jp": "{最初|さいしょ}のは{硬|かた}くなってしまいましたが、{二回目|にかいめ}は{柔|やわ}らかくておいしくできました。", "vi": "Chiếc đầu tiên bị cứng, nhưng lần thứ hai thì làm được bánh mềm và ngon." },
+        { "jp": "{材料|ざいりょう}が{残|のこ}ったら{無駄|むだ}になるので、{全部|ぜんぶ}{使|つか}いました。", "vi": "Nếu nguyên liệu còn thừa thì phí nên chúng tôi đã dùng hết." },
+        { "jp": "{食|た}べたあとで、お{湯|ゆ}を{沸|わ}かして{日本|にほん}のお{茶|ちゃ}を{入|い}れてみました。{少|すこ}し{苦|にが}かったですが、お{好|この}み{焼|や}きによく{合|あ}いました。", "vi": "Ăn xong, tôi thử đun nước pha trà Nhật. Trà hơi đắng nhưng rất hợp với okonomiyaki." },
+        { "jp": "{次|つぎ}は{大阪|おおさか}のお{店|みせ}で{食|た}べてみたいです。", "vi": "Lần tới tôi muốn thử ăn ở một quán ở Osaka." },
+        { "jp": "{友達|ともだち}は「お{店|みせ}に{行|い}ったら、{私|わたし}が{注文|ちゅうもん}するよ。お{金|かね}は{半分|はんぶん}ずつ{払|はら}おう」と{言|い}いました。", "vi": "Bạn tôi nói: \"Khi đến quán thì tớ sẽ gọi món. Còn tiền thì mỗi người trả một nửa nhé\"." }
+      ],
+      "questions": [
+        { "q": "Vì sao họ đi siêu thị trước?", "options": ["Vì không đủ nguyên liệu", "Vì muốn mua trà", "Vì chảo bị hỏng"], "answer": 0 },
+        { "q": "Chiếc bánh làm lần thứ hai như thế nào?", "options": ["Cứng", "Đắng", "Mềm và ngon"], "answer": 2 },
+        { "q": "Người bạn đề nghị trả tiền như thế nào?", "options": ["Bạn ấy trả hết", "Mỗi người trả một nửa", "\"Tôi\" trả hết"], "answer": 1 }
+      ]
+    }
+  }
+}

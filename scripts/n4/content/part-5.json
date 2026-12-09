@@ -1,0 +1,174 @@
+{
+  "examples": {
+    "n4-251": { "jp": "{山|やま}の{空気|くうき}はとてもきれいです。", "vi": "Không khí trên núi rất trong lành.", "tip": "Hán Việt: KHÔNG KHÍ. 空気がきれい = trong lành; 空気が悪い = ngột ngạt, ô nhiễm. Thành ngữ hay gặp: 空気を読む = biết nhìn bầu không khí, ý tứ." },
+    "n4-252": { "jp": "{夏休|なつやす}みに{家族|かぞく}と{湖|みずうみ}でボートに{乗|の}りました。", "vi": "Kỳ nghỉ hè tôi đã đi thuyền trên hồ cùng gia đình.", "tip": "湖 là hồ lớn tự nhiên; hồ nhỏ, ao trong công viên là 池 (いけ). Trong tên riêng đọc là こ: 琵琶湖 (びわこ)." },
+    "n4-253": { "jp": "{家|いえ}の{後|うし}ろに{小|ちい}さい{林|はやし}があります。", "vi": "Phía sau nhà có một khu rừng nhỏ.", "tip": "Mẹo nhớ: 林 có 2 chữ 木 → rừng thưa, ít cây; 森 có 3 chữ 木 → rừng rậm. Hán Việt: LÂM." },
+    "n4-254": { "jp": "{森|もり}の{中|なか}は{昼|ひる}でも{暗|くら}いです。", "vi": "Trong rừng ngay cả ban ngày cũng tối.", "tip": "森 (3 chữ 木) là rừng rậm, sâu. Hán Việt: SÂM; từ ghép 森林 (しんりん) = rừng nói chung." },
+    "n4-255": { "jp": "{窓|まど}から{朝|あさ}の{光|ひかり}が{入|はい}ってきます。", "vi": "Ánh sáng buổi sáng chiếu vào từ cửa sổ.", "tip": "Động từ cùng gốc: 光る (ひかる) = phát sáng, lấp lánh. Hán Việt: QUANG, như trong 観光 (かんこう) = tham quan." },
+    "n4-256": { "jp": "{隣|となり}の{部屋|へや}から{大|おお}きい{音|おと}がしました。", "vi": "Có tiếng động lớn từ phòng bên cạnh.", "tip": "音 là âm thanh của đồ vật, máy móc, thiên nhiên; tiếng người và tiếng con vật là 声 (こえ). Mẫu: 音がする = nghe có tiếng." },
+    "n4-257": { "jp": "{太陽|たいよう}が{出|で}て、{暖|あたた}かくなりました。", "vi": "Mặt trời ló ra, trời đã ấm lên.", "tip": "Hán Việt: THÁI DƯƠNG. Trong lời nói hằng ngày, người Nhật cũng hay dùng 日 (ひ): 日が出る, 日が当たる. Mặt trăng là 月 (つき)." },
+    "n4-258": { "jp": "{今日|きょう}は{雲|くも}が{多|おお}くて、{少|すこ}し{寒|さむ}いです。", "vi": "Hôm nay nhiều mây nên hơi lạnh.", "tip": "Trời nhiều mây, âm u là 曇り (くもり), cùng gốc với 雲. Chú ý đồng âm くも = con nhện (蜘蛛)." },
+    "n4-259": { "jp": "{日本|にほん}には{季節|きせつ}が{四|よっ}つあります。", "vi": "Ở Nhật có bốn mùa.", "tip": "Hán Việt: QUÝ TIẾT. Hỏi mùa yêu thích: どの季節が一番好きですか. Bốn mùa: 四季 (しき)." },
+    "n4-260": { "jp": "{天気予報|てんきよほう}によると、{明日|あした}は{雨|あめ}が{降|ふ}るそうです。", "vi": "Theo dự báo thời tiết, nghe nói ngày mai trời sẽ mưa.", "tip": "天気 (thời tiết) + 予報 (DỰ BÁO). Hay đi với mẫu ～によると、…そうです (theo… thì nghe nói…)." },
+    "n4-261": { "jp": "{梅雨|つゆ}になると、{毎日|まいにち}{雨|あめ}が{降|ふ}ります。", "vi": "Đến mùa mưa thì ngày nào trời cũng mưa.", "tip": "Mùa mưa ở Nhật kéo dài khoảng từ tháng 6 đến giữa tháng 7. Cách đọc đặc biệt つゆ (bản tin còn đọc ばいう). Vào mùa mưa: 梅雨に入る; hết mùa mưa: 梅雨が明ける." },
+    "n4-262": { "jp": "この{川|かわ}は{深|ふか}いですから、{泳|およ}がないでください。", "vi": "Con sông này sâu nên đừng bơi.", "tip": "Trái nghĩa: 浅い. Hán Việt: THÂM. Còn dùng nghĩa bóng: 深く考える = suy nghĩ sâu sắc." },
+    "n4-263": { "jp": "{子|こ}どもたちは{浅|あさ}いプールで{遊|あそ}んでいます。", "vi": "Bọn trẻ đang chơi ở bể bơi nông.", "tip": "Trái nghĩa: 深い. Cũng nói về kinh nghiệm, thời gian: 経験が浅い = ít kinh nghiệm. Đừng nhầm với 朝 (あさ, buổi sáng)." },
+
+    "n4-264": { "jp": "{友|とも}だちの{家|いえ}で{子犬|こいぬ}が{三匹|さんびき}{生|う}まれました。", "vi": "Ở nhà bạn tôi có ba chú chó con mới sinh.", "tip": "子 (con) + 犬 (chó). Đếm chó, mèo, con vật nhỏ dùng ～匹: いっぴき, にひき, さんびき, よんひき." },
+    "n4-265": { "jp": "{子猫|こねこ}がソファーの{上|うえ}で{寝|ね}ています。", "vi": "Chú mèo con đang ngủ trên ghế sofa.", "tip": "子 + 猫 (ねこ). Tiếng mèo kêu trong tiếng Nhật là ニャー, tiếng chó sủa là ワンワン." },
+    "n4-266": { "jp": "{毎朝|まいあさ}、{庭|にわ}に{小鳥|ことり}が{来|き}ます。", "vi": "Sáng nào cũng có chim nhỏ bay đến vườn.", "tip": "Chim nói chung là 鳥 (とり); 小鳥 chỉ các loài chim nhỏ như chim sẻ hay chim nuôi trong lồng." },
+    "n4-267": { "jp": "{公園|こうえん}の{桜|さくら}がきれいに{咲|さ}いています。", "vi": "Hoa anh đào ở công viên đang nở rất đẹp.", "tip": "Tự động từ, chủ ngữ là hoa đi với が: 花が咲く. Trạng thái đang nở dùng 咲いています." },
+    "n4-268": { "jp": "{春|はる}に{庭|にわ}に{木|き}を{植|う}えました。", "vi": "Mùa xuân tôi đã trồng cây trong vườn.", "tip": "Mẫu: (nơi)に (cây)を植える. 植える là đặt cây, hạt xuống đất; chăm cho lớn là 育てる. Hán Việt: THỰC (植物 = thực vật)." },
+    "n4-269": { "jp": "{母|はは}はベランダでトマトを{育|そだ}てています。", "vi": "Mẹ tôi đang trồng cà chua ở ban công.", "tip": "Dùng cho cả cây, con vật và con người: 子どもを育てる = nuôi dạy con. Tự động từ: 育つ (そだつ, lớn lên). Hán Việt: DỤC (教育 = giáo dục)." },
+    "n4-270": { "jp": "{毎日|まいにち}、{弟|おとうと}が{犬|いぬ}の{世話|せわ}をしています。", "vi": "Ngày nào em trai tôi cũng chăm sóc con chó.", "tip": "Mẫu: Nの世話をする = chăm sóc N (con vật, cây cối, người bệnh, trẻ nhỏ). Câu cảm ơn quen thuộc: お世話になりました (cảm ơn anh chị đã giúp đỡ)." },
+    "n4-271": { "jp": "{窓|まど}を{開|あ}けると、{鳥|とり}の{声|こえ}が{聞|き}こえます。", "vi": "Mở cửa sổ ra là nghe thấy tiếng chim.", "tip": "聞こえる = âm thanh tự lọt vào tai, đi với が. 聞く = chủ động lắng nghe, đi với を. Còn 聞ける là thể khả năng (có điều kiện để nghe)." },
+    "n4-272": { "jp": "{部屋|へや}の{窓|まど}から{富士山|ふじさん}が{見|み}えます。", "vi": "Từ cửa sổ phòng có thể nhìn thấy núi Phú Sĩ.", "tip": "見える = tự nhiên nhìn thấy được, đi với が. Khác 見られる = có thể xem (nhờ có điều kiện, vd. ネットで映画が見られる)." },
+    "n4-273": { "jp": "{写真|しゃしん}を{撮|と}りますから、{動|うご}かないでください。", "vi": "Tôi chụp ảnh đây, đừng cử động nhé.", "tip": "Tự động từ: ～が動く (chuyển động, cử động, máy chạy). Tha động từ: 動かす (làm cho chuyển động). Hán Việt: ĐỘNG." },
+    "n4-274": { "jp": "{窓|まど}を{開|あ}けたら、{小鳥|ことり}が{逃|に}げました。", "vi": "Tôi vừa mở cửa sổ thì con chim nhỏ bay trốn mất.", "tip": "Trốn khỏi đâu dùng から: 部屋から逃げる. Trong tình huống nguy hiểm người ta hét: 逃げて！ (Chạy đi!)." },
+    "n4-275": { "jp": "{弟|おとうと}は{公園|こうえん}で{虫|むし}を{捕|つか}まえました。", "vi": "Em trai tôi đã bắt côn trùng ở công viên.", "tip": "Nghĩa thường dùng nhất là bắt (người, con vật đang chạy): 犯人を捕まえる, 虫を捕まえる. Tự động từ: 捕まる (bị bắt)." },
+    "n4-276": { "jp": "{夜|よる}の{森|もり}は{暗|くら}くて{怖|こわ}いです。", "vi": "Rừng ban đêm vừa tối vừa đáng sợ.", "tip": "怖い vừa là 'đáng sợ' vừa là 'cảm thấy sợ': 犬が怖い = tôi sợ chó (dùng が). Nói về người khác sợ thì dùng 怖がる." },
+
+    "n4-277": { "jp": "{美術館|びじゅつかん}で{写真|しゃしん}の{展覧会|てんらんかい}があります。", "vi": "Ở bảo tàng mỹ thuật có triển lãm ảnh.", "tip": "Hán Việt: TRIỂN LÃM HỘI. Sự kiện diễn ra ở đâu dùng で…があります (không dùng に)." },
+    "n4-278": { "jp": "{週末|しゅうまつ}、{友|とも}だちとコンサートに{行|い}きます。", "vi": "Cuối tuần tôi đi xem hòa nhạc với bạn.", "tip": "Từ tiếng Anh concert; dùng cho cả nhạc cổ điển lẫn nhạc pop. Buổi diễn nhạc trẻ người Nhật cũng hay gọi là ライブ." },
+    "n4-279": { "jp": "{来月|らいげつ}、{姉|あね}の{結婚式|けっこんしき}があります。", "vi": "Tháng sau có đám cưới của chị gái tôi.", "tip": "結婚 (kết hôn) + 式 (THỨC = lễ). Tương tự: 入学式 (lễ nhập học), 卒業式 (lễ tốt nghiệp). Dự đám cưới: 結婚式に出る." },
+    "n4-280": { "jp": "{秋|あき}に{小学校|しょうがっこう}で{運動会|うんどうかい}があります。", "vi": "Mùa thu ở trường tiểu học có hội thao.", "tip": "運動 (vận động) + 会 (hội). Ở Nhật hội thao trường học thường tổ chức vào mùa thu, cả gia đình đến cổ vũ." },
+    "n4-281": { "jp": "{夏|なつ}のお{祭|まつ}りで{浴衣|ゆかた}を{着|き}ました。", "vi": "Tôi đã mặc yukata đi lễ hội mùa hè.", "tip": "お là tiền tố lịch sự + 祭り (まつり, Hán Việt: TẾ). Ở lễ hội có nhiều quầy hàng ăn gọi là 屋台 (やたい)." },
+    "n4-282": { "jp": "{川|かわ}の{近|ちか}くで{花火大会|はなびたいかい}があるそうです。", "vi": "Nghe nói gần sông sẽ có lễ hội pháo hoa.", "tip": "花火 (hoa lửa = pháo hoa) + 大会 (đại hội). Thường tổ chức vào mùa hè; nhiều người mặc yukata đi xem." },
+    "n4-283": { "jp": "クリスマスに{家族|かぞく}でケーキを{食|た}べます。", "vi": "Vào Giáng sinh, cả gia đình tôi ăn bánh kem.", "tip": "Ở Nhật Giáng sinh không phải ngày nghỉ; nhiều nhà ăn gà rán và bánh kem. Đêm Giáng sinh: クリスマスイブ." },
+    "n4-284": { "jp": "{部屋|へや}に{花|はな}を{飾|かざ}りました。", "vi": "Tôi đã cắm hoa trang trí trong phòng.", "tip": "Mẫu: (nơi)に (vật)を飾る. Danh từ: 飾り (đồ trang trí). Hán Việt: SỨC (trang sức)." },
+    "n4-285": { "jp": "{友|とも}だちを{映画|えいが}に{誘|さそ}いました。", "vi": "Tôi đã rủ bạn đi xem phim.", "tip": "Mẫu: (người)を (sự kiện)に誘う. Khi trực tiếp rủ thì nói ～ませんか／～ましょう." },
+    "n4-286": { "jp": "その{映画|えいが}を{見|み}て、とても{感動|かんどう}しました。", "vi": "Xem bộ phim đó, tôi đã rất cảm động.", "tip": "Hán Việt: CẢM ĐỘNG. Không chỉ xúc động rơi nước mắt mà còn là bị ấn tượng mạnh trước cái đẹp, cái hay." },
+    "n4-287": { "jp": "{子|こ}どもが{動物|どうぶつ}の{絵|え}を{描|か}いています。", "vi": "Đứa trẻ đang vẽ tranh con vật.", "tip": "絵を描く (vẽ tranh) đọc là かく, đồng âm với 書く (viết chữ). Trong văn viết 描く còn đọc là えがく." },
+    "n4-288": { "jp": "{冬|ふゆ}になると、{祖母|そぼ}はセーターを{編|あ}みます。", "vi": "Cứ đến mùa đông, bà tôi lại đan áo len.", "tip": "Đồ hay đan: セーター (áo len), マフラー (khăn quàng). Thể て: 編んで. Len sợi: 毛糸 (けいと)." },
+
+    "n4-289": { "jp": "{弟|おとうと}は{毎晩|まいばん}{遅|おそ}くまでゲームをしています。", "vi": "Tối nào em trai tôi cũng chơi game đến khuya.", "tip": "Chơi game nói là ゲームをする. Máy chơi game: ゲーム機 (ゲームき)." },
+    "n4-290": { "jp": "{日本|にほん}のアニメを{見|み}て、{日本語|にほんご}を{勉強|べんきょう}しています。", "vi": "Tôi học tiếng Nhật bằng cách xem anime Nhật.", "tip": "Viết tắt của アニメーション. Truyện tranh là 漫画 (まんが)." },
+    "n4-291": { "jp": "{毎週|まいしゅう}{土曜日|どようび}に{友|とも}だちとテニスをします。", "vi": "Thứ Bảy hằng tuần tôi chơi tennis với bạn.", "tip": "Chơi môn thể thao: (môn)をする. Sân tennis: テニスコート." },
+    "n4-292": { "jp": "{昨日|きのう}テレビでサッカーの{試合|しあい}を{見|み}ました。", "vi": "Hôm qua tôi đã xem trận bóng đá trên tivi.", "tip": "試合 (しあい) = trận đấu; 選手 (せんしゅ) = cầu thủ, vận động viên; チーム = đội." },
+    "n4-293": { "jp": "{兄|あに}は{背|せ}が{高|たか}いので、バスケットボールが{上手|じょうず}です。", "vi": "Anh trai tôi cao nên chơi bóng rổ giỏi.", "tip": "Thường nói tắt là バスケ. Đừng nhầm với bóng chuyền: バレーボール." },
+    "n4-294": { "jp": "{父|ちち}は{日曜日|にちようび}によくゴルフをします。", "vi": "Bố tôi hay chơi gôn vào Chủ nhật.", "tip": "ゴルフをする / ゴルフに行く. Sân gôn: ゴルフ場 (ゴルフじょう)." },
+    "n4-295": { "jp": "{日本|にほん}では{野球|やきゅう}がとても{人気|にんき}があります。", "vi": "Ở Nhật, bóng chày rất được yêu thích.", "tip": "Hán Việt: DÃ CẦU (bóng trên sân rộng). Giải bóng chày học sinh cấp ba ở sân Koshien rất nổi tiếng." },
+    "n4-296": { "jp": "{昼休|ひるやす}みに{会社|かいしゃ}の{人|ひと}と{卓球|たっきゅう}をします。", "vi": "Giờ nghỉ trưa tôi chơi bóng bàn với người trong công ty.", "tip": "Hán Việt: TRÁC CẦU (trác = cái bàn). Cũng gọi là ピンポン." },
+    "n4-297": { "jp": "{昨日|きのう}の{試合|しあい}は{三対一|さんたいいち}で{勝|か}ちました。", "vi": "Trận đấu hôm qua chúng tôi đã thắng 3–1.", "tip": "Thắng ai: (người, đội)に勝つ. Trái nghĩa: 負ける. Tỉ số đọc là ～対～ (たい)." },
+    "n4-298": { "jp": "サッカーの{試合|しあい}で{隣|となり}の{学校|がっこう}に{負|ま}けました。", "vi": "Chúng tôi đã thua trường bên cạnh trong trận bóng đá.", "tip": "Thua ai: (người, đội)に負ける (dùng に, không dùng を). Động từ nhóm 2: 負けます, 負けて." },
+    "n4-299": { "jp": "ボールを{強|つよ}く{蹴|け}ってください。", "vi": "Hãy sút bóng thật mạnh.", "tip": "蹴る là động từ nhóm 1 dù kết thúc bằng える: 蹴ります, 蹴って, 蹴らない. Đừng chia như nhóm 2." },
+    "n4-300": { "jp": "{田中|たなか}さんが{打|う}ったボールは{遠|とお}くまで{飛|と}びました。", "vi": "Quả bóng anh Tanaka đánh đã bay rất xa.", "tip": "Nghĩa cơ bản là đánh, đập: ボールを打つ. Còn dùng cho gõ phím (キーボードを打つ) và tiêm (注射を打つ). Thể て: 打って." },
+
+    "n4-301": { "jp": "{試験|しけん}に{合格|ごうかく}して、とても{嬉|うれ}しいです。", "vi": "Tôi đỗ kỳ thi nên rất vui.", "tip": "嬉しい = vui mừng vì một việc xảy ra với mình; 楽しい = vui vì hoạt động thú vị. Nói về người khác dùng 嬉しそう / 嬉しがる." },
+    "n4-302": { "jp": "ペットの{犬|いぬ}が{死|し}んで、とても{悲|かな}しかったです。", "vi": "Con chó cưng chết, tôi đã rất buồn.", "tip": "悲しい = buồn đau vì mất mát, chuyện không may. Khác 寂しい = buồn vì cô đơn, vắng ai đó. Hán Việt: BI." },
+    "n4-303": { "jp": "{家族|かぞく}に{会|あ}えなくて、{寂|さび}しいです。", "vi": "Không được gặp gia đình nên tôi thấy cô đơn.", "tip": "Buồn vì cô đơn, thiếu vắng: 一人で寂しい. Còn nói về nơi vắng vẻ: 寂しい町. Văn nói cũng đọc さみしい." },
+    "n4-304": { "jp": "{家族|かぞく}といっしょにいる{時間|じかん}が{一番|いちばん}{幸|しあわ}せです。", "vi": "Thời gian ở bên gia đình là lúc tôi hạnh phúc nhất.", "tip": "Tính từ な: 幸せな家庭 (gia đình hạnh phúc), 幸せになる (trở nên hạnh phúc). 幸せ cũng dùng như danh từ." },
+    "n4-305": { "jp": "{雨|あめ}で{運動会|うんどうかい}が{中止|ちゅうし}になって、{残念|ざんねん}です。", "vi": "Hội thao bị hủy vì mưa, thật đáng tiếc.", "tip": "Hán Việt: TÀN NIỆM. Câu từ chối lời mời lịch sự: 残念ですが、その日は都合が悪いです." },
+    "n4-306": { "jp": "{田中|たなか}さんは{夏休|なつやす}みが{一|いっ}か{月|げつ}もあって、{羨|うらや}ましいです。", "vi": "Anh Tanaka có kỳ nghỉ hè tận một tháng, thật đáng ghen tị.", "tip": "Không mang nghĩa xấu như 'ghen ghét', chỉ là thèm, mong được như người ta. Nói với bạn: いいなあ、羨ましい！" },
+    "n4-307": { "jp": "みんなの{前|まえ}で{転|ころ}んで、{恥|は}ずかしかったです。", "vi": "Tôi bị ngã trước mặt mọi người, xấu hổ quá.", "tip": "Chú ý okurigana: 恥ずかしい (có ず). Cũng dùng khi ngượng, mắc cỡ: 人の前で歌うのは恥ずかしい." },
+    "n4-308": { "jp": "{赤|あか}ちゃんがお{腹|なか}がすいて{泣|な}いています。", "vi": "Em bé đói bụng nên đang khóc.", "tip": "Người khóc: 泣く; chim, côn trùng, động vật kêu: 鳴く (cùng đọc なく). Người hay khóc, mít ướt: 泣き虫." },
+    "n4-309": { "jp": "{彼女|かのじょ}はいつも{楽|たの}しそうに{笑|わら}っています。", "vi": "Cô ấy lúc nào cũng cười vui vẻ.", "tip": "Cười nhạo ai: (người)を笑う. Gương mặt tươi cười: 笑顔 (えがお). Làm ai cười: 笑わせる." },
+    "n4-310": { "jp": "{試験|しけん}に{落|お}ちて、{兄|あに}はすごく{落|お}ち{込|こ}んでいます。", "vi": "Trượt kỳ thi, anh trai tôi đang rất suy sụp.", "tip": "Hay dùng dạng 落ち込んでいる (đang buồn bã). Lời an ủi: そんなに落ち込まないで (đừng buồn thế)." },
+    "n4-311": { "jp": "{楽|たの}しみにしていたコンサートが{中止|ちゅうし}になって、がっかりしました。", "vi": "Buổi hòa nhạc tôi mong chờ bị hủy, tôi thất vọng quá.", "tip": "Dùng khi kết quả không như mong đợi. Thất vọng về ai: (người)にがっかりする. Thường dùng thể quá khứ がっかりした." },
+    "n4-312": { "jp": "{急|きゅう}に{大|おお}きい{音|おと}がして、{驚|おどろ}きました。", "vi": "Đột nhiên có tiếng động lớn, tôi giật cả mình.", "tip": "Văn nói hay dùng びっくりする với nghĩa tương tự. Ngạc nhiên vì điều gì: ～に驚く (ニュースに驚く)." },
+    "n4-313": { "jp": "{子|こ}どもが{無事|ぶじ}に{着|つ}いたと{聞|き}いて、{安心|あんしん}しました。", "vi": "Nghe tin con đã đến nơi an toàn, tôi yên tâm rồi.", "tip": "Hán Việt: AN TÂM. Trái nghĩa: 心配する (lo lắng). Cũng dùng như tính từ な: 安心な食べ物 (đồ ăn an toàn)." }
+  },
+  "readings": {
+    "N4L20": {
+      "title": "{週末|しゅうまつ}の{天気|てんき}",
+      "titleVi": "Thời tiết cuối tuần",
+      "lines": [
+        { "jp": "リン：{山田|やまだ}さん、{週末|しゅうまつ}は{湖|みずうみ}へキャンプに{行|い}くんですよね。", "vi": "Linh: Anh Yamada, cuối tuần anh đi cắm trại ở hồ phải không?" },
+        { "jp": "{山田|やまだ}：ええ。でも、{天気予報|てんきよほう}によると、{土曜日|どようび}は{雨|あめ}が{降|ふ}るそうです。", "vi": "Yamada: Ừ. Nhưng theo dự báo thời tiết thì nghe nói thứ Bảy trời sẽ mưa." },
+        { "jp": "リン：もうすぐ{梅雨|つゆ}ですからね。{今日|きょう}も{朝|あさ}から{雲|くも}が{多|おお}いです。", "vi": "Linh: Sắp vào mùa mưa rồi mà. Hôm nay từ sáng cũng nhiều mây." },
+        { "jp": "{山田|やまだ}：{日曜日|にちようび}は{太陽|たいよう}が{出|で}て、{暖|あたた}かくなるそうです。だから、{日曜日|にちようび}に{行|い}こうと{思|おも}っています。", "vi": "Yamada: Nghe nói Chủ nhật mặt trời sẽ ló ra và trời ấm lên. Vì vậy tôi định đi vào Chủ nhật." },
+        { "jp": "{山田|やまだ}：あの{湖|みずうみ}のまわりは{森|もり}で、{空気|くうき}がとてもきれいなんですよ。", "vi": "Yamada: Xung quanh cái hồ đó là rừng, không khí trong lành lắm." },
+        { "jp": "リン：いいですね。{湖|みずうみ}は{深|ふか}いですか。", "vi": "Linh: Hay quá. Hồ có sâu không anh?" },
+        { "jp": "{山田|やまだ}：{真|ま}ん{中|なか}は{深|ふか}いですが、まわりは{浅|あさ}いので、{子|こ}どもも{遊|あそ}べます。", "vi": "Yamada: Giữa hồ thì sâu nhưng xung quanh nông nên trẻ con cũng chơi được." },
+        { "jp": "リン：あれ？{外|そと}で{大|おお}きい{音|おと}がしましたね。{雷|かみなり}のようです。", "vi": "Linh: Ơ? Bên ngoài vừa có tiếng động lớn nhỉ. Hình như là sấm." },
+        { "jp": "{山田|やまだ}：{本当|ほんとう}ですね。{雨|あめ}が{降|ふ}る{前|まえ}に、{早|はや}く{帰|かえ}りましょう。", "vi": "Yamada: Đúng thật. Mình về sớm thôi, trước khi trời mưa." }
+      ],
+      "questions": [
+        { "q": "Theo dự báo thời tiết, thứ Bảy trời thế nào?", "options": ["Trời nắng", "Trời mưa", "Trời có tuyết"], "answer": 1 },
+        { "q": "Vì sao anh Yamada định đi vào Chủ nhật?", "options": ["Vì Chủ nhật trời nắng và ấm lên", "Vì thứ Bảy anh ấy phải đi làm", "Vì Chủ nhật ở hồ ít người"], "answer": 0 },
+        { "q": "Linh nghĩ tiếng động lớn bên ngoài là gì?", "options": ["Tiếng xe ô tô", "Tiếng trẻ con chơi đùa", "Tiếng sấm"], "answer": 2 }
+      ]
+    },
+    "N4L21": {
+      "title": "{子猫|こねこ}を{育|そだ}てたい",
+      "titleVi": "Muốn nuôi mèo con",
+      "lines": [
+        { "jp": "ミン：{大家|おおや}さん、ちょっとお{願|ねが}いがあるんですが…。", "vi": "Minh: Bác chủ nhà ơi, cháu có chút việc muốn nhờ bác ạ…" },
+        { "jp": "{大家|おおや}：はい、{何|なん}ですか。", "vi": "Chủ nhà: Ừ, chuyện gì thế cháu?" },
+        { "jp": "ミン：{昨日|きのう}、{公園|こうえん}で{子猫|こねこ}を{見|み}つけたんです。{寒|さむ}そうで、あまり{動|うご}きませんでした。", "vi": "Minh: Hôm qua cháu tìm thấy một con mèo con ở công viên. Trông nó có vẻ lạnh, hầu như không cử động." },
+        { "jp": "ミン：この{部屋|へや}で{子猫|こねこ}を{育|そだ}てさせていただけませんか。{世話|せわ}はちゃんとします。", "vi": "Minh: Bác cho phép cháu nuôi mèo con trong phòng này được không ạ? Cháu sẽ chăm sóc cẩn thận." },
+        { "jp": "{大家|おおや}：うーん、このアパートでは{犬|いぬ}や{猫|ねこ}は{飼|か}えないんですよ。{夜|よる}、{鳴|な}き{声|ごえ}が{聞|き}こえると、{困|こま}る{人|ひと}もいますから。", "vi": "Chủ nhà: Hừm, ở căn hộ này không được nuôi chó mèo đâu. Vì ban đêm nghe thấy tiếng kêu thì có người sẽ thấy phiền." },
+        { "jp": "{大家|おおや}：でも、うちの{庭|にわ}なら{大丈夫|だいじょうぶ}ですよ。{私|わたし}も{昔|むかし}、{子|こ}どもたちに{小鳥|ことり}の{世話|せわ}をさせていました。", "vi": "Chủ nhà: Nhưng nếu ở vườn nhà tôi thì không sao. Ngày xưa tôi cũng từng giao cho các con tôi chăm sóc chim nhỏ." },
+        { "jp": "ミン：{本当|ほんとう}ですか。ありがとうございます！", "vi": "Minh: Thật ạ? Cháu cảm ơn bác nhiều!" },
+        { "jp": "{大家|おおや}：{庭|にわ}には{花|はな}も{植|う}えてありますから、{猫|ねこ}が{逃|に}げないように{気|き}をつけてくださいね。", "vi": "Chủ nhà: Trong vườn cũng có trồng hoa, nên cháu chú ý đừng để mèo chạy mất nhé." },
+        { "jp": "ミン：はい。{窓|まど}から{庭|にわ}が{見|み}えるので、{毎日|まいにち}{見|み}に{行|い}きます。", "vi": "Minh: Vâng. Từ cửa sổ nhìn thấy được vườn nên ngày nào cháu cũng sẽ ra xem." }
+      ],
+      "questions": [
+        { "q": "Minh tìm thấy mèo con ở đâu?", "options": ["Ở nhà ga", "Ở công viên", "Ở vườn nhà chủ nhà"], "answer": 1 },
+        { "q": "Vì sao ở căn hộ không được nuôi chó mèo?", "options": ["Vì phòng quá chật", "Vì chủ nhà ghét mèo", "Vì ban đêm tiếng kêu có thể làm phiền người khác"], "answer": 2 },
+        { "q": "Cuối cùng mèo con sẽ được nuôi ở đâu?", "options": ["Trong vườn nhà chủ nhà", "Trong phòng của Minh", "Ở nhà bạn của Minh"], "answer": 0 }
+      ]
+    },
+    "N4L22": {
+      "title": "{花火大会|はなびたいかい}の{誘|さそ}い",
+      "titleVi": "Lời rủ đi xem pháo hoa",
+      "lines": [
+        { "jp": "{田中|たなか}：リンさん、{来週|らいしゅう}の{土曜日|どようび}に{川|かわ}で{花火大会|はなびたいかい}があるんですが、いっしょに{行|い}きませんか。", "vi": "Tanaka: Linh này, thứ Bảy tuần sau có lễ hội pháo hoa ở bờ sông, cùng đi không?" },
+        { "jp": "リン：{誘|さそ}ってくれて、ありがとうございます。でも、その{日|ひ}は{友|とも}だちの{結婚式|けっこんしき}があるんです。", "vi": "Linh: Cảm ơn anh đã rủ em. Nhưng hôm đó có đám cưới của bạn em." },
+        { "jp": "{田中|たなか}：そうですか。{結婚式|けっこんしき}は{何時|なんじ}に{終|お}わりますか。", "vi": "Tanaka: Thế à. Đám cưới mấy giờ kết thúc?" },
+        { "jp": "リン：たぶん{夕方|ゆうがた}{五時|ごじ}ごろ{終|お}わるでしょう。", "vi": "Linh: Có lẽ khoảng 5 giờ chiều sẽ xong ạ." },
+        { "jp": "{田中|たなか}：{花火|はなび}は{七時半|しちじはん}からですから、{間|ま}に{合|あ}うかもしれませんね。", "vi": "Tanaka: Pháo hoa bắt đầu từ 7 giờ rưỡi nên có thể em vẫn kịp đấy." },
+        { "jp": "リン：じゃあ、{結婚式|けっこんしき}のあとで{行|い}きます。でも、{人|ひと}がとても{多|おお}いでしょうね。", "vi": "Linh: Vậy sau đám cưới em sẽ đến. Nhưng chắc là đông người lắm nhỉ." },
+        { "jp": "{田中|たなか}：ええ。{去年|きょねん}は{十万人|じゅうまんにん}ぐらい{来|き}たそうです。{駅|えき}で{待|ま}ち{合|あ}わせましょう。", "vi": "Tanaka: Ừ. Nghe nói năm ngoái có khoảng một trăm nghìn người đến. Mình hẹn gặp ở ga nhé." },
+        { "jp": "リン：はい。{花火|はなび}を{見|み}たら、きっと{感動|かんどう}するでしょうね。{楽|たの}しみです。", "vi": "Linh: Vâng. Xem pháo hoa chắc em sẽ cảm động lắm. Em mong quá." },
+        { "jp": "{田中|たなか}：そうだ、{来月|らいげつ}は{町|まち}のお{祭|まつ}りもありますよ。{子|こ}どもたちが{描|か}いた{絵|え}を{駅|えき}に{飾|かざ}るそうです。", "vi": "Tanaka: À phải rồi, tháng sau còn có lễ hội của khu phố nữa. Nghe nói người ta sẽ trang trí nhà ga bằng tranh bọn trẻ vẽ." },
+        { "jp": "リン：{楽|たの}しそうですね。それも{行|い}きたいです。", "vi": "Linh: Nghe vui quá. Em cũng muốn đi lễ hội đó." }
+      ],
+      "questions": [
+        { "q": "Vì sao Linh không thể đi xem pháo hoa ngay từ đầu?", "options": ["Vì phải đi làm thêm", "Vì có đám cưới của bạn", "Vì bị ốm"], "answer": 1 },
+        { "q": "Pháo hoa bắt đầu lúc mấy giờ?", "options": ["5 giờ chiều", "7 giờ", "7 giờ 30"], "answer": 2 },
+        { "q": "Ở lễ hội tháng sau, người ta trang trí nhà ga bằng gì?", "options": ["Tranh bọn trẻ vẽ", "Hoa", "Ảnh pháo hoa"], "answer": 0 }
+      ]
+    },
+    "N4L23": {
+      "title": "{試合|しあい}の{話|はなし}",
+      "titleVi": "Chuyện trận đấu",
+      "lines": [
+        { "jp": "{田中|たなか}：リンさん、{昨日|きのう}の{野球|やきゅう}の{試合|しあい}、{見|み}ましたか。", "vi": "Tanaka: Linh ơi, hôm qua em có xem trận bóng chày không?" },
+        { "jp": "リン：いいえ、{見|み}ませんでした。どちらが{勝|か}ちましたか。", "vi": "Linh: Không, em không xem. Bên nào thắng vậy anh?" },
+        { "jp": "{田中|たなか}：{東京|とうきょう}のチームが{三対二|さんたいに}で{勝|か}ちました。{最後|さいご}に{山本|やまもと}{選手|せんしゅ}が{打|う}ったボールがすごかったんですよ。", "vi": "Tanaka: Đội Tokyo thắng 3–2. Cú đánh của cầu thủ Yamamoto ở cuối trận tuyệt lắm." },
+        { "jp": "リン：へえ。{私|わたし}はスポーツは{見|み}るより、するほうが{好|す}きです。{今|いま}は{会社|かいしゃ}のサッカーチームに{入|はい}っています。", "vi": "Linh: Ồ. Em thì thích chơi thể thao hơn là xem. Bây giờ em đang ở trong đội bóng đá của công ty." },
+        { "jp": "{田中|たなか}：{部長|ぶちょう}が{言|い}っていましたから、{今度|こんど}の{日曜日|にちようび}に{試合|しあい}があるはずですね。", "vi": "Tanaka: Trưởng phòng có nói rồi, nên chắc chắn Chủ nhật này có trận đấu nhỉ." },
+        { "jp": "リン：ええ。でも、{相手|あいて}のチームはとても{強|つよ}いんです。{去年|きょねん}は{負|ま}けました。", "vi": "Linh: Vâng. Nhưng đội đối thủ rất mạnh. Năm ngoái bọn em đã thua." },
+        { "jp": "{田中|たなか}：リンさんは{毎朝|まいあさ}{走|はし}って{練習|れんしゅう}していますから、{今年|ことし}は{大丈夫|だいじょうぶ}なはずですよ。", "vi": "Tanaka: Sáng nào em cũng chạy bộ tập luyện mà, nên năm nay chắc chắn không sao đâu." },
+        { "jp": "リン：ありがとうございます。コーチにも「{試合|しあい}の{前|まえ}の{日|ひ}は{早|はや}く{寝|ね}るようにしてください」と{言|い}われました。", "vi": "Linh: Em cảm ơn anh. Huấn luyện viên cũng dặn em: 'Hôm trước trận đấu hãy cố gắng đi ngủ sớm.'" },
+        { "jp": "{田中|たなか}：がんばってください。ボールを{強|つよ}く{蹴|け}って、ゴールを{決|き}めてくださいね！", "vi": "Tanaka: Cố lên nhé. Hãy sút bóng thật mạnh và ghi bàn nhé!" }
+      ],
+      "questions": [
+        { "q": "Linh thích điều gì hơn?", "options": ["Xem thể thao trên tivi", "Tự mình chơi thể thao", "Đọc báo thể thao"], "answer": 1 },
+        { "q": "Năm ngoái, đội của Linh đấu với đội đối thủ và kết quả thế nào?", "options": ["Đã thắng", "Hòa", "Đã thua"], "answer": 2 },
+        { "q": "Huấn luyện viên dặn Linh điều gì?", "options": ["Hôm trước trận đấu hãy cố đi ngủ sớm", "Sáng nào cũng phải chạy bộ", "Đừng sút bóng quá mạnh"], "answer": 0 }
+      ]
+    },
+    "N4L24": {
+      "title": "{日本|にほん}での{一年|いちねん}",
+      "titleVi": "Một năm ở Nhật",
+      "lines": [
+        { "jp": "{日本|にほん}に{来|き}て、もうすぐ{一年|いちねん}になります。", "vi": "Tôi đến Nhật đã sắp được một năm." },
+        { "jp": "{来|き}たばかりのころは、{日本語|にほんご}がわからなくて、とても{寂|さび}しかったです。", "vi": "Hồi mới đến, vì không hiểu tiếng Nhật nên tôi rất cô đơn." },
+        { "jp": "{電話|でんわ}で{母|はは}の{声|こえ}を{聞|き}いて、{泣|な}いたこともあります。", "vi": "Cũng có lần nghe giọng mẹ qua điện thoại mà tôi đã khóc." },
+        { "jp": "{母|はは}も{私|わたし}に{会|あ}いたがっていましたが、「{元気|げんき}でよかった」と{言|い}って、{安心|あんしん}していました。", "vi": "Mẹ cũng mong được gặp tôi, nhưng mẹ nói 'Con khỏe là tốt rồi' và đã yên tâm." },
+        { "jp": "{授業|じゅぎょう}で{間違|まちが}えて、{恥|は}ずかしい{思|おも}いをしたこともあります。", "vi": "Cũng có lần tôi trả lời sai trong giờ học và thấy xấu hổ." },
+        { "jp": "{日本語|にほんご}{能力|のうりょく}{試験|しけん}に{落|お}ちたときは、{本当|ほんとう}に{落|お}ち{込|こ}みました。", "vi": "Khi trượt Kỳ thi năng lực tiếng Nhật, tôi thật sự suy sụp." },
+        { "jp": "でも、{友|とも}だちがいつも{笑|わら}わせてくれて、{元気|げんき}になりました。", "vi": "Nhưng bạn bè luôn làm tôi cười, nên tôi đã vui vẻ trở lại." },
+        { "jp": "{先月|せんげつ}、{日本人|にほんじん}の{友|とも}だちに「{日本語|にほんご}が{上手|じょうず}になったね」と{言|い}われて、とても{嬉|うれ}しかったです。", "vi": "Tháng trước, được một người bạn Nhật nói 'Tiếng Nhật của cậu giỏi lên rồi nhỉ', tôi rất vui." },
+        { "jp": "{弟|おとうと}は{私|わたし}の{日本|にほん}の{生活|せいかつ}を{羨|うらや}ましがっています。{今|いま}、{私|わたし}はとても{幸|しあわ}せです。", "vi": "Em trai tôi ghen tị với cuộc sống ở Nhật của tôi. Bây giờ tôi rất hạnh phúc." }
+      ],
+      "questions": [
+        { "q": "Hồi mới đến Nhật, vì sao người viết thấy cô đơn?", "options": ["Vì không có tiền", "Vì không hiểu tiếng Nhật", "Vì nhớ món ăn Việt Nam"], "answer": 1 },
+        { "q": "Khi trượt kỳ thi, ai đã giúp người viết vui vẻ trở lại?", "options": ["Mẹ", "Em trai", "Bạn bè"], "answer": 2 },
+        { "q": "Vì sao tháng trước người viết rất vui?", "options": ["Vì được khen tiếng Nhật giỏi lên", "Vì đỗ kỳ thi", "Vì được về nước"], "answer": 0 }
+      ]
+    }
+  }
+}

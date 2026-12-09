@@ -24,7 +24,7 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const WORDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/n5.json'), 'utf8'))
+const WORDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/courses/n5/vocab.json'), 'utf8'))
 const PROMPTS_FILE = resolve(ROOT, 'scripts/image-prompts.json')
 const MANIFEST = resolve(ROOT, 'src/data/word-images.json')
 const OUT_DIR = resolve(ROOT, 'public/words')

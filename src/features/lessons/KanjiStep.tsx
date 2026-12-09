@@ -7,6 +7,7 @@ import { kanjiReading, kanjiStatus, kanjiWords, type KanjiItem } from '@/service
 import { speak } from '@/services/vocabularyService'
 import { KanjiDetail } from '@/features/kanji/KanjiDetail'
 import { KanjiQuiz } from '@/features/kanji/KanjiQuiz'
+import { LEVEL } from '@/services/course'
 
 /** Bước Chữ Hán trong bài: các chữ xuất hiện lần đầu ở bài này + luyện tập */
 export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiItem[]; all: KanjiItem[] }> = ({
@@ -18,7 +19,7 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
   const { getKanji } = useProgress()
   const [open, setOpen] = useState<string | null>(null)
   const [quiz, setQuiz] = useSessionState<string[] | null>(`nihongo_lesson_kanji_quiz_${lessonId}`, null)
-  // Chữ trong đề N5 lên trước
+  // Chữ trong đề của cấp đang học lên trước
   const list = [...kanji.filter((k) => k.n5), ...kanji.filter((k) => !k.n5)]
   const n5 = list.filter((k) => k.n5)
   const byChar = new Map(all.map((k) => [k.c, k]))
@@ -32,7 +33,7 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
   return (
     <>
       <p className="ld-hint">
-        Các chữ Hán xuất hiện lần đầu trong từ của bài này (chữ có nhãn <b>N5</b> nằm trong đề thi N5). Nhìn âm Hán Việt,
+        Các chữ Hán xuất hiện lần đầu trong từ của bài này (chữ có nhãn <b>{LEVEL}</b> nằm trong đề thi {LEVEL}). Nhìn âm Hán Việt,
         bấm vào chữ để xem thứ tự nét, rồi bấm <b>Luyện chữ Hán</b>. Chữ đã luyện sẽ được ôn cùng từ vựng ở mục <b>Ôn tập hôm nay</b>.
       </p>
       <div className="lk-list">
@@ -56,7 +57,7 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
                 <div className="lk-head">
                   <b className="lk-hv">{k.hv}</b>
                   <span className="lk-vi">{k.vi}</span>
-                  {k.n5 && <span className="kj-tag n5">N5</span>}
+                  {k.n5 && <span className="kj-tag n5">{LEVEL}</span>}
                 </div>
                 <div className="lk-read" lang="ja">
                   {k.on.length > 0 && (
@@ -96,7 +97,7 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
         </Button>
         {n5.length > 0 && n5.length < list.length && (
           <Button variant="outline" onClick={() => setQuiz(n5.map((k) => k.c))}>
-            Chỉ chữ N5 ({n5.length})
+            Chỉ chữ {LEVEL} ({n5.length})
           </Button>
         )}
       </div>

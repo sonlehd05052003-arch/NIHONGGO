@@ -26,6 +26,7 @@ import { useProgress } from '@/hooks/useProgress'
 import { playScript } from '@/services/examAudio'
 import {
   JLPT_SCALE,
+  MOCK_MINUTES,
   PRACTICE_MIXED,
   PRACTICE_TYPES,
   answerId,
@@ -41,6 +42,8 @@ import {
   type ExamQuestion,
 } from '@/services/jlptExam'
 import { LESSONS, UNITS, loadContent } from '@/services/lessons'
+import { LEVEL, MOCK_KEY, unitKey } from '@/services/course'
+
 import { sfx } from '@/services/sound'
 import './Exam.css'
 
@@ -108,7 +111,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   onExit,
 }) => {
   const { progress, recordAnswer, recordSkills, setTestScore } = useProgress()
-  const scope = kind === 'mock' ? 'mock' : `u${unitIndex + 1}`
+  const scope = kind === 'mock' ? MOCK_KEY : unitKey(unitIndex)
   const unit = kind === 'unit' ? UNITS[unitIndex] : null
   const best = progress.tests?.[scope]
   const k = `nihongo_exam_${scope}`
@@ -272,14 +275,14 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
 
   const result = useMemo(() => (exam && phase === 'result' ? scoreExam(exam, answers) : null), [exam, phase, answers])
 
-  const title = kind === 'mock' ? 'Thi thử JLPT N5' : `Kiểm tra chủ đề: ${unit?.unit}`
+  const title = kind === 'mock' ? `Thi thử JLPT ${LEVEL}` : `Kiểm tra chủ đề: ${unit?.unit}`
   const range = unit ? `Bài ${LESSONS.indexOf(unit.lessons[0]) + 1}–${LESSONS.indexOf(unit.lessons[unit.lessons.length - 1]) + 1}` : ''
   const fClass = furigana ? '' : 'no-furigana'
   const ptype = exam?.practice === 'mixed' ? PRACTICE_MIXED : exam?.practice ? PRACTICE_TYPES.find((t) => t.key === exam.practice) : undefined
 
   // ============================================================ Màn mở đầu
   if (phase === 'intro' || !exam) {
-    const mins = kind === 'mock' ? [20, 40, 30] : [12, 20, 15]
+    const mins = kind === 'mock' ? MOCK_MINUTES : [12, 20, 15]
     return (
       <div className="ex">
         <div className="ex-top">
@@ -287,13 +290,13 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             <ArrowLeft size={20} />
           </button>
           <div>
-            <span className="ex-kicker">{kind === 'mock' ? 'Toàn bộ 48 bài · cấu trúc đề thật' : `Chủ đề · ${range}`}</span>
+            <span className="ex-kicker">{kind === 'mock' ? `Toàn bộ ${LESSONS.length} bài · cấu trúc đề thật` : `Chủ đề · ${range}`}</span>
             <h1 className="ex-title">{title}</h1>
           </div>
         </div>
         <div className="ex-intro">
           <p>
-            Đề theo đúng cấu trúc kỳ thi JLPT N5: ba phần thi, mỗi phần có giờ riêng, câu hỏi và đáp án hoàn toàn bằng tiếng
+            Đề theo đúng cấu trúc kỳ thi JLPT {LEVEL}: ba phần thi, mỗi phần có giờ riêng, câu hỏi và đáp án hoàn toàn bằng tiếng
             Nhật. Mỗi lần làm là một <b>đề mới</b>: câu hỏi được chọn ngẫu nhiên, ưu tiên những câu bạn chưa gặp.
           </p>
           <table className="ex-table">

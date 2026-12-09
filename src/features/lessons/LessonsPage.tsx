@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Brain, CheckCircle2, ClipboardCheck, GraduationCap, Play, Star, Trophy, CalendarClock } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Brain, Check, ChevronRight, ClipboardCheck, GraduationCap, Play, Star, Trophy, CalendarClock } from 'lucide-react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useKanjiList } from '@/hooks/useKanjiList'
 import type { KanjiItem } from '@/services/kanji'
@@ -14,7 +13,10 @@ import { StudySession, type Session } from '@/features/study/StudySession'
 import { LessonDetail } from './LessonDetail'
 import { ReviewList } from './ReviewList'
 import { ExamView } from '@/features/exam/ExamView'
-import { JLPT_SCALE } from '@/services/jlptExam'
+import { JLPT_SCALE, MOCK_MINUTES } from '@/services/jlptExam'
+import { COURSE, LEVEL, MOCK_KEY, unitKey } from '@/services/course'
+import { COURSE_GROUPS, PHOTO_CREDITS, PHOTO_PLACES, photoStyle, unitPhoto } from '@/courses/registry'
+import '@/features/courses/CoursesPage.css'
 import { useSessionState } from '@/hooks/useSessionState'
 import './LessonsPage.css'
 
@@ -24,7 +26,12 @@ const REVIEW_MODES: { mode: StudyMode; label: string }[] = [
   { mode: 'flashcard', label: 'Thẻ ghi nhớ' },
 ]
 
-export const LessonsPage: React.FC = () => {
+interface Props {
+  /** Về danh mục khoá học */
+  onOpenCatalog: () => void
+}
+
+export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
   const { get, progress, dueIds, reachedIds, kanjiDue } = useProgress()
   const allKanji = useKanjiList()
   const [openId, setOpenId] = useLocalStorage<string | null>('nihongo_open_lesson', null)
@@ -170,151 +177,189 @@ export const LessonsPage: React.FC = () => {
 
   return (
     <div className="lessons-container">
-      <div className="lessons-header">
-        <h1 className="lessons-title">Lộ trình N5</h1>
-        <p className="lessons-sub">
-          {LESSONS.length} bài nhỏ theo chủ đề · mỗi bài ~12 từ, có câu ví dụ, mẹo nhớ và bài đọc. Đã hoàn thành{' '}
-          <b>
-            {doneCount}/{LESSONS.length}
-          </b>{' '}
-          bài.
-        </p>
-      </div>
+      <nav className="course-crumbs" aria-label="Vị trí">
+        <button onClick={onOpenCatalog}>Giáo trình</button>
+        <ChevronRight size={14} aria-hidden="true" />
+        <span>{COURSE_GROUPS.find((g) => g.id === COURSE.group)?.title}</span>
+        <ChevronRight size={14} aria-hidden="true" />
+        <b>{COURSE.name}</b>
+      </nav>
 
-      <div className="lessons-top">
-        <section className="review-card">
-          <div className="review-icon">
-            <Brain size={26} />
+      <section className="course-banner" style={photoStyle(COURSE.photo)}>
+        <span className="photo-place">{PHOTO_PLACES[COURSE.photo]}</span>
+        <div className="course-banner-inner">
+          <span className="course-banner-glyph jp">{COURSE.glyph}</span>
+          <div className="course-banner-main">
+            <div className="course-banner-title">
+              <h1>{COURSE.name}</h1>
+              {COURSE.status === 'growing' && <span className="course-tag">Đang bổ sung</span>}
+            </div>
+            <p>
+              {LESSONS.length} bài nhỏ theo chủ đề · mỗi bài ~12 từ, có câu ví dụ, mẹo nhớ và bài đọc.
+            </p>
+            <span className="course-banner-next">
+              {doneCount === LESSONS.length ? 'Đã học hết · bài cuối' : 'Bài tiếp theo'}:{' '}
+              <b>
+                Bài {LESSONS.indexOf(nextLesson) + 1} · {nextLesson.title}
+              </b>
+            </span>
+            {COURSE.status === 'growing' && (
+              <span className="course-banner-note">
+                Các bài tiếp theo sẽ được thêm dần và giữ nguyên tiến độ của bạn.
+              </span>
+            )}
+            <div className="cc-progress">
+              <span className="cc-bar">
+                <span style={{ width: `${(doneCount / LESSONS.length) * 100}%` }} />
+              </span>
+              <span>
+                {doneCount}/{LESSONS.length} bài
+              </span>
+            </div>
           </div>
-          <div className="review-body">
-            <h2>Ôn tập hôm nay</h2>
-            {dueTotal > 0 ? (
-              <p>
-                Có {dueIds.length > 0 && <><b>{dueIds.length}</b> từ</>}
-                {dueIds.length > 0 && dueKanji.length > 0 && ' và '}
-                {dueKanji.length > 0 && <><b>{dueKanji.length}</b> chữ Hán</>} sắp quên cần ôn lại.
-              </p>
-            ) : (
-              <p>
-                Không có từ hay chữ Hán nào đến hạn 🎉
-                {tomorrowCount > 0 && (
-                  <span className="review-muted">
-                    {' '}
-                    <CalendarClock size={13} /> Ngày mai: {tomorrowCount} mục
-                  </span>
+          <button className="courses-btn primary" onClick={() => openLesson(nextLesson.id)}>
+            <Play size={16} /> Học tiếp
+          </button>
+        </div>
+      </section>
+
+      <div className="rm-quick">
+        <section className="rm-card review">
+          <div className="rm-card-head">
+            <span className="rm-icon">
+              <Brain size={22} />
+            </span>
+            <div className="rm-card-text">
+              <h2>Ôn tập hôm nay</h2>
+              <p title="Trả lời đúng: hẹn ôn lại sau 1 → 3 → 7 → 14 → 30 → 60 ngày. Sai thì ôn lại ngay hôm nay.">
+                {dueTotal > 0 ? (
+                  <>
+                    {dueIds.length > 0 && <b>{dueIds.length} từ</b>}
+                    {dueIds.length > 0 && dueKanji.length > 0 && ' và '}
+                    {dueKanji.length > 0 && <b>{dueKanji.length} chữ Hán</b>} sắp quên cần ôn
+                  </>
+                ) : (
+                  <>
+                    Không có mục nào đến hạn
+                    {tomorrowCount > 0 && (
+                      <span className="review-muted">
+                        {' '}
+                        · <CalendarClock size={13} /> mai {tomorrowCount} mục
+                      </span>
+                    )}
+                  </>
                 )}
               </p>
-            )}
-            <div className="chip-group">
+            </div>
+          </div>
+          <div className="rm-card-foot">
+            <div className="rm-chips" role="group" aria-label="Cách ôn">
               {REVIEW_MODES.map((m) => (
                 <button
                   key={m.mode}
-                  className={`chip ${reviewMode === m.mode ? 'active' : ''}`}
+                  className={reviewMode === m.mode ? 'on' : ''}
+                  aria-pressed={reviewMode === m.mode}
                   onClick={() => setReviewMode(m.mode)}
                 >
                   {m.label}
                 </button>
               ))}
             </div>
+            <button className="courses-btn primary sm" onClick={() => openReview(true)} disabled={dueTotal === 0}>
+              <Play size={15} /> Ôn ngay
+            </button>
           </div>
-          <Button icon={<Play size={16} />} onClick={() => openReview(true)} disabled={dueTotal === 0}>
-            Ôn ngay
-          </Button>
         </section>
 
-        <section className="continue-card">
-          <span className="continue-label">Học tiếp</span>
-          <h2>
-            Bài {LESSONS.indexOf(nextLesson) + 1}: {nextLesson.title}
-          </h2>
-          <p>
-            {nextLesson.unit} · {nextLesson.words.length} từ
-          </p>
-          <Button variant="secondary" icon={<Play size={16} />} onClick={() => openLesson(nextLesson.id)}>
-            Vào học
-          </Button>
+        <section className="rm-card mock">
+          <div className="rm-card-head">
+            <span className="rm-icon">
+              <GraduationCap size={22} />
+            </span>
+            <div className="rm-card-text">
+              <h2>Thi thử JLPT {LEVEL}</h2>
+              <p>
+                3 phần · {MOCK_MINUTES[0]} + {MOCK_MINUTES[1]} + {MOCK_MINUTES[2]} phút · thang 180, mỗi lần một đề mới
+              </p>
+            </div>
+          </div>
+          <div className="rm-card-foot">
+            <span className="rm-score">
+              Điểm cao nhất: <b>{examScore(MOCK_KEY) !== undefined ? `${examScore(MOCK_KEY)}/180` : 'chưa làm'}</b>
+            </span>
+            <button className="courses-btn sm" onClick={() => openExam('mock')}>
+              <Play size={15} /> Vào thi
+            </button>
+          </div>
         </section>
       </div>
 
-      <section className="mock-card">
-        <div className="mock-icon">
-          <GraduationCap size={26} />
-        </div>
-        <div className="mock-body">
-          <h2>Thi thử JLPT N5</h2>
-          <p>
-            Đề đầy đủ theo cấu trúc thi thật: 文字・語彙 (20 phút) · 文法・読解 (40 phút) · 聴解 (30 phút), chấm thang 180 điểm.
-            Mỗi lần thi là một đề mới.
-            {examScore('mock') !== undefined && (
-              <>
-                {' '}
-                Điểm cao nhất: <b>{examScore('mock')}/180</b>.
-              </>
-            )}
-          </p>
-        </div>
-        <Button variant="secondary" icon={<Play size={16} />} onClick={() => openExam('mock')}>
-          Vào thi
-        </Button>
-      </section>
-
-      <p className="srs-explain">
-        💡 Mỗi lần bạn trả lời đúng, từ đó sẽ được hẹn ôn lại sau 1 → 3 → 7 → 14 → 30 → 60 ngày. Trả lời sai thì phải
-        ôn lại ngay hôm nay. Chỉ cần ôn đều mục <b>Ôn tập hôm nay</b> là nhớ lâu.
-      </p>
-
-      {UNITS.map(({ unit, lessons }, ui) => (
-        <section key={unit} className="unit">
-          <div className="unit-head">
-            <h2 className="unit-title">{unit}</h2>
+      {UNITS.map(({ unit, lessons }, ui) => {
+        const score = examScore(unitKey(ui))
+        const unitDone = lessons.filter((l) => stats.get(l.id)!.done).length
+        return (
+          <section key={unit} className="unit-card">
+            <div className="unit-photo" style={photoStyle(unitPhoto(COURSE, unit, ui))}>
+              <span className="unit-photo-text">
+                <small>CHƯƠNG {ui + 1}</small>
+                <strong>{unit}</strong>
+              </span>
+              <span className="unit-photo-meta">
+                {unitDone}/{lessons.length} bài
+              </span>
+            </div>
+            <ol className="lesson-rows">
+              {lessons.map((l) => {
+                const s = stats.get(l.id)!
+                const n = LESSONS.indexOf(l) + 1
+                const state = s.done ? 'done' : l.id === nextLesson.id ? 'now' : 'todo'
+                return (
+                  <li key={l.id}>
+                    <button className={`lesson-row ${state}`} onClick={() => openLesson(l.id)}>
+                      <span className="lr-dot">{s.done ? <Check size={18} strokeWidth={3} /> : n}</span>
+                      <span className="lr-main">
+                        <span className="lr-title">{l.title}</span>
+                        <span className="lr-sub">
+                          {s.learned}/{s.total} từ
+                          <span className="lr-stars" title="⭐ học 80% · ⭐ học hết · ⭐ bài đọc đúng hết">
+                            {[0, 1, 2].map((i) => (
+                              <Star key={i} size={12} className={i < s.stars ? 'on' : ''} fill="currentColor" />
+                            ))}
+                          </span>
+                        </span>
+                      </span>
+                      <span className="lr-cta">{state === 'done' ? 'Ôn lại' : state === 'now' ? 'Học tiếp' : 'Bắt đầu'}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
             <button
-              className={`unit-test-btn ${(examScore(`u${ui + 1}`) ?? 0) >= JLPT_SCALE.pass ? 'pass' : ''}`}
+              className={`unit-test-row ${score !== undefined && score >= JLPT_SCALE.pass ? 'pass' : ''}`}
               onClick={() => openExam(ui)}
-              title="Bài kiểm tra theo cấu trúc đề JLPT N5, mỗi lần một đề mới"
+              title={`Bài kiểm tra theo cấu trúc đề JLPT ${LEVEL}, mỗi lần một đề mới`}
             >
-              <ClipboardCheck size={15} /> Kiểm tra chủ đề
-              {examScore(`u${ui + 1}`) !== undefined && <b>{examScore(`u${ui + 1}`)}/180</b>}
+              <span className="lr-dot">
+                <ClipboardCheck size={18} />
+              </span>
+              <span className="lr-main">
+                <span className="lr-title">Kiểm tra chương {ui + 1}</span>
+                <span className="lr-sub">Đề kiểu JLPT 3 phần: từ vựng, ngữ pháp · đọc, nghe</span>
+              </span>
+              <span className="lr-score">{score !== undefined ? `${score}/180` : 'Chưa làm'}</span>
+              <span className="lr-cta">Làm bài</span>
             </button>
-          </div>
-          <div className="lesson-grid">
-            {lessons.map((l) => {
-              const s = stats.get(l.id)!
-              const n = LESSONS.indexOf(l) + 1
-              const isNext = l.id === nextLesson.id
-              return (
-                <button
-                  key={l.id}
-                  className={`lesson-card ${s.done ? 'done' : ''} ${isNext ? 'next' : ''}`}
-                  onClick={() => openLesson(l.id)}
-                >
-                  <span className="lc-num">{s.done ? <CheckCircle2 size={20} /> : n}</span>
-                  <span className="lc-main">
-                    <span className="lc-title">{l.title}</span>
-                    <span className="lc-meta">
-                      {s.learned}/{s.total} từ
-                      {isNext && <span className="lc-badge">Học tiếp</span>}
-                    </span>
-                    <span className="lc-bar">
-                      <span style={{ width: `${s.ratio * 100}%` }} />
-                    </span>
-                  </span>
-                  <span className="lc-stars" title="⭐ học 80% · ⭐ học hết · ⭐ bài đọc đúng hết">
-                    {[0, 1, 2].map((i) => (
-                      <Star key={i} size={14} className={i < s.stars ? 'on' : ''} fill="currentColor" />
-                    ))}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </section>
-      ))}
+          </section>
+        )
+      })}
 
       {doneCount === LESSONS.length && (
         <p className="all-done">
-          <Trophy size={18} /> Bạn đã hoàn thành toàn bộ lộ trình N5. Tiếp tục ôn tập hằng ngày để giữ từ nhé!
+          <Trophy size={18} /> Bạn đã hoàn thành toàn bộ lộ trình {LEVEL}. Tiếp tục ôn tập hằng ngày để giữ từ nhé!
         </p>
       )}
+
+      <p className="photo-credits">{PHOTO_CREDITS}</p>
     </div>
   )
 }

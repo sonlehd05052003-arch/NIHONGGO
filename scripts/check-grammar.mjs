@@ -1,12 +1,12 @@
 // Kiểm tra file nội dung ngữ pháp: node scripts/check-grammar.mjs [scripts/grammar/part-1.json ...]
 // Không truyền file → kiểm tra tất cả scripts/grammar/part-*.json
 import { readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { GRAMMAR_PLAN } from './grammar-plan.mjs'
+import { resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { ROOT, SRC_DIR } from './level.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIR = resolve(ROOT, 'scripts/grammar')
+const { GRAMMAR_PLAN } = await import(pathToFileURL(resolve(SRC_DIR, 'grammar-plan.mjs')).href)
+const DIR = resolve(SRC_DIR, 'grammar')
 const PLAN = Object.fromEntries(GRAMMAR_PLAN)
 const KANJI = /[一-鿿々]/
 

@@ -1,0 +1,347 @@
+{
+  "N4L25": {
+    "points": [
+      {
+        "pattern": "おVに なります／いらっしゃいます（そんけいご）",
+        "meaning": "Tôn kính ngữ (nói về hành động của người trên)",
+        "structure": "お ＋ V (thể ます bỏ ます) ＋ に なります ／ いらっしゃいます (= います・いきます・きます)",
+        "explain": "Tôn kính ngữ (尊敬語) dùng khi nói về hành động của người trên, khách hàng hay người không thân để bày tỏ sự kính trọng; chủ ngữ là người đó, không bao giờ là bản thân mình. Cách tạo: お + V bỏ ます + になります (読みます → お読みになります, 帰ります → お帰りになります). Một số động từ có dạng đặc biệt: いる・行く・来る → いらっしゃる (いらっしゃいます), 言う → おっしゃる, 食べる・飲む → 召し上がる, 見る → ご覧になる.",
+        "note": "Động từ một âm tiết như 見ます, います không dùng お～になります mà dùng dạng đặc biệt (ご覧になります, いらっしゃいます).",
+        "examples": [
+          { "jp": "{社長|しゃちょう}はもうお{帰|かえ}りになりました。", "vi": "Giám đốc đã về rồi ạ." },
+          { "jp": "{先生|せんせい}は{今|いま}{研究室|けんきゅうしつ}にいらっしゃいます。", "vi": "Thầy giáo bây giờ đang ở phòng nghiên cứu ạ." },
+          { "jp": "この{本|ほん}をお{読|よ}みになりましたか。", "vi": "Thầy đã đọc cuốn sách này chưa ạ?" }
+        ]
+      },
+      {
+        "pattern": "おVします／まいります（けんじょうご）",
+        "meaning": "Khiêm nhường ngữ (hạ mình khi nói về hành động của mình)",
+        "structure": "お ＋ V (thể ます bỏ ます) ＋ します ／ まいります (= いきます・きます)",
+        "explain": "Khiêm nhường ngữ (謙譲語) dùng khi nói về hành động của chính mình (hoặc người phía mình) có liên quan đến người trên, hạ thấp mình để tôn người kia. Cách tạo: お + V bỏ ます + します (持ちます → お持ちします, 待ちます → お待ちします); động từ gốc Hán + する thường dùng ご: ご案内します. Dạng đặc biệt: 行く・来る → まいります, いる → おります, 言う → 申します, 食べる・もらう → いただきます.",
+        "note": "Không dùng khiêm nhường ngữ cho hành động của người trên: ×先生がお持ちします → 先生がお持ちになります.",
+        "examples": [
+          { "jp": "{荷物|にもつ}をお{持|も}ちしましょうか。", "vi": "Để tôi mang hành lý giúp anh nhé?" },
+          { "jp": "{明日|あした}、{三時|さんじ}にまいります。", "vi": "Ngày mai tôi sẽ đến lúc 3 giờ ạ." },
+          { "jp": "{駅|えき}までお{送|おく}りします。", "vi": "Tôi xin tiễn anh ra đến ga." }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dir": "jv",
+        "jp": "{部長|ぶちょう}はもうお{帰|かえ}りになりました。",
+        "vi": "Trưởng phòng đã về rồi ạ.",
+        "acceptVi": ["Trưởng phòng về rồi ạ", "Trưởng phòng đã về rồi", "Trưởng phòng đã ra về rồi ạ"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi xin đợi ở đây ạ. (khiêm nhường ngữ)",
+        "jp": "ここでお{待|ま}ちします。",
+        "acceptJp": ["ここでお待ちしております", "こちらでお待ちします"],
+        "hint": "まつ → お ＋ まち ＋ します"
+      },
+      {
+        "dir": "jv",
+        "jp": "{先生|せんせい}は{明日|あした}{学校|がっこう}にいらっしゃいますか。",
+        "vi": "Ngày mai thầy có đến trường không ạ?",
+        "acceptVi": ["Mai thầy có đến trường không ạ", "Ngày mai cô có ở trường không ạ", "Ngày mai thầy có tới trường không"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Để tôi cầm cặp giúp chị nhé? (khiêm nhường ngữ)",
+        "jp": "かばんをお{持|も}ちしましょうか。",
+        "acceptJp": ["お荷物をお持ちしましょうか"],
+        "hint": "もつ → おもちします → ～ましょうか (đề nghị giúp)"
+      },
+      {
+        "dir": "jv",
+        "jp": "{社長|しゃちょう}はこの{新聞|しんぶん}をもうお{読|よ}みになりました。",
+        "vi": "Giám đốc đã đọc tờ báo này rồi ạ.",
+        "acceptVi": ["Giám đốc đọc tờ báo này rồi ạ", "Giám đốc đã đọc tờ báo này rồi", "Ông giám đốc đã đọc tờ báo này rồi"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Ngày mai tôi sẽ đến công ty lúc 9 giờ ạ. (khiêm nhường ngữ)",
+        "jp": "{明日|あした}{九時|くじ}に{会社|かいしゃ}へまいります。",
+        "acceptJp": ["明日九時に会社にまいります", "明日の九時に会社へまいります", "明日九時に会社へ参ります", "明日九時に会社に参ります"],
+        "hint": "いきます／きます (khiêm nhường) → まいります"
+      }
+    ]
+  },
+  "N4L26": {
+    "points": [
+      {
+        "pattern": "Vる ことに します／ことに なりました",
+        "meaning": "Quyết định làm V / (được) quyết định là sẽ làm V",
+        "structure": "V (thể từ điển／thể ない) ＋ ことに します ／ ことに なりました",
+        "explain": "Vる ことに します diễn tả quyết định do chính mình đưa ra (来年日本へ行くことにしました = tôi đã quyết định năm sau sang Nhật). Vる ことに なりました diễn tả việc đã được quyết định không phải do ý mình mà do công ty, hoàn cảnh hay người khác; cũng hay dùng để thông báo một cách khiêm tốn. Phủ định: Vない ことに します (quyết định không làm). ことに しています = điều đã quyết và duy trì thành thói quen.",
+        "note": "Thường dùng thể quá khứ ～ことにしました／ことになりました để nói quyết định đã có.",
+        "examples": [
+          { "jp": "{来年|らいねん}、{大学院|だいがくいん}に{入|はい}ることにしました。", "vi": "Tôi đã quyết định năm sau vào học cao học." },
+          { "jp": "{来月|らいげつ}から{大阪|おおさか}で{働|はたら}くことになりました。", "vi": "Từ tháng sau tôi sẽ (được phân công) làm việc ở Osaka." },
+          { "jp": "もうタバコを{吸|す}わないことにしました。", "vi": "Tôi đã quyết định không hút thuốc nữa." }
+        ]
+      },
+      {
+        "pattern": "Vる ように いいます",
+        "meaning": "Bảo / dặn ai làm V (truyền đạt lời yêu cầu)",
+        "structure": "(người)に ＋ V (thể từ điển／thể ない) ＋ ように いいます",
+        "explain": "Dùng để thuật lại gián tiếp lời yêu cầu, dặn dò, chỉ thị: (người)に Vるように言う = bảo ai làm V; Vないように言う = bảo ai đừng làm V. Thay vì trích nguyên văn 「早く来てください」と言いました, ta nói 早く来るように言いました. Khi chính mình được người khác dặn thì dùng bị động: 先生に～ように言われました.",
+        "note": "Có thể thay 言う bằng 注意する (nhắc nhở), 頼む (nhờ): 静かにするように注意しました.",
+        "examples": [
+          { "jp": "{子|こ}どもに{早|はや}く{寝|ね}るように{言|い}いました。", "vi": "Tôi đã bảo con đi ngủ sớm." },
+          { "jp": "{田中|たなか}さんに{電話|でんわ}するように{言|い}ってください。", "vi": "Hãy bảo anh Tanaka gọi điện nhé." },
+          { "jp": "{医者|いしゃ}にお{酒|さけ}を{飲|の}まないように{言|い}われました。", "vi": "Tôi bị bác sĩ dặn không được uống rượu." }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dir": "jv",
+        "jp": "{毎日|まいにち}{漢字|かんじ}を{復習|ふくしゅう}することにしました。",
+        "vi": "Tôi đã quyết định ôn chữ Hán mỗi ngày.",
+        "acceptVi": ["Tôi quyết định mỗi ngày ôn chữ Hán", "Tôi quyết định ngày nào cũng ôn Kanji", "Mình đã quyết định ôn kanji hằng ngày"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Năm sau tôi sẽ đi Nhật (công ty đã quyết định).",
+        "jp": "{来年|らいねん}、{日本|にほん}へ{行|い}くことになりました。",
+        "acceptJp": ["来年日本に行くことになりました"],
+        "hint": "いく ＋ ことに なりました (không phải tự mình quyết định)"
+      },
+      {
+        "dir": "jv",
+        "jp": "{先生|せんせい}は{学生|がくせい}に{辞書|じしょ}で{調|しら}べるように{言|い}いました。",
+        "vi": "Thầy giáo bảo học sinh tra bằng từ điển.",
+        "acceptVi": ["Thầy bảo sinh viên tra từ điển", "Cô giáo bảo học sinh tra bằng từ điển", "Giáo viên dặn học sinh tra từ điển"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi đã quyết định không ăn đồ ngọt nữa.",
+        "jp": "もう{甘|あま}いものを{食|た}べないことにしました。",
+        "acceptJp": ["甘いものを食べないことにしました", "もう甘い物を食べないことにしました", "甘い物を食べないことにしました"],
+        "hint": "たべない ＋ ことに しました"
+      },
+      {
+        "dir": "jv",
+        "jp": "{母|はは}に{部屋|へや}を{片付|かたづ}けるように{言|い}われました。",
+        "vi": "Tôi bị mẹ bảo dọn phòng.",
+        "acceptVi": ["Mẹ bảo tôi dọn phòng", "Tôi được mẹ dặn dọn dẹp phòng", "Mẹ bảo mình dọn dẹp phòng"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Hãy bảo anh Yamada đừng đến muộn nhé.",
+        "jp": "{山田|やまだ}さんに{遅|おく}れないように{言|い}ってください。",
+        "acceptJp": ["山田さんに遅れないように伝えてください", "山田さんに遅刻しないように言ってください"],
+        "hint": "おくれない ＋ ように いって ください"
+      }
+    ]
+  },
+  "N4L27": {
+    "points": [
+      {
+        "pattern": "Nに Vられました（めいわくの うけみ）",
+        "meaning": "Bị (ai đó) làm V — bị động gây phiền",
+        "structure": "(わたしは) ＋ (người)に ＋ (đồ của mình)を ＋ V thể bị động",
+        "explain": "Tiếng Nhật hay dùng thể bị động để nói mình bị làm phiền, chịu thiệt bởi hành động của người khác. Người chịu thiệt làm chủ ngữ (thường lược 私は), người gây ra đi với に. Khi đồ vật của mình bị tác động thì vật đó giữ trợ từ を: 弟にパソコンを壊されました (tôi bị em trai làm hỏng máy tính) — cách nói này tự nhiên hơn 私のパソコンは弟に壊されました. Ngay cả tự động từ cũng dùng được: 雨に降られました (bị mắc mưa).",
+        "note": "雨に降られる (bị mắc mưa), 子どもに泣かれる (bị con khóc làm khổ) là bị động gây phiền với tự động từ — tiếng Việt không có cách nói tương ứng.",
+        "examples": [
+          { "jp": "{電車|でんしゃ}で{足|あし}を{踏|ふ}まれました。", "vi": "Tôi bị giẫm vào chân trên tàu điện." },
+          { "jp": "{弟|おとうと}にケーキを{食|た}べられました。", "vi": "Tôi bị em trai ăn mất bánh." },
+          { "jp": "{帰|かえ}りに{雨|あめ}に{降|ふ}られました。", "vi": "Trên đường về tôi bị mắc mưa." }
+        ]
+      },
+      {
+        "pattern": "Vて しまいました",
+        "meaning": "Lỡ làm V / làm V mất rồi (tiếc nuối, hoàn tất)",
+        "structure": "V (thể て) ＋ しまいました",
+        "explain": "Có hai nghĩa chính: (1) lỡ làm việc không mong muốn, kèm cảm giác tiếc nuối, bối rối (財布を落としてしまいました = tôi lỡ đánh rơi ví mất rồi); (2) làm xong hết, hoàn tất (宿題を全部やってしまいました = làm xong hết bài tập rồi). Trong hội thoại thân mật thường rút gọn: ～てしまった → ～ちゃった, ～でしまった → ～じゃった.",
+        "note": "Động từ có thể て là で thì thành でしまいました: 飲んでしまいました, 死んでしまいました.",
+        "examples": [
+          { "jp": "{電車|でんしゃ}に{傘|かさ}を{忘|わす}れてしまいました。", "vi": "Tôi lỡ để quên ô trên tàu mất rồi." },
+          { "jp": "{友達|ともだち}のカメラを{壊|こわ}してしまいました。", "vi": "Tôi lỡ làm hỏng máy ảnh của bạn." },
+          { "jp": "{宿題|しゅくだい}はもう{全部|ぜんぶ}やってしまいました。", "vi": "Tôi đã làm xong hết bài tập rồi." }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dir": "jv",
+        "jp": "{泥棒|どろぼう}に{財布|さいふ}を{盗|ぬす}まれました。",
+        "vi": "Tôi bị kẻ trộm lấy mất ví.",
+        "acceptVi": ["Tôi bị trộm lấy cắp ví", "Tôi bị kẻ trộm trộm mất ví", "Ví của tôi bị kẻ trộm lấy mất"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi lỡ đánh rơi điện thoại mất rồi.",
+        "jp": "スマホを{落|お}としてしまいました。",
+        "acceptJp": ["携帯電話を落としてしまいました", "携帯を落としてしまいました", "スマートフォンを落としてしまいました"],
+        "hint": "おとす → おとして ＋ しまいました"
+      },
+      {
+        "dir": "jv",
+        "jp": "{子|こ}どもに{新|あたら}しい{服|ふく}を{汚|よご}されました。",
+        "vi": "Tôi bị con làm bẩn bộ quần áo mới.",
+        "acceptVi": ["Con làm bẩn bộ đồ mới của tôi", "Bộ quần áo mới của tôi bị con làm bẩn", "Tôi bị đứa bé làm bẩn quần áo mới"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi bị em gái làm hỏng máy ảnh.",
+        "jp": "{妹|いもうと}にカメラを{壊|こわ}されました。",
+        "acceptJp": ["私は妹にカメラを壊されました"],
+        "hint": "(người)に ＋ N を ＋ こわす → こわされました"
+      },
+      {
+        "dir": "jv",
+        "jp": "{寝坊|ねぼう}して、{授業|じゅぎょう}に{遅|おく}れてしまいました。",
+        "vi": "Tôi ngủ dậy muộn nên đã bị trễ giờ học mất rồi.",
+        "acceptVi": ["Tôi ngủ dậy muộn nên trễ giờ học mất rồi", "Tôi ngủ quên nên bị muộn giờ học", "Vì ngủ dậy muộn nên tôi đã đến lớp muộn"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi lỡ uống mất nước trái cây của anh trai rồi.",
+        "jp": "{兄|あに}のジュースを{飲|の}んでしまいました。",
+        "acceptJp": ["兄のジュースを全部飲んでしまいました"],
+        "hint": "のむ → のんで ＋ しまいました"
+      }
+    ]
+  },
+  "N4L28": {
+    "points": [
+      {
+        "pattern": "じどうし と たどうし（あく／あける）",
+        "meaning": "Tự động từ và tha động từ",
+        "structure": "N が ＋ tự động từ (ドアが あきます) ／ N を ＋ tha động từ (ドアを あけます)",
+        "explain": "Tiếng Nhật có nhiều cặp động từ cùng gốc. Tự động từ (自動詞) tả sự vật tự thay đổi, không nói ai làm, đi với が: ドアが開きます (cửa mở ra). Tha động từ (他動詞) tả người tác động lên vật, đi với を: ドアを開けます (mở cửa). Các cặp thường gặp: 開く／開ける, 閉まる／閉める, つく／つける, 消える／消す, 壊れる／壊す, 落ちる／落とす, 汚れる／汚す.",
+        "note": "Nhiều tha động từ kết thúc bằng ～す (落とす, 壊す, 消す) nhưng không phải luôn luôn — hãy học theo cặp.",
+        "examples": [
+          { "jp": "{風|かぜ}で{窓|まど}が{開|あ}きました。", "vi": "Cửa sổ bật mở vì gió." },
+          { "jp": "{暑|あつ}いので、{窓|まど}を{開|あ}けました。", "vi": "Vì nóng nên tôi đã mở cửa sổ." },
+          { "jp": "{部屋|へや}の{電気|でんき}が{消|き}えています。", "vi": "Đèn trong phòng đang tắt." }
+        ]
+      },
+      {
+        "pattern": "Vた まま",
+        "meaning": "Để nguyên trạng thái V (cứ thế mà…)",
+        "structure": "V (thể た) ＋ まま、～ ／ N の ＋ まま",
+        "explain": "Diễn tả một trạng thái được giữ nguyên trong khi làm việc khác, hoặc lẽ ra phải thay đổi mà vẫn để như vậy (thường mang ý không bình thường, không nên). Ví dụ: 電気をつけたまま寝ました = để nguyên đèn sáng mà ngủ. Với danh từ dùng Nのまま: 昔のまま (y như ngày xưa).",
+        "note": "まま nhấn mạnh trạng thái lẽ ra phải thay đổi mà không đổi, nên không dùng cho chuỗi hành động bình thường (dùng Vて thay thế).",
+        "examples": [
+          { "jp": "{窓|まど}を{開|あ}けたまま{出|で}かけました。", "vi": "Tôi để nguyên cửa sổ mở mà đi ra ngoài." },
+          { "jp": "{靴|くつ}を{履|は}いたまま{入|はい}らないでください。", "vi": "Xin đừng đi nguyên giày vào." },
+          { "jp": "テレビをつけたまま{寝|ね}てしまいました。", "vi": "Tôi lỡ ngủ quên mà vẫn để tivi bật." }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dir": "jv",
+        "jp": "{風|かぜ}でドアが{閉|し}まりました。",
+        "vi": "Cửa đóng lại vì gió.",
+        "acceptVi": ["Cửa bị gió đóng lại", "Gió làm cửa đóng lại", "Vì gió nên cửa đã đóng"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi đã đi ngủ mà để nguyên đèn sáng.",
+        "jp": "{電気|でんき}をつけたまま{寝|ね}ました。",
+        "acceptJp": ["電気をつけたまま寝てしまいました"],
+        "hint": "でんきを つける → つけた ＋ まま ＋ ねました"
+      },
+      {
+        "dir": "jv",
+        "jp": "{窓|まど}を{開|あ}けたまま{出|で}かけてしまいました。",
+        "vi": "Tôi lỡ để nguyên cửa sổ mở mà đi ra ngoài.",
+        "acceptVi": ["Tôi để cửa sổ mở mà ra ngoài mất rồi", "Tôi lỡ ra ngoài mà cửa sổ vẫn mở", "Tôi đã ra ngoài mà để nguyên cửa sổ mở"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi đã tắt đèn rồi.",
+        "jp": "{電気|でんき}を{消|け}しました。",
+        "acceptJp": ["もう電気を消しました", "私は電気を消しました"],
+        "hint": "でんき を ＋ けす (tha động từ)"
+      },
+      {
+        "dir": "jv",
+        "jp": "{強|つよ}い{風|かぜ}で{木|き}が{倒|たお}れました。",
+        "vi": "Cây bị đổ vì gió mạnh.",
+        "acceptVi": ["Gió mạnh làm cây đổ", "Cây đổ do gió mạnh", "Vì gió to nên cây đã đổ"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Xin đừng đi nguyên giày vào phòng.",
+        "jp": "{靴|くつ}を{履|は}いたまま{部屋|へや}に{入|はい}らないでください。",
+        "acceptJp": ["靴を履いたまま入らないでください", "靴を履いたまま部屋へ入らないでください"],
+        "hint": "くつを はく → はいた ＋ まま ＋ はいらないで ください"
+      }
+    ]
+  },
+  "N4L29": {
+    "points": [
+      {
+        "pattern": "Vる／Vて いる／Vた ところです",
+        "meaning": "Sắp / đang / vừa mới làm V",
+        "structure": "V (thể từ điển) ＋ ところです ／ Vて いる ＋ ところです ／ V (thể た) ＋ ところです",
+        "explain": "ところ (thời điểm) cho biết hành động đang ở giai đoạn nào: Vるところです = ngay sắp làm (今から出かけるところです); Vているところです = đang giữa chừng (今ご飯を食べているところです); Vたところです = vừa mới làm xong (今帰ったところです). Thường đi với 今, ちょうど, これから, さっき.",
+        "note": "Vたところ chỉ thời điểm ngay sau hành động; Vたばかり (bài 19) có thể dùng cho khoảng thời gian dài hơn theo cảm nhận người nói (先月来たばかり).",
+        "examples": [
+          { "jp": "これから{出|で}かけるところです。", "vi": "Bây giờ tôi chuẩn bị ra ngoài." },
+          { "jp": "{今|いま}、{晩|ばん}ご{飯|はん}を{作|つく}っているところです。", "vi": "Bây giờ tôi đang nấu cơm tối." },
+          { "jp": "ちょうど{今|いま}、{駅|えき}に{着|つ}いたところです。", "vi": "Tôi vừa mới đến ga." }
+        ]
+      },
+      {
+        "pattern": "Aく／Nに なって きました",
+        "meaning": "Dần dần trở nên… (sự thay đổi đang diễn ra)",
+        "structure": "Aい → ～く ／ Aな・N ＋ に ＋ なって きました",
+        "explain": "なってきました diễn tả sự thay đổi diễn ra từ từ cho đến hiện tại và có thể còn tiếp tục: 寒くなってきました = trời dần lạnh lên. Tính từ い đổi い thành く (暑い → 暑く), tính từ な và danh từ thêm に (上手 → 上手に, 春 → 春に). Khác với なりました chỉ nói kết quả đã thay đổi.",
+        "note": "Cũng dùng với động từ: Vて きました (日本語が分かってきました = dần dần hiểu được tiếng Nhật).",
+        "examples": [
+          { "jp": "だんだん{寒|さむ}くなってきました。", "vi": "Trời dần dần lạnh lên rồi." },
+          { "jp": "{日本語|にほんご}が{上手|じょうず}になってきましたね。", "vi": "Tiếng Nhật của bạn đã khá dần lên rồi nhỉ." },
+          { "jp": "{駅|えき}の{前|まえ}がにぎやかになってきました。", "vi": "Trước nhà ga đã dần trở nên nhộn nhịp." }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dir": "jv",
+        "jp": "{今|いま}、{宿題|しゅくだい}をしているところです。",
+        "vi": "Bây giờ tôi đang làm bài tập.",
+        "acceptVi": ["Giờ tôi đang làm bài tập", "Tôi đang làm bài tập", "Bây giờ mình đang làm bài tập"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Tôi vừa mới về đến nhà.",
+        "jp": "{今|いま}、{家|いえ}に{帰|かえ}ったところです。",
+        "acceptJp": ["今帰ったところです", "家に帰ったところです", "今、うちに帰ったところです", "ちょうど今、家に帰ったところです"],
+        "hint": "かえる → かえった ＋ ところです"
+      },
+      {
+        "dir": "jv",
+        "jp": "{最近|さいきん}、{暑|あつ}くなってきました。",
+        "vi": "Dạo này trời đã nóng dần lên.",
+        "acceptVi": ["Gần đây trời nóng dần lên", "Dạo này trời bắt đầu nóng lên", "Mấy hôm nay trời nóng dần lên rồi"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Bây giờ tôi chuẩn bị ăn cơm.",
+        "jp": "{今|いま}からご{飯|はん}を{食|た}べるところです。",
+        "acceptJp": ["これからご飯を食べるところです", "今ご飯を食べるところです"],
+        "hint": "たべる (thể từ điển) ＋ ところです"
+      },
+      {
+        "dir": "jv",
+        "jp": "{仕事|しごと}にだんだん{慣|な}れてきました。",
+        "vi": "Tôi đã dần quen với công việc.",
+        "acceptVi": ["Tôi dần dần quen với công việc rồi", "Mình đã dần quen việc", "Tôi đã quen dần với công việc"]
+      },
+      {
+        "dir": "vj",
+        "vi": "Thị trấn này đã dần trở nên yên tĩnh.",
+        "jp": "この{町|まち}は{静|しず}かになってきました。",
+        "acceptJp": ["この町はだんだん静かになってきました"],
+        "hint": "しずか ＋ に ＋ なって きました"
+      }
+    ]
+  }
+}

@@ -3,10 +3,11 @@ import { Search, Volume2, BookOpen, Star } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useProgress } from '@/hooks/useProgress'
-import { CATEGORIES, N5_VOCABULARY, speak } from '@/services/vocabularyService'
+import { CATEGORIES, VOCABULARY, speak } from '@/services/vocabularyService'
 import { MASTER_BOX, isMastered, srsLabel } from '@/services/srs'
 import type { WordCategory } from '@/types'
 import './VocabularyPage.css'
+import { LEVEL } from '@/services/course'
 
 const PAGE = 60
 
@@ -22,7 +23,7 @@ const STATUS: { id: StatusFilter; label: string }[] = [
 const fold = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd')
 
-const INDEX = N5_VOCABULARY.map((w) => ({
+const INDEX = VOCABULARY.map((w) => ({
   word: w,
   haystack: fold(`${w.kanji} ${w.kana} ${w.romaji} ${w.romaji.replace(/\s/g, '')} ${w.meaningVi}`),
 }))
@@ -50,8 +51,8 @@ export const VocabularyPage: React.FC = () => {
   )
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { ALL: N5_VOCABULARY.length }
-    for (const w of N5_VOCABULARY) c[w.category] = (c[w.category] ?? 0) + 1
+    const c: Record<string, number> = { ALL: VOCABULARY.length }
+    for (const w of VOCABULARY) c[w.category] = (c[w.category] ?? 0) + 1
     return c
   }, [])
 
@@ -61,11 +62,11 @@ export const VocabularyPage: React.FC = () => {
     <div className="vocab-container">
       <div className="vocab-header">
         <div>
-          <h1 className="vocab-title">Từ vựng JLPT N5</h1>
+          <h1 className="vocab-title">Từ vựng JLPT {LEVEL}</h1>
           <p className="vocab-sub">
-            {N5_VOCABULARY.length} từ · đã thuộc{' '}
+            {VOCABULARY.length} từ · đã thuộc{' '}
             <b>
-              {knownCount} ({Math.round((knownCount / N5_VOCABULARY.length) * 100)}%)
+              {knownCount} ({Math.round((knownCount / VOCABULARY.length) * 100)}%)
             </b>
           </p>
         </div>

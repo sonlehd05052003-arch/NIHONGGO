@@ -6,6 +6,7 @@ import { dayKey } from '@/services/srs'
 import type { KanjiItem } from '@/services/kanji'
 import { WordRow } from '@/features/study/shared'
 import type { StudyMode, VocabularyItem } from '@/types'
+import { LEVEL } from '@/services/course'
 
 const MODES: { mode: StudyMode; label: string }[] = [
   { mode: 'quiz', label: 'Trắc nghiệm' },
@@ -66,7 +67,7 @@ export const ReviewList: React.FC<{
   return (
     <div className="lessons-container review-list">
       <Button variant="ghost" size="sm" icon={<ArrowLeft size={16} />} onClick={onBack} className="review-list-back">
-        Lộ trình N5
+        Lộ trình {LEVEL}
       </Button>
 
       <div className="lessons-header">

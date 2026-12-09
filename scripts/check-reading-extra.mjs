@@ -1,14 +1,15 @@
 // Kiểm tra phần bổ sung bài đọc: node scripts/check-reading-extra.mjs [scripts/reading-extra/part-1.json ...]
 // Không truyền file → kiểm tra tất cả scripts/reading-extra/part-*.json
 import { readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkRuby } from './check-grammar.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIR = resolve(ROOT, 'scripts/reading-extra')
-const lessons = JSON.parse(readFileSync(resolve(ROOT, 'src/data/lessons.json'), 'utf8'))
-const n5 = JSON.parse(readFileSync(resolve(ROOT, 'src/data/n5.json'), 'utf8'))
+import { LESSONS_FILE, SRC_DIR, VOCAB_FILE } from './level.mjs'
+
+const DIR = resolve(SRC_DIR, 'reading-extra')
+const lessons = JSON.parse(readFileSync(LESSONS_FILE, 'utf8'))
+const n5 = JSON.parse(readFileSync(VOCAB_FILE, 'utf8'))
 const n5ById = new Map(n5.map((w) => [w.id, w]))
 
 const plain = (s) => s.replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1')
@@ -19,7 +20,7 @@ const HAS_KANJI = /[一-鿿々]/
 
 /** Đọc bài đọc gốc từ scripts/content/part-*.json */
 export function loadReadings() {
-  const CDIR = resolve(ROOT, 'scripts/content')
+  const CDIR = resolve(SRC_DIR, 'content')
   const out = {}
   for (const f of readdirSync(CDIR).filter((f) => /^part-\d+\.json$/.test(f)))
     Object.assign(out, JSON.parse(readFileSync(resolve(CDIR, f), 'utf8')).readings)

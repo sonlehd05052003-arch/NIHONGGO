@@ -7,6 +7,7 @@ import { CATEGORIES, buildDeck, shuffle } from '@/services/vocabularyService'
 import type { DeckFilter, QuizDirection, StudyMode, StudySettings, VocabularyItem } from '@/types'
 import { StudySession, type Session } from './StudySession'
 import './StudyPage.css'
+import { LEVEL } from '@/services/course'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode }[] = [
   { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={22} /> },
@@ -73,7 +74,7 @@ export const StudyPage: React.FC = () => {
   return (
     <div className="study-container">
       <div className="study-header">
-        <h1 className="study-title">Luyện tập từ vựng N5</h1>
+        <h1 className="study-title">Luyện tập từ vựng {LEVEL}</h1>
         <p className="study-sub">Chọn chế độ học và bộ từ, tiến độ được lưu tự động trên trình duyệt này.</p>
       </div>
 

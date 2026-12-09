@@ -1,0 +1,3412 @@
+{
+ "丁": {
+  "hv": "ĐINH",
+  "vi": "cẩn thận; khu phố",
+  "tip": "Hình cây đinh: nét ngang là mũ đinh, nét sổ móc là thân đinh cắm xuống.",
+  "ex": [
+   {
+    "jp": "{包丁|ほうちょう}",
+    "vi": "dao làm bếp"
+   },
+   {
+    "jp": "{丁目|ちょうめ}",
+    "vi": "khu phố (số …)"
+   }
+  ]
+ },
+ "世": {
+  "hv": "THẾ",
+  "vi": "đời, thế giới",
+  "tip": "Ba chữ thập 十 nối liền = ba mươi năm — quãng một đời người, một thế hệ.",
+  "ex": [
+   {
+    "jp": "{世紀|せいき}",
+    "vi": "thế kỷ"
+   },
+   {
+    "jp": "{世|よ}の{中|なか}",
+    "vi": "xã hội, cuộc đời"
+   }
+  ]
+ },
+ "主": {
+  "hv": "CHỦ",
+  "vi": "chủ, chính",
+  "tip": "Ngọn lửa (dấu chấm) trên cây đèn 王 — người giữ đèn trong nhà là chủ.",
+  "ex": [
+   {
+    "jp": "{主婦|しゅふ}",
+    "vi": "người nội trợ"
+   },
+   {
+    "jp": "{主|おも}な",
+    "vi": "chủ yếu"
+   }
+  ]
+ },
+ "乏": {
+  "hv": "PHẠP",
+  "vi": "thiếu thốn, nghèo",
+  "tip": "Hình người cúi gập, nghiêng ngả vì đói — thiếu thốn, nghèo (貧乏).",
+  "ex": [
+   {
+    "jp": "{乏|とぼ}しい",
+    "vi": "thiếu thốn, ít ỏi"
+   }
+  ]
+ },
+ "予": {
+  "hv": "DỰ",
+  "vi": "trước, dự (định)",
+  "tip": "Hình như cái thoi dệt đưa sợi sang trước — việc gì cũng phải sắp sẵn từ trước: dự định, dự báo.",
+  "ex": [
+   {
+    "jp": "{予報|よほう}",
+    "vi": "dự báo"
+   }
+  ]
+ },
+ "争": {
+  "hv": "TRANH",
+  "vi": "tranh giành, cạnh tranh",
+  "tip": "Hai bàn tay, một trên một dưới, cùng giật một cây gậy 亅 — tranh giành.",
+  "ex": [
+   {
+    "jp": "{戦争|せんそう}",
+    "vi": "chiến tranh"
+   },
+   {
+    "jp": "{争|あらそ}う",
+    "vi": "tranh giành"
+   }
+  ]
+ },
+ "亡": {
+  "hv": "VONG",
+  "vi": "mất, qua đời",
+  "tip": "Người 亠 nấp vào góc tường rồi biến mất luôn — mất đi, qua đời.",
+  "ex": [
+   {
+    "jp": "{死亡|しぼう}",
+    "vi": "tử vong"
+   },
+   {
+    "jp": "{亡命|ぼうめい}",
+    "vi": "lưu vong"
+   }
+  ]
+ },
+ "介": {
+  "hv": "GIỚI",
+  "vi": "giới thiệu, ở giữa",
+  "tip": "Người 人 đứng giữa hai cột trụ — kẻ đứng giữa làm trung gian, giới thiệu.",
+  "ex": [
+   {
+    "jp": "{介護|かいご}",
+    "vi": "chăm sóc (người già, người bệnh)"
+   },
+   {
+    "jp": "{仲介|ちゅうかい}",
+    "vi": "môi giới"
+   }
+  ]
+ },
+ "付": {
+  "hv": "PHÓ",
+  "vi": "gắn, dính, kèm theo",
+  "tip": "Người 亻 đưa tay 寸 ra dán một thứ lên người khác — gắn, đính kèm.",
+  "ex": [
+   {
+    "jp": "{受付|うけつけ}",
+    "vi": "quầy lễ tân"
+   }
+  ]
+ },
+ "伝": {
+  "hv": "TRUYỀN",
+  "vi": "truyền, truyền đạt",
+  "tip": "Người 亻 nói 云 cho người bên cạnh, người ấy lại nói tiếp — truyền đi.",
+  "ex": [
+   {
+    "jp": "{伝言|でんごん}",
+    "vi": "lời nhắn"
+   },
+   {
+    "jp": "{伝統|でんとう}",
+    "vi": "truyền thống"
+   }
+  ]
+ },
+ "伯": {
+  "hv": "BÁ",
+  "vi": "bác (anh chị của bố mẹ)",
+  "tip": "Người 亻 tóc đã bạc 白 trong họ — bậc bác, lớn hơn bố mẹ.",
+  "ex": [
+   {
+    "jp": "{伯爵|はくしゃく}",
+    "vi": "bá tước"
+   }
+  ]
+ },
+ "似": {
+  "hv": "TỰ",
+  "vi": "giống",
+  "tip": "Người 亻 lấy 以 người khác làm mẫu mà bắt chước — nên trông giống nhau.",
+  "ex": [
+   {
+    "jp": "{真似|まね}",
+    "vi": "sự bắt chước"
+   },
+   {
+    "jp": "{似顔絵|にがおえ}",
+    "vi": "tranh chân dung"
+   }
+  ]
+ },
+ "体": {
+  "hv": "THỂ",
+  "vi": "cơ thể, thân thể",
+  "tip": "Người 亻 và gốc 本 — cơ thể là cái gốc của mỗi con người.",
+  "ex": [
+   {
+    "jp": "{体育|たいいく}",
+    "vi": "thể dục"
+   },
+   {
+    "jp": "{体重|たいじゅう}",
+    "vi": "cân nặng"
+   }
+  ]
+ },
+ "信": {
+  "hv": "TÍN",
+  "vi": "tin, tín hiệu",
+  "tip": "Người 亻 giữ đúng lời 言 đã nói — đáng tin, có uy tín.",
+  "ex": [
+   {
+    "jp": "{自信|じしん}",
+    "vi": "sự tự tin"
+   },
+   {
+    "jp": "{返信|へんしん}",
+    "vi": "trả lời (thư, tin nhắn)"
+   }
+  ]
+ },
+ "倒": {
+  "hv": "ĐẢO",
+  "vi": "đổ, ngã",
+  "tip": "Người 亻 vừa đến 到 nơi thì kiệt sức đổ gục — ngã, đổ.",
+  "ex": [
+   {
+    "jp": "{面倒|めんどう}",
+    "vi": "phiền phức"
+   },
+   {
+    "jp": "{倒産|とうさん}",
+    "vi": "phá sản"
+   }
+  ]
+ },
+ "備": {
+  "hv": "BỊ",
+  "vi": "chuẩn bị, trang bị",
+  "tip": "Người 亻 cẩn thận cất mũi tên vào ống đựng bên hông — sẵn sàng phòng bị trước khi đi săn.",
+  "ex": [
+   {
+    "jp": "{備|そな}える",
+    "vi": "chuẩn bị, phòng bị"
+   }
+  ]
+ },
+ "僚": {
+  "hv": "LIÊU",
+  "vi": "đồng nghiệp, quan chức",
+  "tip": "Những người 亻 cùng thắp đuốc 尞 làm việc đêm — bạn cùng chỗ làm: đồng nghiệp.",
+  "ex": [
+   {
+    "jp": "{官僚|かんりょう}",
+    "vi": "quan chức"
+   }
+  ]
+ },
+ "優": {
+  "hv": "ƯU",
+  "vi": "hiền dịu, ưu tú",
+  "tip": "Người 亻 biết lo 憂 cho người khác — hiền dịu; người như thế cũng là kẻ ưu tú.",
+  "ex": [
+   {
+    "jp": "{優勝|ゆうしょう}",
+    "vi": "vô địch"
+   },
+   {
+    "jp": "{女優|じょゆう}",
+    "vi": "nữ diễn viên"
+   }
+  ]
+ },
+ "光": {
+  "hv": "QUANG",
+  "vi": "ánh sáng",
+  "tip": "Ngọn lửa cháy trên đầu người đang đi 儿 — người cầm đuốc tỏa ánh sáng.",
+  "ex": [
+   {
+    "jp": "{観光|かんこう}",
+    "vi": "tham quan du lịch"
+   },
+   {
+    "jp": "{光|ひか}る",
+    "vi": "chiếu sáng, lấp lánh"
+   }
+  ]
+ },
+ "全": {
+  "hv": "TOÀN",
+  "vi": "toàn bộ, vẹn toàn",
+  "tip": "Dưới mái 人 là viên ngọc 王 không tì vết — vẹn toàn, đầy đủ.",
+  "ex": [
+   {
+    "jp": "{全部|ぜんぶ}",
+    "vi": "toàn bộ"
+   },
+   {
+    "jp": "{全然|ぜんぜん}",
+    "vi": "hoàn toàn (không)"
+   }
+  ]
+ },
+ "具": {
+  "hv": "CỤ",
+  "vi": "dụng cụ, đồ dùng",
+  "tip": "Hai tay (phần dưới) nâng một vật như cái hộp 目 lên — đồ vật cầm dùng được: dụng cụ.",
+  "ex": [
+   {
+    "jp": "{道具|どうぐ}",
+    "vi": "dụng cụ"
+   },
+   {
+    "jp": "{家具|かぐ}",
+    "vi": "đồ đạc trong nhà"
+   }
+  ]
+ },
+ "内": {
+  "hv": "NỘI",
+  "vi": "bên trong",
+  "tip": "Người 人 bước vào trong khung cửa 冂 — bên trong.",
+  "ex": [
+   {
+    "jp": "{国内|こくない}",
+    "vi": "trong nước"
+   },
+   {
+    "jp": "{家内|かない}",
+    "vi": "vợ (tôi)"
+   }
+  ]
+ },
+ "別": {
+  "hv": "BIỆT",
+  "vi": "khác, riêng, chia tay",
+  "tip": "Con dao 刂 lóc thịt khỏi xương — tách riêng ra, khác biệt, chia lìa.",
+  "ex": [
+   {
+    "jp": "{別|べつ}の",
+    "vi": "khác"
+   },
+   {
+    "jp": "{別|わか}れる",
+    "vi": "chia tay"
+   }
+  ]
+ },
+ "刻": {
+  "hv": "KHẮC",
+  "vi": "khắc, thời khắc",
+  "tip": "Con dao 刂 khắc vạch lên cột đo giờ 亥 — mỗi vạch là một khắc thời gian; đến trễ là quá khắc.",
+  "ex": [
+   {
+    "jp": "{時刻|じこく}",
+    "vi": "giờ, thời khắc"
+   },
+   {
+    "jp": "{深刻|しんこく}",
+    "vi": "nghiêm trọng"
+   }
+  ]
+ },
+ "則": {
+  "hv": "TẮC",
+  "vi": "quy tắc, phép tắc",
+  "tip": "Luật lệ được khắc bằng dao 刂 lên cái vạc đồng 貝 — đã khắc lên đồng thì thành quy tắc, không đổi.",
+  "ex": [
+   {
+    "jp": "{反則|はんそく}",
+    "vi": "phạm luật"
+   }
+  ]
+ },
+ "助": {
+  "hv": "TRỢ",
+  "vi": "giúp đỡ",
+  "tip": "Dùng sức 力 chống thêm vào chồng đồ 且 sắp đổ — trợ giúp.",
+  "ex": [
+   {
+    "jp": "{助手|じょしゅ}",
+    "vi": "trợ lý"
+   },
+   {
+    "jp": "{救助|きゅうじょ}",
+    "vi": "cứu hộ"
+   }
+  ]
+ },
+ "務": {
+  "hv": "VỤ",
+  "vi": "nhiệm vụ, đảm nhiệm",
+  "tip": "Cầm giáo 矛, vung gậy 攵, dốc hết sức 力 — làm tròn nhiệm vụ.",
+  "ex": [
+   {
+    "jp": "{事務所|じむしょ}",
+    "vi": "văn phòng"
+   },
+   {
+    "jp": "{義務|ぎむ}",
+    "vi": "nghĩa vụ"
+   }
+  ]
+ },
+ "勝": {
+  "hv": "THẮNG",
+  "vi": "thắng",
+  "tip": "Thân mình 月 chèo thuyền, dốc sức 力 về đích trước tiên — chiến thắng.",
+  "ex": [
+   {
+    "jp": "{勝負|しょうぶ}",
+    "vi": "thắng thua, trận đấu"
+   },
+   {
+    "jp": "{勝手|かって}",
+    "vi": "tự ý"
+   }
+  ]
+ },
+ "包": {
+  "hv": "BAO",
+  "vi": "bọc, gói",
+  "tip": "Bào thai 巳 nằm cuộn tròn, được bọc 勹 kín trong bụng mẹ — bao bọc.",
+  "ex": [
+   {
+    "jp": "{包丁|ほうちょう}",
+    "vi": "dao làm bếp"
+   },
+   {
+    "jp": "{小包|こづつみ}",
+    "vi": "bưu kiện"
+   }
+  ]
+ },
+ "化": {
+  "hv": "HÓA",
+  "vi": "biến đổi, hóa",
+  "tip": "Một người 亻 đứng thẳng, một người 匕 lộn ngược — người đổi hình dạng: biến hóa.",
+  "ex": [
+   {
+    "jp": "{文化|ぶんか}",
+    "vi": "văn hóa"
+   },
+   {
+    "jp": "{変化|へんか}",
+    "vi": "sự thay đổi"
+   }
+  ]
+ },
+ "卒": {
+  "hv": "TỐT",
+  "vi": "tốt nghiệp; lính",
+  "tip": "Mũ 亠, hai người 人人 và số 十 — đoàn lính mặc đồng phục; hết hạn là tốt nghiệp ra quân.",
+  "ex": [
+   {
+    "jp": "{卒論|そつろん}",
+    "vi": "luận văn tốt nghiệp"
+   }
+  ]
+ },
+ "卓": {
+  "hv": "TRÁC",
+  "vi": "bàn; xuất sắc",
+  "tip": "Mặt trời 日 sáng cao trên chữ 十 — nổi bật hơn hẳn; cũng chỉ mặt bàn cao.",
+  "ex": [
+   {
+    "jp": "{食卓|しょくたく}",
+    "vi": "bàn ăn"
+   },
+   {
+    "jp": "{電卓|でんたく}",
+    "vi": "máy tính bỏ túi"
+   }
+  ]
+ },
+ "厳": {
+  "hv": "NGHIÊM",
+  "vi": "nghiêm khắc, khắt khe",
+  "tip": "Kẻ dũng cảm 敢 đứng dưới vách núi 厂 cao chót vót — phải nghiêm trang, không đùa.",
+  "ex": [
+   {
+    "jp": "{厳重|げんじゅう}",
+    "vi": "nghiêm ngặt"
+   }
+  ]
+ },
+ "参": {
+  "hv": "THAM",
+  "vi": "tham gia; đến (khiêm)",
+  "tip": "Ba nét chéo 彡 như ba người chen nhau dưới cái mũ — cùng nhau tham gia.",
+  "ex": [
+   {
+    "jp": "{参加|さんか}",
+    "vi": "tham gia"
+   },
+   {
+    "jp": "{参考|さんこう}",
+    "vi": "tham khảo"
+   }
+  ]
+ },
+ "受": {
+  "hv": "THỤ",
+  "vi": "nhận, tiếp nhận; thi",
+  "tip": "Bàn tay trên 爫 trao, bàn tay dưới 又 đỡ, ở giữa là món đồ 冖 — một bên đưa, một bên nhận.",
+  "ex": [
+   {
+    "jp": "{受付|うけつけ}",
+    "vi": "quầy lễ tân"
+   }
+  ]
+ },
+ "叱": {
+  "hv": "SẤT",
+  "vi": "mắng",
+  "tip": "Cái miệng 口 hét ra lời sắc như nhát chém 七 — mắng mỏ.",
+  "ex": [
+   {
+    "jp": "{叱|しか}られる",
+    "vi": "bị mắng"
+   }
+  ]
+ },
+ "合": {
+  "hv": "HỢP",
+  "vi": "hợp, vừa, khớp",
+  "tip": "Cái nắp 亼 đậy khít lên miệng hộp 口 — vừa khớp, hợp nhau.",
+  "ex": [
+   {
+    "jp": "{試合|しあい}",
+    "vi": "trận đấu"
+   },
+   {
+    "jp": "{合|あ}う",
+    "vi": "hợp, vừa"
+   }
+  ]
+ },
+ "和": {
+  "hv": "HÒA",
+  "vi": "hòa thuận; kiểu Nhật",
+  "tip": "Lúa 禾 đủ cho mọi miệng 口 ăn — no đủ thì hòa thuận, bình yên.",
+  "ex": [
+   {
+    "jp": "{平和|へいわ}",
+    "vi": "hòa bình"
+   },
+   {
+    "jp": "{和室|わしつ}",
+    "vi": "phòng kiểu Nhật"
+   }
+  ]
+ },
+ "咲": {
+  "hv": "TIẾU",
+  "vi": "nở (hoa)",
+  "tip": "Miệng 口 cười tươi như hoa nở — chữ này vốn cùng gốc với 笑 (cười).",
+  "ex": [
+   {
+    "jp": "{花|はな}が{咲|さ}く",
+    "vi": "hoa nở"
+   }
+  ]
+ },
+ "咳": {
+  "hv": "KHÁI",
+  "vi": "ho",
+  "tip": "Miệng 口 bật ra tiếng khụ khụ như con lợn 亥 khịt mũi — ho.",
+  "ex": [
+   {
+    "jp": "{咳止|せきど}め",
+    "vi": "thuốc ho"
+   }
+  ]
+ },
+ "員": {
+  "hv": "VIÊN",
+  "vi": "nhân viên, thành viên",
+  "tip": "Cái miệng 口 đặt trên đồng tiền 貝 — mỗi miệng ăn lương là một nhân viên.",
+  "ex": [
+   {
+    "jp": "{全員|ぜんいん}",
+    "vi": "tất cả mọi người"
+   },
+   {
+    "jp": "{会員|かいいん}",
+    "vi": "hội viên"
+   }
+  ]
+ },
+ "喉": {
+  "hv": "HẦU",
+  "vi": "họng, cổ họng",
+  "tip": "Miệng 口 đi với chữ hầu 侯 — yết hầu nằm ngay sau miệng.",
+  "ex": [
+   {
+    "jp": "{喉|のど}が{渇|かわ}く",
+    "vi": "khát nước"
+   }
+  ]
+ },
+ "嘘": {
+  "hv": "HƯ",
+  "vi": "nói dối",
+  "tip": "Miệng 口 nói chuyện rỗng tuếch 虚 — lời hư, lời dối.",
+  "ex": [
+   {
+    "jp": "{嘘|うそ}つき",
+    "vi": "kẻ nói dối"
+   }
+  ]
+ },
+ "噛": {
+  "hv": "GIẢO",
+  "vi": "cắn, nhai",
+  "tip": "Miệng 口 và răng 歯 — dùng răng trong miệng để cắn, nhai.",
+  "ex": [
+   {
+    "jp": "{噛|か}み{付|つ}く",
+    "vi": "cắn chặt, ngoạm"
+   }
+  ]
+ },
+ "坊": {
+  "hv": "PHƯỜNG",
+  "vi": "phường; chú bé; nhà sư",
+  "tip": "Mảnh đất 土 chia ô vuông 方 — một khu phường; cậu bé quanh phường ngủ quên là 寝坊.",
+  "ex": [
+   {
+    "jp": "{赤|あか}ん{坊|ぼう}",
+    "vi": "em bé"
+   }
+  ]
+ },
+ "報": {
+  "hv": "BÁO",
+  "vi": "báo, tin tức; đền đáp",
+  "tip": "Bên trái là cái gông 幸, bên phải tay giữ một người — bắt kẻ có tội rồi báo lên quan.",
+  "ex": [
+   {
+    "jp": "{情報|じょうほう}",
+    "vi": "thông tin"
+   },
+   {
+    "jp": "{報告|ほうこく}",
+    "vi": "báo cáo"
+   }
+  ]
+ },
+ "壊": {
+  "hv": "HOẠI",
+  "vi": "làm hỏng, phá",
+  "tip": "Đất 土 nứt toác như vạt áo rách — tường đất sụp đổ, hư hoại.",
+  "ex": [
+   {
+    "jp": "{破壊|はかい}",
+    "vi": "phá hoại"
+   }
+  ]
+ },
+ "失": {
+  "hv": "THẤT",
+  "vi": "mất, lỗi",
+  "tip": "Đồ vật tuột khỏi bàn tay 手 (nét chéo vọt ra ngoài) — đánh mất.",
+  "ex": [
+   {
+    "jp": "{失|うしな}う",
+    "vi": "đánh mất"
+   },
+   {
+    "jp": "{失業|しつぎょう}",
+    "vi": "thất nghiệp"
+   }
+  ]
+ },
+ "妻": {
+  "hv": "THÊ",
+  "vi": "vợ",
+  "tip": "Người phụ nữ 女 tay 彐 cầm cây trâm cài tóc 十 — người vợ đã búi tóc lấy chồng.",
+  "ex": [
+   {
+    "jp": "{夫妻|ふさい}",
+    "vi": "vợ chồng"
+   },
+   {
+    "jp": "{妻子|さいし}",
+    "vi": "vợ con"
+   }
+  ]
+ },
+ "娘": {
+  "hv": "NƯƠNG",
+  "vi": "con gái",
+  "tip": "Người con gái 女 nết na, xinh đẹp 良 — cô nương, con gái.",
+  "ex": [
+   {
+    "jp": "{一人娘|ひとりむすめ}",
+    "vi": "con gái một"
+   }
+  ]
+ },
+ "嬉": {
+  "hv": "HI",
+  "vi": "vui mừng",
+  "tip": "Người phụ nữ 女 đang vui 喜 cười hớn hở — vui mừng.",
+  "ex": [
+   {
+    "jp": "{嬉|うれ}しさ",
+    "vi": "niềm vui"
+   }
+  ]
+ },
+ "季": {
+  "hv": "QUÝ",
+  "vi": "mùa",
+  "tip": "Lúa 禾 ở trên, đứa trẻ 子 ở dưới — lúa và trẻ con đều lớn lên theo từng mùa.",
+  "ex": [
+   {
+    "jp": "{四季|しき}",
+    "vi": "bốn mùa"
+   },
+   {
+    "jp": "{雨季|うき}",
+    "vi": "mùa mưa"
+   }
+  ]
+ },
+ "孫": {
+  "hv": "TÔN",
+  "vi": "cháu",
+  "tip": "Con 子 nối tiếp bằng sợi dây dòng họ 系 — dòng dõi kéo dài đến đời cháu.",
+  "ex": [
+   {
+    "jp": "{子孫|しそん}",
+    "vi": "con cháu"
+   },
+   {
+    "jp": "{初孫|はつまご}",
+    "vi": "cháu đầu lòng"
+   }
+  ]
+ },
+ "守": {
+  "hv": "THỦ",
+  "vi": "giữ, bảo vệ",
+  "tip": "Bàn tay 寸 canh giữ dưới mái nhà 宀 — giữ nhà, bảo vệ, tuân thủ.",
+  "ex": [
+   {
+    "jp": "{留守|るす}",
+    "vi": "vắng nhà"
+   }
+  ]
+ },
+ "定": {
+  "hv": "ĐỊNH",
+  "vi": "định, quyết định",
+  "tip": "Đôi chân 正 dừng hẳn dưới mái nhà 宀 — ở yên một chỗ, đã định rồi thì không đổi.",
+  "ex": [
+   {
+    "jp": "{定休日|ていきゅうび}",
+    "vi": "ngày nghỉ định kỳ"
+   }
+  ]
+ },
+ "寂": {
+  "hv": "TỊCH",
+  "vi": "cô đơn, vắng lặng",
+  "tip": "Dưới mái nhà 宀 chỉ còn ông chú 叔 ngồi một mình — vắng lặng, cô đơn.",
+  "ex": [
+   {
+    "jp": "{静寂|せいじゃく}",
+    "vi": "sự tĩnh lặng"
+   }
+  ]
+ },
+ "寄": {
+  "hv": "KÝ",
+  "vi": "ghé, gửi, lại gần",
+  "tip": "Dưới mái nhà 宀 có thứ lạ 奇 — đi ngang qua thì ghé vào xem, gửi nhờ.",
+  "ex": [
+   {
+    "jp": "{年寄|としよ}り",
+    "vi": "người già"
+   },
+   {
+    "jp": "{寄付|きふ}",
+    "vi": "quyên góp"
+   }
+  ]
+ },
+ "察": {
+  "hv": "SÁT",
+  "vi": "xem xét, quan sát",
+  "tip": "Trong nhà 宀 đang làm lễ 祭, phải để ý kỹ từng việc — xem xét, quan sát.",
+  "ex": [
+   {
+    "jp": "{観察|かんさつ}",
+    "vi": "quan sát"
+   },
+   {
+    "jp": "{診察|しんさつ}",
+    "vi": "khám bệnh"
+   }
+  ]
+ },
+ "寧": {
+  "hv": "NINH",
+  "vi": "yên ổn, cẩn thận",
+  "tip": "Dưới mái nhà 宀 lòng 心 yên, bát 皿 đầy cơm — an ninh, yên ổn.",
+  "ex": [
+   {
+    "jp": "{丁寧語|ていねいご}",
+    "vi": "thể lịch sự"
+   }
+  ]
+ },
+ "射": {
+  "hv": "XẠ",
+  "vi": "bắn; tiêm",
+  "tip": "Thân người 身 kéo cung bằng bàn tay 寸 — bắn tên; mũi kim tiêm đâm vào cũng là 射.",
+  "ex": [
+   {
+    "jp": "{発射|はっしゃ}",
+    "vi": "phóng, bắn"
+   }
+  ]
+ },
+ "将": {
+  "hv": "TƯƠNG, TƯỚNG",
+  "vi": "sắp tới; tướng",
+  "tip": "Bàn tay 寸 dâng miếng thịt 夕 cho vị tướng — người sẽ dẫn quân trong tương lai.",
+  "ex": [
+   {
+    "jp": "{将棋|しょうぎ}",
+    "vi": "cờ tướng Nhật"
+   }
+  ]
+ },
+ "尊": {
+  "hv": "TÔN",
+  "vi": "tôn kính, quý",
+  "tip": "Hai tay 寸 nâng bình rượu quý 酋 dâng lên bề trên — tôn kính.",
+  "ex": [
+   {
+    "jp": "{尊重|そんちょう}",
+    "vi": "tôn trọng"
+   }
+  ]
+ },
+ "尻": {
+  "hv": "KHÀO",
+  "vi": "mông",
+  "tip": "Thân người 尸 ngồi xuống, phần chín 九 ở dưới cùng — cái mông.",
+  "ex": [
+   {
+    "jp": "{尻尾|しっぽ}",
+    "vi": "cái đuôi"
+   }
+  ]
+ },
+ "届": {
+  "hv": "GIỚI",
+  "vi": "gửi tới, đến nơi",
+  "tip": "Người 尸 cúi xuống đưa ra một cái hộp 由 — chuyển đến tận tay.",
+  "ex": [
+   {
+    "jp": "{届|とど}く",
+    "vi": "đến nơi, tới"
+   },
+   {
+    "jp": "{欠席届|けっせきとどけ}",
+    "vi": "đơn xin vắng mặt"
+   }
+  ]
+ },
+ "展": {
+  "hv": "TRIỂN",
+  "vi": "mở rộng, trưng bày",
+  "tip": "Người 尸 trải tấm áo 衣 rộng ra cho mọi người xem — trưng bày, triển lãm.",
+  "ex": [
+   {
+    "jp": "{発展|はってん}",
+    "vi": "phát triển"
+   },
+   {
+    "jp": "{展示|てんじ}",
+    "vi": "trưng bày"
+   }
+  ]
+ },
+ "工": {
+  "hv": "CÔNG",
+  "vi": "công, chế tạo",
+  "tip": "Hình cái thước thợ: hai nét ngang nối bằng một nét đứng — đồ nghề của thợ, công việc.",
+  "ex": [
+   {
+    "jp": "{工場|こうじょう}",
+    "vi": "nhà máy"
+   },
+   {
+    "jp": "{大工|だいく}",
+    "vi": "thợ mộc"
+   }
+  ]
+ },
+ "市": {
+  "hv": "THỊ",
+  "vi": "chợ, thành phố",
+  "tip": "Mái che 亠 trên tấm vải 巾 bày bán — chợ; chợ đông dần thành thành phố.",
+  "ex": [
+   {
+    "jp": "{市場|いちば}",
+    "vi": "chợ"
+   },
+   {
+    "jp": "{市役所|しやくしょ}",
+    "vi": "tòa thị chính"
+   }
+  ]
+ },
+ "席": {
+  "hv": "TỊCH",
+  "vi": "chỗ ngồi",
+  "tip": "Dưới mái 广 trải tấm chiếu vải 巾 cho cả hai mươi 廿 người — chỗ ngồi.",
+  "ex": [
+   {
+    "jp": "{座席|ざせき}",
+    "vi": "chỗ ngồi"
+   },
+   {
+    "jp": "{欠席|けっせき}",
+    "vi": "vắng mặt"
+   }
+  ]
+ },
+ "幸": {
+  "hv": "HẠNH",
+  "vi": "hạnh phúc, may mắn",
+  "tip": "Trên là đất 土, dưới là chữ khô 干 thêm hai chấm — đất ráo, được mùa: hạnh phúc.",
+  "ex": [
+   {
+    "jp": "{不幸|ふこう}",
+    "vi": "bất hạnh"
+   },
+   {
+    "jp": "{幸|さいわ}い",
+    "vi": "may mắn"
+   }
+  ]
+ },
+ "幹": {
+  "hv": "CÁN",
+  "vi": "thân cây, chủ chốt",
+  "tip": "Mặt trời 日 rọi xuống, thân cây khô 干 vẫn đứng vững — thân chính, phần cốt cán.",
+  "ex": [
+   {
+    "jp": "{幹|みき}",
+    "vi": "thân cây"
+   },
+   {
+    "jp": "{幹事|かんじ}",
+    "vi": "người tổ chức (tiệc)"
+   }
+  ]
+ },
+ "式": {
+  "hv": "THỨC",
+  "vi": "nghi thức, kiểu",
+  "tip": "Người thợ 工 cắm cọc 弋 đánh dấu đúng theo khuôn — khuôn phép, nghi thức.",
+  "ex": [
+   {
+    "jp": "{入学式|にゅうがくしき}",
+    "vi": "lễ nhập học"
+   },
+   {
+    "jp": "{正式|せいしき}",
+    "vi": "chính thức"
+   }
+  ]
+ },
+ "張": {
+  "hv": "TRƯƠNG",
+  "vi": "căng, giương",
+  "tip": "Cây cung 弓 kéo dây dài 長 ra — căng, giương.",
+  "ex": [
+   {
+    "jp": "{張|は}る",
+    "vi": "dán, căng"
+   },
+   {
+    "jp": "{主張|しゅちょう}",
+    "vi": "chủ trương, khẳng định"
+   }
+  ]
+ },
+ "役": {
+  "hv": "DỊCH",
+  "vi": "vai trò, chức vụ",
+  "tip": "Bước đi 彳 tay cầm giáo 殳 làm phận sự canh gác — vai trò, nhiệm vụ.",
+  "ex": [
+   {
+    "jp": "{役所|やくしょ}",
+    "vi": "cơ quan hành chính"
+   },
+   {
+    "jp": "{役者|やくしゃ}",
+    "vi": "diễn viên"
+   }
+  ]
+ },
+ "得": {
+  "hv": "ĐẮC",
+  "vi": "được, đạt được; giỏi",
+  "tip": "Bước đi 彳, nhặt được vỏ sò quý (viết gọn thành 旦) bằng tay 寸 — ra đường mà có được của: đắc ý.",
+  "ex": [
+   {
+    "jp": "{得|え}る",
+    "vi": "đạt được"
+   }
+  ]
+ },
+ "復": {
+  "hv": "PHỤC",
+  "vi": "trở lại, phục hồi",
+  "tip": "Bước 彳 đi rồi lại quay về 复 trên con đường cũ — trở lại, ôn lại.",
+  "ex": [
+   {
+    "jp": "{往復|おうふく}",
+    "vi": "khứ hồi"
+   },
+   {
+    "jp": "{回復|かいふく}",
+    "vi": "hồi phục"
+   }
+  ]
+ },
+ "心": {
+  "hv": "TÂM",
+  "vi": "tim, lòng",
+  "tip": "Hình trái tim với ba giọt máu bắn quanh — tim, tấm lòng.",
+  "ex": [
+   {
+    "jp": "{心|こころ}",
+    "vi": "trái tim, tâm hồn"
+   },
+   {
+    "jp": "{中心|ちゅうしん}",
+    "vi": "trung tâm"
+   }
+  ]
+ },
+ "必": {
+  "hv": "TẤT",
+  "vi": "tất yếu, nhất định",
+  "tip": "Trái tim 心 bị một nét xiên đâm chéo — đã quyết rồi thì tất nhiên phải làm.",
+  "ex": [
+   {
+    "jp": "{必死|ひっし}",
+    "vi": "liều mạng, hết sức"
+   }
+  ]
+ },
+ "念": {
+  "hv": "NIỆM",
+  "vi": "ý nghĩ, nhớ",
+  "tip": "Bây giờ 今 đặt trên tim 心 — điều đang nghĩ trong lòng lúc này: ý niệm.",
+  "ex": [
+   {
+    "jp": "{記念|きねん}",
+    "vi": "kỷ niệm"
+   },
+   {
+    "jp": "{念|ねん}のため",
+    "vi": "để cho chắc"
+   }
+  ]
+ },
+ "怒": {
+  "hv": "NỘ",
+  "vi": "giận",
+  "tip": "Kẻ nô lệ 奴 bị đối xử tệ, trong lòng 心 sôi sục — tức giận.",
+  "ex": [
+   {
+    "jp": "{怒鳴|どな}る",
+    "vi": "quát tháo"
+   }
+  ]
+ },
+ "怖": {
+  "hv": "BỐ",
+  "vi": "sợ",
+  "tip": "Lòng 忄 run rẩy như tấm vải 布 bay phần phật trong gió — sợ hãi.",
+  "ex": [
+   {
+    "jp": "{恐怖|きょうふ}",
+    "vi": "nỗi sợ hãi"
+   }
+  ]
+ },
+ "急": {
+  "hv": "CẤP",
+  "vi": "gấp, vội, khẩn cấp",
+  "tip": "Tay vươn ra 彐 đuổi theo người phía trước 𠂊, trái tim 心 đập thình thịch — vội vã, gấp gáp.",
+  "ex": [
+   {
+    "jp": "{急行|きゅうこう}",
+    "vi": "tàu tốc hành"
+   },
+   {
+    "jp": "{特急|とっきゅう}",
+    "vi": "tàu tốc hành đặc biệt"
+   }
+  ]
+ },
+ "性": {
+  "hv": "TÍNH",
+  "vi": "tính chất, giới tính",
+  "tip": "Lòng 忄 có từ khi sinh 生 ra — bản tính; cũng chỉ giới tính.",
+  "ex": [
+   {
+    "jp": "{性格|せいかく}",
+    "vi": "tính cách"
+   },
+   {
+    "jp": "{個性|こせい}",
+    "vi": "cá tính"
+   }
+  ]
+ },
+ "怪": {
+  "hv": "QUÁI",
+  "vi": "lạ, kỳ quái; bị thương",
+  "tip": "Lòng 忄 hoang mang khi thấy bàn tay 又 thò lên từ mặt đất 土 — chuyện quái lạ!",
+  "ex": [
+   {
+    "jp": "{怪|あや}しい",
+    "vi": "đáng ngờ"
+   }
+  ]
+ },
+ "恥": {
+  "hv": "SỈ",
+  "vi": "xấu hổ",
+  "tip": "Tai 耳 nghe lời chê, lòng 心 nóng ran, đỏ cả tai — xấu hổ.",
+  "ex": [
+   {
+    "jp": "{恥|はじ}",
+    "vi": "sự xấu hổ"
+   }
+  ]
+ },
+ "息": {
+  "hv": "TỨC",
+  "vi": "hơi thở; con trai",
+  "tip": "Hơi đi từ mũi 自 xuống tận tim 心 — hơi thở.",
+  "ex": [
+   {
+    "jp": "{息|いき}",
+    "vi": "hơi thở"
+   },
+   {
+    "jp": "{休息|きゅうそく}",
+    "vi": "nghỉ ngơi"
+   }
+  ]
+ },
+ "悲": {
+  "hv": "BI",
+  "vi": "buồn, đau thương",
+  "tip": "Trái tim 心 bị xé làm hai nửa trái ngược 非 — đau buồn.",
+  "ex": [
+   {
+    "jp": "{悲劇|ひげき}",
+    "vi": "bi kịch"
+   }
+  ]
+ },
+ "感": {
+  "hv": "CẢM",
+  "vi": "cảm giác, cảm xúc",
+  "tip": "Tất cả 咸 dồn vào trái tim 心 — điều chạm đến lòng: cảm xúc.",
+  "ex": [
+   {
+    "jp": "{感謝|かんしゃ}",
+    "vi": "cảm tạ"
+   },
+   {
+    "jp": "{感想|かんそう}",
+    "vi": "cảm tưởng"
+   }
+  ]
+ },
+ "慢": {
+  "hv": "MẠN",
+  "vi": "chậm; kiêu ngạo; chịu đựng",
+  "tip": "Lòng 忄 duỗi dài 曼 ra, chẳng vội vàng — chậm rãi, nén lòng chịu đựng.",
+  "ex": [
+   {
+    "jp": "{自慢|じまん}",
+    "vi": "khoe khoang"
+   }
+  ]
+ },
+ "慣": {
+  "hv": "QUÁN",
+  "vi": "quen, thói quen",
+  "tip": "Lòng 忄 xâu chuỗi tiền 貫 mỗi ngày — làm mãi thành quen tay: tập quán.",
+  "ex": [
+   {
+    "jp": "{慣|な}れる",
+    "vi": "quen với"
+   }
+  ]
+ },
+ "慮": {
+  "hv": "LỰ",
+  "vi": "lo nghĩ, cân nhắc",
+  "tip": "Có hổ 虍 trên đầu, phải suy nghĩ 思 thật kỹ — lo nghĩ, cân nhắc.",
+  "ex": [
+   {
+    "jp": "{配慮|はいりょ}",
+    "vi": "sự quan tâm, chu đáo"
+   },
+   {
+    "jp": "{考慮|こうりょ}",
+    "vi": "cân nhắc"
+   }
+  ]
+ },
+ "我": {
+  "hv": "NGÃ",
+  "vi": "ta, bản thân",
+  "tip": "Tay 手 cầm ngọn giáo 戈 tự vệ — giữ lấy bản thân mình: bản ngã.",
+  "ex": [
+   {
+    "jp": "{我慢|がまん}",
+    "vi": "chịu đựng"
+   }
+  ]
+ },
+ "戻": {
+  "hv": "LỆ",
+  "vi": "quay lại, trả lại",
+  "tip": "Con chó 大 chạy ra khỏi cửa 戸 rồi lại quay về — trở lại.",
+  "ex": [
+   {
+    "jp": "{戻|もど}す",
+    "vi": "trả lại, đặt lại"
+   },
+   {
+    "jp": "{払|はら}い{戻|もど}し",
+    "vi": "hoàn tiền"
+   }
+  ]
+ },
+ "打": {
+  "hv": "ĐẢ",
+  "vi": "đánh, gõ",
+  "tip": "Tay 扌 cầm búa đóng cây đinh 丁 — đánh, gõ.",
+  "ex": [
+   {
+    "jp": "{打|う}ち{合|あ}わせ",
+    "vi": "cuộc họp bàn"
+   }
+  ]
+ },
+ "払": {
+  "hv": "PHẤT",
+  "vi": "trả tiền, gạt đi",
+  "tip": "Tay 扌 phẩy cái 厶 đi — gạt đi; trả tiền xong là phủi tay.",
+  "ex": [
+   {
+    "jp": "{支払|しはら}い",
+    "vi": "sự thanh toán"
+   }
+  ]
+ },
+ "押": {
+  "hv": "ÁP",
+  "vi": "ấn, đẩy",
+  "tip": "Tay 扌 đè lên lớp vỏ cứng 甲 — ấn mạnh xuống.",
+  "ex": [
+   {
+    "jp": "{押|お}し{入|い}れ",
+    "vi": "tủ âm tường"
+   }
+  ]
+ },
+ "拶": {
+  "hv": "TẠT",
+  "vi": "chào hỏi (挨拶)",
+  "tip": "Tay 扌 vẫy, như dòng nước 巛 chảy tới lúc chiều tối 夕 — gặp nhau thì chào hỏi.",
+  "ex": [
+   {
+    "jp": "{挨拶状|あいさつじょう}",
+    "vi": "thư chào hỏi"
+   }
+  ]
+ },
+ "拾": {
+  "hv": "THẬP",
+  "vi": "nhặt",
+  "tip": "Tay 扌 gom 合 những thứ rơi vãi lại — nhặt lên; còn dùng để viết số mười.",
+  "ex": [
+   {
+    "jp": "{拾|ひろ}い{物|もの}",
+    "vi": "đồ nhặt được"
+   }
+  ]
+ },
+ "指": {
+  "hv": "CHỈ",
+  "vi": "ngón tay, chỉ",
+  "tip": "Tay 扌 giơ ngón ra chỉ món ngon 旨 — ngón tay, chỉ trỏ.",
+  "ex": [
+   {
+    "jp": "{指|さ}す",
+    "vi": "chỉ, trỏ"
+   },
+   {
+    "jp": "{指定席|していせき}",
+    "vi": "ghế đặt trước"
+   }
+  ]
+ },
+ "挨": {
+  "hv": "AI",
+  "vi": "chào hỏi (挨拶)",
+  "tip": "Tay 扌 khẽ đẩy, chen đến gần người kia mà nói 矣 — tiến lại chào hỏi.",
+  "ex": [
+   {
+    "jp": "{挨拶状|あいさつじょう}",
+    "vi": "thư chào hỏi"
+   }
+  ]
+ },
+ "捕": {
+  "hv": "BỘ",
+  "vi": "bắt",
+  "tip": "Tay 扌 chộp lấy tấm lưới 甫 trùm xuống — bắt giữ.",
+  "ex": [
+   {
+    "jp": "{逮捕|たいほ}",
+    "vi": "bắt giữ"
+   },
+   {
+    "jp": "{捕|と}る",
+    "vi": "bắt (cá, thú)"
+   }
+  ]
+ },
+ "捨": {
+  "hv": "XẢ",
+  "vi": "vứt bỏ",
+  "tip": "Tay 扌 ném đồ cũ ra khỏi nhà 舎 — vứt bỏ.",
+  "ex": [
+   {
+    "jp": "{捨|す}て{猫|ねこ}",
+    "vi": "mèo bị bỏ rơi"
+   },
+   {
+    "jp": "{四捨五入|ししゃごにゅう}",
+    "vi": "làm tròn số"
+   }
+  ]
+ },
+ "掛": {
+  "hv": "QUẢI",
+  "vi": "treo, móc",
+  "tip": "Tay 扌 treo quẻ bói 卦 lên tường — treo, móc.",
+  "ex": [
+   {
+    "jp": "{掛|か}け{算|ざん}",
+    "vi": "phép nhân"
+   },
+   {
+    "jp": "{腰掛|こしか}ける",
+    "vi": "ngồi xuống"
+   }
+  ]
+ },
+ "探": {
+  "hv": "THÁM",
+  "vi": "tìm kiếm",
+  "tip": "Tay 扌 thò vào hang sâu mò mẫm — tìm kiếm, thám hiểm.",
+  "ex": [
+   {
+    "jp": "{探検|たんけん}",
+    "vi": "thám hiểm"
+   },
+   {
+    "jp": "{探偵|たんてい}",
+    "vi": "thám tử"
+   }
+  ]
+ },
+ "接": {
+  "hv": "TIẾP",
+  "vi": "tiếp xúc, nối",
+  "tip": "Tay 扌 đón lấy người con gái 女 đứng 立 chờ — tiếp đón, tiếp xúc.",
+  "ex": [
+   {
+    "jp": "{直接|ちょくせつ}",
+    "vi": "trực tiếp"
+   },
+   {
+    "jp": "{接続|せつぞく}",
+    "vi": "kết nối"
+   }
+  ]
+ },
+ "描": {
+  "hv": "MIÊU",
+  "vi": "vẽ, miêu tả",
+  "tip": "Tay 扌 vẽ lại những mầm mạ 苗 trên ruộng — vẽ, miêu tả.",
+  "ex": [
+   {
+    "jp": "{描写|びょうしゃ}",
+    "vi": "miêu tả"
+   }
+  ]
+ },
+ "換": {
+  "hv": "HOÁN",
+  "vi": "đổi, thay",
+  "tip": "Tay 扌 trao đồ cũ, nhận về thứ mới 奐 — hoán đổi.",
+  "ex": [
+   {
+    "jp": "{交換|こうかん}",
+    "vi": "trao đổi"
+   },
+   {
+    "jp": "{換気|かんき}",
+    "vi": "thông gió"
+   }
+  ]
+ },
+ "救": {
+  "hv": "CỨU",
+  "vi": "cứu",
+  "tip": "Người kêu cầu 求 giúp, có người cầm gậy 攵 đến đuổi kẻ xấu — cứu giúp.",
+  "ex": [
+   {
+    "jp": "{救|すく}う",
+    "vi": "cứu"
+   },
+   {
+    "jp": "{救助|きゅうじょ}",
+    "vi": "cứu hộ"
+   }
+  ]
+ },
+ "敗": {
+  "hv": "BẠI",
+  "vi": "thua, thất bại",
+  "tip": "Đồng tiền 貝 bị gậy 攵 đập vỡ — mất của, thua cuộc.",
+  "ex": [
+   {
+    "jp": "{勝敗|しょうはい}",
+    "vi": "thắng bại"
+   },
+   {
+    "jp": "{敗|やぶ}れる",
+    "vi": "thua"
+   }
+  ]
+ },
+ "敬": {
+  "hv": "KÍNH",
+  "vi": "kính trọng",
+  "tip": "Cẩn trọng 苟 như có người cầm roi 攵 đứng nhắc — giữ lễ, kính trọng.",
+  "ex": [
+   {
+    "jp": "{敬語|けいご}",
+    "vi": "kính ngữ"
+   },
+   {
+    "jp": "{敬|うやま}う",
+    "vi": "kính trọng"
+   }
+  ]
+ },
+ "易": {
+  "hv": "DỊCH, DỊ",
+  "vi": "dễ; trao đổi",
+  "tip": "Con tắc kè đổi màu: đầu 日, chân 勿 — thay đổi (dịch) thật dễ dàng (dị).",
+  "ex": [
+   {
+    "jp": "{容易|ようい}",
+    "vi": "dễ dàng"
+   },
+   {
+    "jp": "{易|やさ}しい",
+    "vi": "dễ"
+   }
+  ]
+ },
+ "普": {
+  "hv": "PHỔ",
+  "vi": "phổ thông, rộng khắp",
+  "tip": "Mọi người đứng cạnh nhau 並 dưới mặt trời 日 — nắng chiếu khắp lượt: phổ biến.",
+  "ex": [
+   {
+    "jp": "{普段|ふだん}",
+    "vi": "thường ngày"
+   },
+   {
+    "jp": "{普及|ふきゅう}",
+    "vi": "phổ cập"
+   }
+  ]
+ },
+ "景": {
+  "hv": "CẢNH",
+  "vi": "cảnh, phong cảnh",
+  "tip": "Mặt trời 日 chiếu rực lên kinh đô 京 — cảnh đẹp.",
+  "ex": [
+   {
+    "jp": "{風景|ふうけい}",
+    "vi": "phong cảnh"
+   },
+   {
+    "jp": "{景気|けいき}",
+    "vi": "tình hình kinh tế"
+   }
+  ]
+ },
+ "替": {
+  "hv": "THẾ",
+  "vi": "thay, đổi",
+  "tip": "Hai người 夫夫 đứng trên mặt trời 日, người này nghỉ thì người kia vào — thay thế.",
+  "ex": [
+   {
+    "jp": "{両替|りょうがえ}",
+    "vi": "đổi tiền"
+   },
+   {
+    "jp": "{替|か}える",
+    "vi": "thay, đổi"
+   }
+  ]
+ },
+ "有": {
+  "hv": "HỮU",
+  "vi": "có",
+  "tip": "Bàn tay ナ cầm miếng thịt 月 — trong tay có của.",
+  "ex": [
+   {
+    "jp": "{有料|ゆうりょう}",
+    "vi": "mất phí"
+   },
+   {
+    "jp": "{有|あ}る",
+    "vi": "có (viết bằng chữ Hán)"
+   }
+  ]
+ },
+ "林": {
+  "hv": "LÂM",
+  "vi": "rừng thưa",
+  "tip": "Hai cây 木 đứng cạnh nhau — rừng nhỏ, rừng thưa.",
+  "ex": [
+   {
+    "jp": "{林業|りんぎょう}",
+    "vi": "lâm nghiệp"
+   },
+   {
+    "jp": "{山林|さんりん}",
+    "vi": "rừng núi"
+   }
+  ]
+ },
+ "柔": {
+  "hv": "NHU",
+  "vi": "mềm, mềm dẻo",
+  "tip": "Cán giáo 矛 làm bằng gỗ 木 dẻo, uốn cong được — mềm dẻo.",
+  "ex": [
+   {
+    "jp": "{柔道|じゅうどう}",
+    "vi": "judo, nhu đạo"
+   }
+  ]
+ },
+ "格": {
+  "hv": "CÁCH",
+  "vi": "tư cách, cấp bậc",
+  "tip": "Cây 木 chống ở mỗi 各 góc tạo thành khung — khuôn khổ, cấp bậc, tư cách.",
+  "ex": [
+   {
+    "jp": "{価格|かかく}",
+    "vi": "giá cả"
+   },
+   {
+    "jp": "{資格|しかく}",
+    "vi": "bằng cấp, tư cách"
+   }
+  ]
+ },
+ "案": {
+  "hv": "ÁN",
+  "vi": "phương án, đề xuất",
+  "tip": "Ngồi yên 安 bên chiếc bàn gỗ 木 suy nghĩ — đưa ra phương án.",
+  "ex": [
+   {
+    "jp": "{提案|ていあん}",
+    "vi": "đề nghị"
+   },
+   {
+    "jp": "{案外|あんがい}",
+    "vi": "ngoài dự đoán"
+   }
+  ]
+ },
+ "梅": {
+  "hv": "MAI",
+  "vi": "cây mơ (ume)",
+  "tip": "Cây 木 mỗi 毎 năm nở hoa đầu tiên khi xuân sang — cây mơ.",
+  "ex": [
+   {
+    "jp": "{梅|うめ}",
+    "vi": "quả mơ, hoa mơ"
+   },
+   {
+    "jp": "{梅干|うめぼ}し",
+    "vi": "mơ muối"
+   }
+  ]
+ },
+ "森": {
+  "hv": "SÂM",
+  "vi": "rừng rậm",
+  "tip": "Ba cây 木 chồng lên nhau — cây cối dày đặc: rừng rậm.",
+  "ex": [
+   {
+    "jp": "{森林|しんりん}",
+    "vi": "rừng"
+   }
+  ]
+ },
+ "植": {
+  "hv": "THỰC",
+  "vi": "trồng (cây)",
+  "tip": "Cắm cây 木 thẳng 直 xuống đất — trồng cây.",
+  "ex": [
+   {
+    "jp": "{植物|しょくぶつ}",
+    "vi": "thực vật"
+   },
+   {
+    "jp": "{植木|うえき}",
+    "vi": "cây cảnh"
+   }
+  ]
+ },
+ "正": {
+  "hv": "CHÍNH",
+  "vi": "đúng, chính",
+  "tip": "Dừng 止 lại ngay ở vạch kẻ 一 — dừng đúng chỗ là chính xác.",
+  "ex": [
+   {
+    "jp": "{正月|しょうがつ}",
+    "vi": "Tết"
+   },
+   {
+    "jp": "{正直|しょうじき}",
+    "vi": "thật thà"
+   }
+  ]
+ },
+ "歴": {
+  "hv": "LỊCH",
+  "vi": "lịch sử, trải qua",
+  "tip": "Dưới vách 厂 có rừng cây 林 và bước chân 止 — những bước đi qua năm tháng: lịch sử.",
+  "ex": [
+   {
+    "jp": "{歴史|れきし}",
+    "vi": "lịch sử"
+   },
+   {
+    "jp": "{学歴|がくれき}",
+    "vi": "trình độ học vấn"
+   }
+  ]
+ },
+ "残": {
+  "hv": "TÀN",
+  "vi": "còn lại, sót lại",
+  "tip": "Xương tàn 歹 bên mấy cây giáo gãy 戋 sau trận đánh — những gì còn sót lại.",
+  "ex": [
+   {
+    "jp": "{残業|ざんぎょう}",
+    "vi": "làm thêm giờ"
+   },
+   {
+    "jp": "{残|のこ}り",
+    "vi": "phần còn lại"
+   }
+  ]
+ },
+ "殴": {
+  "hv": "ẨU",
+  "vi": "đánh, đấm",
+  "tip": "Tay vung gậy 殳 nện vào cái hộp 区 — đánh đấm túi bụi, ẩu đả.",
+  "ex": [
+   {
+    "jp": "{殴打|おうだ}",
+    "vi": "đánh đập, ẩu đả"
+   }
+  ]
+ },
+ "比": {
+  "hv": "TỶ",
+  "vi": "so sánh",
+  "tip": "Hai người 匕 đứng sát cạnh nhau — đặt cạnh nhau để so bì, tỷ thí xem ai hơn.",
+  "ex": [
+   {
+    "jp": "{比較|ひかく}",
+    "vi": "sự so sánh"
+   },
+   {
+    "jp": "{比例|ひれい}",
+    "vi": "tỷ lệ thuận"
+   }
+  ]
+ },
+ "民": {
+  "hv": "DÂN",
+  "vi": "người dân, nhân dân",
+  "tip": "Hình người cúi đầu cầm cây cuốc làm ruộng — đông đảo người dân lao động.",
+  "ex": [
+   {
+    "jp": "{民族|みんぞく}",
+    "vi": "dân tộc"
+   },
+   {
+    "jp": "{住民|じゅうみん}",
+    "vi": "cư dân"
+   }
+  ]
+ },
+ "決": {
+  "hv": "QUYẾT",
+  "vi": "quyết định",
+  "tip": "Nước 氵 phá vỡ bờ đê 夬 — một khi nước đã tràn thì không quay lại: quyết rồi!",
+  "ex": [
+   {
+    "jp": "{決|き}まる",
+    "vi": "được quyết định"
+   },
+   {
+    "jp": "{解決|かいけつ}",
+    "vi": "giải quyết"
+   }
+  ]
+ },
+ "沸": {
+  "hv": "PHÍ",
+  "vi": "sôi, đun sôi",
+  "tip": "Nước 氵 sủi bọt cuộn xoắn như sợi dây 弗 — nồi nước đang sôi.",
+  "ex": [
+   {
+    "jp": "{沸騰|ふっとう}",
+    "vi": "sôi sùng sục"
+   }
+  ]
+ },
+ "治": {
+  "hv": "TRỊ",
+  "vi": "chữa (bệnh), cai trị",
+  "tip": "Dẫn nước 氵 vào đúng đường cho dân 台 khỏi lụt — trị thủy, trị bệnh đều là làm cho yên ổn.",
+  "ex": [
+   {
+    "jp": "{政治|せいじ}",
+    "vi": "chính trị"
+   },
+   {
+    "jp": "{治|なお}す",
+    "vi": "chữa (bệnh)"
+   }
+  ]
+ },
+ "泊": {
+  "hv": "BẠC",
+  "vi": "trọ lại, nghỉ qua đêm",
+  "tip": "Thuyền dừng bên mép nước 氵 chờ trời sáng trắng 白 — ghé bến nghỉ qua đêm.",
+  "ex": [
+   {
+    "jp": "{一泊|いっぱく}",
+    "vi": "(trọ) một đêm"
+   },
+   {
+    "jp": "{宿泊|しゅくはく}",
+    "vi": "lưu trú, trọ"
+   }
+  ]
+ },
+ "泣": {
+  "hv": "KHẤP",
+  "vi": "khóc",
+  "tip": "Người đứng 立 một chỗ mà nước 氵 mắt chảy ròng — đang khóc.",
+  "ex": [
+   {
+    "jp": "{泣|な}き{声|ごえ}",
+    "vi": "tiếng khóc"
+   }
+  ]
+ },
+ "注": {
+  "hv": "CHÚ",
+  "vi": "rót; chú ý",
+  "tip": "Nước 氵 rót vào đúng chỗ của người chủ 主 — phải chăm chú mới không đổ ra ngoài.",
+  "ex": [
+   {
+    "jp": "{注意|ちゅうい}",
+    "vi": "chú ý, nhắc nhở"
+   },
+   {
+    "jp": "{注文|ちゅうもん}",
+    "vi": "gọi món, đặt hàng"
+   }
+  ]
+ },
+ "泳": {
+  "hv": "VỊNH",
+  "vi": "bơi",
+  "tip": "Trong nước 氵 mãi mãi 永 vẫy tay chân không ngừng — đang bơi.",
+  "ex": [
+   {
+    "jp": "{泳|およ}ぐ",
+    "vi": "bơi"
+   }
+  ]
+ },
+ "活": {
+  "hv": "HOẠT",
+  "vi": "sống, hoạt động",
+  "tip": "Có nước 氵 và cái lưỡi 舌 còn liếm được — vẫn còn sống, còn hoạt bát.",
+  "ex": [
+   {
+    "jp": "{活動|かつどう}",
+    "vi": "hoạt động"
+   }
+  ]
+ },
+ "浅": {
+  "hv": "THIỂN",
+  "vi": "nông, cạn",
+  "tip": "Nước 氵 chỉ ngập tới mũi giáo 戋 cắm xuống — chỗ nước nông, cạn.",
+  "ex": [
+   {
+    "jp": "{浅瀬|あさせ}",
+    "vi": "chỗ nước nông"
+   }
+  ]
+ },
+ "深": {
+  "hv": "THÂM",
+  "vi": "sâu",
+  "tip": "Nước 氵 dưới hang sâu, phải thò cây 木 dài mới chạm đáy — sâu thăm thẳm.",
+  "ex": [
+   {
+    "jp": "{深夜|しんや}",
+    "vi": "đêm khuya"
+   },
+   {
+    "jp": "{深刻|しんこく}",
+    "vi": "nghiêm trọng"
+   }
+  ]
+ },
+ "渋": {
+  "hv": "SÁP",
+  "vi": "chát; tắc, ứ đọng",
+  "tip": "Nước 氵 chảy đến chỗ phải dừng 止 lại, ứ đọng — vị chát, đường tắc.",
+  "ex": [
+   {
+    "jp": "{渋|しぶ}い",
+    "vi": "chát; trầm, sâu lắng"
+   }
+  ]
+ },
+ "湖": {
+  "hv": "HỒ",
+  "vi": "hồ",
+  "tip": "Nước 氵 đọng lâu năm 古 dưới ánh trăng 月 — mặt hồ rộng lặng.",
+  "ex": [
+   {
+    "jp": "{湖畔|こはん}",
+    "vi": "bờ hồ"
+   }
+  ]
+ },
+ "湯": {
+  "hv": "THANG",
+  "vi": "nước nóng",
+  "tip": "Nước 氵 phơi dưới mặt trời 昜 lâu ngày nóng lên — nước nóng để tắm.",
+  "ex": [
+   {
+    "jp": "{銭湯|せんとう}",
+    "vi": "nhà tắm công cộng"
+   },
+   {
+    "jp": "{湯気|ゆげ}",
+    "vi": "hơi nước nóng"
+   }
+  ]
+ },
+ "準": {
+  "hv": "CHUẨN",
+  "vi": "chuẩn, tiêu chuẩn",
+  "tip": "Chim cắt 隹 nhìn mặt nước 氵 phẳng lặng để làm mốc, cây thước 十 đo bên dưới — lấy làm chuẩn.",
+  "ex": [
+   {
+    "jp": "{基準|きじゅん}",
+    "vi": "tiêu chuẩn"
+   }
+  ]
+ },
+ "滑": {
+  "hv": "HOẠT",
+  "vi": "trơn, trượt",
+  "tip": "Có nước 氵 đổ lên khúc xương 骨 nhẵn — đặt chân lên là trượt ngã.",
+  "ex": [
+   {
+    "jp": "{滑|なめ}らか",
+    "vi": "trơn tru, mượt"
+   }
+  ]
+ },
+ "滞": {
+  "hv": "TRỆ",
+  "vi": "ứ đọng, trì trệ",
+  "tip": "Nước 氵 bị dải đai 帯 chặn ngang — dòng chảy ứ lại, trì trệ.",
+  "ex": [
+   {
+    "jp": "{滞在|たいざい}",
+    "vi": "lưu trú, ở lại"
+   }
+  ]
+ },
+ "漫": {
+  "hv": "MẠN",
+  "vi": "tràn lan, tản mạn; truyện tranh",
+  "tip": "Nước 氵 tràn mênh mông 曼, lan khắp nơi — tản mạn như những khung truyện tranh vẽ tự do.",
+  "ex": [
+   {
+    "jp": "{漫才|まんざい}",
+    "vi": "tấu hài đôi"
+   }
+  ]
+ },
+ "焼": {
+  "hv": "THIÊU",
+  "vi": "nướng, đốt",
+  "tip": "Lửa 火 bốc cao lên tận đỉnh 尭 — thiêu đốt, nướng chín.",
+  "ex": [
+   {
+    "jp": "{焼|や}き{肉|にく}",
+    "vi": "thịt nướng"
+   },
+   {
+    "jp": "{日焼|ひや}け",
+    "vi": "cháy nắng"
+   }
+  ]
+ },
+ "片": {
+  "hv": "PHIẾN",
+  "vi": "mảnh, một nửa, một bên",
+  "tip": "Nửa bên phải của chữ 木 bổ đôi theo chiều dọc — một mảnh gỗ, một nửa.",
+  "ex": [
+   {
+    "jp": "{片道|かたみち}",
+    "vi": "một chiều (vé)"
+   }
+  ]
+ },
+ "特": {
+  "hv": "ĐẶC",
+  "vi": "đặc biệt",
+  "tip": "Con bò 牛 được nuôi riêng trong chùa 寺 — con bò đặc biệt, không giống con nào.",
+  "ex": [
+   {
+    "jp": "{特別|とくべつ}",
+    "vi": "đặc biệt"
+   },
+   {
+    "jp": "{特急|とっきゅう}",
+    "vi": "tàu tốc hành đặc biệt"
+   }
+  ]
+ },
+ "玉": {
+  "hv": "NGỌC",
+  "vi": "ngọc; viên tròn",
+  "tip": "Chữ vua 王 thêm một chấm — viên ngọc quý nhà vua đeo bên mình.",
+  "ex": [
+   {
+    "jp": "{十円玉|じゅうえんだま}",
+    "vi": "đồng xu 10 yên"
+   },
+   {
+    "jp": "{目玉|めだま}",
+    "vi": "con ngươi"
+   }
+  ]
+ },
+ "珍": {
+  "hv": "TRÂN",
+  "vi": "hiếm, lạ, quý",
+  "tip": "Viên ngọc 王 có ánh sáng tỏa ba vệt 彡 — báu vật hiếm có, trân quý.",
+  "ex": [
+   {
+    "jp": "{珍味|ちんみ}",
+    "vi": "món ăn lạ, đặc sản"
+   }
+  ]
+ },
+ "球": {
+  "hv": "CẦU",
+  "vi": "quả cầu, quả bóng",
+  "tip": "Viên ngọc 王 tròn trịa ai cũng muốn tìm 求 — quả cầu, quả bóng.",
+  "ex": [
+   {
+    "jp": "{地球|ちきゅう}",
+    "vi": "Trái Đất"
+   },
+   {
+    "jp": "{電球|でんきゅう}",
+    "vi": "bóng đèn"
+   }
+  ]
+ },
+ "産": {
+  "hv": "SẢN",
+  "vi": "sinh ra, sản xuất",
+  "tip": "Đứng 立 dưới vách đá 厂 mà sinh 生 ra đứa con — sinh sản, sản vật.",
+  "ex": [
+   {
+    "jp": "お{土産|みやげ}",
+    "vi": "quà (mang về)"
+   },
+   {
+    "jp": "{産業|さんぎょう}",
+    "vi": "công nghiệp, ngành"
+   }
+  ]
+ },
+ "用": {
+  "hv": "DỤNG",
+  "vi": "dùng; việc",
+  "tip": "Hình cái thùng gỗ có đai chằng — đồ dùng hằng ngày, có việc là dùng tới.",
+  "ex": [
+   {
+    "jp": "{用事|ようじ}",
+    "vi": "việc bận"
+   },
+   {
+    "jp": "{利用|りよう}",
+    "vi": "sử dụng"
+   }
+  ]
+ },
+ "界": {
+  "hv": "GIỚI",
+  "vi": "ranh giới, thế giới",
+  "tip": "Ruộng 田 chia phần, người đứng giữa 介 làm mốc — ranh giới, cõi giới.",
+  "ex": [
+   {
+    "jp": "{限界|げんかい}",
+    "vi": "giới hạn"
+   }
+  ]
+ },
+ "痩": {
+  "hv": "SẤU",
+  "vi": "gầy",
+  "tip": "Ốm 疒 lâu ngày như ông lão 叟 — người gầy rộc đi.",
+  "ex": [
+   {
+    "jp": "{痩|や}せ{型|がた}",
+    "vi": "dáng người gầy"
+   }
+  ]
+ },
+ "発": {
+  "hv": "PHÁT",
+  "vi": "xuất phát, phát ra",
+  "tip": "Hai bàn chân 癶 trên đầu sẵn sàng bật đi — xuất phát, phát ra.",
+  "ex": [
+   {
+    "jp": "{発音|はつおん}",
+    "vi": "phát âm"
+   },
+   {
+    "jp": "{発表|はっぴょう}",
+    "vi": "phát biểu, công bố"
+   }
+  ]
+ },
+ "盗": {
+  "hv": "ĐẠO",
+  "vi": "ăn trộm",
+  "tip": "Thèm thuồng chảy nước dãi 次 nhìn cái bát 皿 nhà người — rồi lén trộm mất.",
+  "ex": [
+   {
+    "jp": "{強盗|ごうとう}",
+    "vi": "kẻ cướp, vụ cướp"
+   },
+   {
+    "jp": "{盗難|とうなん}",
+    "vi": "mất trộm"
+   }
+  ]
+ },
+ "直": {
+  "hv": "TRỰC",
+  "vi": "thẳng; sửa lại",
+  "tip": "Mười 十 con mắt 目 cùng nhìn một đường kẻ — phải ngay thẳng, lệch là sửa.",
+  "ex": [
+   {
+    "jp": "{正直|しょうじき}",
+    "vi": "thật thà"
+   },
+   {
+    "jp": "{直接|ちょくせつ}",
+    "vi": "trực tiếp"
+   }
+  ]
+ },
+ "相": {
+  "hv": "TƯƠNG, TƯỚNG",
+  "vi": "cùng nhau, lẫn nhau",
+  "tip": "Con mắt 目 nhìn cái cây 木, cây cũng như nhìn lại — hai bên tương hỗ.",
+  "ex": [
+   {
+    "jp": "{相手|あいて}",
+    "vi": "đối phương, người kia"
+   },
+   {
+    "jp": "{首相|しゅしょう}",
+    "vi": "thủ tướng"
+   }
+  ]
+ },
+ "眠": {
+  "hv": "MIÊN",
+  "vi": "ngủ, buồn ngủ",
+  "tip": "Mắt 目 người dân 民 làm lụng cả ngày díp lại — chìm vào giấc ngủ.",
+  "ex": [
+   {
+    "jp": "{睡眠|すいみん}",
+    "vi": "giấc ngủ"
+   },
+   {
+    "jp": "{眠|ねむ}る",
+    "vi": "ngủ"
+   }
+  ]
+ },
+ "研": {
+  "hv": "NGHIÊN",
+  "vi": "mài; nghiên cứu",
+  "tip": "Lấy đá 石 mài cho hai mặt phẳng đều 开 — mài giũa kỹ như nghiên cứu.",
+  "ex": [
+   {
+    "jp": "{研修|けんしゅう}",
+    "vi": "tu nghiệp, đào tạo"
+   }
+  ]
+ },
+ "硬": {
+  "hv": "NGẠNH",
+  "vi": "cứng",
+  "tip": "Hòn đá 石 thay 更 kiểu gì cũng không mềm — cứng rắn.",
+  "ex": [
+   {
+    "jp": "{硬貨|こうか}",
+    "vi": "tiền xu"
+   }
+  ]
+ },
+ "確": {
+  "hv": "XÁC",
+  "vi": "chắc chắn, xác thực",
+  "tip": "Đá 石 chắc nịch, chim 隹 đậu dưới mái 冖 cũng yên tâm — chắc chắn, xác thực.",
+  "ex": [
+   {
+    "jp": "{確|たし}か",
+    "vi": "chắc chắn, hình như"
+   },
+   {
+    "jp": "{正確|せいかく}",
+    "vi": "chính xác"
+   }
+  ]
+ },
+ "磨": {
+  "hv": "MA",
+  "vi": "mài, đánh bóng",
+  "tip": "Dưới mái 广 có sợi gai 林 cọ lên hòn đá 石 — mài mãi cho bóng.",
+  "ex": [
+   {
+    "jp": "{歯磨|はみが}き",
+    "vi": "đánh răng; kem đánh răng"
+   }
+  ]
+ },
+ "礼": {
+  "hv": "LỄ",
+  "vi": "lễ, cảm ơn",
+  "tip": "Đứng trước bàn thờ 礻 cúi gập người như nét 乚 — cúi chào giữ lễ.",
+  "ex": [
+   {
+    "jp": "お{礼|れい}",
+    "vi": "lời cảm ơn, quà cảm ơn"
+   },
+   {
+    "jp": "{礼儀|れいぎ}",
+    "vi": "lễ nghi, phép lịch sự"
+   }
+  ]
+ },
+ "祭": {
+  "hv": "TẾ",
+  "vi": "lễ hội, cúng tế",
+  "tip": "Tay 又 dâng miếng thịt 月 lên bàn thờ 示 — buổi tế lễ thành ngày hội.",
+  "ex": [
+   {
+    "jp": "{文化祭|ぶんかさい}",
+    "vi": "lễ hội văn hóa (trường)"
+   },
+   {
+    "jp": "{夏祭|なつまつ}り",
+    "vi": "lễ hội mùa hè"
+   }
+  ]
+ },
+ "究": {
+  "hv": "CỨU",
+  "vi": "tìm tòi đến cùng",
+  "tip": "Chui vào hang 穴 tận chỗ thứ chín 九 sâu nhất — tìm tòi đến tận cùng.",
+  "ex": [
+   {
+    "jp": "{究極|きゅうきょく}",
+    "vi": "tột cùng, tối thượng"
+   }
+  ]
+ },
+ "競": {
+  "hv": "CẠNH",
+  "vi": "thi đua, cạnh tranh",
+  "tip": "Hai anh 兄 đứng 立 song song chờ hiệu lệnh — chạy thi giành phần thắng.",
+  "ex": [
+   {
+    "jp": "{競技|きょうぎ}",
+    "vi": "thi đấu (thể thao)"
+   },
+   {
+    "jp": "{競馬|けいば}",
+    "vi": "đua ngựa"
+   }
+  ]
+ },
+ "笑": {
+  "hv": "TIẾU",
+  "vi": "cười",
+  "tip": "Lá tre 竹 rung rinh trên đầu người 夭 nghiêng ngả — cười ngặt nghẽo.",
+  "ex": [
+   {
+    "jp": "{笑顔|えがお}",
+    "vi": "gương mặt tươi cười"
+   }
+  ]
+ },
+ "節": {
+  "hv": "TIẾT",
+  "vi": "đốt, mùa, tiết kiệm",
+  "tip": "Thân tre 竹 có từng đốt chia đều như người ngồi 即 — mỗi đốt một tiết, một mùa.",
+  "ex": [
+   {
+    "jp": "{節約|せつやく}",
+    "vi": "tiết kiệm"
+   }
+  ]
+ },
+ "米": {
+  "hv": "MỄ",
+  "vi": "gạo; nước Mỹ",
+  "tip": "Bông lúa có hạt văng ra bốn phía quanh chữ thập 十 — hạt gạo.",
+  "ex": [
+   {
+    "jp": "{新米|しんまい}",
+    "vi": "gạo mới; người mới vào"
+   },
+   {
+    "jp": "{米国|べいこく}",
+    "vi": "nước Mỹ"
+   }
+  ]
+ },
+ "粧": {
+  "hv": "TRANG",
+  "vi": "trang điểm",
+  "tip": "Phấn mịn như hạt gạo 米 xoa lên mặt nàng trang 庄 nhã — trang điểm.",
+  "ex": [
+   {
+    "jp": "{化粧品|けしょうひん}",
+    "vi": "mỹ phẩm"
+   }
+  ]
+ },
+ "約": {
+  "hv": "ƯỚC",
+  "vi": "hẹn ước; khoảng",
+  "tip": "Sợi chỉ 糸 buộc vào cái muôi 勺 làm dấu — thắt nút để nhớ lời hẹn ước.",
+  "ex": [
+   {
+    "jp": "{約束|やくそく}",
+    "vi": "lời hứa, hẹn"
+   }
+  ]
+ },
+ "素": {
+  "hv": "TỐ",
+  "vi": "mộc, gốc, nguyên tố",
+  "tip": "Sợi tơ 糸 mới kéo, chưa nhuộm còn rủ xuống — mộc mạc, nguyên chất.",
+  "ex": [
+   {
+    "jp": "{素直|すなお}",
+    "vi": "ngoan, thẳng thắn"
+   },
+   {
+    "jp": "{酸素|さんそ}",
+    "vi": "ôxy"
+   }
+  ]
+ },
+ "紹": {
+  "hv": "THIỆU",
+  "vi": "giới thiệu",
+  "tip": "Sợi chỉ 糸 nối hai người, một bên mời gọi 召 — người làm cầu nối giới thiệu.",
+  "ex": [
+   {
+    "jp": "{自己紹介|じこしょうかい}",
+    "vi": "tự giới thiệu"
+   }
+  ]
+ },
+ "絡": {
+  "hv": "LẠC",
+  "vi": "quấn, liên lạc",
+  "tip": "Sợi chỉ 糸 quấn qua từng 各 nhà — mối dây liên lạc nối mọi người.",
+  "ex": [
+   {
+    "jp": "{絡|から}む",
+    "vi": "quấn vào, vướng vào"
+   }
+  ]
+ },
+ "給": {
+  "hv": "CẤP",
+  "vi": "cấp, cho; tiền lương",
+  "tip": "Sợi chỉ 糸 buộc gói đồ trao cho đủ 合 người — cấp phát, trả lương.",
+  "ex": [
+   {
+    "jp": "{時給|じきゅう}",
+    "vi": "lương theo giờ"
+   },
+   {
+    "jp": "{給食|きゅうしょく}",
+    "vi": "bữa ăn ở trường"
+   }
+  ]
+ },
+ "続": {
+  "hv": "TỤC",
+  "vi": "tiếp tục, nối tiếp",
+  "tip": "Sợi chỉ 糸 nối liền với việc bán hàng 売 — buôn bán phải nối tiếp không đứt: liên tục.",
+  "ex": [
+   {
+    "jp": "{続|つづ}く",
+    "vi": "tiếp diễn"
+   },
+   {
+    "jp": "{手続|てつづ}き",
+    "vi": "thủ tục"
+   }
+  ]
+ },
+ "緊": {
+  "hv": "KHẨN",
+  "vi": "căng, gấp",
+  "tip": "Tay 又 kéo căng sợi tơ 糸 trước mặt quan 臣 — dây căng như tim đang hồi hộp.",
+  "ex": [
+   {
+    "jp": "{緊急|きんきゅう}",
+    "vi": "khẩn cấp"
+   }
+  ]
+ },
+ "線": {
+  "hv": "TUYẾN",
+  "vi": "đường, tuyến",
+  "tip": "Sợi chỉ 糸 dài như dòng suối 泉 chảy mãi — một đường kẻ, một tuyến tàu.",
+  "ex": [
+   {
+    "jp": "{直線|ちょくせん}",
+    "vi": "đường thẳng"
+   },
+   {
+    "jp": "{線路|せんろ}",
+    "vi": "đường ray"
+   }
+  ]
+ },
+ "編": {
+  "hv": "BIÊN",
+  "vi": "đan; biên soạn",
+  "tip": "Sợi 糸 xâu các thẻ tre dẹt 扁 lại thành cuốn — đan kết, biên soạn sách.",
+  "ex": [
+   {
+    "jp": "{編集|へんしゅう}",
+    "vi": "biên tập"
+   }
+  ]
+ },
+ "置": {
+  "hv": "TRÍ",
+  "vi": "đặt, để",
+  "tip": "Giăng lưới 罒 rồi đặt cho thẳng 直 ngay chỗ — để đúng vị trí.",
+  "ex": [
+   {
+    "jp": "{位置|いち}",
+    "vi": "vị trí"
+   },
+   {
+    "jp": "{物置|ものおき}",
+    "vi": "nhà kho"
+   }
+  ]
+ },
+ "羨": {
+  "hv": "TIỆN",
+  "vi": "ghen tị, thèm muốn",
+  "tip": "Thấy con cừu 羊 béo nhà người, nuốt nước dãi 次 — thèm thuồng, ghen tị.",
+  "ex": [
+   {
+    "jp": "{羨望|せんぼう}",
+    "vi": "sự ghen tị, ngưỡng mộ"
+   }
+  ]
+ },
+ "考": {
+  "hv": "KHẢO",
+  "vi": "suy nghĩ",
+  "tip": "Ông già 耂 chống gậy đứng lặng — người già hay ngẫm nghĩ, khảo xét.",
+  "ex": [
+   {
+    "jp": "{参考|さんこう}",
+    "vi": "tham khảo"
+   }
+  ]
+ },
+ "育": {
+  "hv": "DỤC",
+  "vi": "nuôi, lớn lên",
+  "tip": "Đứa trẻ mới sinh (phần trên) được nuôi cho có da có thịt 月 — nuôi dưỡng.",
+  "ex": [
+   {
+    "jp": "{教育|きょういく}",
+    "vi": "giáo dục"
+   },
+   {
+    "jp": "{体育|たいいく}",
+    "vi": "thể dục"
+   }
+  ]
+ },
+ "胸": {
+  "hv": "HUNG",
+  "vi": "ngực",
+  "tip": "Phần thịt 月 ôm lấy cái bọc 匈 bên trong — lồng ngực che tim phổi.",
+  "ex": [
+   {
+    "jp": "{度胸|どきょう}",
+    "vi": "sự gan dạ"
+   }
+  ]
+ },
+ "腕": {
+  "hv": "OẢN",
+  "vi": "cánh tay, tay nghề",
+  "tip": "Phần thịt 月 cong mềm như người nằm co 宛 — cánh tay gập lại.",
+  "ex": [
+   {
+    "jp": "{腕時計|うでどけい}",
+    "vi": "đồng hồ đeo tay"
+   }
+  ]
+ },
+ "腰": {
+  "hv": "YÊU",
+  "vi": "hông, thắt lưng",
+  "tip": "Phần thịt 月 quan trọng 要 nhất giữa thân người — eo lưng, hông.",
+  "ex": [
+   {
+    "jp": "{腰痛|ようつう}",
+    "vi": "đau lưng"
+   }
+  ]
+ },
+ "興": {
+  "hv": "HỨNG, HƯNG",
+  "vi": "hứng thú; hưng thịnh",
+  "tip": "Bốn bàn tay cùng nâng một vật lớn lên cao — mọi người hăng hái nâng lên: hứng khởi, hưng thịnh.",
+  "ex": [
+   {
+    "jp": "{復興|ふっこう}",
+    "vi": "phục hưng, tái thiết"
+   }
+  ]
+ },
+ "船": {
+  "hv": "THUYỀN",
+  "vi": "thuyền, tàu thủy",
+  "tip": "Chiếc thuyền 舟 chở tám 八 người với cái miệng 口 hò dô — thuyền lớn.",
+  "ex": [
+   {
+    "jp": "{風船|ふうせん}",
+    "vi": "bóng bay"
+   },
+   {
+    "jp": "{船便|ふなびん}",
+    "vi": "gửi đường biển"
+   }
+  ]
+ },
+ "苦": {
+  "hv": "KHỔ",
+  "vi": "khổ, đắng; kém",
+  "tip": "Cỏ 艹 đã cũ 古 thì đắng ngắt — nhai vào thấy khổ.",
+  "ex": [
+   {
+    "jp": "{苦|くる}しい",
+    "vi": "đau khổ, khó chịu"
+   },
+   {
+    "jp": "{苦|にが}い",
+    "vi": "đắng"
+   }
+  ]
+ },
+ "茄": {
+  "hv": "GIA",
+  "vi": "cà",
+  "tip": "Cây cỏ 艹 thêm 加 quả tím treo lủng lẳng — cây cà.",
+  "ex": [
+   {
+    "jp": "{焼|や}き{茄子|なす}",
+    "vi": "cà tím nướng"
+   }
+  ]
+ },
+ "落": {
+  "hv": "LẠC",
+  "vi": "rơi, rớt",
+  "tip": "Lá cỏ 艹 mỗi 各 chiếc theo nước 氵 rơi xuống — rơi rụng, rớt.",
+  "ex": [
+   {
+    "jp": "{落|お}とし{物|もの}",
+    "vi": "đồ đánh rơi"
+   },
+   {
+    "jp": "{落語|らくご}",
+    "vi": "tấu hài rakugo"
+   }
+  ]
+ },
+ "虐": {
+  "hv": "NGƯỢC",
+  "vi": "ngược đãi, bắt nạt",
+  "tip": "Con hổ 虍 giơ móng vuốt cào người — hành hạ, ngược đãi.",
+  "ex": [
+   {
+    "jp": "{虐待|ぎゃくたい}",
+    "vi": "ngược đãi"
+   }
+  ]
+ },
+ "術": {
+  "hv": "THUẬT",
+  "vi": "kỹ thuật, nghệ thuật",
+  "tip": "Hạt kê 朮 nằm giữa con đường 行 — biết cách trồng lúa ngay giữa đường là có thuật.",
+  "ex": [
+   {
+    "jp": "{手術|しゅじゅつ}",
+    "vi": "phẫu thuật"
+   },
+   {
+    "jp": "{技術|ぎじゅつ}",
+    "vi": "kỹ thuật"
+   }
+  ]
+ },
+ "袋": {
+  "hv": "ĐẠI",
+  "vi": "túi, bao",
+  "tip": "Lấy vải áo 衣 thay 代 cho giỏ để đựng đồ — cái túi.",
+  "ex": [
+   {
+    "jp": "{紙袋|かみぶくろ}",
+    "vi": "túi giấy"
+   }
+  ]
+ },
+ "複": {
+  "hv": "PHỨC",
+  "vi": "phức tạp, kép",
+  "tip": "Áo 衤 mặc chồng thêm lớp nữa 复 — nhiều lớp, phức tạp.",
+  "ex": [
+   {
+    "jp": "{複数|ふくすう}",
+    "vi": "số nhiều"
+   }
+  ]
+ },
+ "褒": {
+  "hv": "BAO",
+  "vi": "khen",
+  "tip": "Quấn tấm áo 衣 thật đẹp quanh đứa trẻ 保 ngoan — khen thưởng.",
+  "ex": [
+   {
+    "jp": "{褒美|ほうび}",
+    "vi": "phần thưởng"
+   }
+  ]
+ },
+ "規": {
+  "hv": "QUY",
+  "vi": "quy tắc, khuôn phép",
+  "tip": "Người đàn ông 夫 nhìn 見 cái compa đo vòng tròn — mọi thứ phải theo khuôn: quy củ.",
+  "ex": [
+   {
+    "jp": "{規模|きぼ}",
+    "vi": "quy mô"
+   }
+  ]
+ },
+ "覧": {
+  "hv": "LÃM",
+  "vi": "xem",
+  "tip": "Quan 臣 cúi xuống nhìn 見 khắp lượt — xem xét, ngắm khắp.",
+  "ex": [
+   {
+    "jp": "{観覧車|かんらんしゃ}",
+    "vi": "vòng đu quay"
+   },
+   {
+    "jp": "ご{覧|らん}ください",
+    "vi": "xin mời xem"
+   }
+  ]
+ },
+ "触": {
+  "hv": "XÚC",
+  "vi": "chạm, sờ",
+  "tip": "Con sâu 虫 dò đường bằng cặp sừng 角 — chạm, tiếp xúc.",
+  "ex": [
+   {
+    "jp": "{触|ふ}れる",
+    "vi": "chạm vào"
+   },
+   {
+    "jp": "{接触|せっしょく}",
+    "vi": "tiếp xúc"
+   }
+  ]
+ },
+ "訳": {
+  "hv": "DỊCH",
+  "vi": "dịch; lý do",
+  "tip": "Lời 言 nói của người kia, ta đứng giữa 尺 đo đếm chuyển lại — phiên dịch.",
+  "ex": [
+   {
+    "jp": "{通訳|つうやく}",
+    "vi": "phiên dịch"
+   },
+   {
+    "jp": "{言|い}い{訳|わけ}",
+    "vi": "lời bào chữa"
+   }
+  ]
+ },
+ "試": {
+  "hv": "THÍ",
+  "vi": "thử, thi",
+  "tip": "Lời nói 言 theo đúng kiểu mẫu 式 — nói thử xem có đúng không: thi thử.",
+  "ex": [
+   {
+    "jp": "{試合|しあい}",
+    "vi": "trận đấu"
+   },
+   {
+    "jp": "{試|ため}す",
+    "vi": "thử"
+   }
+  ]
+ },
+ "認": {
+  "hv": "NHẬN",
+  "vi": "thừa nhận, công nhận",
+  "tip": "Nghe lời 言 nói rồi nhẫn 忍 nhịn gật đầu — thừa nhận.",
+  "ex": [
+   {
+    "jp": "{認|みと}める",
+    "vi": "công nhận, thừa nhận"
+   }
+  ]
+ },
+ "誘": {
+  "hv": "DỤ",
+  "vi": "mời, rủ, dụ",
+  "tip": "Dùng lời 言 ngọt cùng bông lúa thơm 秀 — dụ dỗ, rủ rê.",
+  "ex": [
+   {
+    "jp": "{勧誘|かんゆう}",
+    "vi": "chào mời, lôi kéo"
+   }
+  ]
+ },
+ "説": {
+  "hv": "THUYẾT",
+  "vi": "giải thích, thuyết",
+  "tip": "Lời nói 言 của người anh 兄 có đôi sừng 丷 — nói cho em hiểu: giải thích, thuyết trình.",
+  "ex": [
+   {
+    "jp": "{説明|せつめい}",
+    "vi": "giải thích"
+   }
+  ]
+ },
+ "課": {
+  "hv": "KHÓA",
+  "vi": "bài học; ban, phòng",
+  "tip": "Lời 言 thầy giao như quả 果 phải hái — mỗi bài là một khóa.",
+  "ex": [
+   {
+    "jp": "{第一課|だいいっか}",
+    "vi": "bài 1"
+   },
+   {
+    "jp": "{課題|かだい}",
+    "vi": "bài tập, nhiệm vụ"
+   }
+  ]
+ },
+ "調": {
+  "hv": "ĐIỀU",
+  "vi": "điều tra; điều chỉnh",
+  "tip": "Lời 言 bàn cho chu đáo 周 mọi bề — điều tra, điều chỉnh.",
+  "ex": [
+   {
+    "jp": "{調子|ちょうし}",
+    "vi": "tình trạng"
+   },
+   {
+    "jp": "{強調|きょうちょう}",
+    "vi": "nhấn mạnh"
+   }
+  ]
+ },
+ "談": {
+  "hv": "ĐÀM",
+  "vi": "nói chuyện, bàn",
+  "tip": "Lời 言 qua lại bên hai ngọn lửa 炎 — ngồi quanh bếp đàm đạo.",
+  "ex": [
+   {
+    "jp": "{冗談|じょうだん}",
+    "vi": "chuyện đùa"
+   }
+  ]
+ },
+ "諦": {
+  "hv": "ĐẾ",
+  "vi": "từ bỏ, cam chịu",
+  "tip": "Lời 言 vua 帝 đã phán thì đành chịu — thôi, từ bỏ.",
+  "ex": [
+   {
+    "jp": "{諦|あきら}め",
+    "vi": "sự từ bỏ, cam chịu"
+   }
+  ]
+ },
+ "謝": {
+  "hv": "TẠ",
+  "vi": "cảm tạ, xin lỗi",
+  "tip": "Lời 言 nói khi bắn 射 trượt làm phiền người — xin lỗi, tạ ơn.",
+  "ex": [
+   {
+    "jp": "{感謝|かんしゃ}",
+    "vi": "cảm tạ, biết ơn"
+   }
+  ]
+ },
+ "議": {
+  "hv": "NGHỊ",
+  "vi": "bàn bạc, nghị luận",
+  "tip": "Lời 言 bàn xem điều gì là nghĩa 義 — nghị luận, hội nghị.",
+  "ex": [
+   {
+    "jp": "{議論|ぎろん}",
+    "vi": "thảo luận, tranh luận"
+   },
+   {
+    "jp": "{不思議|ふしぎ}",
+    "vi": "kỳ lạ"
+   }
+  ]
+ },
+ "負": {
+  "hv": "PHỤ",
+  "vi": "thua; gánh vác",
+  "tip": "Người 𠂊 cõng bao tiền 貝 trên lưng — mang nợ, gánh vác, thua cuộc.",
+  "ex": [
+   {
+    "jp": "{勝負|しょうぶ}",
+    "vi": "thắng thua, trận đấu"
+   }
+  ]
+ },
+ "貧": {
+  "hv": "BẦN",
+  "vi": "nghèo",
+  "tip": "Tiền 貝 ít ỏi lại đem chia 分 nhau — càng chia càng nghèo.",
+  "ex": [
+   {
+    "jp": "{貧|まず}しい",
+    "vi": "nghèo"
+   },
+   {
+    "jp": "{貧血|ひんけつ}",
+    "vi": "thiếu máu"
+   }
+  ]
+ },
+ "貿": {
+  "hv": "MẬU",
+  "vi": "buôn bán, trao đổi",
+  "tip": "Mở cửa 卯 đổi tiền 貝 lấy hàng — buôn bán, mậu dịch.",
+  "ex": [
+   {
+    "jp": "{貿易会社|ぼうえきがいしゃ}",
+    "vi": "công ty thương mại"
+   }
+  ]
+ },
+ "起": {
+  "hv": "KHỞI",
+  "vi": "dậy, thức dậy, xảy ra",
+  "tip": "Người tự mình 己 chạy 走 bật dậy — thức dậy, khởi đầu.",
+  "ex": [
+   {
+    "jp": "{起|お}きる",
+    "vi": "thức dậy"
+   }
+  ]
+ },
+ "越": {
+  "hv": "VIỆT",
+  "vi": "vượt qua",
+  "tip": "Chạy 走 mang theo cây rìu 戉 phá đường — vượt qua núi đồi: việt dã.",
+  "ex": [
+   {
+    "jp": "{越|こ}える",
+    "vi": "vượt qua"
+   }
+  ]
+ },
+ "趣": {
+  "hv": "THÚ",
+  "vi": "thú vui, sở thích",
+  "tip": "Chạy 走 đi lấy 取 thứ mình yêu thích — hăng hái đến vậy là vì thú vui.",
+  "ex": [
+   {
+    "jp": "{趣|おもむき}",
+    "vi": "phong vị, nét thú vị"
+   }
+  ]
+ },
+ "路": {
+  "hv": "LỘ",
+  "vi": "đường",
+  "tip": "Bàn chân 足 mỗi 各 người đi qua mòn thành lối — con đường.",
+  "ex": [
+   {
+    "jp": "{通路|つうろ}",
+    "vi": "lối đi"
+   },
+   {
+    "jp": "{路線|ろせん}",
+    "vi": "tuyến đường"
+   }
+  ]
+ },
+ "踊": {
+  "hv": "DŨNG",
+  "vi": "nhảy, múa",
+  "tip": "Chân 足 bật lên như nước trào 甬 — nhảy múa tưng bừng.",
+  "ex": [
+   {
+    "jp": "{盆踊|ぼんおど}り",
+    "vi": "điệu múa lễ Obon"
+   }
+  ]
+ },
+ "踏": {
+  "hv": "ĐẠP",
+  "vi": "giẫm, đạp",
+  "tip": "Chân 足 giẫm lên nước 水 dưới ánh mặt trời 日 — lội bì bõm, giẫm đạp.",
+  "ex": [
+   {
+    "jp": "{踏切|ふみきり}",
+    "vi": "chỗ chắn tàu"
+   }
+  ]
+ },
+ "蹴": {
+  "hv": "XÚC",
+  "vi": "đá",
+  "tip": "Chân 足 lấy đà rồi tung ra thật xa như đi về 就 phía khung thành — cú đá.",
+  "ex": [
+   {
+    "jp": "{蹴飛|けと}ばす",
+    "vi": "đá văng"
+   }
+  ]
+ },
+ "輩": {
+  "hv": "BỐI",
+  "vi": "lớp người, bậc",
+  "tip": "Những cỗ xe 車 xếp hàng không 非 lẫn thứ tự — lớp trước, lớp sau, tiền bối.",
+  "ex": [
+   {
+    "jp": "{同輩|どうはい}",
+    "vi": "người cùng lứa"
+   }
+  ]
+ },
+ "輪": {
+  "hv": "LUÂN",
+  "vi": "bánh xe, vòng",
+  "tip": "Xe 車 có nan hoa xếp thứ tự 侖 quanh trục — bánh xe tròn.",
+  "ex": [
+   {
+    "jp": "{車輪|しゃりん}",
+    "vi": "bánh xe"
+   },
+   {
+    "jp": "{五輪|ごりん}",
+    "vi": "Thế vận hội"
+   }
+  ]
+ },
+ "輸": {
+  "hv": "THÂU",
+  "vi": "vận chuyển",
+  "tip": "Xe 車 chở hàng qua sông như thuyền 兪 — vận chuyển đi xa.",
+  "ex": [
+   {
+    "jp": "{輸送|ゆそう}",
+    "vi": "vận chuyển"
+   }
+  ]
+ },
+ "込": {
+  "hv": "—",
+  "vi": "đông, chen vào",
+  "tip": "Bước đi 辶 lách vào 入 bên trong — chen chúc, nhét vào cho đầy.",
+  "ex": [
+   {
+    "jp": "{申|もう}し{込|こ}む",
+    "vi": "đăng ký"
+   },
+   {
+    "jp": "{人込|ひとご}み",
+    "vi": "đám đông"
+   }
+  ]
+ },
+ "迎": {
+  "hv": "NGHÊNH",
+  "vi": "đón",
+  "tip": "Bước 辶 ra ngẩng đầu 卬 trông người đến — ra đón, nghênh tiếp.",
+  "ex": [
+   {
+    "jp": "{歓迎|かんげい}",
+    "vi": "hoan nghênh"
+   }
+  ]
+ },
+ "迷": {
+  "hv": "MÊ",
+  "vi": "lạc, phân vân",
+  "tip": "Bước đi 辶 giữa ngã đường tỏa như hạt gạo 米 — không biết lối, lạc đường.",
+  "ex": [
+   {
+    "jp": "{迷惑|めいわく}",
+    "vi": "phiền hà"
+   },
+   {
+    "jp": "{迷子|まいご}",
+    "vi": "trẻ lạc"
+   }
+  ]
+ },
+ "退": {
+  "hv": "THOÁI",
+  "vi": "lui, rút lui, rời",
+  "tip": "Bước đi 辶 quay lưng lại 艮 — lùi ra: thoái lui, xuất viện.",
+  "ex": [
+   {
+    "jp": "{退屈|たいくつ}",
+    "vi": "chán, buồn tẻ"
+   }
+  ]
+ },
+ "送": {
+  "hv": "TỐNG",
+  "vi": "gửi, tiễn",
+  "tip": "Hai tay nâng gói quà 关 rồi bước 辶 mang đi — gửi đi, tiễn đưa.",
+  "ex": [
+   {
+    "jp": "{放送|ほうそう}",
+    "vi": "phát sóng"
+   },
+   {
+    "jp": "{送料|そうりょう}",
+    "vi": "phí gửi hàng"
+   }
+  ]
+ },
+ "逃": {
+  "hv": "ĐÀO",
+  "vi": "chạy trốn",
+  "tip": "Bước 辶 chạy như vết nứt mai rùa 兆 tỏa khắp ngả — chạy trốn tứ tán.",
+  "ex": [
+   {
+    "jp": "{見逃|みのが}す",
+    "vi": "bỏ lỡ, bỏ qua"
+   }
+  ]
+ },
+ "通": {
+  "hv": "THÔNG",
+  "vi": "qua, thông qua; đi lại",
+  "tip": "Con đường 辶 dẫn qua ống rỗng 甬 — thông suốt, đi qua được.",
+  "ex": [
+   {
+    "jp": "{交通|こうつう}",
+    "vi": "giao thông"
+   },
+   {
+    "jp": "{通|とお}る",
+    "vi": "đi qua"
+   }
+  ]
+ },
+ "連": {
+  "hv": "LIÊN",
+  "vi": "liên tiếp, dẫn theo",
+  "tip": "Cỗ xe 車 lăn bánh 辶 kéo theo từng toa nối nhau — liên tiếp, dẫn đi.",
+  "ex": [
+   {
+    "jp": "{連休|れんきゅう}",
+    "vi": "kỳ nghỉ liên tiếp"
+   }
+  ]
+ },
+ "進": {
+  "hv": "TIẾN",
+  "vi": "tiến lên",
+  "tip": "Con chim 隹 chỉ biết bước 辶 về phía trước, không lùi — tiến lên.",
+  "ex": [
+   {
+    "jp": "{進歩|しんぽ}",
+    "vi": "tiến bộ"
+   },
+   {
+    "jp": "{進学|しんがく}",
+    "vi": "học lên"
+   }
+  ]
+ },
+ "運": {
+  "hv": "VẬN",
+  "vi": "chở, vận chuyển; vận may",
+  "tip": "Đoàn quân xa 軍 lên đường 辶 chở hàng — vận chuyển; đi xa thì cầu vận may.",
+  "ex": [
+   {
+    "jp": "{運|はこ}ぶ",
+    "vi": "chở, mang"
+   },
+   {
+    "jp": "{運転|うんてん}",
+    "vi": "lái xe"
+   }
+  ]
+ },
+ "違": {
+  "hv": "VI",
+  "vi": "khác, sai",
+  "tip": "Bước 辶 đi vòng ngược hướng 韋 với mọi người — khác biệt, sai lệch.",
+  "ex": [
+   {
+    "jp": "{違|ちが}う",
+    "vi": "khác, sai"
+   },
+   {
+    "jp": "{違反|いはん}",
+    "vi": "vi phạm"
+   }
+  ]
+ },
+ "選": {
+  "hv": "TUYỂN",
+  "vi": "chọn",
+  "tip": "Hai người 巳巳 quỳ trên bục 共, ta bước 辶 tới chọn một — tuyển chọn.",
+  "ex": [
+   {
+    "jp": "{選手|せんしゅ}",
+    "vi": "tuyển thủ"
+   },
+   {
+    "jp": "{選挙|せんきょ}",
+    "vi": "bầu cử"
+   }
+  ]
+ },
+ "都": {
+  "hv": "ĐÔ",
+  "vi": "thủ đô, đô thị",
+  "tip": "Người 者 tụ về sống bên làng 阝 — đông như vậy thành đô thị, thủ đô.",
+  "ex": [
+   {
+    "jp": "{京都|きょうと}",
+    "vi": "Kyoto"
+   },
+   {
+    "jp": "{都市|とし}",
+    "vi": "đô thị"
+   }
+  ]
+ },
+ "配": {
+  "hv": "PHỐI",
+  "vi": "phân phát; lo",
+  "tip": "Người quỳ 己 bên vò rượu 酉 rót chia cho mọi người — phân phối.",
+  "ex": [
+   {
+    "jp": "{配達|はいたつ}",
+    "vi": "giao hàng"
+   },
+   {
+    "jp": "{配|くば}る",
+    "vi": "phát, chia"
+   }
+  ]
+ },
+ "釣": {
+  "hv": "ĐIẾU",
+  "vi": "câu (cá)",
+  "tip": "Lưỡi câu bằng kim loại 金 cong như cái muôi 勺 — thả xuống câu cá.",
+  "ex": [
+   {
+    "jp": "{釣|つ}る",
+    "vi": "câu (cá)"
+   }
+  ]
+ },
+ "防": {
+  "hv": "PHÒNG",
+  "vi": "phòng ngừa, chống",
+  "tip": "Đắp gò đất 阝 chắn bốn phương 方 — phòng thủ, ngăn ngừa.",
+  "ex": [
+   {
+    "jp": "{予防|よぼう}",
+    "vi": "phòng ngừa"
+   }
+  ]
+ },
+ "険": {
+  "hv": "HIỂM",
+  "vi": "hiểm trở, nguy hiểm",
+  "tip": "Đồi núi 阝 dốc đứng, ai cũng phải kiểm 㑒 tra kỹ mới qua — hiểm trở.",
+  "ex": [
+   {
+    "jp": "{保険|ほけん}",
+    "vi": "bảo hiểm"
+   },
+   {
+    "jp": "{冒険|ぼうけん}",
+    "vi": "phiêu lưu"
+   }
+  ]
+ },
+ "陽": {
+  "hv": "DƯƠNG",
+  "vi": "mặt trời, ánh nắng",
+  "tip": "Sườn đồi 阝 hướng về mặt trời 昜 mọc — chỗ đón nắng, phía dương.",
+  "ex": [
+   {
+    "jp": "{陽気|ようき}",
+    "vi": "vui vẻ, sôi nổi"
+   }
+  ]
+ },
+ "集": {
+  "hv": "TẬP",
+  "vi": "tập hợp, gom lại",
+  "tip": "Đàn chim 隹 bay về đậu trên cây 木 — tụ tập lại một chỗ.",
+  "ex": [
+   {
+    "jp": "{集|あつ}まる",
+    "vi": "tập trung, tụ họp"
+   }
+  ]
+ },
+ "離": {
+  "hv": "LY",
+  "vi": "rời xa, tách ra",
+  "tip": "Con chim 隹 sổ lồng 离 bay đi mất — chia lìa, rời xa.",
+  "ex": [
+   {
+    "jp": "{距離|きょり}",
+    "vi": "khoảng cách"
+   },
+   {
+    "jp": "{離|はな}れる",
+    "vi": "rời xa"
+   }
+  ]
+ },
+ "雲": {
+  "hv": "VÂN",
+  "vi": "mây",
+  "tip": "Hơi nước bốc lên cuộn tròn 云 dưới mưa 雨 — đám mây.",
+  "ex": [
+   {
+    "jp": "{雨雲|あまぐも}",
+    "vi": "mây mưa"
+   }
+  ]
+ },
+ "面": {
+  "hv": "DIỆN",
+  "vi": "mặt, bề mặt",
+  "tip": "Khung mặt bao quanh con mắt 目 ở giữa — gương mặt, bề mặt.",
+  "ex": [
+   {
+    "jp": "{地面|じめん}",
+    "vi": "mặt đất"
+   },
+   {
+    "jp": "{面白|おもしろ}い",
+    "vi": "thú vị"
+   }
+  ]
+ },
+ "頑": {
+  "hv": "NGOAN",
+  "vi": "cứng cỏi, bướng",
+  "tip": "Cái đầu 頁 cứng như từ nguyên 元 thủa ban đầu không đổi — bướng, kiên trì.",
+  "ex": [
+   {
+    "jp": "{頑固|がんこ}",
+    "vi": "ngoan cố, bướng bỉnh"
+   },
+   {
+    "jp": "{頑丈|がんじょう}",
+    "vi": "chắc chắn, bền"
+   }
+  ]
+ },
+ "顔": {
+  "hv": "NHAN",
+  "vi": "mặt, nét mặt",
+  "tip": "Cái đầu 頁 có ba sợi lông mày 彡 dưới trán — khuôn mặt, dung nhan.",
+  "ex": [
+   {
+    "jp": "{顔色|かおいろ}",
+    "vi": "sắc mặt"
+   },
+   {
+    "jp": "{洗顔|せんがん}",
+    "vi": "rửa mặt"
+   }
+  ]
+ },
+ "類": {
+  "hv": "LOẠI",
+  "vi": "loại, chủng loại",
+  "tip": "Gạo 米, chó 犬, đầu 頁 — đem từng thứ xếp vào từng nhóm: phân loại.",
+  "ex": [
+   {
+    "jp": "{種類|しゅるい}",
+    "vi": "chủng loại"
+   },
+   {
+    "jp": "{人類|じんるい}",
+    "vi": "nhân loại"
+   }
+  ]
+ },
+ "飾": {
+  "hv": "SỨC",
+  "vi": "trang trí",
+  "tip": "Bên mâm ăn 飠 trải tấm khăn 巾 cho người 𠂉 xem — bày biện, trang trí.",
+  "ex": [
+   {
+    "jp": "{飾|かざ}り",
+    "vi": "đồ trang trí"
+   },
+   {
+    "jp": "{装飾|そうしょく}",
+    "vi": "trang trí"
+   }
+  ]
+ },
+ "首": {
+  "hv": "THỦ",
+  "vi": "cổ; đầu",
+  "tip": "Cái đầu có tóc 丷 trên con mắt 目 — phần đầu cổ, đứng đầu.",
+  "ex": [
+   {
+    "jp": "{首都|しゅと}",
+    "vi": "thủ đô"
+   },
+   {
+    "jp": "{手首|てくび}",
+    "vi": "cổ tay"
+   }
+  ]
+ },
+ "駄": {
+  "hv": "ĐÀ",
+  "vi": "ngựa thồ; vô ích",
+  "tip": "Con ngựa 馬 to 太 xác chỉ để thồ hàng vặt — đồ tầm thường, vô ích.",
+  "ex": [
+   {
+    "jp": "{下駄|げた}",
+    "vi": "guốc gỗ"
+   },
+   {
+    "jp": "{駄菓子|だがし}",
+    "vi": "bánh kẹo rẻ tiền"
+   }
+  ]
+ },
+ "騒": {
+  "hv": "TAO",
+  "vi": "ồn ào, náo động",
+  "tip": "Ngựa 馬 bị con bọ 虫 cắn, tay 又 gãi không xuể — hí vang ồn ào.",
+  "ex": [
+   {
+    "jp": "{騒音|そうおん}",
+    "vi": "tiếng ồn"
+   },
+   {
+    "jp": "{騒|さわ}がしい",
+    "vi": "ồn ào"
+   }
+  ]
+ },
+ "験": {
+  "hv": "NGHIỆM",
+  "vi": "thử, kiểm nghiệm",
+  "tip": "Ngựa 馬 phải được thử chạy kiểm tra kỹ 㑒 — kinh nghiệm, thí nghiệm.",
+  "ex": [
+   {
+    "jp": "{経験|けいけん}",
+    "vi": "kinh nghiệm"
+   }
+  ]
+ },
+ "驚": {
+  "hv": "KINH",
+  "vi": "giật mình, ngạc nhiên",
+  "tip": "Con ngựa 馬 nghe tiếng quát nghiêm 敬 bỗng chồm lên — giật mình kinh sợ.",
+  "ex": [
+   {
+    "jp": "{驚|おどろ}き",
+    "vi": "sự ngạc nhiên"
+   }
+  ]
+ },
+ "骨": {
+  "hv": "CỐT",
+  "vi": "xương",
+  "tip": "Khung xương trên đỡ lấy phần thịt 月 bên dưới — bộ xương.",
+  "ex": [
+   {
+    "jp": "{骨折|こっせつ}",
+    "vi": "gãy xương"
+   }
+  ]
+ },
+ "髪": {
+  "hv": "PHÁT",
+  "vi": "tóc",
+  "tip": "Sợi dài 镸 rủ xuống như lông 彡, mọc nhiều như bạn 友 bè — mái tóc.",
+  "ex": [
+   {
+    "jp": "{髪型|かみがた}",
+    "vi": "kiểu tóc"
+   },
+   {
+    "jp": "{白髪|しらが}",
+    "vi": "tóc bạc"
+   }
+  ]
+ },
+ "鶏": {
+  "hv": "KÊ",
+  "vi": "gà",
+  "tip": "Con chim 鳥 bị buộc dây 奚 nuôi trong sân — con gà nhà.",
+  "ex": [
+   {
+    "jp": "{鶏|にわとり}",
+    "vi": "con gà"
+   },
+   {
+    "jp": "{鶏卵|けいらん}",
+    "vi": "trứng gà"
+   }
+  ]
+ }
+}

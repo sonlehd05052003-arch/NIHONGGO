@@ -27,13 +27,13 @@ interface Props {
 
 export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   const { progress, reachedIds, dueIds, kanjiDue } = useProgress()
-  const [kanjiLessons, setKanjiLessons] = useState<number[] | null>(null)
+  const [kanjiList, setKanjiList] = useState<{ c: string; lesson: number }[] | null>(null)
   const [showSkills, setShowSkills] = useState(false)
   const [showAllAdvice, setShowAllAdvice] = useState(false)
 
   useEffect(() => {
     let alive = true
-    loadKanji().then((all) => alive && setKanjiLessons(all.map((k) => k.lesson)))
+    loadKanji().then((all) => alive && setKanjiList(all.map((k) => ({ c: k.c, lesson: k.lesson }))))
     return () => {
       alive = false
     }
@@ -42,9 +42,16 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
   const report = useMemo(() => {
     // Số chữ Hán thuộc các bài đã học tới (bài đánh số 1..48)
     const reached = LESSONS.filter((l) => l.words.some((id) => reachedIds.has(id))).length
-    const kanjiTotal = kanjiLessons?.filter((l) => l <= reached).length
-    return buildStudyReport(progress, { reachedIds, dueCount: dueIds.length, kanjiDueCount: kanjiDue.length, kanjiTotal })
-  }, [progress, reachedIds, dueIds.length, kanjiDue.length, kanjiLessons])
+    const kanjiTotal = kanjiList?.filter((k) => k.lesson <= reached).length
+    const kanjiChars = kanjiList ? new Set(kanjiList.map((k) => k.c)) : undefined
+    return buildStudyReport(progress, {
+      reachedIds,
+      dueCount: dueIds.length,
+      kanjiDueCount: kanjiChars ? kanjiDue.filter((c) => kanjiChars.has(c)).length : 0,
+      kanjiTotal,
+      kanjiChars,
+    })
+  }, [progress, reachedIds, dueIds.length, kanjiDue, kanjiList])
 
   const act = (a: ReportAction) => {
     switch (a.kind) {

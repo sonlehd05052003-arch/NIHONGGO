@@ -1,7 +1,8 @@
-// Dữ liệu chữ Hán theo bài (src/data/kanji.json, tải lười) + sinh câu hỏi luyện tập
+// Dữ liệu chữ Hán theo bài (src/data/courses/n5/kanji.json, tải lười) + sinh câu hỏi luyện tập
 import { LOOKALIKE } from '@/services/jlptExam'
 import { wordById } from '@/services/lessons'
 import { shuffle } from '@/services/vocabularyService'
+import { loadActiveFile } from '@/services/course'
 import { isMastered } from '@/services/srs'
 import type { VocabularyItem, WordProgress } from '@/types'
 
@@ -25,9 +26,7 @@ export interface KanjiItem {
   ex?: { jp: string; vi: string }[]
 }
 
-let cache: Promise<KanjiItem[]> | null = null
-export const loadKanji = () =>
-  (cache ??= import('@/data/kanji.json').then((m) => m.default as KanjiItem[]))
+export const loadKanji = () => loadActiveFile<KanjiItem[]>('kanji')
 
 export type KanjiStatus = 'new' | 'learning' | 'good'
 export const kanjiStatus = (p: WordProgress): KanjiStatus =>

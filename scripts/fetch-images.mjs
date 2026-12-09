@@ -9,7 +9,7 @@ import { IMAGE_KEYWORDS } from './image-keywords.mjs'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = resolve(ROOT, 'scripts/n5-images.cache.json')
 const OUT = resolve(ROOT, 'src/data/n5-images.json')
-const WORDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/n5.json'), 'utf8'))
+const WORDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/courses/n5/vocab.json'), 'utf8'))
 const UA = 'NihonGoVocabApp/1.0 (educational flashcard app; https://github.com/sonlehd05052003-arch/NIHONGGO)'
 const WIDTH = 500 // một trong các cỡ thumbnail chuẩn của Wikimedia
 

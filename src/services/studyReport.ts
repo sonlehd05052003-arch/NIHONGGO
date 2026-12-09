@@ -5,6 +5,7 @@
 import { JLPT_SCALE, PRACTICE_TYPES, type PartId, type PracticeType } from '@/services/jlptExam'
 import { LESSONS, UNITS, lessonStats, wordById } from '@/services/lessons'
 import { isLearned, isMastered } from '@/services/srs'
+import { MOCK_KEY, inCourse, inCourseScope, unitKey } from '@/services/course'
 import type { Lesson, ProgressState, SkillStat, VocabularyItem, WordProgress } from '@/types'
 
 export type ReportAction =
@@ -65,9 +66,17 @@ const isHard = (p: WordProgress) => (p.wrong ?? 0) > 0 && (p.wrong ?? 0) > (p.co
 
 export function buildStudyReport(
   progress: ProgressState,
-  opts: { reachedIds: Set<string>; dueCount: number; kanjiDueCount: number; kanjiTotal?: number },
+  opts: {
+    reachedIds: Set<string>
+    dueCount: number
+    kanjiDueCount: number
+    kanjiTotal?: number
+    /** Chữ Hán của khoá đang chọn (để không tính chữ của khoá khác) */
+    kanjiChars?: Set<string>
+  },
 ): StudyReport {
-  const words = progress.words ?? {}
+  // Chỉ tính từ của khoá đang chọn (N5 / N4)
+  const words = Object.fromEntries(Object.entries(progress.words ?? {}).filter(([id]) => inCourse(id)))
   const get = (id: string) => words[id] ?? {}
   const reachedLessons = LESSONS.filter((l) => l.words.some((id) => opts.reachedIds.has(id)))
   const advice: Advice[] = []
@@ -111,7 +120,9 @@ export function buildStudyReport(
     })
 
   // ---------------------------------------------------------------- chữ Hán
-  const kanji = progress.kanji ?? {}
+  const kanji = Object.fromEntries(
+    Object.entries(progress.kanji ?? {}).filter(([c]) => !opts.kanjiChars || opts.kanjiChars.has(c)),
+  )
   const kLearned = Object.values(kanji).filter(isLearned).length
   let kc = 0
   let kw = 0
@@ -185,7 +196,7 @@ export function buildStudyReport(
     })
 
   // ---------------------------------------------------------------- dạng câu JLPT (luyện tập + kiểm tra)
-  const skillsMap = progress.skills ?? {}
+  const skillsMap = Object.fromEntries(Object.entries(progress.skills ?? {}).filter(([k]) => inCourseScope(k)))
   const byType = new Map<string, { ok: number; total: number; recent: number[] }>()
   for (const [key, s] of Object.entries(skillsMap)) {
     const type = key.slice(key.indexOf(':') + 1)
@@ -251,7 +262,7 @@ export function buildStudyReport(
   // ---------------------------------------------------------------- kiểm tra chủ đề
   const testScores: number[] = []
   UNITS.forEach((u, ui) => {
-    const score = progress.tests?.[`u${ui + 1}`]
+    const score = progress.tests?.[unitKey(ui)]
     if (score !== undefined) testScores.push(score)
     const allDone = u.lessons.every((l) => lessonStats(l, get).done)
     const s180 = score !== undefined ? Math.round(score * 180) : undefined
@@ -274,7 +285,8 @@ export function buildStudyReport(
         actionLabel: 'Làm kiểm tra',
       })
   })
-  if (progress.tests?.mock !== undefined) testScores.push(progress.tests.mock)
+  const mock = progress.tests?.[MOCK_KEY]
+  if (mock !== undefined) testScores.push(mock)
   const testAvg = avg(testScores)
 
   // ---------------------------------------------------------------- tổng hợp

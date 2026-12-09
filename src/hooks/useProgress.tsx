@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useMemo } from 'react'
 import { CloudProvider } from '@/hooks/useCloud'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { reachedWordIds } from '@/services/lessons'
+import { inCourse } from '@/services/course'
 import { EMPTY_PROGRESS, mergeProgress } from '@/services/progressMerge'
 import { dayKey as today, isDue, isMastered, nextSrs } from '@/services/srs'
 import type { ProgressState, SkillStat, WordProgress } from '@/types'
@@ -80,7 +81,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return {
       progress,
       streak: computeStreak(progress.studyDays ?? []),
-      knownCount: Object.values(words).filter(isMastered).length,
+      knownCount: Object.entries(words).filter(([id, p]) => inCourse(id) && isMastered(p)).length,
       xp: progress.xp ?? 0,
       todayCount: progress.daily?.date === today() ? progress.daily.count : 0,
       addXp: (amount) => setProgress((prev) => ({ ...prev, xp: (prev.xp ?? 0) + amount })),

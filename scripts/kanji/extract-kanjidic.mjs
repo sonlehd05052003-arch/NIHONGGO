@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const src = JSON.parse(readFileSync(process.argv[2], 'utf8'))
-const words = JSON.parse(readFileSync('src/data/n5.json', 'utf8'))
+const words = JSON.parse(readFileSync('src/data/courses/n5/vocab.json', 'utf8'))
 const chars = new Set()
 for (const w of words) for (const c of w.kanji) if (/\p{Script=Han}/u.test(c) && c !== '々') chars.add(c)
 for (const [c, k] of Object.entries(src)) if (k.jlpt_new === 5) chars.add(c)

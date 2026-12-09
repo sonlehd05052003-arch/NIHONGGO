@@ -8,6 +8,7 @@ import { speak } from '@/services/vocabularyService'
 import { MASTER_BOX, SRS_LABELS, isMastered } from '@/services/srs'
 import { StrokeOrder } from './StrokeOrder'
 import './KanjiPage.css'
+import { LEVEL } from '@/services/course'
 
 /** Ô chữ Hán nhỏ (màu theo mức nhớ), bấm để xem chi tiết */
 export const KanjiTile: React.FC<{ k: KanjiItem; status: KanjiStatus; onOpen: () => void }> = ({ k, status, onOpen }) => (
@@ -53,7 +54,7 @@ export const KanjiDetail: React.FC<{ k: KanjiItem; onClose: () => void; onPracti
             </div>
             <div className="kj-d-vi">{k.vi}</div>
             <div className="kj-d-tags">
-              {k.n5 ? <span className="kj-tag n5">N5</span> : <span className="kj-tag">Ngoài N5</span>}
+              {k.n5 ? <span className="kj-tag n5">{LEVEL}</span> : <span className="kj-tag">Ngoài {LEVEL}</span>}
               <span className="kj-tag">{k.strokes} nét</span>
               <span className="kj-tag">Bài {k.lesson}</span>
               {p.srs && (

@@ -1,0 +1,182 @@
+{
+  "N4L1": {
+    "points": [
+      {
+        "pattern": "Vる のが すき／じょうず／とくい",
+        "meaning": "Thích / giỏi việc V (danh từ hoá bằng の + が)",
+        "structure": "V (thể từ điển) ＋ の ＋ が ＋ すき／きらい／じょうず／へた／とくい／にがて ＋ です",
+        "explain": "Động từ không đứng trực tiếp trước が được; muốn nói \"thích / giỏi làm việc gì\" thì đặt の sau thể từ điển của động từ để biến cả cụm thành danh từ: 読む → 読むの. Các tính từ chỉ sở thích, khả năng như すき・きらい・じょうず・へた・とくい・にがて luôn đi với trợ từ が. じょうず là lời khen nên thường dùng cho người khác; khi nói về bản thân thì dùng とくい (giỏi, sở trường) hoặc にがて (kém) cho khiêm tốn.",
+        "note": "Không nói ×読むが好きです; phải có の: 読むのが好きです. Với nhóm tính từ này dùng の tự nhiên hơn こと.",
+        "examples": [
+          { "jp": "{漫画|まんが}を{読|よ}むのが{好|す}きです。", "vi": "Tôi thích đọc truyện tranh." },
+          { "jp": "{姉|あね}は{踊|おど}るのが{上手|じょうず}です。", "vi": "Chị tôi nhảy giỏi." },
+          { "jp": "{私|わたし}は{絵|え}を{描|か}くのが{得意|とくい}です。", "vi": "Tôi giỏi vẽ tranh." }
+        ]
+      },
+      {
+        "pattern": "Vる のは Adj です",
+        "meaning": "Việc V thì… (danh từ hoá bằng の + は)",
+        "structure": "V (thể từ điển) ＋ の ＋ は ＋ Adj ＋ です",
+        "explain": "Dùng khi muốn nhận xét, đánh giá một hành động: \"việc làm V thì vui / khó / vất vả…\". Cụm \"Vる + の\" trở thành chủ đề của câu và đi với は; phía sau là tính từ đánh giá như たのしい・おもしろい・むずかしい・かんたん・たいへん・あぶない. Khác với mẫu のが すき (nói về sở thích, khả năng của một người), mẫu này nêu nhận xét chung về bản thân hành động.",
+        "note": "Khi vế sau là danh từ \"là…\" thì dùng こと, không dùng の: 趣味は切手を集めることです (Sở thích là sưu tầm tem), không nói ×集めるのです.",
+        "examples": [
+          { "jp": "{小説|しょうせつ}を{読|よ}むのは{楽|たの}しいです。", "vi": "Đọc tiểu thuyết thì vui." },
+          { "jp": "{毎日|まいにち}{運動|うんどう}するのは{大変|たいへん}です。", "vi": "Tập thể dục mỗi ngày thì vất vả." },
+          { "jp": "{漢字|かんじ}を{覚|おぼ}えるのは{難|むずか}しいです。", "vi": "Nhớ chữ Hán thì khó." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{私|わたし}は{泳|およ}ぐのが{苦手|にがて}です。", "vi": "Tôi bơi kém.",
+        "acceptVi": ["Tôi không giỏi bơi", "Mình bơi kém", "Tôi bơi dở"] },
+      { "dir": "vj", "vi": "Tôi thích sưu tầm tem.", "jp": "{切手|きって}を{集|あつ}めるのが{好|す}きです。",
+        "acceptJp": ["私は切手を集めるのが好きです", "切手を集めることが好きです"],
+        "hint": "きって（tem）を あつめる（sưu tầm）＋ のが ＋ すきです" },
+      { "dir": "jv", "jp": "{踊|おど}るのは{楽|たの}しいです。", "vi": "Nhảy múa thì vui.",
+        "acceptVi": ["Nhảy thì vui", "Việc nhảy múa rất vui", "Khiêu vũ thì vui"] },
+      { "dir": "vj", "vi": "Anh trai tôi nấu ăn giỏi.", "jp": "{兄|あに}は{料理|りょうり}を{作|つく}るのが{上手|じょうず}です。",
+        "acceptJp": ["兄は料理が上手です", "兄は料理を作るのが得意です"],
+        "hint": "あに ＋ は ＋ りょうりを つくる ＋ のが ＋ じょうずです" },
+      { "dir": "jv", "jp": "{趣味|しゅみ}は{漫画|まんが}を{読|よ}むことです。", "vi": "Sở thích của tôi là đọc truyện tranh.",
+        "acceptVi": ["Sở thích là đọc truyện tranh", "Sở thích của mình là đọc truyện tranh", "Sở thích của tôi là đọc manga"] },
+      { "dir": "vj", "vi": "Học tiếng Nhật thì thú vị.", "jp": "{日本語|にほんご}を{勉強|べんきょう}するのは{面白|おもしろ}いです。",
+        "acceptJp": ["日本語の勉強は面白いです"],
+        "hint": "にほんごを べんきょうする ＋ のは ＋ おもしろいです" }
+    ]
+  },
+  "N4L2": {
+    "points": [
+      {
+        "pattern": "Vる のを わすれました",
+        "meaning": "Quên làm V (danh từ hoá bằng の + を)",
+        "structure": "V (thể từ điển) ＋ の ＋ を ＋ わすれました",
+        "explain": "\"Vる + の\" biến hành động thành danh từ để làm tân ngữ (đi với を) cho các động từ như わすれる (quên), しっている (biết), てつだう (giúp), まつ (đợi). Vる のを わすれました nghĩa là quên không làm việc đó; còn Vた のを (thể た) là chuyện đã xảy ra: 彼が来たのを知っていますか (Bạn có biết anh ấy đã đến không?). ことを cũng đi được với わすれる・しっている nhưng nghe cứng hơn; với động từ cảm nhận như みる・きく (thấy, nghe việc đang diễn ra) thì chỉ dùng の.",
+        "note": "Quên đồ vật thì nói N を忘れました (傘を忘れました); quên làm việc gì mới dùng Vる のを忘れました.",
+        "examples": [
+          { "jp": "{窓|まど}を{閉|し}めるのを{忘|わす}れました。", "vi": "Tôi quên đóng cửa sổ." },
+          { "jp": "{薬|くすり}を{飲|の}むのを{忘|わす}れました。", "vi": "Tôi quên uống thuốc." },
+          { "jp": "{彼|かれ}が{結婚|けっこん}したのを{知|し}っていますか。", "vi": "Bạn có biết anh ấy đã kết hôn không?" }
+        ]
+      },
+      {
+        "pattern": "Vる ように しています",
+        "meaning": "Cố gắng duy trì thói quen V",
+        "structure": "V (thể từ điển) ／ V (thể ない) ＋ ように ＋ しています",
+        "explain": "Diễn tả việc mình chủ động cố gắng làm đều đặn (hoặc cố tránh) để thành thói quen: \"tôi luôn cố gắng…\". Khẳng định dùng thể từ điển (食べる → 食べるように), phủ định dùng thể ない (食べない → 食べないように). Khác với chỉ nói V ています (thói quen đơn thuần), ように しています nhấn mạnh sự nỗ lực, ý thức giữ thói quen.",
+        "note": "Vる ようにします là \"từ nay sẽ cố gắng\" (bắt đầu), còn ようにしています là \"đang cố gắng duy trì\" (đã thành thói quen).",
+        "examples": [
+          { "jp": "{毎朝|まいあさ}{野菜|やさい}を{食|た}べるようにしています。", "vi": "Sáng nào tôi cũng cố gắng ăn rau." },
+          { "jp": "{夜|よる}は{甘|あま}いものを{食|た}べないようにしています。", "vi": "Buổi tối tôi cố gắng không ăn đồ ngọt." },
+          { "jp": "{毎日|まいにち}{日記|にっき}を{書|か}くようにしています。", "vi": "Tôi cố gắng viết nhật ký mỗi ngày." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{電気|でんき}を{消|け}すのを{忘|わす}れました。", "vi": "Tôi quên tắt điện.",
+        "acceptVi": ["Tôi đã quên tắt đèn", "Mình quên tắt điện", "Tôi quên tắt đèn"] },
+      { "dir": "vj", "vi": "Tôi đã quên làm bài tập.", "jp": "{宿題|しゅくだい}をするのを{忘|わす}れました。",
+        "acceptJp": ["私は宿題をするのを忘れました", "宿題を忘れました"],
+        "hint": "しゅくだい（bài tập）を する ＋ のを ＋ わすれました" },
+      { "dir": "jv", "jp": "{遅刻|ちこく}しないようにしています。", "vi": "Tôi cố gắng không đi muộn.",
+        "acceptVi": ["Tôi cố gắng để không đến trễ", "Mình cố gắng không đi muộn", "Tôi luôn cố gắng không đi trễ"] },
+      { "dir": "vj", "vi": "Sáng nào tôi cũng cố gắng dậy sớm.", "jp": "{毎朝|まいあさ}{早|はや}く{起|お}きるようにしています。",
+        "acceptJp": ["私は毎朝早く起きるようにしています"],
+        "hint": "まいあさ はやく おきる ＋ ように ＋ しています" },
+      { "dir": "jv", "jp": "{部屋|へや}を{片付|かたづ}けるのを{手伝|てつだ}ってください。", "vi": "Hãy giúp tôi dọn phòng.",
+        "acceptVi": ["Hãy giúp mình dọn dẹp phòng", "Giúp tôi dọn phòng với", "Làm ơn giúp tôi dọn phòng"] },
+      { "dir": "vj", "vi": "Bạn có biết anh Tanaka đã về nước không?", "jp": "{田中|たなか}さんが{国|くに}へ{帰|かえ}ったのを{知|し}っていますか。",
+        "acceptJp": ["田中さんが国に帰ったのを知っていますか", "田中さんが帰国したのを知っていますか"],
+        "hint": "たなかさんが くにへ かえった（thể た）＋ のを ＋ しっていますか" }
+    ]
+  },
+  "N4L3": {
+    "points": [
+      {
+        "pattern": "Vよう と おもっています",
+        "meaning": "Định làm V (thể ý chí)",
+        "structure": "V (thể ý chí) ＋ と ＋ おもっています",
+        "explain": "Cách tạo thể ý chí: nhóm 1 đổi âm cuối sang hàng お rồi thêm う (行く → 行こう, 飲む → 飲もう, 帰る → 帰ろう); nhóm 2 bỏ る thêm よう (食べる → 食べよう); nhóm 3: する → しよう, 来る → 来よう (こよう). Vよう と おもっています diễn tả ý định đã có từ trước và vẫn đang ấp ủ; còn Vよう と おもいます thường là ý định vừa nảy ra lúc nói. Khi nói về ý định của người khác thì phải dùng おもっています.",
+        "note": "Không dùng thể ます trước と思っています: ×帰りますと思っています → 帰ろうと思っています.",
+        "examples": [
+          { "jp": "{夏休|なつやす}みに{国|くに}へ{帰|かえ}ろうと{思|おも}っています。", "vi": "Tôi định về nước vào kỳ nghỉ hè." },
+          { "jp": "{来年|らいねん}、{日本|にほん}へ{留学|りゅうがく}しようと{思|おも}っています。", "vi": "Năm sau tôi định đi du học Nhật Bản." },
+          { "jp": "{週末|しゅうまつ}は{部屋|へや}を{片付|かたづ}けようと{思|おも}っています。", "vi": "Cuối tuần tôi định dọn dẹp phòng." }
+        ]
+      },
+      {
+        "pattern": "Vる つもりです／Vない つもりです",
+        "meaning": "Dự định (không) làm V",
+        "structure": "V (thể từ điển) ／ V (thể ない) ＋ つもりです",
+        "explain": "つもり diễn tả dự định của bản thân, thường đã khá chắc chắn, mạnh hơn Vよう と おもっています một chút. Khẳng định dùng thể từ điển (引っ越す → 引っ越すつもり), phủ định dùng thể ない (吸わない → 吸わないつもり). Muốn phủ định mạnh \"hoàn toàn không có ý định\" thì nói Vる つもりは ありません.",
+        "note": "予定 là lịch trình đã được sắp xếp (会議は三時の予定です), còn つもり là ý định riêng của người nói.",
+        "examples": [
+          { "jp": "{来月|らいげつ}、{引|ひ}っ{越|こ}すつもりです。", "vi": "Tháng sau tôi định chuyển nhà." },
+          { "jp": "{大学|だいがく}で{経済|けいざい}を{勉強|べんきょう}するつもりです。", "vi": "Tôi định học kinh tế ở đại học." },
+          { "jp": "もうタバコは{吸|す}わないつもりです。", "vi": "Tôi định sẽ không hút thuốc nữa." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{来年|らいねん}、{試験|しけん}を{受|う}けようと{思|おも}っています。", "vi": "Năm sau tôi định dự thi.",
+        "acceptVi": ["Tôi định đi thi vào năm sau", "Sang năm mình định đi thi", "Năm tới tôi định tham dự kỳ thi"] },
+      { "dir": "vj", "vi": "Tôi định tiếp tục học tiếng Nhật.", "jp": "{日本語|にほんご}の{勉強|べんきょう}を{続|つづ}けるつもりです。",
+        "acceptJp": ["私は日本語の勉強を続けるつもりです", "日本語の勉強を続けようと思っています"],
+        "hint": "にほんごの べんきょうを つづける（tiếp tục）＋ つもりです" },
+      { "dir": "jv", "jp": "{今日|きょう}は{出|で}かけないつもりです。", "vi": "Hôm nay tôi định không ra ngoài.",
+        "acceptVi": ["Hôm nay mình định không đi ra ngoài", "Hôm nay tôi dự định không ra ngoài", "Hôm nay tôi không định ra ngoài"] },
+      { "dir": "vj", "vi": "Tôi đang định đặt phòng khách sạn trước.", "jp": "ホテルを{予約|よやく}しようと{思|おも}っています。",
+        "acceptJp": ["ホテルを予約するつもりです", "私はホテルを予約しようと思っています"],
+        "hint": "ホテルを よやくする → thể ý chí よやくしよう ＋ と おもっています" },
+      { "dir": "jv", "jp": "{将来|しょうらい}、{日本|にほん}で{働|はたら}くつもりです。", "vi": "Trong tương lai tôi định làm việc ở Nhật.",
+        "acceptVi": ["Sau này tôi định làm việc tại Nhật", "Trong tương lai mình dự định làm việc ở Nhật Bản", "Sau này tôi định làm việc ở Nhật Bản"] },
+      { "dir": "vj", "vi": "Năm nay tôi định không về nước.", "jp": "{今年|ことし}は{国|くに}へ{帰|かえ}らないつもりです。",
+        "acceptJp": ["今年は国に帰らないつもりです", "今年は帰国しないつもりです"],
+        "hint": "かえる → thể ない かえらない ＋ つもりです" }
+    ]
+  },
+  "N4L4": {
+    "points": [
+      {
+        "pattern": "Vた ほうが いいです／Vない ほうが いいです",
+        "meaning": "Nên / không nên làm V (lời khuyên)",
+        "structure": "V (thể た) ＋ ほうが いいです ／ V (thể ない) ＋ ほうが いいです",
+        "explain": "Dùng để khuyên ai đó nên hoặc không nên làm gì. Khuyên nên làm thì dùng thể た dù việc đó chưa xảy ra (休む → 休んだほうがいい); khuyên không nên thì dùng thể ない (飲まない → 飲まないほうがいい). Mẫu này là lời khuyên khá rõ ràng, mạnh hơn cách gợi ý nhẹ Vたら どうですか, nên cẩn thận khi nói với người trên.",
+        "note": "Phủ định không dùng thể なかった: ×飲まなかったほうがいい → 飲まないほうがいい.",
+        "examples": [
+          { "jp": "{早|はや}く{寝|ね}たほうがいいですよ。", "vi": "Bạn nên đi ngủ sớm đấy." },
+          { "jp": "{毎日|まいにち}{運動|うんどう}したほうがいいです。", "vi": "Bạn nên tập thể dục mỗi ngày." },
+          { "jp": "{無理|むり}をしないほうがいいです。", "vi": "Bạn không nên làm quá sức." }
+        ]
+      },
+      {
+        "pattern": "Vなければ なりません",
+        "meaning": "Phải làm V (nghĩa vụ)",
+        "structure": "V (thể ない, bỏ い) ＋ ければ なりません",
+        "explain": "Diễn tả việc bắt buộc phải làm do quy định, hoàn cảnh hay trách nhiệm. Cách tạo: lấy thể ない, bỏ い rồi thêm ければなりません: 行かない → 行かなければなりません, 起きない → 起きなければなりません, しない → しなければなりません, 来ない → 来なければなりません (こなければ). Muốn nói \"không cần phải làm\" thì dùng Vなくても いいです.",
+        "note": "Trong hội thoại thân mật hay rút gọn thành なきゃ: 行かなきゃ (phải đi thôi).",
+        "examples": [
+          { "jp": "{明日|あした}は{早|はや}く{起|お}きなければなりません。", "vi": "Ngày mai tôi phải dậy sớm." },
+          { "jp": "{来週|らいしゅう}、{入院|にゅういん}しなければなりません。", "vi": "Tuần sau tôi phải nhập viện." },
+          { "jp": "{八時|はちじ}までに{学校|がっこう}へ{行|い}かなければなりません。", "vi": "Tôi phải đến trường trước 8 giờ." }
+        ]
+      }
+    ],
+    "exercises": [
+      { "dir": "jv", "jp": "{怪我|けが}をしましたから、{病院|びょういん}へ{行|い}ったほうがいいです。", "vi": "Bạn bị thương nên đi bệnh viện thì hơn.",
+        "acceptVi": ["Vì bị thương nên bạn nên đi bệnh viện", "Bạn bị thương rồi, nên đi bệnh viện", "Bị thương rồi nên đến bệnh viện đi"] },
+      { "dir": "vj", "vi": "Bạn không nên chơi game đến khuya.", "jp": "{夜|よる}{遅|おそ}くまでゲームをしないほうがいいです。",
+        "acceptJp": ["夜遅くまでゲームをしないほうがいいですよ"],
+        "hint": "よる おそくまで（đến khuya）ゲームを する → thể ない ＋ ほうがいいです" },
+      { "dir": "jv", "jp": "{学生|がくせい}は{規則|きそく}を{守|まも}らなければなりません。", "vi": "Học sinh phải tuân thủ nội quy.",
+        "acceptVi": ["Học sinh phải giữ nội quy", "Sinh viên phải tuân thủ quy tắc", "Học sinh phải chấp hành nội quy"] },
+      { "dir": "vj", "vi": "Tôi phải uống thuốc mỗi ngày.", "jp": "{毎日|まいにち}{薬|くすり}を{飲|の}まなければなりません。",
+        "acceptJp": ["私は毎日薬を飲まなければなりません", "毎日薬を飲まないといけません"],
+        "hint": "くすりを のむ → のまない → のまなければなりません" },
+      { "dir": "jv", "jp": "{熱|ねつ}がありますから、お{風呂|ふろ}に{入|はい}らないほうがいいです。", "vi": "Bạn đang sốt nên không nên tắm bồn.",
+        "acceptVi": ["Vì bị sốt nên bạn không nên tắm", "Bạn đang sốt nên đừng tắm thì hơn", "Đang bị sốt thì không nên tắm"] },
+      { "dir": "vj", "vi": "Bạn nên cẩn thận với xe ô tô.", "jp": "{車|くるま}に{気|き}をつけたほうがいいです。",
+        "acceptJp": ["車に気をつけたほうがいいですよ"],
+        "hint": "N に きをつける（cẩn thận）→ thể た ＋ ほうがいいです" }
+    ]
+  }
+}

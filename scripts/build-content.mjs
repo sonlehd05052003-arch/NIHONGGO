@@ -1,6 +1,6 @@
 // Gộp các file scripts/content/part-*.json thành src/data/courses/<khoá>/content.json và kiểm tra lỗi.
 // Chạy: node scripts/build-content.mjs   (khoá khác: COURSE=n4 node scripts/build-content.mjs)
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { checkLesson } from './check-grammar.mjs'
 import { checkExtra } from './check-reading-extra.mjs'
@@ -76,14 +76,17 @@ for (const l of lessons) {
   }
 }
 
-// Luyện viết mở rộng (câu 3 mức, điền trợ từ, viết đoạn văn): scripts/practice/part-*.json
-const PDIR = resolve(ROOT, 'scripts/practice')
+// Luyện viết mở rộng (câu 3 mức, điền trợ từ, viết đoạn văn): <nguồn khoá>/practice/part-*.json
+// Khoá chưa có thư mục practice thì bỏ qua (bài vẫn có Viết câu từ phần ngữ pháp)
+const PDIR = resolve(SRC_DIR, 'practice')
 const practice = {}
-for (const f of readdirSync(PDIR).filter((f) => /^part-\d+\.json$/.test(f)).sort())
-  Object.assign(practice, JSON.parse(readFileSync(resolve(PDIR, f), 'utf8')))
-for (const l of lessons) {
-  if (!practice[l.id]) errors.push(`${l.id}: thiếu luyện viết mở rộng`)
-  else checkPractice(l.id, practice[l.id], errors)
+if (existsSync(PDIR)) {
+  for (const f of readdirSync(PDIR).filter((f) => /^part-\d+\.json$/.test(f)).sort())
+    Object.assign(practice, JSON.parse(readFileSync(resolve(PDIR, f), 'utf8')))
+  for (const l of lessons) {
+    if (!practice[l.id]) errors.push(`${l.id}: thiếu luyện viết mở rộng`)
+    else checkPractice(l.id, practice[l.id], errors)
+  }
 }
 
 // Chỉ giữ dữ liệu của từ/bài có thật

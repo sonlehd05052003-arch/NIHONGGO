@@ -1,13 +1,13 @@
 // Kiểm tra nội dung luyện viết mở rộng: node scripts/check-practice.mjs [scripts/practice/part-1.json ...]
 // Không truyền file → kiểm tra tất cả scripts/practice/part-*.json. Quy cách: scripts/practice/SPEC.md
 import { readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkRuby } from './check-grammar.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIR = resolve(ROOT, 'scripts/practice')
-const LESSON_IDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/lessons.json'), 'utf8')).map((l) => l.id)
+import { LESSONS_FILE, ROOT, SRC_DIR } from './level.mjs'
+const DIR = resolve(SRC_DIR, 'practice')
+const LESSON_IDS = JSON.parse(readFileSync(LESSONS_FILE, 'utf8')).map((l) => l.id)
 
 const PARTICLES = new Set(
   'は が を に で へ と も の から まで や か ね よ より には では へは とは にも でも からも までに'.split(' '),

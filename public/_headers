@@ -1,4 +1,4 @@
-# Cấu hình header cho Cloudflare Pages (file này được chép nguyên vào dist/ khi build).
+# Cấu hình header cho Cloudflare (Workers static assets; file này được chép nguyên vào dist/ khi build).
 # Trang chính (index.html) để mặc định: trình duyệt luôn hỏi lại → deploy mới là thấy ngay.
 
 # JS / CSS do Vite build: tên file có mã băm, đổi nội dung là đổi tên → lưu vĩnh viễn

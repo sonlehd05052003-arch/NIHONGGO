@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react'
-import { Layers, ListChecks, Keyboard, Puzzle, Play } from 'lucide-react'
+import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
 import { CATEGORIES, buildDeck, shuffle } from '@/services/vocabularyService'
 import type { DeckFilter, QuizDirection, StudyMode, StudySettings, VocabularyItem } from '@/types'
 import { StudySession, type Session } from './StudySession'
+import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
 import { LEVEL } from '@/services/course'
 
@@ -14,10 +15,12 @@ const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode
   { id: 'quiz', label: 'Trắc nghiệm', desc: 'Chọn 1 trong 4 đáp án', icon: <ListChecks size={22} /> },
   { id: 'typing', label: 'Gõ đáp án', desc: 'Gõ nghĩa tiếng Việt hoặc gõ kana / romaji', icon: <Keyboard size={22} /> },
   { id: 'match', label: 'Ghép thẻ', desc: 'Ghép từ với nghĩa nhanh nhất có thể', icon: <Puzzle size={22} /> },
+  { id: 'listen', label: 'Ôn bằng tai', desc: 'Nhắm mắt nghe, tự nhớ nghĩa trong khoảng dừng', icon: <Headphones size={22} /> },
 ]
 
 const FILTERS: { id: DeckFilter; label: string }[] = [
   { id: 'all', label: 'Tất cả' },
+  { id: 'learned', label: 'Đã học' },
   { id: 'unknown', label: 'Chưa thuộc' },
   { id: 'starred', label: 'Đã gắn sao' },
   { id: 'hard', label: 'Hay sai' },
@@ -31,6 +34,13 @@ const DIRECTIONS: { id: QuizDirection; label: string }[] = [
   { id: 'mixed', label: 'Trộn lẫn' },
 ]
 
+const PAUSES = [2, 3, 5, 8]
+const RATES: { v: number; label: string }[] = [
+  { v: 0.7, label: 'Chậm' },
+  { v: 0.9, label: 'Vừa' },
+  { v: 1.1, label: 'Nhanh' },
+]
+
 const DEFAULT_SETTINGS: StudySettings = { categories: [], filter: 'all', count: 20, direction: 'jp-vi' }
 
 export const StudyPage: React.FC = () => {
@@ -38,6 +48,8 @@ export const StudyPage: React.FC = () => {
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
   const [session, setSession] = useState<Session | null>(null)
+  const [listen, setListen] = useLocalStorage<ListenSettings>('nihongo_listen_settings', DEFAULT_LISTEN)
+  const patchListen = (p: Partial<ListenSettings>) => setListen((s) => ({ ...s, ...p }))
 
   const pool = useMemo(
     () => buildDeck(settings.categories, settings.filter, progress),
@@ -64,6 +76,7 @@ export const StudyPage: React.FC = () => {
         direction={settings.direction}
         onExit={() => setSession(null)}
         onRestart={(deck, fullDeck) => start(shuffle(deck), fullDeck)}
+        onQuiz={(deck) => setSession({ mode: 'quiz', deck: shuffle(deck), key: Date.now() })}
       />
     )
   }
@@ -85,7 +98,11 @@ export const StudyPage: React.FC = () => {
             <button
               key={m.id}
               className={`mode-card ${mode === m.id ? 'active' : ''}`}
-              onClick={() => setMode(m.id)}
+              onClick={() => {
+                setMode(m.id)
+                // Ôn bằng tai dùng để ôn từ đã học, không phải học từ mới
+                if (m.id === 'listen' && settings.filter === 'all') patch({ filter: 'learned' })
+              }}
             >
               <span className="mode-icon">{m.icon}</span>
               <span className="mode-name">{m.label}</span>
@@ -163,10 +180,60 @@ export const StudyPage: React.FC = () => {
         )}
       </section>
 
+      {mode === 'listen' && (
+        <section className="setup-block">
+          <h2 className="setup-label">3. Cách nghe</h2>
+          <div className="setup-row">
+            <span className="setup-row-label">Kiểu ôn</span>
+            <div className="chip-group">
+              <button className={`chip ${listen.direction === 'jp-vi' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'jp-vi' })}>
+                Nghe từ → tự nhớ nghĩa
+              </button>
+              <button className={`chip ${listen.direction === 'vi-jp' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'vi-jp' })}>
+                Nghe nghĩa → tự nói tiếng Nhật
+              </button>
+            </div>
+          </div>
+          <div className="setup-row">
+            <span className="setup-row-label">Dừng để nhớ</span>
+            <div className="chip-group">
+              {PAUSES.map((n) => (
+                <button key={n} className={`chip ${listen.pause === n ? 'active' : ''}`} onClick={() => patchListen({ pause: n })}>
+                  {n} giây
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="setup-row">
+            <span className="setup-row-label">Tốc độ</span>
+            <div className="chip-group">
+              {RATES.map((r) => (
+                <button key={r.v} className={`chip ${listen.rate === r.v ? 'active' : ''}`} onClick={() => patchListen({ rate: r.v })}>
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="setup-row">
+            <span className="setup-row-label">Câu ví dụ</span>
+            <div className="chip-group">
+              <button className={`chip ${listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: true })}>
+                Có
+              </button>
+              <button className={`chip ${!listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: false })}>
+                Không
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
       <div className="start-bar">
         <span className="start-info">
           {pool.length === 0
-            ? 'Không có từ nào khớp bộ lọc'
+            ? settings.filter === 'learned'
+              ? 'Chưa có từ nào đã học: hãy học vài bài hoặc chọn lọc "Tất cả"'
+              : 'Không có từ nào khớp bộ lọc'
             : `${total} / ${pool.length} từ phù hợp sẽ được trộn ngẫu nhiên`}
         </span>
         <Button size="lg" icon={<Play size={18} />} onClick={() => start()} disabled={total < minNeeded}>

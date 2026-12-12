@@ -63,6 +63,8 @@ export function buildDeck(
     if (!cats.has(w.category)) return false
     const p = progress.words[w.id]
     switch (filter) {
+      case 'learned':
+        return !!p && (!!p.srs || !!p.correct || !!p.wrong)
       case 'unknown':
         return !isMastered(p ?? {})
       case 'starred':

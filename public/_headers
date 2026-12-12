@@ -1,0 +1,18 @@
+# Cấu hình header cho Cloudflare Pages (file này được chép nguyên vào dist/ khi build).
+# Trang chính (index.html) để mặc định: trình duyệt luôn hỏi lại → deploy mới là thấy ngay.
+
+# JS / CSS do Vite build: tên file có mã băm, đổi nội dung là đổi tên → lưu vĩnh viễn
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Ảnh từ vựng & âm thanh Ôn bằng tai: đường dẫn có ?v=<mã phiên bản>, đổi file là đổi mã
+/words/*
+  Cache-Control: public, max-age=31536000, immutable
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Không có mã phiên bản: lưu 7 ngày, sau đó hỏi lại
+/images/*
+  Cache-Control: public, max-age=604800
+/sounds/*
+  Cache-Control: public, max-age=604800

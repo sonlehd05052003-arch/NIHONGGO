@@ -34,6 +34,8 @@ const DIRECTIONS: { id: QuizDirection; label: string }[] = [
   { id: 'mixed', label: 'Trộn lẫn' },
 ]
 
+/** Ôn bằng tai: tối đa số từ mỗi lượt (~15 phút) để file âm thanh ghép trên máy không quá nặng */
+const LISTEN_MAX = 50
 const PAUSES = [2, 3, 5, 8]
 const RATES: { v: number; label: string }[] = [
   { v: 0.7, label: 'Chậm' },
@@ -64,7 +66,8 @@ export const StudyPage: React.FC = () => {
   }
 
   const start = (deck?: VocabularyItem[], fullDeck?: VocabularyItem[]) => {
-    const d = deck ?? shuffle(pool).slice(0, settings.count || undefined)
+    const cap = mode === 'listen' ? Math.min(settings.count || LISTEN_MAX, LISTEN_MAX) : settings.count || undefined
+    const d = deck ?? shuffle(pool).slice(0, cap)
     if (d.length === 0) return
     setSession({ mode, deck: d, fullDeck, key: Date.now() })
   }
@@ -81,7 +84,7 @@ export const StudyPage: React.FC = () => {
     )
   }
 
-  const total = settings.count ? Math.min(settings.count, pool.length) : pool.length
+  const total = Math.min(settings.count || pool.length, pool.length, mode === 'listen' ? LISTEN_MAX : Infinity)
   const minNeeded = mode === 'match' ? 2 : 1
 
   return (
@@ -234,7 +237,7 @@ export const StudyPage: React.FC = () => {
             ? settings.filter === 'learned'
               ? 'Chưa có từ nào đã học: hãy học vài bài hoặc chọn lọc "Tất cả"'
               : 'Không có từ nào khớp bộ lọc'
-            : `${total} / ${pool.length} từ phù hợp sẽ được trộn ngẫu nhiên`}
+            : `${total} / ${pool.length} từ phù hợp sẽ được trộn ngẫu nhiên${mode === 'listen' && pool.length > LISTEN_MAX && (!settings.count || settings.count > LISTEN_MAX) ? ` (mỗi lượt nghe tối đa ${LISTEN_MAX} từ)` : ''}`}
         </span>
         <Button size="lg" icon={<Play size={18} />} onClick={() => start()} disabled={total < minNeeded}>
           Bắt đầu

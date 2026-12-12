@@ -27,7 +27,8 @@ const EDGE_SEC = 0.06
 
 /** Dữ liệu tải một lần, dùng lại cho các lượt sau */
 let bytes: Promise<ArrayBuffer> | null = null
-const loadBytes = () =>
+/** Dữ liệu mp3 tiếng sóng (dùng chung với phần ghép file Ôn bằng tai) */
+export const loadOceanBytes = () =>
   (bytes ??= fetch(SRC).then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`)
     return r.arrayBuffer()
@@ -47,7 +48,7 @@ export function createOcean(): Ocean | null {
   let closed = false
   let src: AudioBufferSourceNode | null = null
 
-  loadBytes()
+  loadOceanBytes()
     // decodeAudioData "tiêu" buffer được truyền vào → đưa bản sao
     .then((b) => ctx.decodeAudioData(b.slice(0)))
     .then((buf) => {

@@ -1276,3 +1276,27 @@ kbd {
 .ls-credit:hover {
   text-decoration: underline;
 }
+
+.ls-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #15803d;
+  text-align: center;
+}
+
+.ls-prep-track {
+  width: 200px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.ls-prep-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.2s ease;
+}

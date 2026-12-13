@@ -156,6 +156,26 @@
   font-weight: 500;
 }
 
+/* Màn có thanh điều hướng dưới (≤900px, xem Navbar.css): ghim ngay trên thanh đó để không bị che,
+   và thu gọn thành một hàng (chữ bên trái, nút bên phải) cho đỡ chiếm chỗ */
+@media (max-width: 900px) {
+  .start-bar {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 10px 10px 10px 14px;
+  }
+  .start-info {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .start-bar .app-btn {
+    flex-shrink: 0;
+  }
+}
+
 .app-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -756,8 +776,24 @@ kbd {
   .match-tile {
     min-height: 72px;
   }
+  .setup-row {
+    gap: 8px;
+  }
   .setup-row-label {
     width: 100%;
+  }
+  /* Điện thoại: nút xếp lưới đều cột (số cột đặt ở từng nhóm qua --cols) thay vì xuống dòng lộn xộn */
+  .chip-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    width: 100%;
+  }
+  .chip-grid .chip {
+    padding: 9px 6px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .fc-btn kbd {
     display: none;

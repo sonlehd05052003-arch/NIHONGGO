@@ -152,7 +152,10 @@
 @media (max-width: 900px) {
   .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    /* Chia đều theo số mục (4 tab) — không cố định số cột */
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
     position: fixed;
     left: 0;
     right: 0;

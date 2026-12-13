@@ -949,17 +949,27 @@
     top: 64px;
   }
 
+  /* 7 bước không vừa một hàng: cho vuốt ngang, mỗi nút đủ rộng để thoáng */
   .ld-steps {
-    gap: 2px;
-    padding: 4px;
+    grid-auto-columns: minmax(68px, 1fr);
+    gap: 4px;
+    padding: 5px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .ld-steps::-webkit-scrollbar {
+    display: none;
   }
 
   .ld-step {
     flex-direction: column;
-    gap: 2px;
-    font-size: 0.68rem;
-    padding: 8px 2px;
+    gap: 4px;
+    font-size: 0.72rem;
+    padding: 9px 8px;
     white-space: nowrap;
+    scroll-snap-align: center;
   }
 
   .ld-step-num {

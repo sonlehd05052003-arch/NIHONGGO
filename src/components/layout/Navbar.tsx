@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sun, Moon, Flame, BookOpen, Search, Award, Map } from 'lucide-react'
+import { Sun, Moon, Flame, BookOpen, Search, Award, LayoutDashboard } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
@@ -16,8 +16,8 @@ interface NavbarProps {
 }
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'lessons', label: 'Giáo trình', icon: <Map size={18} /> },
-  { id: 'home', label: 'Tổng quan', icon: <BookOpen size={18} /> },
+  { id: 'lessons', label: 'Giáo trình', icon: <BookOpen size={18} /> },
+  { id: 'home', label: 'Tổng quan', icon: <LayoutDashboard size={18} /> },
   { id: 'lookup', label: 'Tra cứu', icon: <Search size={18} /> },
   { id: 'study', label: 'Luyện tập', icon: <Award size={18} /> },
 ]

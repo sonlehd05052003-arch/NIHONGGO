@@ -11,7 +11,6 @@ import {
   Upload,
   HardDrive,
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
 import { useCloud, type SyncStatus } from '@/hooks/useCloud'
 import { useProgress } from '@/hooks/useProgress'
 import './AccountMenu.css'
@@ -78,6 +77,7 @@ const AccountDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       aria-labelledby="account-title"
     >
       <div className="ad-body">
+        <span className="ad-grip" aria-hidden="true" />
         <div className="ad-head">
           <h2 id="account-title">{cloud.user ? 'Tài khoản' : 'Lưu tiến độ học'}</h2>
           <button className="icon-btn" onClick={() => ref.current?.close()} aria-label="Đóng">
@@ -91,22 +91,56 @@ const AccountDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             <b>Sao lưu</b> bên dưới để chuyển sang máy khác.
           </p>
         ) : cloud.user ? (
-          <SignedIn onDone={() => ref.current?.close()} />
+          <SignedIn />
         ) : (
           <SignInForm onDone={() => ref.current?.close()} />
         )}
 
         <BackupSection />
+
+        {/* Đăng xuất để cuối, nhẹ nhàng: ít dùng, không nên là nút nổi bật nhất */}
+        {cloud.configured && cloud.user && <SignOutButton onDone={() => ref.current?.close()} />}
       </div>
     </dialog>
   )
 }
 
-const SignedIn: React.FC<{ onDone: () => void }> = ({ onDone }) => {
-  const { user, status, lastSync, error, signOut } = useCloud()
-  const [busy, setBusy] = useState(false)
+const SignedIn: React.FC = () => {
+  const { user, status, lastSync, error } = useCloud()
   if (!user) return null
   const s = STATUS[status]
+
+  return (
+    <div className="ad-user">
+      {/* Thẻ hồ sơ: ảnh + tên + email, trạng thái đồng bộ ngay bên dưới */}
+      <div className="ad-card">
+        <div className="ad-profile">
+          {user.photo ? (
+            <img src={user.photo} alt="" referrerPolicy="no-referrer" />
+          ) : (
+            <span className="account-initial big">{(user.name || user.email || '?').charAt(0).toUpperCase()}</span>
+          )}
+          <div className="ad-profile-text">
+            {user.name && <div className="ad-name">{user.name}</div>}
+            <div className="ad-email">{user.email}</div>
+          </div>
+        </div>
+        <div className={`ad-status ${status}`} role="status">
+          {s.icon} {s.label}
+          {status === 'synced' && lastSync && (
+            <span className="ad-faint"> · {new Date(lastSync).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>
+          )}
+        </div>
+      </div>
+      {error && status === 'error' && <p className="ad-error">{error}</p>}
+      <p className="ad-note">Tiến độ tự đồng bộ giữa các thiết bị đăng nhập cùng tài khoản. Vẫn học được khi mất mạng.</p>
+    </div>
+  )
+}
+
+const SignOutButton: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const { signOut } = useCloud()
+  const [busy, setBusy] = useState(false)
 
   const doSignOut = async () => {
     if (!confirm('Đăng xuất? Dữ liệu trên máy này sẽ được xoá, tiến độ vẫn lưu an toàn trong tài khoản.')) return
@@ -120,30 +154,9 @@ const SignedIn: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   }
 
   return (
-    <div className="ad-user">
-      <div className="ad-profile">
-        {user.photo ? (
-          <img src={user.photo} alt="" referrerPolicy="no-referrer" />
-        ) : (
-          <span className="account-initial big">{(user.name || user.email || '?').charAt(0).toUpperCase()}</span>
-        )}
-        <div>
-          {user.name && <div className="ad-name">{user.name}</div>}
-          <div className="ad-email">{user.email}</div>
-        </div>
-      </div>
-      <div className={`ad-status ${status}`} role="status">
-        {s.icon} {s.label}
-        {status === 'synced' && lastSync && (
-          <span className="ad-faint"> · {new Date(lastSync).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>
-        )}
-      </div>
-      {error && status === 'error' && <p className="ad-error">{error}</p>}
-      <p className="ad-note">Tiến độ tự đồng bộ giữa các thiết bị đăng nhập cùng tài khoản. Vẫn học được khi mất mạng.</p>
-      <Button variant="outline" icon={<LogOut size={16} />} onClick={doSignOut} disabled={busy} fullWidth>
-        Đăng xuất
-      </Button>
-    </div>
+    <button className="ad-signout" onClick={doSignOut} disabled={busy}>
+      <LogOut size={16} /> {busy ? 'Đang đăng xuất…' : 'Đăng xuất'}
+    </button>
   )
 }
 
@@ -214,14 +227,17 @@ const BackupSection: React.FC = () => {
 
   return (
     <div className="ad-backup">
-      <h3>Sao lưu</h3>
+      <h3>Sao lưu ra file</h3>
+      <p className="ad-note">Chuyển tiến độ sang máy khác mà không cần đăng nhập.</p>
       <div className="ad-backup-actions">
-        <Button variant="secondary" size="sm" icon={<Download size={15} />} onClick={exportFile}>
-          Tải file sao lưu
-        </Button>
-        <Button variant="secondary" size="sm" icon={<Upload size={15} />} onClick={() => fileRef.current?.click()}>
-          Khôi phục từ file
-        </Button>
+        <button className="ad-tile" onClick={exportFile}>
+          <Download size={18} />
+          <span>Tải file sao lưu</span>
+        </button>
+        <button className="ad-tile" onClick={() => fileRef.current?.click()}>
+          <Upload size={18} />
+          <span>Khôi phục từ file</span>
+        </button>
         <input
           ref={fileRef}
           type="file"

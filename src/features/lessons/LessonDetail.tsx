@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Dumbbell, FileText, GraduationCap, PenLine, Headphones, Volume2, Star, Lightbulb, Check, Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
@@ -43,6 +43,14 @@ export const LessonDetail: React.FC<{
   const { get, toggleStar, progress, getKanji } = useProgress()
   const content = useContent()
   const [step, setStep] = useState<Step>('learn')
+  // Màn hẹp thanh bước vuốt ngang được: đổi bước (bấm tab hoặc nút "tiếp") thì đưa bước đang chọn ra giữa
+  const stepsRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = stepsRef.current
+    const btn = box?.querySelector<HTMLElement>('.ld-step.active')
+    if (!box || !btn || box.scrollWidth <= box.clientWidth) return
+    box.scrollTo({ left: btn.offsetLeft - (box.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' })
+  }, [step])
   const [furigana, setFurigana] = useLocalStorage('nihongo_furigana', true)
   const [direction, setDirection] = useLocalStorage<QuizDirection>('nihongo_lesson_direction', 'jp-vi')
   const words = lessonWords(lesson)
@@ -145,7 +153,7 @@ export const LessonDetail: React.FC<{
         </span>
       </div>
 
-      <div className="ld-steps" role="tablist">
+      <div className="ld-steps" role="tablist" ref={stepsRef}>
         {steps.map((s, i) => (
           <button
             key={s.id}

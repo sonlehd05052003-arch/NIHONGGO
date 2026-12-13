@@ -399,6 +399,49 @@
 }
 
 @media (max-width: 640px) {
+  /* 4 trạng thái chia đều một hàng thay vì "★ Gắn sao" rớt xuống dòng */
+  .level-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+  .level-filter-bar .filter-btn {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    text-align: center;
+  }
+  /* 6 loại từ (Tất cả + 5 loại) xếp lưới 3×2: thấy hết, không phải vuốt ngang */
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .cat-tab {
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 6px;
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+  /* Số đếm thành chữ nhỏ thay vì viên tròn cho vừa ô */
+  .cat-count,
+  .cat-tab.active .cat-count {
+    padding: 0;
+    background: none;
+    font-size: 0.72rem;
+    opacity: 0.75;
+  }
+  .search-input {
+    font-size: 0.95rem;
+    padding: 12px 14px 12px 44px;
+  }
+  .search-icon {
+    left: 16px;
+  }
   .vocab-row {
     grid-template-columns: auto 1fr auto;
     grid-template-areas:

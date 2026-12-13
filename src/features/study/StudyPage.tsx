@@ -28,6 +28,9 @@ const FILTERS: { id: DeckFilter; label: string }[] = [
 
 const COUNTS = [10, 20, 50, 0]
 
+/** Số cột khi xếp nút thành lưới trên điện thoại (xem .chip-grid trong StudyPage.css) */
+const cols = (n: number) => ({ '--cols': n }) as React.CSSProperties
+
 const DIRECTIONS: { id: QuizDirection; label: string }[] = [
   { id: 'jp-vi', label: 'Nhật → Việt' },
   { id: 'vi-jp', label: 'Việt → Nhật' },
@@ -119,7 +122,7 @@ export const StudyPage: React.FC = () => {
         <h2 className="setup-label">2. Bộ từ</h2>
         <div className="setup-row">
           <span className="setup-row-label">Loại từ</span>
-          <div className="chip-group">
+          <div className="chip-group chip-grid" style={cols(3)}>
             <button
               className={`chip ${settings.categories.length === 0 ? 'active' : ''}`}
               onClick={() => patch({ categories: [] })}
@@ -139,7 +142,7 @@ export const StudyPage: React.FC = () => {
         </div>
         <div className="setup-row">
           <span className="setup-row-label">Lọc</span>
-          <div className="chip-group">
+          <div className="chip-group chip-grid" style={cols(3)}>
             {FILTERS.map((f) => (
               <button
                 key={f.id}
@@ -153,7 +156,7 @@ export const StudyPage: React.FC = () => {
         </div>
         <div className="setup-row">
           <span className="setup-row-label">Số từ</span>
-          <div className="chip-group">
+          <div className="chip-group chip-grid" style={cols(4)}>
             {COUNTS.map((n) => (
               <button
                 key={n}
@@ -168,7 +171,7 @@ export const StudyPage: React.FC = () => {
         {(mode === 'quiz' || mode === 'typing') && (
           <div className="setup-row">
             <span className="setup-row-label">Chiều hỏi</span>
-            <div className="chip-group">
+            <div className="chip-group chip-grid" style={cols(3)}>
               {DIRECTIONS.map((d) => (
                 <button
                   key={d.id}
@@ -188,7 +191,7 @@ export const StudyPage: React.FC = () => {
           <h2 className="setup-label">3. Cách nghe</h2>
           <div className="setup-row">
             <span className="setup-row-label">Kiểu ôn</span>
-            <div className="chip-group">
+            <div className="chip-group chip-grid" style={cols(1)}>
               <button className={`chip ${listen.direction === 'jp-vi' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'jp-vi' })}>
                 Nghe từ → tự nhớ nghĩa
               </button>
@@ -199,7 +202,7 @@ export const StudyPage: React.FC = () => {
           </div>
           <div className="setup-row">
             <span className="setup-row-label">Dừng để nhớ</span>
-            <div className="chip-group">
+            <div className="chip-group chip-grid" style={cols(4)}>
               {PAUSES.map((n) => (
                 <button key={n} className={`chip ${listen.pause === n ? 'active' : ''}`} onClick={() => patchListen({ pause: n })}>
                   {n} giây
@@ -209,7 +212,7 @@ export const StudyPage: React.FC = () => {
           </div>
           <div className="setup-row">
             <span className="setup-row-label">Tốc độ</span>
-            <div className="chip-group">
+            <div className="chip-group chip-grid" style={cols(3)}>
               {RATES.map((r) => (
                 <button key={r.v} className={`chip ${listen.rate === r.v ? 'active' : ''}`} onClick={() => patchListen({ rate: r.v })}>
                   {r.label}
@@ -219,7 +222,7 @@ export const StudyPage: React.FC = () => {
           </div>
           <div className="setup-row">
             <span className="setup-row-label">Câu ví dụ</span>
-            <div className="chip-group">
+            <div className="chip-group chip-grid" style={cols(2)}>
               <button className={`chip ${listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: true })}>
                 Có
               </button>

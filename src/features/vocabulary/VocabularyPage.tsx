@@ -106,7 +106,8 @@ export const VocabularyPage: React.FC = () => {
         <Search size={18} className="search-icon" />
         <input
           type="search"
-          placeholder="Tìm theo kanji, hiragana, romaji hoặc nghĩa (có/không dấu)..."
+          placeholder="Tìm kanji, kana, romaji hoặc nghĩa…"
+          title="Tìm theo kanji, hiragana, romaji hoặc nghĩa tiếng Việt (gõ có dấu hay không dấu đều được)"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value)

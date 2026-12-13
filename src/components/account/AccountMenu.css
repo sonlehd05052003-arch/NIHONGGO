@@ -232,22 +232,104 @@
   font-weight: 400;
 }
 
+/* Thẻ hồ sơ */
+.ad-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.ad-profile-text {
+  min-width: 0;
+}
+
+.ad-status {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
 .ad-backup {
-  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .ad-backup h3 {
-  margin: 0 0 10px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-main);
 }
 
+/* 2 ô bằng nhau: icon trên, chữ dưới */
 .ad-backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ad-tile {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 600 0.85rem var(--font-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.ad-tile svg {
+  color: var(--color-accent);
+}
+
+.ad-tile:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+/* Đăng xuất: nút đỏ đậm ở cuối, nhìn rõ */
+.ad-signout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
-  margin-bottom: 8px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: linear-gradient(135deg, #e63946 0%, #b5171e 100%);
+  color: #fff;
+  font: 700 0.95rem var(--font-primary);
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ad-signout:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(230, 57, 70, 0.45);
+}
+
+.ad-signout:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ad-grip {
+  display: none;
 }
 
 .spin {
@@ -257,6 +339,36 @@
 @keyframes ad-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Điện thoại: hộp thoại thành tấm trượt lên từ đáy màn hình (dễ với tay) */
+@media (max-width: 640px) {
+  .account-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+    max-height: 90dvh;
+    animation: ad-sheet-up 0.22s ease-out;
+  }
+  .ad-body {
+    padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+  .ad-grip {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 2px;
+    border-radius: 2px;
+    background: var(--border-strong);
+  }
+}
+
+@keyframes ad-sheet-up {
+  from {
+    transform: translateY(100%);
   }
 }
 

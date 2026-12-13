@@ -4,6 +4,7 @@ import { FlashcardMode } from './FlashcardMode'
 import { QuizMode } from './QuizMode'
 import { TypingMode } from './TypingMode'
 import { MatchMode } from './MatchMode'
+import { ListenMode } from './ListenMode'
 import type { ModeProps } from './shared'
 import './StudyPage.css'
 
@@ -22,7 +23,9 @@ export const StudySession: React.FC<{
   onExit: () => void
   /** deck: bộ của lượt mới; fullDeck: bộ ban đầu, cần lưu vào Session mới */
   onRestart: (deck: VocabularyItem[], fullDeck: VocabularyItem[]) => void
-}> = ({ session, direction, onExit, onRestart }) => {
+  /** Ôn bằng tai xong → kiểm tra nhanh bộ vừa nghe bằng trắc nghiệm */
+  onQuiz?: (deck: VocabularyItem[]) => void
+}> = ({ session, direction, onExit, onRestart, onQuiz }) => {
   const fullDeck = session.fullDeck ?? session.deck
   const common: ModeProps = {
     deck: session.deck,
@@ -37,6 +40,7 @@ export const StudySession: React.FC<{
       {session.mode === 'quiz' && <QuizMode key={k} {...common} direction={direction} />}
       {session.mode === 'typing' && <TypingMode key={k} {...common} direction={direction} />}
       {session.mode === 'match' && <MatchMode key={k} {...common} />}
+      {session.mode === 'listen' && <ListenMode key={k} deck={session.deck} onExit={onExit} onRestart={common.onRestart} onQuiz={onQuiz} />}
     </div>
   )
 }

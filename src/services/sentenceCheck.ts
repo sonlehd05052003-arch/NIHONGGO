@@ -186,11 +186,11 @@ export function checkJapanese(input: string, ex: WritingExercise, readings: Read
  * ========================================================================= */
 
 /** Từ đệm / loại từ: có hay không cũng không đổi nghĩa câu */
-const FILLER = new Set(['cái', 'chiếc', 'quyển', 'cuốn', 'tờ', 'bức', 'là', 'thì', 'ạ', 'nhé', 'nhỉ', 'ơi', 'à'])
+const FILLER = new Set(['cái', 'chiếc', 'quyển', 'cuốn', 'tờ', 'bức', 'là', 'thì', 'ạ', 'nhé', 'nhỉ', 'ơi', 'à', 'gồm'])
 /** Khi gõ không dấu: chỉ coi là từ đệm những từ ít bị nhầm với từ có nghĩa khác */
 const FILLER_NO_ACCENT = new Set(['cai', 'chiec', 'quyen', 'cuon', 'buc', 'la'])
 /** Đại từ tương đương khi dịch */
-const VI_SAME: Record<string, string> = { mình: 'tôi', tớ: 'tôi' }
+const VI_SAME: Record<string, string> = { mình: 'tôi', tớ: 'tôi', cùng: 'với', cung: 'voi' }
 
 /** "v.v." / "vv" = "vân vân" */
 const expandVi = (s: string) =>
@@ -202,6 +202,20 @@ const expandVi = (s: string) =>
     .replace(/(^|[^\p{L}])(?:hàng|hằng|hang)\s+(?=(?:buổi\s+|buoi\s+)?(?:ngày|tuần|tháng|năm|sáng|trưa|chiều|tối|đêm|ngay|tuan|thang|nam|sang|trua|chieu|toi|dem)(?![\p{L}]))/gu, '$1mỗi ')
     // 風邪: "cảm cúm" / "cảm lạnh" = "cảm"
     .replace(/(^|[^\p{L}])(cảm|cam)\s+(?:cúm|cum|lạnh|lanh)(?![\p{L}])/gu, '$1$2')
+    // "vào chủ nhật" / "vào buổi sáng" = "chủ nhật" / "buổi sáng" (vào trước mốc thời gian)
+    .replace(/(^|[^\p{L}])(?:vào|vao)\s+(?=(?:chủ|chu|thứ|thu|ngày|ngay|tuần|tuan|tháng|thang|năm|nam|buổi|buoi|lúc|luc|sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem|hôm|hom|cuối|cuoi|đầu|dau|mùa|mua|dịp|dip)(?![\p{L}]))/gu, '$1')
+    // "bao gồm" / "gồm có" = "gồm" (từ đệm khi liệt kê)
+    .replace(/(^|[^\p{L}])bao\s+gồm(?![\p{L}])/gu, '$1gồm')
+    .replace(/(^|[^\p{L}])gồm\s+có(?![\p{L}])/gu, '$1gồm')
+    // "gồm 5 người" = "có 5 người"
+    .replace(/(^|[^\p{L}])gồm\s+(?=\d|(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)(?![\p{L}]))/gu, '$1có ')
+    // 兄 / 姉: "anh trai" = "anh", "chị gái" = "chị" (em trai / em gái giữ nguyên vì 弟 ≠ 妹)
+    .replace(/(^|[^\p{L}])(anh)\s+trai(?![\p{L}])/gu, '$1$2')
+    .replace(/(^|[^\p{L}])(chị)\s+gái(?![\p{L}])/gu, '$1$2')
+    // Người thân "của tôi": "bố tôi" = "bố", "em gái của tôi" = "em gái" (父 / 妹 đã ngầm là của mình)
+    .replace(/(^|[^\p{L}])(bố|ba|mẹ|má|cha|anh|chị|em|ông|bà|cô|chú|bác|dì|cậu|con|cháu|vợ|chồng|trai|gái|đình|bạn)\s+(?:của\s+)?(?:tôi|mình|tớ)(?![\p{L}])/gu, '$1$2')
+    // "cùng với" = "với"
+    .replace(/(^|[^\p{L}])(?:cùng|cung)\s+(với|voi)(?![\p{L}])/gu, '$1$2')
     // "mỗi buổi sáng" = "mỗi sáng"
     .replace(/(^|[^\p{L}])(mỗi|moi)\s+(?:buổi|buoi)\s+/gu, '$1$2 ')
     // Số viết bằng chữ số (≤ 99) → chữ: "thứ 2" = "thứ hai", "3 giờ" = "ba giờ"
@@ -267,6 +281,17 @@ function wordDistance(a: string[], b: string[]): number {
   return dp[b.length]
 }
 
+/**
+ * Đủ đúng các tiếng, chỉ khác thứ tự cụm (câu từ 5 tiếng):
+ * "ăn tối với gia đình ở nhà hàng" = "ăn tối ở nhà hàng với gia đình"
+ */
+function sameWords(a: string[], b: string[]): boolean {
+  if (a.length !== b.length || a.length < 5) return false
+  const x = [...a].sort()
+  const y = [...b].sort()
+  return x.every((w, i) => w === y[i])
+}
+
 /** Câu ngắn phải khớp hẳn; câu từ 7 tiếng được gõ nhầm 1 chữ cái */
 const allowedEdits = (len: number) => (len <= 6 ? 0 : 0.5)
 
@@ -303,7 +328,7 @@ export function checkVietnamese(input: string, ex: WritingExercise): ViResult {
     for (const [x, a] of pairs) {
       const d = wordDistance(x, a)
       best = Math.max(best, 1 - d / Math.max(x.length, a.length, 1))
-      if (d <= allowedEdits(a.length)) ok = true
+      if (d <= allowedEdits(a.length) || sameWords(x, a)) ok = true
     }
   }
   return { ok, similarity: best }

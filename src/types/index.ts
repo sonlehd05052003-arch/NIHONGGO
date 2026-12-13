@@ -192,8 +192,8 @@ export interface StudyContent {
   practice?: Record<string, LessonPractice>
 }
 
-export type StudyMode = 'flashcard' | 'quiz' | 'typing' | 'match'
-export type DeckFilter = 'all' | 'unknown' | 'starred' | 'hard'
+export type StudyMode = 'flashcard' | 'quiz' | 'typing' | 'match' | 'listen'
+export type DeckFilter = 'all' | 'learned' | 'unknown' | 'starred' | 'hard'
 export type QuizDirection = 'jp-vi' | 'vi-jp' | 'mixed'
 
 export interface StudySettings {

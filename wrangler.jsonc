@@ -1,0 +1,13 @@
+// Deploy lên Cloudflare Workers (chỉ phục vụ file tĩnh, miễn phí).
+// Cloudflare tự chạy `npm run build` rồi `npx wrangler deploy` mỗi khi push lên main.
+// Các biến VITE_FIREBASE_* phải đặt ở mục "Build variables" (dùng lúc build), không phải biến lúc chạy.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nihonggo",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // App một trang: đường dẫn lạ vẫn trả về index.html
+    "not_found_handling": "single-page-application"
+  }
+}

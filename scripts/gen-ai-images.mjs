@@ -1,4 +1,4 @@
-// Tạo ảnh minh hoạ AI miễn phí cho từ vựng N5, cùng một phong cách.
+// Tạo ảnh minh hoạ AI miễn phí cho từ vựng (N5, N4…), cùng một phong cách.
 // Mặc định dùng Pollinations.ai (không cần tài khoản, ~47 giây/ảnh → 604 từ mất ~8 tiếng).
 //
 // Muốn ảnh đẹp hơn: dùng Cloudflare Workers AI (FLUX.1 schnell, gói Free không cần thẻ), thêm vào .env.local:
@@ -6,6 +6,7 @@
 //   CF_API_TOKEN=...    (My Profile → API Tokens → Create Token → mẫu "Workers AI")
 //
 // Chạy:  node --env-file=.env.local scripts/gen-ai-images.mjs [tuỳ chọn]
+//   --course n4        khoá cần vẽ (mặc định n5)
 //   --only n5-1,n5-2   chỉ làm các từ này
 //   --limit 10         chỉ vẽ tối đa 10 ảnh (để thử)
 //   --force            vẽ lại kể cả ảnh đã có
@@ -24,7 +25,12 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const WORDS = JSON.parse(readFileSync(resolve(ROOT, 'src/data/courses/n5/vocab.json'), 'utf8'))
+// --course n4  → vẽ cho khoá N4 (mặc định n5). Ảnh mọi khoá dùng chung public/words và word-images.json (mã từ n5-…, n4-… không trùng)
+const COURSE = (() => {
+  const i = process.argv.indexOf('--course')
+  return i >= 0 ? process.argv[i + 1] : 'n5'
+})()
+const WORDS = JSON.parse(readFileSync(resolve(ROOT, `src/data/courses/${COURSE}/vocab.json`), 'utf8'))
 const PROMPTS_FILE = resolve(ROOT, 'scripts/image-prompts.json')
 const MANIFEST = resolve(ROOT, 'src/data/word-images.json')
 const OUT_DIR = resolve(ROOT, 'public/words')
@@ -84,7 +90,11 @@ const noPrompt = WORDS.filter((w) => !prompts[w.id]).length
 console.log(`Vẽ ${queue.length} ảnh.` + (noPrompt ? ` ${noPrompt} từ chưa có mô tả trong image-prompts.json.` : ''))
 
 function saveManifest() {
-  const sorted = Object.fromEntries(WORDS.filter((w) => manifest[w.id]).map((w) => [w.id, manifest[w.id]]))
+  // Giữ nguyên ảnh của khoá khác; từ của khoá đang vẽ xếp theo thứ tự trong vocab.json
+  const mine = new Set(WORDS.map((w) => w.id))
+  const others = Object.entries(manifest).filter(([id]) => !mine.has(id))
+  const ours = WORDS.filter((w) => manifest[w.id]).map((w) => [w.id, manifest[w.id]])
+  const sorted = Object.fromEntries([...others, ...ours])
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 1) + '\n')
 }
 
@@ -168,5 +178,5 @@ for (const w of queue) {
   }
 }
 
-console.log(`Xong lượt này: ${done} ảnh. Tổng có ảnh AI: ${Object.keys(manifest).length}/${WORDS.length} từ. Lỗi: ${failed.length}`)
+console.log(`Xong lượt này: ${done} ảnh. Tổng có ảnh AI (${COURSE.toUpperCase()}): ${WORDS.filter((w) => manifest[w.id]).length}/${WORDS.length} từ. Lỗi: ${failed.length}`)
 if (failed.length) console.log(failed.join('\n'))

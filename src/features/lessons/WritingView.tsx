@@ -307,7 +307,7 @@ export const WritingView: React.FC<{ lessonId: string; exercises: WritingExercis
                 </button>
               )}
               <Button icon={<ArrowRight size={16} />} onClick={next}>
-                {pos + 1 >= queue.length ? 'Xem kết quả' : 'Câu tiếp (Enter)'}
+                {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
               </Button>
             </div>
           </div>

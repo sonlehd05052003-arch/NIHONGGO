@@ -61,6 +61,7 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
   const [glossary, setGlossary] = useSessionState(`${k}_gloss`, false)
   const inputRef = useRef<HTMLInputElement>(null)
   const currentRef = useRef<HTMLLIElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
   const best = progress.translation?.[lessonId]
 
   const done = pos >= lines.length
@@ -74,6 +75,8 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
 
   useEffect(() => {
     if (!done && !answer) inputRef.current?.focus({ preventScroll: true })
+    // Đã chấm: chuyển focus sang nút Câu tiếp (Enter bấm được, bàn phím điện thoại tự đóng)
+    else if (answer) nextRef.current?.focus({ preventScroll: true })
     currentRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [pos, done, answer])
 
@@ -378,8 +381,8 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
                         Tôi đúng mà
                       </button>
                     )}
-                    <Button icon={<ArrowRight size={16} />} onClick={next}>
-                      {pos + 1 >= lines.length ? 'Xem cả đoạn' : 'Câu tiếp (Enter)'}
+                    <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
+                      {pos + 1 >= lines.length ? 'Xem cả đoạn' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
                     </Button>
                   </div>
                 </div>

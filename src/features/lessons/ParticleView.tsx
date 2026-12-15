@@ -237,7 +237,7 @@ export const ParticleView: React.FC<{ lessonId: string; items: ParticleItem[] }>
             </p>
             <div className="wr-actions">
               <Button icon={<ArrowRight size={16} />} onClick={next}>
-                {pos + 1 >= queue.length ? 'Xem kết quả' : 'Câu tiếp (Enter)'}
+                {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
               </Button>
             </div>
           </div>

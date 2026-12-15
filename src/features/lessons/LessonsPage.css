@@ -1349,6 +1349,25 @@
   flex-wrap: wrap;
 }
 
+/* Đáp án + bảng so sánh đẩy nút Câu tiếp xuống dưới màn hình: ghim hàng nút ở cuối màn hình
+   (trong phạm vi khung kết quả) để bấm được mà không phải cuộn */
+.wr-feedback .wr-actions {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  padding: 8px;
+  margin: 0 -8px -8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 900px) {
+  .wr-feedback .wr-actions {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
 .wr-result {
   display: flex;
   flex-direction: column;

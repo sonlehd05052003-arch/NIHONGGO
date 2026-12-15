@@ -7,6 +7,9 @@ import { useBackLayer } from '@/hooks/useBackLayer'
 import { LESSONS, UNITS } from '@/services/lessons'
 import { kanjiStatus as statusOf, loadKanji, type KanjiItem } from '@/services/kanji'
 import { foldVi } from '@/services/vocabularyService'
+import { romajiToHira } from '@/services/sentenceCheck'
+
+const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
 import { KanjiQuiz } from './KanjiQuiz'
 import { KanjiDetail, KanjiTile } from './KanjiDetail'
 import './KanjiPage.css'
@@ -38,16 +41,27 @@ export const KanjiPage: React.FC = () => {
   }, [all])
 
   const filtered = useMemo(() => {
-    const q = foldVi(query.trim().toLowerCase())
+    const raw = query.trim()
+    const q = foldVi(raw.toLowerCase())
     if (!q || !all) return null
-    return all.filter(
-      (k) =>
-        k.c === query.trim() ||
-        foldVi(k.hv.toLowerCase()).split(/,\s*/).includes(q) ||
-        foldVi(k.vi.toLowerCase()).includes(q) ||
-        k.on.some((r) => r === query.trim()) ||
-        k.kun.some((r) => r.replace(/[()-]/g, '') === query.trim()),
-    )
+    // Âm đọc so theo hiragana: gõ にち vẫn ra ニチ; gõ romaji (nichi, hito) cũng được
+    const kana = toHira(/[a-z]/i.test(raw) ? romajiToHira(raw.replace(/\s+/g, '')) : raw)
+    const rawLower = raw.toLowerCase().normalize('NFC')
+    const score = (k: KanjiItem): number | null => {
+      if (k.c === raw) return 0
+      const hv = k.hv.toLowerCase().split(/,\s*/)
+      if (hv.includes(rawLower)) return 0 // đúng cả dấu: "nhật" → 日 trước 一 (nhất)
+      if (k.on.some((r) => toHira(r) === kana) || k.kun.some((r) => toHira(r.replace(/[()-]/g, '')) === kana)) return 1
+      if (hv.map(foldVi).includes(q)) return 2
+      if (k.kun.some((r) => toHira(r.replace(/[()-]/g, '')).startsWith(kana) && kana.length > 1)) return 3
+      if (foldVi(k.vi.toLowerCase()).includes(q)) return 4
+      return null
+    }
+    return all
+      .map((k) => ({ k, s: score(k) }))
+      .filter((x): x is { k: KanjiItem; s: number } => x.s !== null)
+      .sort((a, b) => a.s - b.s)
+      .map((x) => x.k)
   }, [query, all])
 
   if (!all) return <div className="kj-container kj-loading">Đang tải chữ Hán…</div>

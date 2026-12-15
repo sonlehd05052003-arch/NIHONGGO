@@ -1037,6 +1037,13 @@ kbd {
   border-color: transparent;
 }
 
+/* Điện thoại: 6 hàng thẻ phải vừa một màn hình (trò chơi tính giờ, không phải cuộn) */
+@media (max-width: 600px) {
+  .match-tile.has-img {
+    min-height: 84px;
+  }
+}
+
 .match-tile.has-img .match-text {
   position: absolute;
   left: 0;

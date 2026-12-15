@@ -5,7 +5,8 @@ import { WordImage } from '@/components/ui/WordImage'
 import { useProgress } from '@/hooks/useProgress'
 import { CATEGORIES, VOCABULARY, speak } from '@/services/vocabularyService'
 import { MASTER_BOX, isMastered, srsLabel } from '@/services/srs'
-import type { WordCategory } from '@/types'
+import { romajiToHira } from '@/services/sentenceCheck'
+import type { VocabularyItem, WordCategory } from '@/types'
 import './VocabularyPage.css'
 import { LEVEL } from '@/services/course'
 
@@ -19,14 +20,55 @@ const STATUS: { id: StatusFilter; label: string }[] = [
   { id: 'starred', label: '★ Gắn sao' },
 ]
 
+/** Katakana → hiragana: gõ "てれび" vẫn ra テレビ, "アサゴハン" vẫn ra 朝ご飯 */
+const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+
 /** Bỏ dấu tiếng Việt để tìm "buoi sang" vẫn ra "buổi sáng" */
 const fold = (s: string) =>
-  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd')
+  toHira(s.normalize('NFKC')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').normalize('NFC')
 
-const INDEX = VOCABULARY.map((w) => ({
-  word: w,
-  haystack: fold(`${w.kanji} ${w.kana} ${w.romaji} ${w.romaji.replace(/\s/g, '')} ${w.meaningVi}`),
-}))
+const nospace = (s: string) => s.replace(/[\s'’-]+/g, '')
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const INDEX = VOCABULARY.map((w) => {
+  const kana = fold(w.kana)
+  const romaji = nospace(fold(w.romaji))
+  const meaning = fold(w.meaningVi)
+  return {
+    word: w,
+    kanji: w.kanji,
+    kana,
+    romaji,
+    meaning,
+    meaningRaw: w.meaningVi.toLowerCase().normalize('NFC'),
+    /** Từng nghĩa (tách theo , ; /), bỏ phần chú thích trong ngoặc */
+    senses: meaning
+      .replace(/\([^)]*\)/g, '')
+      .split(/[,;/]/)
+      .map((s) => s.trim())
+      .filter(Boolean),
+    haystack: `${fold(w.kanji)} ${kana} ${romaji} ${meaning}`,
+    compact: nospace(`${fold(w.kanji)} ${kana} ${romaji} ${meaning}`),
+  }
+})
+type Entry = (typeof INDEX)[number]
+
+/**
+ * Độ khớp (nhỏ = khớp hơn, null = không khớp):
+ * 0 trùng hẳn chữ / cách đọc / một nghĩa · 1 trùng cả một từ trong nghĩa (đúng dấu) ·
+ * 2 trùng cả một từ trong nghĩa (không dấu) · 3 cách đọc bắt đầu bằng từ khoá · 4 chứa từ khoá
+ */
+function matchScore(e: Entry, raw: string, q: string, kanaQ: string | null): number | null {
+  const qc = nospace(q)
+  if (raw === e.kanji || q === e.kana || qc === e.romaji || kanaQ === e.kana || e.senses.includes(q)) return 0
+  const word = (s: string, x: string) => new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(x)}($|[^\\p{L}\\p{N}])`, 'u').test(s)
+  const rawLower = raw.toLowerCase().normalize('NFC')
+  if (rawLower !== q && word(e.meaningRaw, rawLower)) return 1
+  if (word(e.meaning, q)) return 2
+  if (e.kana.startsWith(q) || e.romaji.startsWith(qc) || (kanaQ && e.kana.startsWith(kanaQ))) return 3
+  if (e.haystack.includes(q) || (qc && e.compact.includes(qc)) || (kanaQ && e.kana.includes(kanaQ))) return 4
+  return null
+}
 
 export const VocabularyPage: React.FC = () => {
   const { get, toggleStar, knownCount } = useProgress()
@@ -34,21 +76,26 @@ export const VocabularyPage: React.FC = () => {
   const [category, setCategory] = useState<WordCategory | 'ALL'>('ALL')
   const [status, setStatus] = useState<StatusFilter>('all')
   const [limit, setLimit] = useState(PAGE)
-  const query = useDeferredValue(fold(search.trim()))
+  const raw = useDeferredValue(search.trim())
 
-  const filtered = useMemo(
-    () =>
-      INDEX.filter(({ word, haystack }) => {
-        if (category !== 'ALL' && word.category !== category) return false
-        if (query && !haystack.includes(query)) return false
-        const p = get(word.id)
-        if (status === 'known') return isMastered(p)
-        if (status === 'unknown') return !isMastered(p)
-        if (status === 'starred') return !!p.starred
-        return true
-      }).map((x) => x.word),
-    [category, query, status, get],
-  )
+  const filtered = useMemo(() => {
+    const q = fold(raw)
+    // Gõ romaji kiểu bộ gõ ("ko-hi-", "asa gohan") → so thêm với cách đọc kana
+    const kanaQ = /[a-z]/i.test(raw) ? fold(romajiToHira(raw.replace(/\s+/g, ''))) : null
+    const scored: { word: VocabularyItem; score: number }[] = []
+    for (const e of INDEX) {
+      if (category !== 'ALL' && e.word.category !== category) continue
+      const p = get(e.word.id)
+      if (status === 'known' && !isMastered(p)) continue
+      if (status === 'unknown' && isMastered(p)) continue
+      if (status === 'starred' && !p.starred) continue
+      const score = q ? matchScore(e, raw, q, kanaQ) : 0
+      if (score !== null) scored.push({ word: e.word, score })
+    }
+    // Khớp hơn lên trước; cùng độ khớp giữ thứ tự gốc của danh sách
+    if (q) scored.sort((a, b) => a.score - b.score)
+    return scored.map((x) => x.word)
+  }, [category, raw, status, get])
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { ALL: VOCABULARY.length }

@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ArrowRight size={18} />
             </Button>
             <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
-              Luyện tập tự do
+              Tự luyện
             </Button>
             <Button size="lg" variant="ghost" className="hero-btn-ghost" onClick={onNavigateToVocab}>
               Danh sách từ

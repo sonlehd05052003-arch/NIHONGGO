@@ -51,6 +51,20 @@ export const LessonDetail: React.FC<{
     if (!box || !btn || box.scrollWidth <= box.clientWidth) return
     box.scrollTo({ left: btn.offsetLeft - (box.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' })
   }, [step])
+  /** Thanh bước cuộn ngang (điện thoại): còn bước khuất bên trái / phải thì hiện vệt mờ ở mép đó */
+  const [more, setMore] = useState({ left: false, right: false })
+  const updateMore = () => {
+    const box = stepsRef.current
+    if (!box) return
+    const left = box.scrollLeft > 4
+    const right = box.scrollLeft + box.clientWidth < box.scrollWidth - 4
+    setMore((m) => (m.left === left && m.right === right ? m : { left, right }))
+  }
+  useEffect(() => {
+    updateMore()
+    window.addEventListener('resize', updateMore)
+    return () => window.removeEventListener('resize', updateMore)
+  }, [])
   const [furigana, setFurigana] = useLocalStorage('nihongo_furigana', true)
   const [direction, setDirection] = useLocalStorage<QuizDirection>('nihongo_lesson_direction', 'jp-vi')
   const words = lessonWords(lesson)
@@ -153,7 +167,8 @@ export const LessonDetail: React.FC<{
         </span>
       </div>
 
-      <div className="ld-steps" role="tablist" ref={stepsRef}>
+      <div className={`ld-steps-wrap ${more.left ? 'more-left' : ''} ${more.right ? 'more-right' : ''}`}>
+      <div className="ld-steps" role="tablist" ref={stepsRef} onScroll={updateMore}>
         {steps.map((s, i) => (
           <button
             key={s.id}
@@ -167,6 +182,7 @@ export const LessonDetail: React.FC<{
             <span>{s.label}</span>
           </button>
         ))}
+      </div>
       </div>
 
       {step === 'learn' && (

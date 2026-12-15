@@ -127,7 +127,9 @@ export const KanjiQuiz: React.FC<{
             <b className="jp">{q.kanji.c}</b> {kanjiLabel(q.kanji)}
             {q.word && ` · ${q.word.kanji}（${q.word.kana}）${q.word.meaningVi}`}
           </div>
-          <Button onClick={next}>Tiếp tục (Enter)</Button>
+          <Button onClick={next}>
+            Tiếp tục <span className="kbd-hint">(Enter)</span>
+          </Button>
         </div>
       )}
     </div>

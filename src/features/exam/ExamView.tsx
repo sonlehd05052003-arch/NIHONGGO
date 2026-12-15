@@ -22,6 +22,7 @@ import { Confetti } from '@/components/ui/Confetti'
 import { Ruby } from '@/components/ui/Ruby'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useSessionState } from '@/hooks/useSessionState'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import { useProgress } from '@/hooks/useProgress'
 import { playScript } from '@/services/examAudio'
 import {
@@ -279,6 +280,28 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const range = unit ? `Bài ${LESSONS.indexOf(unit.lessons[0]) + 1}–${LESSONS.indexOf(unit.lessons[unit.lessons.length - 1]) + 1}` : ''
   const fClass = furigana ? '' : 'no-furigana'
   const ptype = exam?.practice === 'mixed' ? PRACTICE_MIXED : exam?.practice ? PRACTICE_TYPES.find((t) => t.key === exam.practice) : undefined
+
+  /** Rời màn làm bài về màn chọn (nút ✕ hoặc nút Quay lại). Thi thật thì hỏi trước; trả về false nếu ở lại. */
+  const leaveRun = (): boolean => {
+    if (ptype) {
+      stopAudio.current()
+      setPhase('intro')
+      return true
+    }
+    // Về màn trung gian (chọn kiểm tra / luyện tập); nút ← ở đó mới ra danh sách bài
+    if (!window.confirm('Dừng bài đang làm? Bài này sẽ không được chấm.')) return false
+    stopAudio.current()
+    setDeadline(null)
+    setPhase('intro')
+    window.scrollTo({ top: 0 })
+    return true
+  }
+  // Nút Quay lại: đang làm bài → như nút ✕; đang xem kết quả → về màn chọn
+  useBackLayer(!!exam && phase === 'run', leaveRun, 4)
+  useBackLayer(!!exam && phase === 'result', () => {
+    setPhase('intro')
+    window.scrollTo({ top: 0 })
+  }, 4)
 
   // ============================================================ Màn mở đầu
   if (phase === 'intro' || !exam) {
@@ -545,19 +568,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       <div className="ex-bar-top">
         <button
           className="icon-btn"
-          onClick={() => {
-            if (ptype) {
-              stopAudio.current()
-              return setPhase('intro')
-            }
-            // Về màn trung gian (chọn kiểm tra / luyện tập); nút ← ở đó mới ra danh sách bài
-            if (window.confirm('Dừng bài đang làm? Bài này sẽ không được chấm.')) {
-              stopAudio.current()
-              setDeadline(null)
-              setPhase('intro')
-              window.scrollTo({ top: 0 })
-            }
-          }}
+          onClick={leaveRun}
           title={ptype ? 'Về chọn dạng bài' : 'Dừng bài, về màn chọn'}
         >
           <X size={20} />

@@ -168,7 +168,9 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
           <div>
             <b>{word.kanji || word.kana}</b> {word.kanji && `(${word.kana})`} · {word.romaji} — {word.meaningVi}
           </div>
-          <Button onClick={next}>Tiếp tục (Enter)</Button>
+          <Button onClick={next}>
+            Tiếp tục <span className="kbd-hint">(Enter)</span>
+          </Button>
         </div>
       )}
     </>

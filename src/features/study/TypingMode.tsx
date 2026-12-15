@@ -35,6 +35,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
   const [wrong, setWrong] = useState<VocabularyItem[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
 
   const done = idx >= deck.length
   const word = deck[idx]
@@ -47,7 +48,11 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
 
   useEffect(() => {
     if (status === 'idle') inputRef.current?.focus()
-    else nextRef.current?.focus()
+    else {
+      // preventScroll: tự cuộn bên dưới để thấy cả khung đáp án (không chỉ cái nút)
+      nextRef.current?.focus({ preventScroll: true })
+      resultRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
   }, [status, idx])
 
   useEffect(() => {
@@ -193,7 +198,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
             <Button type="submit">Kiểm tra</Button>
           </div>
         ) : (
-          <div className={`type-result ${status}`}>
+          <div ref={resultRef} className={`type-result ${status}`}>
             <div className="type-result-head">
               {status === 'correct' ? <CheckCircle2 size={22} /> : <XCircle size={22} />}
               <span>{status === 'correct' ? 'Chính xác!' : 'Chưa đúng, đáp án là:'}</span>
@@ -216,7 +221,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
                 </Button>
               )}
               <Button ref={nextRef} type="submit">
-                Tiếp tục (Enter)
+                Tiếp tục <span className="kbd-hint">(Enter)</span>
               </Button>
             </div>
           </div>

@@ -8,7 +8,8 @@ import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
-import { chooseCourse, hasChosenCourse, takeOpenRoadmap } from '@/services/course'
+import { chooseCourse, hasChosenCourse } from '@/services/course'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import type { ThemeMode } from '@/types'
 import './App.css'
 
@@ -28,19 +29,18 @@ export const App: React.FC = () => {
     storedTab === 'kanji' ? 'kanji' : 'vocab',
   )
   /**
-   * Tab Giáo trình: trang chính là danh sách khoá; chọn khoá thì mở lộ trình của khoá đó.
-   * Mở thẳng lộ trình khi vừa đổi khoá (tải lại trang) hoặc đang học dở một bài.
+   * Tab Giáo trình: đã chọn khoá thì mở lộ trình (hoặc bài đang học dở) của khoá đó;
+   * danh mục khoá chỉ hiện khi chưa chọn khoá hoặc khi bấm "Đổi khoá" / "Giáo trình" ở đường dẫn.
    */
-  const [showRoadmap, setShowRoadmap] = useState(
-    () => takeOpenRoadmap() || (hasChosenCourse() && localStorage.getItem('nihongo_open_lesson') !== null && localStorage.getItem('nihongo_open_lesson') !== 'null'),
-  )
+  const [showCatalog, setShowCatalog] = useState(false)
+  const chosen = hasChosenCourse()
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
   const selectTab = (tab: TabId) => {
-    setShowRoadmap(false)
+    setShowCatalog(false)
     setCurrentTab(tab)
     window.scrollTo({ top: 0 })
   }
@@ -49,9 +49,11 @@ export const App: React.FC = () => {
     selectTab('lookup')
   }
   /** Mở lộ trình khoá đang học (từ Tổng quan, Đánh giá học tập…) */
-  const openRoadmap = () => {
+  const openRoadmap = () => selectTab('lessons')
+  /** Mở danh mục khoá để đổi khoá */
+  const openCatalog = () => {
     selectTab('lessons')
-    setShowRoadmap(true)
+    setShowCatalog(true)
   }
   /** Chọn khoá ở trang Giáo trình: vào Tổng quan của khoá (hoặc thẳng lộ trình) */
   const openCourse = (id: string, dest: 'home' | 'roadmap') => {
@@ -59,6 +61,14 @@ export const App: React.FC = () => {
     if (dest === 'home') selectTab('home')
     else openRoadmap()
   }
+
+  // Nút Quay lại: đang ở danh mục khoá → về lộ trình; đang ở tab khác → về Tổng quan
+  const catalogOpen = currentTab === 'lessons' && (showCatalog || !chosen)
+  useBackLayer(chosen && currentTab === 'lessons' && showCatalog, () => {
+    setShowCatalog(false)
+    window.scrollTo({ top: 0 })
+  }, 2)
+  useBackLayer(chosen && currentTab !== 'home', () => selectTab('home'), 1)
 
   return (
     <ProgressProvider>
@@ -76,15 +86,15 @@ export const App: React.FC = () => {
               onNavigateToVocab={() => openLookup('vocab')}
               onNavigateToQuiz={() => selectTab('study')}
               onNavigateToLessons={openRoadmap}
-              onOpenCatalog={() => selectTab('lessons')}
+              onOpenCatalog={openCatalog}
               onNavigate={(t) => (t === 'kanji' ? openLookup('kanji') : t === 'lessons' ? openRoadmap() : selectTab(t))}
             />
           )}
           {currentTab === 'lessons' &&
-            (showRoadmap ? (
-              <LessonsPage onOpenCatalog={() => selectTab('lessons')} />
-            ) : (
+            (catalogOpen ? (
               <CoursesPage onOpenCourse={openCourse} />
+            ) : (
+              <LessonsPage onOpenCatalog={openCatalog} />
             ))}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}
           {currentTab === 'study' && <StudyPage />}

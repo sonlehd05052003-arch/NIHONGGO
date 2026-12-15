@@ -3,6 +3,7 @@ import { Dumbbell, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { useSessionState } from '@/hooks/useSessionState'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import { kanjiReading, kanjiStatus, kanjiWords, type KanjiItem } from '@/services/kanji'
 import { speak } from '@/services/vocabularyService'
 import { KanjiDetail } from '@/features/kanji/KanjiDetail'
@@ -19,6 +20,8 @@ export const KanjiStep: React.FC<{ lessonId: string; num: number; kanji: KanjiIt
   const { getKanji } = useProgress()
   const [open, setOpen] = useState<string | null>(null)
   const [quiz, setQuiz] = useSessionState<string[] | null>(`nihongo_lesson_kanji_quiz_${lessonId}`, null)
+  useBackLayer(!!open, () => setOpen(null), 3)
+  useBackLayer(!!quiz, () => setQuiz(null), 4)
   // Chữ trong đề của cấp đang học lên trước
   const list = [...kanji.filter((k) => k.n5), ...kanji.filter((k) => !k.n5)]
   const n5 = list.filter((k) => k.n5)

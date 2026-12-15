@@ -9,6 +9,7 @@ import { StudySession, type Session } from './StudySession'
 import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
 import { LEVEL } from '@/services/course'
+import { useBackLayer } from '@/hooks/useBackLayer'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode }[] = [
   { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={22} /> },
@@ -53,6 +54,10 @@ export const StudyPage: React.FC = () => {
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
   const [session, setSession] = useState<Session | null>(null)
+  useBackLayer(!!session, () => {
+    setSession(null)
+    window.scrollTo({ top: 0 })
+  }, 4)
   const [listen, setListen] = useLocalStorage<ListenSettings>('nihongo_listen_settings', DEFAULT_LISTEN)
   const patchListen = (p: Partial<ListenSettings>) => setListen((s) => ({ ...s, ...p }))
 

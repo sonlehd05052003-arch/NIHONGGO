@@ -3,6 +3,7 @@ import { Dumbbell, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { useSessionState } from '@/hooks/useSessionState'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import { LESSONS, UNITS } from '@/services/lessons'
 import { kanjiStatus as statusOf, loadKanji, type KanjiItem } from '@/services/kanji'
 import { foldVi } from '@/services/vocabularyService'
@@ -23,6 +24,8 @@ export const KanjiPage: React.FC = () => {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<string | null>(null)
   const [quiz, setQuiz] = useSessionState<QuizSpec | null>('nihongo_kanji_quiz', null)
+  useBackLayer(!!open, () => setOpen(null), 3)
+  useBackLayer(!!quiz, () => setQuiz(null), 4)
 
   useEffect(() => {
     loadKanji().then(setAll)

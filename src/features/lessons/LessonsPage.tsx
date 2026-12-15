@@ -18,6 +18,7 @@ import { COURSE, LEVEL, MOCK_KEY, unitKey } from '@/services/course'
 import { COURSE_GROUPS, PHOTO_CREDITS, PHOTO_PLACES, photoStyle, unitPhoto } from '@/courses/registry'
 import '@/features/courses/CoursesPage.css'
 import { useSessionState } from '@/hooks/useSessionState'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import './LessonsPage.css'
 
 const REVIEW_MODES: { mode: StudyMode; label: string }[] = [
@@ -104,6 +105,22 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
 
   const openIdx = LESSONS.findIndex((l) => l.id === openId)
   const open = openIdx >= 0 ? LESSONS[openIdx] : null
+
+  // Nút Quay lại của trình duyệt / điện thoại: đóng lần lượt phiên luyện tập → bài học / bài kiểm tra / danh sách ôn
+  useBackLayer(!!open, () => openLesson(null), 2)
+  useBackLayer(testUnit !== null, () => {
+    setTestUnit(null)
+    window.scrollTo({ top: 0 })
+  }, 2)
+  useBackLayer(reviewOpen, () => openReview(false), 2)
+  useBackLayer(!!kanjiReview, () => {
+    setKanjiReview(null)
+    window.scrollTo({ top: 0 })
+  }, 3)
+  useBackLayer(!!session, () => {
+    setSession(null)
+    window.scrollTo({ top: 0 })
+  }, 4)
 
   const sessionView = session && (
     <StudySession

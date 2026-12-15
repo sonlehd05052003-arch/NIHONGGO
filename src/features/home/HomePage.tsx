@@ -14,6 +14,8 @@ interface HomePageProps {
   onNavigateToVocab: () => void
   onNavigateToQuiz: () => void
   onNavigateToLessons: () => void
+  /** Người mới: mở thẳng Bài 1 */
+  onStartFirstLesson: () => void
   onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
   /** Về trang Giáo trình để đổi khoá */
   onOpenCatalog: () => void
@@ -23,10 +25,13 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToVocab,
   onNavigateToQuiz,
   onNavigateToLessons,
+  onStartFirstLesson,
   onNavigate,
   onOpenCatalog,
 }) => {
-  const { knownCount, streak, todayCount, dueIds } = useProgress()
+  const { knownCount, streak, todayCount, dueIds, progress } = useProgress()
+  /** Chưa học từ nào: chỉ cần một lối vào rõ ràng (Bài 1), chưa cần bảng thống kê toàn số 0 */
+  const isNew = Object.keys(progress.words).length === 0 && todayCount === 0
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
   // Ưu tiên từ có ảnh; khoá chưa có ảnh (N4) thì lấy từ bất kỳ
   const [previewCards] = useState(() => {
@@ -78,8 +83,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             Không cần đăng ký — tiến độ được lưu ngay trên trình duyệt của bạn.
           </p>
           <div className="hero-cta">
-            <Button size="lg" className="hero-btn-main" onClick={onNavigateToLessons}>
-              {dueIds.length > 0 ? `Ôn ${dueIds.length} từ đến hạn` : 'Học theo lộ trình'}
+            <Button size="lg" className="hero-btn-main" onClick={isNew ? onStartFirstLesson : onNavigateToLessons}>
+              {isNew ? `Bắt đầu Bài 1 · ${LESSONS[0].title}` : dueIds.length > 0 ? `Ôn ${dueIds.length} từ đến hạn` : 'Học theo lộ trình'}
               <ArrowRight size={18} />
             </Button>
             <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
@@ -150,7 +155,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Stats Section: người mới chưa có số liệu thì ẩn (hiện lại ngay khi học từ đầu tiên) */}
+      {!isNew && (
       <section className="stats-section">
         <div className="stat-card">
           <div className="goal-ring" style={{ '--pct': goalPct } as React.CSSProperties}>
@@ -203,8 +209,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+      )}
 
-      <StudyReport onNavigate={onNavigate} />
+      {!isNew && <StudyReport onNavigate={onNavigate} />}
     </div>
   )
 }

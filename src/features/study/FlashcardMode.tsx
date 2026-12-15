@@ -121,7 +121,8 @@ export const FlashcardMode: React.FC<ModeProps> = ({ deck, fullDeck, onExit, onR
         <button
           className={`icon-btn ${starred ? 'starred' : ''}`}
           onClick={() => toggleStar(word.id)}
-          title="Gắn sao (S)"
+          title={starred ? 'Bỏ sao (S)' : 'Gắn sao (S)'}
+          aria-pressed={starred}
         >
           <Star size={18} fill={starred ? 'currentColor' : 'none'} />
         </button>

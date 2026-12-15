@@ -8,10 +8,16 @@ import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
-import { chooseCourse, hasChosenCourse } from '@/services/course'
+import { chooseCourse, hasChosenCourse, takeStartFirstLesson } from '@/services/course'
+import { LESSONS } from '@/services/lessons'
 import { useBackLayer } from '@/hooks/useBackLayer'
 import type { ThemeMode } from '@/types'
 import './App.css'
+
+/** Mở thẳng Bài 1 (LessonsPage đọc bài đang mở từ localStorage khi dựng) */
+const openFirstLesson = () => localStorage.setItem('nihongo_open_lesson', JSON.stringify(LESSONS[0].id))
+// Vừa bấm "Bắt đầu học" một khoá khác: trang đã tải lại để nạp khoá mới → mở Bài 1 của khoá đó
+if (takeStartFirstLesson()) openFirstLesson()
 
 const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches
 
@@ -33,7 +39,8 @@ export const App: React.FC = () => {
    * danh mục khoá chỉ hiện khi chưa chọn khoá hoặc khi bấm "Đổi khoá" / "Giáo trình" ở đường dẫn.
    */
   const [showCatalog, setShowCatalog] = useState(false)
-  const chosen = hasChosenCourse()
+  /** Đã chọn khoá chưa (state để chọn khoá xong thì vẽ lại ngay, kể cả khi đang ở sẵn tab Giáo trình) */
+  const [chosen, setChosen] = useState(hasChosenCourse)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -55,11 +62,13 @@ export const App: React.FC = () => {
     selectTab('lessons')
     setShowCatalog(true)
   }
-  /** Chọn khoá ở trang Giáo trình: vào Tổng quan của khoá (hoặc thẳng lộ trình) */
-  const openCourse = (id: string, dest: 'home' | 'roadmap') => {
+  /** Chọn khoá ở trang Giáo trình: vào Tổng quan, lộ trình, hoặc thẳng Bài 1 (khoá chưa học) */
+  const openCourse = (id: string, dest: 'home' | 'roadmap' | 'start') => {
     if (!chooseCourse(id, dest)) return
-    if (dest === 'home') selectTab('home')
-    else openRoadmap()
+    setChosen(true)
+    if (dest === 'home') return selectTab('home')
+    if (dest === 'start') openFirstLesson()
+    openRoadmap()
   }
 
   // Nút Quay lại: đang ở danh mục khoá → về lộ trình; đang ở tab khác → về Tổng quan
@@ -86,6 +95,10 @@ export const App: React.FC = () => {
               onNavigateToVocab={() => openLookup('vocab')}
               onNavigateToQuiz={() => selectTab('study')}
               onNavigateToLessons={openRoadmap}
+              onStartFirstLesson={() => {
+                openFirstLesson()
+                openRoadmap()
+              }}
               onOpenCatalog={openCatalog}
               onNavigate={(t) => (t === 'kanji' ? openLookup('kanji') : t === 'lessons' ? openRoadmap() : selectTab(t))}
             />

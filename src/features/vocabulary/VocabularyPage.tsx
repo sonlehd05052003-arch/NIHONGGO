@@ -144,7 +144,8 @@ export const VocabularyPage: React.FC = () => {
                     <button
                       className={`row-btn ${p.starred ? 'starred' : ''}`}
                       onClick={() => toggleStar(w.id)}
-                      title="Gắn sao"
+                      title={p.starred ? 'Bỏ sao' : 'Gắn sao'}
+                      aria-pressed={!!p.starred}
                     >
                       <Star size={18} fill={p.starred ? 'currentColor' : 'none'} />
                     </button>

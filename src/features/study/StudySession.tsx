@@ -35,7 +35,7 @@ export const StudySession: React.FC<{
   }
   const k = session.key
   return (
-    <div className="study-container">
+    <div className="study-container study-session">
       {session.mode === 'flashcard' && <FlashcardMode key={k} {...common} />}
       {session.mode === 'quiz' && <QuizMode key={k} {...common} direction={direction} />}
       {session.mode === 'typing' && <TypingMode key={k} {...common} direction={direction} />}

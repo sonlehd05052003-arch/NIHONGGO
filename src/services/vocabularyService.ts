@@ -77,6 +77,14 @@ export function buildDeck(
   })
 }
 
+/**
+ * Nghĩa dùng làm lựa chọn trắc nghiệm (Nhật → Việt): bỏ phần trong ngoặc có chữ Nhật,
+ * vd. "phía đó (thể thông thường của そちら)" → "phía đó", vì chữ Nhật trong ngoặc làm lộ đáp án.
+ * Ngoặc chỉ có tiếng Việt ("bao nhiêu? (Hỏi giá tiền)") vẫn giữ để phân biệt nghĩa.
+ */
+export const optionMeaning = (w: VocabularyItem) =>
+  w.meaningVi.replace(/\s*[（(][^）)]*[\u3040-\u30ff\u4e00-\u9fff][^）)]*[）)]/g, '').trim() || w.meaningVi
+
 /** Từ → số thứ tự bài (0, 1, 2…) trong khoá đang học; tính một lần khi cần */
 let lessonIndex: Map<string, number> | null = null
 const lessonOf = (id: string) => {

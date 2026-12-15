@@ -3,7 +3,7 @@ import { CheckCircle2, XCircle, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { WordImage } from '@/components/ui/WordImage'
-import { pickDistractors, preloadImage, shuffle, speak } from '@/services/vocabularyService'
+import { optionMeaning, pickDistractors, preloadImage, shuffle, speak } from '@/services/vocabularyService'
 import { isSoundOn } from '@/services/sound'
 import type { QuizDirection, VocabularyItem } from '@/types'
 import { ResultView, SessionHeader, type ModeProps } from './shared'
@@ -31,7 +31,7 @@ function makeQuestions(deck: VocabularyItem[], direction: QuizDirection): Questi
     let type: QType = direction === 'mixed' ? (['jp-vi', 'vi-jp'] as const)[Math.floor(Math.random() * 2)] : direction
     if (direction === 'mixed' && word.kanji && Math.random() < 0.3) type = 'reading'
     const valueOf =
-      type === 'jp-vi' ? (w: VocabularyItem) => w.meaningVi : type === 'reading' ? kanaOf : (w: VocabularyItem) => w.kanji || w.kana
+      type === 'jp-vi' ? optionMeaning : type === 'reading' ? kanaOf : (w: VocabularyItem) => w.kanji || w.kana
     return { word, type, options: shuffle([word, ...pickDistractors(word, 3, valueOf)]) }
   })
 }
@@ -121,7 +121,7 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
 
   const { word, type, options } = q
   const label = (w: VocabularyItem) =>
-    type === 'jp-vi' ? w.meaningVi : type === 'reading' ? kanaOf(w) : w.kanji ? `${w.kanji}（${kanaOf(w)}）` : w.kana
+    type === 'jp-vi' ? optionMeaning(w) : type === 'reading' ? kanaOf(w) : w.kanji ? `${w.kanji}（${kanaOf(w)}）` : w.kana
 
   return (
     <>

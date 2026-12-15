@@ -213,7 +213,8 @@ export const LessonDetail: React.FC<{
                         <button
                           className={`icon-btn sm ${p.starred ? 'starred' : ''}`}
                           onClick={() => toggleStar(w.id)}
-                          title="Gắn sao"
+                          title={p.starred ? 'Bỏ sao' : 'Gắn sao'}
+                          aria-pressed={!!p.starred}
                         >
                           <Star size={16} fill={p.starred ? 'currentColor' : 'none'} />
                         </button>

@@ -1,6 +1,6 @@
 import type { DeckFilter, ProgressState, VocabularyItem, WordCategory, WordImage } from '@/types'
 import { isMastered } from '@/services/srs'
-import { courseVocab } from '@/services/course'
+import { courseLessons, courseVocab } from '@/services/course'
 import n5Images from '@/data/n5-images.json'
 import aiImages from '@/data/word-images.json'
 import acceptVi from '@/data/accept-vi.json'
@@ -77,7 +77,32 @@ export function buildDeck(
   })
 }
 
-/** Chọn n phương án nhiễu, ưu tiên cùng loại từ, không trùng giá trị hiển thị */
+/**
+ * Nghĩa dùng làm lựa chọn trắc nghiệm (Nhật → Việt): bỏ phần trong ngoặc có chữ Nhật,
+ * vd. "phía đó (thể thông thường của そちら)" → "phía đó", vì chữ Nhật trong ngoặc làm lộ đáp án.
+ * Ngoặc chỉ có tiếng Việt ("bao nhiêu? (Hỏi giá tiền)") vẫn giữ để phân biệt nghĩa.
+ */
+export const optionMeaning = (w: VocabularyItem) =>
+  w.meaningVi.replace(/\s*[（(][^）)]*[\u3040-\u30ff\u4e00-\u9fff][^）)]*[）)]/g, '').trim() || w.meaningVi
+
+/** Từ → số thứ tự bài (0, 1, 2…) trong khoá đang học; tính một lần khi cần */
+let lessonIndex: Map<string, number> | null = null
+const lessonOf = (id: string) => {
+  if (!lessonIndex) {
+    lessonIndex = new Map()
+    courseLessons<{ words: string[] }>().forEach((l, i) =>
+      l.words.forEach((w) => lessonIndex!.has(w) || lessonIndex!.set(w, i)),
+    )
+  }
+  return lessonIndex.get(id)
+}
+
+/**
+ * Chọn n phương án nhiễu, không trùng giá trị hiển thị, không trùng nghĩa.
+ * Ưu tiên từ cùng bài (これ / それ / あれ…) rồi tới các bài gần đó, để người học phải nhớ thật
+ * chứ không loại trừ được ngay ("chỗ đó" giữa "cà phê", "rau", "cuốn sách"); trong mỗi nhóm
+ * ưu tiên cùng loại từ. Thiếu thì mới lấy từ bất kỳ trong khoá.
+ */
 export function pickDistractors(
   word: VocabularyItem,
   n: number,
@@ -86,19 +111,25 @@ export function pickDistractors(
   const used = new Set([valueOf(word)])
   // Không lấy từ trùng nghĩa (家族 / 家庭 đều là "gia đình") → tránh câu có hai đáp án đúng
   const sameMeaning = sharesMeaningWith(word)
+  const home = lessonOf(word.id)
+  /** 0 = cùng bài, 1 = bài gần (cách ≤ 2 bài), 2 = bài khác / không thuộc bài nào */
+  const distance = (w: VocabularyItem) => {
+    const l = lessonOf(w.id)
+    if (home === undefined || l === undefined) return 2
+    if (l === home) return 0
+    return Math.abs(l - home) <= 2 ? 1 : 2
+  }
+  const others = shuffle(VOCABULARY.filter((w) => w.id !== word.id))
+  const rank = (w: VocabularyItem) => distance(w) * 2 + (w.category === word.category ? 0 : 1)
+  // sort ổn định: cùng hạng thì giữ thứ tự đã trộn
+  others.sort((a, b) => rank(a) - rank(b))
   const result: VocabularyItem[] = []
-  const pools = [
-    shuffle(VOCABULARY.filter((w) => w.category === word.category && w.id !== word.id)),
-    shuffle(VOCABULARY.filter((w) => w.category !== word.category)),
-  ]
-  for (const pool of pools) {
-    for (const w of pool) {
-      if (result.length >= n) return result
-      const v = valueOf(w)
-      if (!v || used.has(v) || sameMeaning(w)) continue
-      used.add(v)
-      result.push(w)
-    }
+  for (const w of others) {
+    if (result.length >= n) break
+    const v = valueOf(w)
+    if (!v || used.has(v) || sameMeaning(w)) continue
+    used.add(v)
+    result.push(w)
   }
   return result
 }

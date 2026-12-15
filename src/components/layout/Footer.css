@@ -110,3 +110,8 @@
     padding: 12px 16px 18px;
   }
 }
+
+/* Đang làm bài (phiên luyện tập, quiz chữ Hán, bài kiểm tra): ẩn footer cho khỏi phân tán */
+.app-layout:has(.study-session, .kj-quiz, .ex-bar-top) .footer-container {
+  display: none;
+}

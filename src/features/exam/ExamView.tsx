@@ -22,6 +22,7 @@ import { Confetti } from '@/components/ui/Confetti'
 import { Ruby } from '@/components/ui/Ruby'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useSessionState } from '@/hooks/useSessionState'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import { useProgress } from '@/hooks/useProgress'
 import { playScript } from '@/services/examAudio'
 import {
@@ -45,6 +46,7 @@ import { LESSONS, UNITS, loadContent } from '@/services/lessons'
 import { LEVEL, MOCK_KEY, unitKey } from '@/services/course'
 
 import { sfx } from '@/services/sound'
+import { useVoices } from '@/features/study/useSpeechEngine'
 import './Exam.css'
 
 type Mode = 'practice' | 'test'
@@ -131,6 +133,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const [now, setNow] = useState(() => Date.now())
   const [playing, setPlaying] = useState(false)
   const stopAudio = useRef<() => void>(() => {})
+  const voices = useVoices(true)
 
   const strict = mode === 'test' && kind === 'mock'
   const timed = mode === 'test'
@@ -227,17 +230,33 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   }, [now, deadline, phase, nextPart])
 
   // ------------------------------------------------------------ phần nghe
+  const markPlayed = useCallback((id: string) => setPlayed((p) => (p.includes(id) ? p : [...p, id])), [setPlayed])
+  /**
+   * Thi thử chỉ được nghe một lần: tính là "đã nghe" khi phát hết hoặc tự bấm dừng.
+   * Chuyển sang câu khác lúc đang phát (audio bị ngắt) thì quay lại vẫn được nghe.
+   */
   const play = useCallback(
     (q: ExamQuestion, rate = 0.9) => {
       if (!q.audio) return
       stopAudio.current()
       setPlaying(true)
+      const id = aid
       const lines = kind === 'mock' ? [{ s: 'N' as const, t: `${q.num}ばん` }, ...q.audio] : q.audio
-      stopAudio.current = playScript(lines, { rate, onEnd: () => setPlaying(false) })
-      setPlayed((p) => (p.includes(aid) ? p : [...p, aid]))
+      stopAudio.current = playScript(lines, {
+        rate,
+        onEnd: () => {
+          setPlaying(false)
+          markPlayed(id)
+        },
+      })
     },
-    [kind, aid, setPlayed],
+    [kind, aid, markPlayed],
   )
+  const stopPlaying = () => {
+    stopAudio.current()
+    setPlaying(false)
+    markPlayed(aid)
+  }
   // Vào câu nghe: tự phát (thi thử: chỉ lần đầu)
   useEffect(() => {
     if (phase !== 'run' || !cur?.q.audio) return
@@ -279,6 +298,28 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const range = unit ? `Bài ${LESSONS.indexOf(unit.lessons[0]) + 1}–${LESSONS.indexOf(unit.lessons[unit.lessons.length - 1]) + 1}` : ''
   const fClass = furigana ? '' : 'no-furigana'
   const ptype = exam?.practice === 'mixed' ? PRACTICE_MIXED : exam?.practice ? PRACTICE_TYPES.find((t) => t.key === exam.practice) : undefined
+
+  /** Rời màn làm bài về màn chọn (nút ✕ hoặc nút Quay lại). Thi thật thì hỏi trước; trả về false nếu ở lại. */
+  const leaveRun = (): boolean => {
+    if (ptype) {
+      stopAudio.current()
+      setPhase('intro')
+      return true
+    }
+    // Về màn trung gian (chọn kiểm tra / luyện tập); nút ← ở đó mới ra danh sách bài
+    if (!window.confirm('Dừng bài đang làm? Bài này sẽ không được chấm.')) return false
+    stopAudio.current()
+    setDeadline(null)
+    setPhase('intro')
+    window.scrollTo({ top: 0 })
+    return true
+  }
+  // Nút Quay lại: đang làm bài → như nút ✕; đang xem kết quả → về màn chọn
+  useBackLayer(!!exam && phase === 'run', leaveRun, 4)
+  useBackLayer(!!exam && phase === 'result', () => {
+    setPhase('intro')
+    window.scrollTo({ top: 0 })
+  }, 4)
 
   // ============================================================ Màn mở đầu
   if (phase === 'intro' || !exam) {
@@ -537,6 +578,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const g = cur.group
   const isListen = !!cur.q.audio
   const canReplay = !strict || !played.includes(aid)
+  const noJaVoice = !('speechSynthesis' in window) || (voices.loaded && !voices.ja)
   const lastPart = part === exam.parts.length - 1
 
   // ============================================================ Làm bài
@@ -545,19 +587,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       <div className="ex-bar-top">
         <button
           className="icon-btn"
-          onClick={() => {
-            if (ptype) {
-              stopAudio.current()
-              return setPhase('intro')
-            }
-            // Về màn trung gian (chọn kiểm tra / luyện tập); nút ← ở đó mới ra danh sách bài
-            if (window.confirm('Dừng bài đang làm? Bài này sẽ không được chấm.')) {
-              stopAudio.current()
-              setDeadline(null)
-              setPhase('intro')
-              window.scrollTo({ top: 0 })
-            }
-          }}
+          onClick={leaveRun}
           title={ptype ? 'Về chọn dạng bài' : 'Dừng bài, về màn chọn'}
         >
           <X size={20} />
@@ -578,7 +608,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
           </div>
         )}
         <button className={`chip ${furigana ? 'active' : ''}`} onClick={() => setFurigana(!furigana)} title="Bật/tắt furigana">
-          {furigana ? <Eye size={14} /> : <EyeOff size={14} />} Furigana
+          {furigana ? <Eye size={14} /> : <EyeOff size={14} />} <span className="ex-chip-label">Furigana</span>
         </button>
         {deadline && (
           <span className={`ex-timer ${deadline - now < 60_000 ? 'low' : ''}`}>
@@ -627,7 +657,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
             <div className="ex-audio">
               <button
                 className={`ex-play ${playing ? 'on' : ''}`}
-                onClick={() => (playing ? (stopAudio.current(), setPlaying(false)) : play(cur.q))}
+                onClick={() => (playing ? stopPlaying() : play(cur.q))}
                 disabled={!playing && !canReplay}
                 title={playing ? 'Dừng' : 'Nghe'}
               >
@@ -647,6 +677,12 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
                 </button>
               )}
             </div>
+          )}
+          {isListen && noJaVoice && (
+            <p className="ex-voice-warn">
+              Máy chưa có giọng đọc tiếng Nhật nên phần nghe có thể không phát hoặc đọc sai. Cài thêm giọng tiếng Nhật
+              trong cài đặt chuyển văn bản thành giọng nói của máy (hoặc dùng Chrome / Edge) rồi tải lại trang.
+            </p>
           )}
           {cur.q.stem && !cur.q.stem.startsWith('【') && <JText className="ex-stem" text={cur.q.stem} />}
         </div>

@@ -5,10 +5,19 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
+      // Chỉ nhận đúng dạng app ghi: { progress, clientId, updatedAt }
+      // - progress: map, tối đa 40 mục cấp đầu (app hiện dùng ~20: words, kanji, readings…)
+      // - clientId: chuỗi ngắn
+      // - updatedAt: phải là giờ máy chủ (serverTimestamp), không cho tự đặt giờ
+      // Firestore tự giới hạn mỗi document 1 MB.
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['progress', 'clientId', 'updatedAt'])
-        && request.resource.data.progress is map;
+        && request.resource.data.progress is map
+        && request.resource.data.progress.size() <= 40
+        && (!('clientId' in request.resource.data)
+            || (request.resource.data.clientId is string && request.resource.data.clientId.size() <= 64))
+        && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt == request.time);
     }
     match /{document=**} {
       allow read, write: if false;

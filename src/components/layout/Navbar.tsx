@@ -19,7 +19,7 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
   { id: 'lessons', label: 'Giáo trình', icon: <BookOpen size={18} /> },
   { id: 'home', label: 'Tổng quan', icon: <LayoutDashboard size={18} /> },
   { id: 'lookup', label: 'Tra cứu', icon: <Search size={18} /> },
-  { id: 'study', label: 'Luyện tập', icon: <Award size={18} /> },
+  { id: 'study', label: 'Tự luyện', icon: <Award size={18} /> },
 ]
 
 export const Navbar: React.FC<NavbarProps> = ({

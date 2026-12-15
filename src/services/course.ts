@@ -90,12 +90,12 @@ export const hasChosenCourse = () => {
   }
 }
 
-/** Trang mở ngay sau khi tải lại trang (vừa đổi khoá) */
-const OPEN_ROADMAP_KEY = 'nihongo_open_roadmap'
-export function takeOpenRoadmap() {
+/** Vừa bấm "Bắt đầu học" một khoá mới (trước khi tải lại trang): mở thẳng Bài 1 */
+const START_FIRST_LESSON_KEY = 'nihongo_start_first_lesson'
+export function takeStartFirstLesson() {
   try {
-    const v = sessionStorage.getItem(OPEN_ROADMAP_KEY) !== null
-    sessionStorage.removeItem(OPEN_ROADMAP_KEY)
+    const v = sessionStorage.getItem(START_FIRST_LESSON_KEY) !== null
+    sessionStorage.removeItem(START_FIRST_LESSON_KEY)
     return v
   } catch {
     return false
@@ -104,9 +104,10 @@ export function takeOpenRoadmap() {
 
 /**
  * Chọn khoá để học. Khoá đang học: chỉ ghi nhận lựa chọn (trả về true để mở trang đích luôn).
- * Khoá khác: lưu rồi tải lại trang để nạp dữ liệu khoá mới, sau đó mở trang đích (Tổng quan / lộ trình).
+ * Khoá khác: lưu rồi tải lại trang để nạp dữ liệu khoá mới, sau đó mở trang đích
+ * (Tổng quan, hoặc tab Giáo trình — đã chọn khoá thì tab này mở thẳng lộ trình).
  */
-export function chooseCourse(id: string, dest: 'home' | 'roadmap' = 'home'): boolean {
+export function chooseCourse(id: string, dest: 'home' | 'roadmap' | 'start' = 'home'): boolean {
   const target = courseById(id)
   if (!target || !isPlayable(target)) return false
   try {
@@ -119,9 +120,9 @@ export function chooseCourse(id: string, dest: 'home' | 'roadmap' = 'home'): boo
   try {
     localStorage.removeItem('nihongo_course_view')
     localStorage.setItem('nihongo_tab', JSON.stringify(dest === 'home' ? 'home' : 'lessons'))
-    if (dest === 'roadmap') sessionStorage.setItem(OPEN_ROADMAP_KEY, '1')
     // Trang đang mở (bài học, bài kiểm tra…) thuộc khoá cũ: bỏ đi
     localStorage.removeItem('nihongo_open_lesson')
+    if (dest === 'start') sessionStorage.setItem(START_FIRST_LESSON_KEY, '1')
     sessionStorage.removeItem('nihongo_open_exam')
     sessionStorage.removeItem('nihongo_review_open')
     sessionStorage.removeItem('nihongo_review_kanji')

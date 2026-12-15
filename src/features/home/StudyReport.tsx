@@ -89,6 +89,49 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <>
+    {/* Việc cần làm trước, bảng đánh giá sau */}
+    <section className="report report-todo">
+      <div className="report-todo-head">
+        <h2 className="report-title">Cần ôn luyện</h2>
+        {report.advice.length > ADVICE_SHOWN && (
+          <button className="report-more" onClick={() => setShowAllAdvice(!showAllAdvice)}>
+            {showAllAdvice ? 'Thu gọn' : `Xem tất cả (${report.advice.length})`}
+          </button>
+        )}
+      </div>
+      <div className="report-advice">
+        {report.advice.length === 0 && <p className="report-note">Học vài bài và làm bài kiểm tra để nhận gợi ý ôn tập.</p>}
+        {advice.map((a, i) => (
+          <div key={i} className={`report-item ${a.tone}`}>
+            <span className="report-item-icon">
+              {a.tone === 'bad' ? <XCircle size={18} /> : a.tone === 'warn' ? <AlertTriangle size={18} /> : <Info size={18} />}
+            </span>
+            <div>
+              <b>{a.title}</b>
+              <p>{a.detail}</p>
+            </div>
+            {a.action && (
+              <button className="report-go" onClick={() => act(a.action!)}>
+                {a.actionLabel} <ArrowRight size={14} />
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {report.hardWords.length > 0 && (
+        <div className="report-hard">
+          <h3>Từ hay sai</h3>
+          <div className="report-chips">
+            {report.hardWords.slice(0, 16).map((w) => (
+              <span key={w.id} className="report-chip" title={w.kana}>
+                <b lang="ja">{w.kanji || w.kana.split('、')[0]}</b> {w.meaningVi.split(',')[0]}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
     <section className="report">
       <div className="report-body">
         <div className="report-head">
@@ -172,48 +215,6 @@ export const StudyReport: React.FC<Props> = ({ onNavigate }) => {
 
     </section>
 
-    <section className="report report-todo">
-      <div className="report-todo-head">
-        <h2 className="report-title">Cần ôn luyện</h2>
-        {report.advice.length > ADVICE_SHOWN && (
-          <button className="report-more" onClick={() => setShowAllAdvice(!showAllAdvice)}>
-            {showAllAdvice ? 'Thu gọn' : `Xem tất cả (${report.advice.length})`}
-          </button>
-        )}
-      </div>
-      <div className="report-advice">
-        {report.advice.length === 0 && <p className="report-note">Học vài bài và làm bài kiểm tra để nhận gợi ý ôn tập.</p>}
-        {advice.map((a, i) => (
-          <div key={i} className={`report-item ${a.tone}`}>
-            <span className="report-item-icon">
-              {a.tone === 'bad' ? <XCircle size={18} /> : a.tone === 'warn' ? <AlertTriangle size={18} /> : <Info size={18} />}
-            </span>
-            <div>
-              <b>{a.title}</b>
-              <p>{a.detail}</p>
-            </div>
-            {a.action && (
-              <button className="report-go" onClick={() => act(a.action!)}>
-                {a.actionLabel} <ArrowRight size={14} />
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {report.hardWords.length > 0 && (
-        <div className="report-hard">
-          <h3>Từ hay sai</h3>
-          <div className="report-chips">
-            {report.hardWords.slice(0, 16).map((w) => (
-              <span key={w.id} className="report-chip" title={w.kana}>
-                <b lang="ja">{w.kanji || w.kana.split('、')[0]}</b> {w.meaningVi.split(',')[0]}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-    </section>
     </>
   )
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useBackLayer } from '@/hooks/useBackLayer'
 import {
   Cloud,
   CloudOff,
@@ -27,6 +28,7 @@ const STATUS: Record<SyncStatus, { label: string; icon: React.ReactNode }> = {
 export const AccountButton: React.FC = () => {
   const { user, status, authReady } = useCloud()
   const [open, setOpen] = useState(false)
+  useBackLayer(open, () => setOpen(false), 5)
   const initial = (user?.name || user?.email || '?').trim().charAt(0).toUpperCase()
 
   return (

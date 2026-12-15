@@ -43,7 +43,7 @@ export function lessonStats(lesson: Lesson, get: (id: string) => WordProgress, r
 /**
  * Từ thuộc các bài đã học tới: tới bài "Học tiếp" (bài đầu tiên chưa xong),
  * hoặc tới bài xa nhất đã xong nếu học vượt. Ôn tập chỉ lấy các từ này,
- * để từ của bài chưa học (vd. lỡ gặp ở trang Luyện tập tự do) không lọt vào lượt ôn.
+ * để từ của bài chưa học (vd. lỡ gặp ở trang Tự luyện) không lọt vào lượt ôn.
  */
 export function reachedWordIds(get: (id: string) => WordProgress): Set<string> {
   let last = 0

@@ -5,6 +5,7 @@ import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useKanjiReadings } from '@/hooks/useKanjiReadings'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubyKana, rubyPlain, rubySpeech } from '@/services/lessons'
 import { checkJapanese, checkVietnamese } from '@/services/sentenceCheck'
 import { makeTiles, shuffleTiles, speakerOf, stripSpeaker, stripSpeakerVi } from '@/services/sentenceBuild'
@@ -66,14 +67,17 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
   const done = pos >= lines.length
   const line = lines[pos]
   const answer = answers[pos]
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!answer)
   const ex: WritingExercise | undefined = line && { dir, jp: line.jp, vi: line.vi }
   const isVJ = dir === 'vj'
 
   // Gợi ý Việt → Nhật: các cụm từ của câu, đã xáo
   const hintTiles = useMemo(() => (line && isVJ ? shuffleTiles(makeTiles(line.jp)) : []), [line, isVJ])
 
+  // Câu mới: focus ô nhập, cuộn tới câu đang dịch (đã chấm thì useFeedbackReveal lo)
   useEffect(() => {
-    if (!done && !answer) inputRef.current?.focus({ preventScroll: true })
+    if (done || answer) return
+    inputRef.current?.focus({ preventScroll: true })
     currentRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [pos, done, answer])
 
@@ -347,7 +351,7 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
               </form>
 
               {answer && (
-                <div className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+                <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
                   <p className="wr-verdict">
                     {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
                     {answer.ok
@@ -378,8 +382,8 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
                         Tôi đúng mà
                       </button>
                     )}
-                    <Button icon={<ArrowRight size={16} />} onClick={next}>
-                      {pos + 1 >= lines.length ? 'Xem cả đoạn' : 'Câu tiếp (Enter)'}
+                    <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
+                      {pos + 1 >= lines.length ? 'Xem cả đoạn' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
                     </Button>
                   </div>
                 </div>

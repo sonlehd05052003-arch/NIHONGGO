@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubySpeech } from '@/services/lessons'
 import { checkOrder, makeTiles, shuffleTiles, type Tile } from '@/services/sentenceBuild'
 import { sfx } from '@/services/sound'
@@ -80,6 +81,7 @@ export const BuildView: React.FC<{ lessonId: string; items: BuildItem[] }> = ({ 
   const best = progress.building?.[lessonId]
 
   const answer = idx !== undefined ? answers[idx] : undefined
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!answer)
 
   // Xáo thẻ khi sang câu mới
   useEffect(() => {
@@ -282,7 +284,7 @@ export const BuildView: React.FC<{ lessonId: string; items: BuildItem[] }> = ({ 
         )}
 
         {answer && (
-          <div className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+          <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
             <p className="wr-verdict">
               {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
               {answer.ok ? 'Chính xác!' : 'Chưa đúng thứ tự'}
@@ -302,8 +304,8 @@ export const BuildView: React.FC<{ lessonId: string; items: BuildItem[] }> = ({ 
               </div>
             </div>
             <div className="wr-actions">
-              <Button icon={<ArrowRight size={16} />} onClick={next}>
-                {pos + 1 >= queue.length ? 'Xem kết quả' : 'Câu tiếp (Enter)'}
+              <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
+                {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
               </Button>
             </div>
           </div>

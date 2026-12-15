@@ -192,6 +192,42 @@
   height: 8px;
 }
 
+/* Khung ngoài giữ vị trí ghim + vệt mờ báo còn bước khuất (thanh bên trong cuộn ngang được) */
+.ld-steps-wrap {
+  position: sticky;
+  top: 76px;
+  z-index: 5;
+}
+
+.ld-steps-wrap::before,
+.ld-steps-wrap::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 40px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.ld-steps-wrap::before {
+  left: 1px;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  background: linear-gradient(to right, var(--bg-surface) 20%, transparent);
+}
+
+.ld-steps-wrap::after {
+  right: 1px;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: linear-gradient(to left, var(--bg-surface) 20%, transparent);
+}
+
+.ld-steps-wrap.more-left::before,
+.ld-steps-wrap.more-right::after {
+  opacity: 1;
+}
+
 .ld-steps {
   display: grid;
   grid-auto-flow: column;
@@ -201,9 +237,6 @@
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  position: sticky;
-  top: 76px;
-  z-index: 5;
 }
 
 .ld-step {
@@ -391,9 +424,9 @@
   color: var(--text-faint);
 }
 
-/* Furigana */
+/* Furigana: tối thiểu 11px để đọc được trên điện thoại (0.55em của chữ 16px chỉ còn ~9px) */
 .ruby-text rt {
-  font-size: 0.55em;
+  font-size: max(0.6em, 11px);
   color: var(--text-muted);
   font-weight: 500;
   user-select: none;
@@ -945,7 +978,7 @@
 
 @media (max-width: 768px) {
 
-  .ld-steps {
+  .ld-steps-wrap {
     top: 64px;
   }
 
@@ -966,14 +999,10 @@
   .ld-step {
     flex-direction: column;
     gap: 4px;
-    font-size: 0.72rem;
-    padding: 9px 8px;
+    font-size: 0.8rem;
+    padding: 8px 8px;
     white-space: nowrap;
     scroll-snap-align: center;
-  }
-
-  .ld-step-num {
-    display: none;
   }
 
   .wc-img {
@@ -1318,6 +1347,33 @@
   justify-content: flex-end;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+/* Đáp án + bảng so sánh đẩy nút Câu tiếp xuống dưới màn hình: ghim hàng nút ở cuối màn hình
+   (trong phạm vi khung kết quả) để bấm được mà không phải cuộn */
+.wr-feedback .wr-actions {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  padding: 8px;
+  margin: 0 -8px -8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Khi tự cuộn tới khung kết quả: chừa chỗ cho thanh trên (ghim) và thanh điều hướng dưới */
+.wr-feedback {
+  scroll-margin: 140px 0 16px;
+}
+
+@media (max-width: 900px) {
+  .wr-feedback .wr-actions {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .wr-feedback {
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
 }
 
 .wr-result {
@@ -2412,9 +2468,10 @@
   margin-right: 4px;
 }
 
-/* 7 bước: màn vừa thì bỏ số thứ tự cho vừa một hàng */
+/* 7 bước: màn vừa / điện thoại thì bỏ icon (giữ số thứ tự + dấu ✓ đã xong) cho gọn */
 @media (max-width: 1024px) {
-  .ld-step-num {
+  .ld-step > svg,
+  .ld-step > .ld-step-kanji {
     display: none;
   }
 }

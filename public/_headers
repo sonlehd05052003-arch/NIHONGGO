@@ -16,3 +16,16 @@
   Cache-Control: public, max-age=604800
 /sounds/*
   Cache-Control: public, max-age=604800
+
+# Header bảo mật cho mọi trang
+# - CSP: chỉ cho tải script/ảnh/kết nối từ các nguồn app thật sự dùng
+#   (Firebase đăng nhập + Firestore, Google Fonts, ảnh Wikimedia, KanjiVG qua jsDelivr, ảnh đại diện Google).
+#   Thêm dịch vụ ngoài mới thì phải thêm domain vào đây, nếu không trình duyệt sẽ chặn.
+# - frame-ancestors / X-Frame-Options: không cho trang khác nhúng app vào iframe (chống lừa bấm)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://cdn.jsdelivr.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000

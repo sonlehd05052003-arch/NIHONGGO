@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -9,6 +9,7 @@ import { StudySession, type Session } from './StudySession'
 import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
 import { LEVEL } from '@/services/course'
+import { useBackLayer } from '@/hooks/useBackLayer'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode }[] = [
   { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={22} /> },
@@ -47,12 +48,19 @@ const RATES: { v: number; label: string }[] = [
 ]
 
 const DEFAULT_SETTINGS: StudySettings = { categories: [], filter: 'all', count: 20, direction: 'jp-vi' }
+/** Đã bấm chọn bộ lọc lần nào chưa (chưa thì app được tự chọn "Đã học" khi đủ từ) */
+const FILTER_CHOSEN_KEY = 'nihongo_study_filter_chosen'
+const MIN_LEARNED_DEFAULT = 10
 
 export const StudyPage: React.FC = () => {
   const { progress } = useProgress()
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
   const [session, setSession] = useState<Session | null>(null)
+  useBackLayer(!!session, () => {
+    setSession(null)
+    window.scrollTo({ top: 0 })
+  }, 4)
   const [listen, setListen] = useLocalStorage<ListenSettings>('nihongo_listen_settings', DEFAULT_LISTEN)
   const patchListen = (p: Partial<ListenSettings>) => setListen((s) => ({ ...s, ...p }))
 
@@ -62,6 +70,19 @@ export const StudyPage: React.FC = () => {
   )
 
   const patch = (p: Partial<StudySettings>) => setSettings((s) => ({ ...s, ...p }))
+
+  // Bộ từ mặc định: đã học ≥ 10 từ thì luyện các từ đã học thay vì cả khoá (toàn từ chưa gặp).
+  // Chỉ đổi khi người học chưa tự chọn bộ lọc lần nào; tự chọn rồi thì giữ nguyên.
+  useEffect(() => {
+    if (localStorage.getItem(FILTER_CHOSEN_KEY) !== null || settings.filter !== 'all') return
+    if (buildDeck([], 'learned', progress).length >= MIN_LEARNED_DEFAULT) patch({ filter: 'learned' })
+    // chỉ chạy lúc mở trang
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const chooseFilter = (filter: DeckFilter) => {
+    localStorage.setItem(FILTER_CHOSEN_KEY, '1')
+    patch({ filter })
+  }
 
   const toggleCategory = (c: (typeof CATEGORIES)[number]) => {
     const cur = settings.categories
@@ -93,7 +114,7 @@ export const StudyPage: React.FC = () => {
   return (
     <div className="study-container">
       <div className="study-header">
-        <h1 className="study-title">Luyện tập từ vựng {LEVEL}</h1>
+        <h1 className="study-title">Tự luyện từ vựng {LEVEL}</h1>
         <p className="study-sub">Chọn chế độ học và bộ từ, tiến độ được lưu tự động trên trình duyệt này.</p>
       </div>
 
@@ -147,7 +168,7 @@ export const StudyPage: React.FC = () => {
               <button
                 key={f.id}
                 className={`chip ${settings.filter === f.id ? 'active' : ''}`}
-                onClick={() => patch({ filter: f.id })}
+                onClick={() => chooseFilter(f.id)}
               >
                 {f.label}
               </button>

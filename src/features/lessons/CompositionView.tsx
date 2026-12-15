@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubySpeech } from '@/services/lessons'
 import { romajiToHira } from '@/services/sentenceCheck'
 import { sfx } from '@/services/sound'
@@ -36,6 +37,7 @@ export const CompositionView: React.FC<{ lessonId: string; comp: Composition }> 
   const [showModel, setShowModel] = useState(false)
   const [showVi, setShowVi] = useState(false)
   const best = progress.compositions?.[lessonId]
+  const { feedbackRef } = useFeedbackReveal(checked)
 
   const norm = useMemo(() => normalize(text), [text])
   const count = countSentences(text)
@@ -107,7 +109,7 @@ export const CompositionView: React.FC<{ lessonId: string; comp: Composition }> 
         </div>
 
         {checked && (
-          <div className={`wr-feedback ${score === 1 ? 'ok' : 'bad'}`} role="status">
+          <div ref={feedbackRef} className={`wr-feedback ${score === 1 ? 'ok' : 'bad'}`} role="status">
             <p className="wr-verdict">
               {score === 1 ? <CheckCircle2 size={18} /> : <ListChecks size={18} />}
               {score === 1 ? 'Đạt đủ mọi tiêu chí — tuyệt vời!' : `Đạt ${Math.round(score * 100)}% tiêu chí`}

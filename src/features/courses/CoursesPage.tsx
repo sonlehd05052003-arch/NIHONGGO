@@ -16,7 +16,8 @@ import './CoursesPage.css'
 
 interface Props {
   /** Vào học một khoá: Tổng quan hoặc thẳng lộ trình (khoá khác khoá đang học thì đổi khoá) */
-  onOpenCourse: (id: string, dest: 'home' | 'roadmap') => void
+  /** dest 'start': khoá chưa học → vào thẳng Bài 1 */
+  onOpenCourse: (id: string, dest: 'home' | 'roadmap' | 'start') => void
 }
 
 const pct = (s?: CourseSummary) => (s && s.lessons ? Math.round((s.done / s.lessons) * 100) : 0)
@@ -95,7 +96,7 @@ export const CoursesPage: React.FC<Props> = ({ onOpenCourse }) => {
                           <div className="course-actions">
                             <button
                               className={`courses-btn ${active ? 'primary' : ''}`}
-                              onClick={() => onOpenCourse(c.id, 'home')}
+                              onClick={() => onOpenCourse(c.id, active || started ? 'home' : 'start')}
                             >
                               {active ? 'Vào học' : started ? 'Chuyển sang khoá này' : 'Bắt đầu học'}
                               <ArrowRight size={16} />

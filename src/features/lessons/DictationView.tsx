@@ -5,6 +5,7 @@ import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useKanjiReadings } from '@/hooks/useKanjiReadings'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubyKana, rubySpeech } from '@/services/lessons'
 import { checkJapanese, kanaDiff, normJa } from '@/services/sentenceCheck'
 import { sfx } from '@/services/sound'
@@ -25,10 +26,14 @@ function dictationSentences(reading: Reading): Sentence[] {
   for (const l of reading.lines) {
     const body = stripSpeaker(l.jp)
     const parts = body.match(/[^。！？!?]+[。！？!?]*/g) ?? [body]
-    for (const p of parts) {
+    // Nghĩa tách theo câu nếu khớp số câu tiếng Nhật, không thì dùng nghĩa cả dòng
+    const viBody = body !== l.jp ? l.vi.replace(/^[^:：]{1,20}[:：]\s+/, '') : l.vi
+    const viParts = viBody.split(/(?<=[.!?…])\s+/)
+    const split = parts.length > 1 && viParts.length === parts.length
+    parts.forEach((p, i) => {
       const jp = p.trim()
-      if (normJa(rubyKana(jp)).length >= 3) out.push({ jp, vi: l.vi })
-    }
+      if (normJa(rubyKana(jp)).length >= 3) out.push({ jp, vi: split ? viParts[i] : viBody })
+    })
   }
   return out
 }
@@ -63,6 +68,7 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
   const idx = queue[pos]
   const s = sentences[idx]
   const answer = idx !== undefined ? answers[idx] : undefined
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!answer)
   const kana = s ? rubyKana(s.jp) : ''
 
   const play = (rate: number) => {
@@ -149,10 +155,11 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
 
   return (
     <div className="writing">
-      <div className="wr-top">
-        <span className="vs-muted">Nghe từng câu trong hội thoại của bài rồi gõ lại bằng tiếng Nhật.</span>
-        {best !== undefined && <span className="reading-best">Tốt nhất: {Math.round(best * 100)}%</span>}
-      </div>
+      {best !== undefined && (
+        <div className="wr-top">
+          <span className="reading-best">Tốt nhất: {Math.round(best * 100)}%</span>
+        </div>
+      )}
 
       <div className="wr-progress">
         <span>
@@ -210,7 +217,7 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
         </form>
 
         {answer && (
-          <div className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+          <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
             <p className="wr-verdict">
               {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
               {answer.ok ? (answer.overridden ? 'Đã tính là đúng' : 'Nghe chính xác!') : 'Chưa đúng — xem chỗ khác nhau bên dưới'}
@@ -251,8 +258,8 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
                   Tôi đúng mà
                 </button>
               )}
-              <Button icon={<ArrowRight size={16} />} onClick={next}>
-                {pos + 1 >= queue.length ? 'Xem kết quả' : 'Câu tiếp (Enter)'}
+              <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
+                {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
               </Button>
             </div>
           </div>

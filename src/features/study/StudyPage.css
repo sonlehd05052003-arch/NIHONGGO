@@ -244,6 +244,14 @@
   height: 30px;
 }
 
+/* Màn cảm ứng: nút nhỏ (loa, gắn sao…) cần vùng bấm lớn hơn để khỏi bấm trượt */
+@media (pointer: coarse) {
+  .icon-btn.sm {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 .icon-btn:hover {
   background: var(--border-subtle);
   color: var(--text-main);
@@ -513,8 +521,30 @@ kbd {
   flex-wrap: wrap;
   padding: 14px 18px;
   border-radius: var(--radius-md);
-  background: rgba(239, 68, 68, 0.08);
+  /* Nền đỏ nhạt phủ trên nền đặc: khung ghim đè lên nội dung bên dưới nên không được trong suốt */
+  background: linear-gradient(rgba(239, 68, 68, 0.08), rgba(239, 68, 68, 0.08)), var(--bg-surface);
   border: 1px solid rgba(239, 68, 68, 0.3);
+  /* Trả lời sai: ảnh minh hoạ hiện ra đẩy nội dung xuống, nên ghim khung này (và nút Tiếp tục)
+     ở cuối màn hình để luôn bấm được mà không phải cuộn */
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Có thanh điều hướng dưới (≤900px, xem Navbar.css): ghim ngay trên thanh đó */
+@media (max-width: 900px) {
+  .q-feedback {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    padding: 12px 14px;
+  }
+}
+
+/* Gợi ý phím tắt: ẩn trên màn cảm ứng / màn nhỏ (không có bàn phím) */
+@media (hover: none), (max-width: 900px) {
+  .kbd-hint {
+    display: none;
+  }
 }
 
 .type-form {
@@ -555,6 +585,30 @@ kbd {
   justify-content: flex-end;
   gap: 8px;
   flex-wrap: wrap;
+  /* Ảnh minh hoạ + đáp án đẩy nút Tiếp tục xuống dưới màn hình: ghim hàng nút ở cuối màn hình
+     (chỉ trong phạm vi khung kết quả) để bấm được mà không phải cuộn */
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  padding: 8px;
+  margin: 0 -8px -8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Khi tự cuộn tới khung kết quả: chừa chỗ để không nằm dưới thanh điều hướng */
+.type-result {
+  scroll-margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .type-actions {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .type-result {
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
 }
 
 .type-result {
@@ -981,6 +1035,13 @@ kbd {
   min-height: 110px;
   color: #fff;
   border-color: transparent;
+}
+
+/* Điện thoại: 6 hàng thẻ phải vừa một màn hình (trò chơi tính giờ, không phải cuộn) */
+@media (max-width: 600px) {
+  .match-tile.has-img {
+    min-height: 84px;
+  }
 }
 
 .match-tile.has-img .match-text {

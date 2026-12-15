@@ -23,8 +23,12 @@ for (const [v, chars] of Object.entries({
 }))
   for (const c of chars) VOWEL[c] = v
 
-export const normJa = (s: string) =>
-  toHira(s.normalize('NFKC'))
+/** Gạch ngang ngay sau kana mà không phải ー (bộ gõ / bàn phím cho ra ―, —, -…) */
+const DASH_AFTER_KANA = /(?<=[ぁ-ゖァ-ヺー])[-‐‑‒–—―─━]/g
+
+/** `dashAsChoon`: coi gạch ngang sau kana là trường âm ー (コ―ヒ― = コーヒー) */
+export const normJa = (s: string, dashAsChoon = true) =>
+  toHira((dashAsChoon ? s.normalize('NFKC').replace(DASH_AFTER_KANA, 'ー') : s.normalize('NFKC')))
     .replace(PUNCT, '')
     .replace(/(.)ー/g, (m, prev: string) => (VOWEL[prev] ? prev + VOWEL[prev] : m))
 
@@ -172,7 +176,8 @@ export function checkJapanese(input: string, ex: WritingExercise, readings: Read
   if (!raw) return false
   const all = collectReadings([ex.jp], new Map(readings))
   const candidates = [ex.jp, ...(ex.acceptJp ?? [])].map((a) => answerRegex(a, all))
-  const tries = [normJa(raw)]
+  // Thử thêm bản coi gạch ngang là dấu nối câu ("ですか―おちゃ"), không phải trường âm
+  const tries = [normJa(raw), normJa(raw, false)]
   // Gõ bằng romaji (có thể lẫn khoảng trắng / dấu câu)
   // (đổi từng cụm theo khoảng trắng: "konban isshoni" → こんばん いっしょに, không thành こんばにっしょに)
   if (/[a-z]/i.test(raw)) tries.push(normJa(raw.split(/\s+/).map(romajiToHira).join('')))

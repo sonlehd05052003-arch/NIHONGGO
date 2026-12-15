@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubySpeech } from '@/services/lessons'
 import { sfx } from '@/services/sound'
 import { speakSentence } from '@/services/vocabularyService'
@@ -45,6 +46,7 @@ export const ParticleView: React.FC<{ lessonId: string; items: ParticleItem[] }>
   const item = items[idx]
   const p = parsed[idx]
   const result = idx !== undefined ? results[idx] : undefined
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!result)
   const active = result ? -1 : filled.length
 
   const choose = (opt: string) => {
@@ -219,7 +221,7 @@ export const ParticleView: React.FC<{ lessonId: string; items: ParticleItem[] }>
         )}
 
         {result && (
-          <div className={`wr-feedback ${result.ok ? 'ok' : 'bad'}`} role="status">
+          <div ref={feedbackRef} className={`wr-feedback ${result.ok ? 'ok' : 'bad'}`} role="status">
             <p className="wr-verdict">
               {result.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
               {result.ok ? 'Chính xác!' : 'Chưa đúng'}
@@ -236,7 +238,7 @@ export const ParticleView: React.FC<{ lessonId: string; items: ParticleItem[] }>
               <Lightbulb size={14} /> {item.explain}
             </p>
             <div className="wr-actions">
-              <Button icon={<ArrowRight size={16} />} onClick={next}>
+              <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
                 {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
               </Button>
             </div>

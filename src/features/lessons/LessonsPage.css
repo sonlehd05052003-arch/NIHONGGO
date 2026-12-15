@@ -1362,9 +1362,17 @@
   box-shadow: var(--shadow-lg);
 }
 
+/* Khi tự cuộn tới khung kết quả: chừa chỗ cho thanh trên (ghim) và thanh điều hướng dưới */
+.wr-feedback {
+  scroll-margin: 140px 0 16px;
+}
+
 @media (max-width: 900px) {
   .wr-feedback .wr-actions {
     bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .wr-feedback {
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom));
   }
 }
 

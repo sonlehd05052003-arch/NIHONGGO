@@ -5,6 +5,7 @@ import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useKanjiReadings } from '@/hooks/useKanjiReadings'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubyKana, rubySpeech } from '@/services/lessons'
 import { checkJapanese, kanaDiff, normJa } from '@/services/sentenceCheck'
 import { sfx } from '@/services/sound'
@@ -61,13 +62,13 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
   const [plays, setPlays] = useState(0)
   const [hint, setHint] = useSessionState(`${k}_hint`, false)
   const inputRef = useRef<HTMLInputElement>(null)
-  const nextRef = useRef<HTMLButtonElement>(null)
   const best = progress.dictation?.[lessonId]
 
   const done = pos >= queue.length
   const idx = queue[pos]
   const s = sentences[idx]
   const answer = idx !== undefined ? answers[idx] : undefined
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!answer)
   const kana = s ? rubyKana(s.jp) : ''
 
   const play = (rate: number) => {
@@ -83,11 +84,6 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
     const t = window.setTimeout(() => speakSentence(rubySpeech(s.jp), 0.85), 250)
     return () => window.clearTimeout(t)
   }, [pos, done, s])
-
-  // Đã chấm: chuyển focus sang nút Câu tiếp (Enter bấm được, bàn phím điện thoại tự đóng)
-  useEffect(() => {
-    if (answer) nextRef.current?.focus({ preventScroll: true })
-  }, [answer])
 
   const start = (only?: number[]) => {
     setQueue(only ?? sentences.map((_, i) => i))
@@ -221,7 +217,7 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
         </form>
 
         {answer && (
-          <div className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+          <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
             <p className="wr-verdict">
               {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
               {answer.ok ? (answer.overridden ? 'Đã tính là đúng' : 'Nghe chính xác!') : 'Chưa đúng — xem chỗ khác nhau bên dưới'}

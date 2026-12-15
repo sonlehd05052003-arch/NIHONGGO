@@ -5,6 +5,7 @@ import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useKanjiReadings } from '@/hooks/useKanjiReadings'
 import { useProgress } from '@/hooks/useProgress'
+import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { rubyKana, rubyPlain, rubySpeech } from '@/services/lessons'
 import { checkJapanese, checkVietnamese } from '@/services/sentenceCheck'
 import { makeTiles, shuffleTiles, speakerOf, stripSpeaker, stripSpeakerVi } from '@/services/sentenceBuild'
@@ -61,22 +62,22 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
   const [glossary, setGlossary] = useSessionState(`${k}_gloss`, false)
   const inputRef = useRef<HTMLInputElement>(null)
   const currentRef = useRef<HTMLLIElement>(null)
-  const nextRef = useRef<HTMLButtonElement>(null)
   const best = progress.translation?.[lessonId]
 
   const done = pos >= lines.length
   const line = lines[pos]
   const answer = answers[pos]
+  const { feedbackRef, nextRef } = useFeedbackReveal(!!answer)
   const ex: WritingExercise | undefined = line && { dir, jp: line.jp, vi: line.vi }
   const isVJ = dir === 'vj'
 
   // Gợi ý Việt → Nhật: các cụm từ của câu, đã xáo
   const hintTiles = useMemo(() => (line && isVJ ? shuffleTiles(makeTiles(line.jp)) : []), [line, isVJ])
 
+  // Câu mới: focus ô nhập, cuộn tới câu đang dịch (đã chấm thì useFeedbackReveal lo)
   useEffect(() => {
-    if (!done && !answer) inputRef.current?.focus({ preventScroll: true })
-    // Đã chấm: chuyển focus sang nút Câu tiếp (Enter bấm được, bàn phím điện thoại tự đóng)
-    else if (answer) nextRef.current?.focus({ preventScroll: true })
+    if (done || answer) return
+    inputRef.current?.focus({ preventScroll: true })
     currentRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [pos, done, answer])
 
@@ -350,7 +351,7 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
               </form>
 
               {answer && (
-                <div className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+                <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
                   <p className="wr-verdict">
                     {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
                     {answer.ok

@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
-import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, Target, CalendarCheck } from 'lucide-react'
+import React, { useMemo, useState } from 'react'
+import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, Target, CalendarCheck, Play } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { VOCABULARY, shuffle, speak } from '@/services/vocabularyService'
 import { useProgress } from '@/hooks/useProgress'
-import { LESSONS } from '@/services/lessons'
+import { LESSONS, lessonStats } from '@/services/lessons'
 import { StudyReport } from './StudyReport'
 import './HomePage.css'
 import { COURSE, LEVEL } from '@/services/course'
@@ -19,6 +19,10 @@ interface HomePageProps {
   onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
   /** Về trang Giáo trình để đổi khoá */
   onOpenCatalog: () => void
+  /** Mở thẳng danh sách Ôn tập hôm nay */
+  onOpenReview: () => void
+  /** Mở thẳng một bài học */
+  onOpenLesson: (id: string) => void
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -28,10 +32,19 @@ export const HomePage: React.FC<HomePageProps> = ({
   onStartFirstLesson,
   onNavigate,
   onOpenCatalog,
+  onOpenReview,
+  onOpenLesson,
 }) => {
-  const { knownCount, streak, todayCount, dueIds, progress } = useProgress()
+  const { knownCount, streak, todayCount, dueIds, progress, get } = useProgress()
   /** Chưa học từ nào: chỉ cần một lối vào rõ ràng (Bài 1), chưa cần bảng thống kê toàn số 0 */
   const isNew = Object.keys(progress.words).length === 0 && todayCount === 0
+  /** Bài tiếp theo trên lộ trình (như trang Giáo trình) */
+  const nextLesson = useMemo(
+    () => LESSONS.find((l) => !lessonStats(l, get, progress.readings?.[l.id]).done) ?? LESSONS[LESSONS.length - 1],
+    [get, progress.readings],
+  )
+  const nextNum = LESSONS.indexOf(nextLesson) + 1
+  const due = dueIds.length
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
   // Ưu tiên từ có ảnh; khoá chưa có ảnh (N4) thì lấy từ bất kỳ
   const [previewCards] = useState(() => {
@@ -62,7 +75,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="home-container">
       {/* Hero Section: ảnh nền đổi theo giao diện sáng / tối */}
-      <section className="hero-section">
+      <section className={`hero-section ${isNew ? '' : 'returning'}`}>
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-course">
@@ -82,17 +95,43 @@ export const HomePage: React.FC<HomePageProps> = ({
             {LESSONS.length} bài nhỏ theo chủ đề, có ảnh, câu ví dụ, mẹo nhớ và bài đọc. Ôn tập ngắt quãng giúp nhớ lâu.
             Không cần đăng ký — tiến độ được lưu ngay trên trình duyệt của bạn.
           </p>
+          {!isNew && (
+            <button className="hero-next" onClick={onNavigateToLessons}>
+              Bài tiếp theo: <b>Bài {nextNum} · {nextLesson.title}</b>
+            </button>
+          )}
           <div className="hero-cta">
-            <Button size="lg" className="hero-btn-main" onClick={isNew ? onStartFirstLesson : onNavigateToLessons}>
-              {isNew ? `Bắt đầu Bài 1 · ${LESSONS[0].title}` : dueIds.length > 0 ? `Ôn ${dueIds.length} từ đến hạn` : 'Học theo lộ trình'}
-              <ArrowRight size={18} />
-            </Button>
-            <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
-              Tự luyện
-            </Button>
-            <Button size="lg" variant="ghost" className="hero-btn-ghost" onClick={onNavigateToVocab}>
-              Danh sách từ
-            </Button>
+            {isNew ? (
+              <>
+                <Button size="lg" className="hero-btn-main" onClick={onStartFirstLesson}>
+                  Bắt đầu Bài 1 · {LESSONS[0].title}
+                  <ArrowRight size={18} />
+                </Button>
+                <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
+                  Tự luyện
+                </Button>
+                <Button size="lg" variant="ghost" className="hero-btn-ghost" onClick={onNavigateToVocab}>
+                  Danh sách từ
+                </Button>
+              </>
+            ) : (
+              <>
+                {/* Có từ đến hạn: ôn trước (mở thẳng danh sách ôn), học bài mới sau */}
+                <Button size="lg" className="hero-btn-main" onClick={due > 0 ? onOpenReview : () => onOpenLesson(nextLesson.id)}>
+                  {due > 0 ? `Ôn ${due} từ đến hạn` : `Học tiếp Bài ${nextNum}`}
+                  <ArrowRight size={18} />
+                </Button>
+                {due > 0 ? (
+                  <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Play size={18} />} onClick={() => onOpenLesson(nextLesson.id)}>
+                    Học tiếp Bài {nextNum}
+                  </Button>
+                ) : (
+                  <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
+                    Tự luyện
+                  </Button>
+                )}
+              </>
+            )}
           </div>
         </div>
 

@@ -136,6 +136,27 @@
   color: #cbd5e1;
 }
 
+/* Người đã học: bài tiếp theo trên lộ trình (bấm để mở lộ trình) */
+.hero-next {
+  display: inline-block;
+  margin: -8px 0 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: inherit;
+  cursor: pointer;
+}
+.hero-next b {
+  color: var(--text-main);
+}
+.hero-next:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero-cta {
   display: flex;
   align-items: center;
@@ -484,5 +505,21 @@
   }
   .stats-section {
     grid-template-columns: 1fr;
+  }
+  /* Người đã học trên điện thoại: bỏ lời giới thiệu và thẻ minh hoạ để việc cần làm
+     (ôn tập, học tiếp, thống kê, Cần ôn luyện) nằm ngay đầu trang */
+  .hero-section.returning {
+    padding: 24px 20px;
+  }
+  .hero-section.returning .hero-heading {
+    font-size: 1.7rem;
+    margin-bottom: 14px;
+  }
+  .hero-section.returning .hero-description,
+  .hero-section.returning .hero-visual {
+    display: none;
+  }
+  .hero-next {
+    margin-top: 0;
   }
 }

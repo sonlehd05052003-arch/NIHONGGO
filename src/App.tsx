@@ -100,6 +100,18 @@ export const App: React.FC = () => {
                 openRoadmap()
               }}
               onOpenCatalog={openCatalog}
+              onOpenReview={() => {
+                // LessonsPage đọc các trạng thái này khi dựng → mở thẳng danh sách Ôn tập hôm nay
+                localStorage.setItem('nihongo_open_lesson', 'null')
+                sessionStorage.setItem('nihongo_open_exam', 'null')
+                sessionStorage.setItem('nihongo_review_open', 'true')
+                openRoadmap()
+              }}
+              onOpenLesson={(id) => {
+                sessionStorage.setItem('nihongo_open_exam', 'null')
+                localStorage.setItem('nihongo_open_lesson', JSON.stringify(id))
+                openRoadmap()
+              }}
               onNavigate={(t) => (t === 'kanji' ? openLookup('kanji') : t === 'lessons' ? openRoadmap() : selectTab(t))}
             />
           )}

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Brain, Check, ChevronRight, ClipboardCheck, GraduationCap, Play, Star, Trophy, CalendarClock } from 'lucide-react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useKanjiList } from '@/hooks/useKanjiList'
@@ -44,6 +44,16 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
     setTestUnit(t)
     window.scrollTo({ top: 0 })
   }
+  /**
+   * Thoát bài học / bài kiểm tra chương: quay về đúng dòng đó trên lộ trình (48 bài, trang rất dài)
+   * thay vì lên đầu trang — học tới bài 30 không phải cuộn lại mỗi lần.
+   */
+  const returnTo = useRef<string | null>(null)
+  const closeExam = () => {
+    if (typeof testUnit === 'number') returnTo.current = `exam-${testUnit}`
+    setTestUnit(null)
+    window.scrollTo({ top: 0 })
+  }
   /** Điểm cao nhất (thang 180) */
   const examScore = (key: string) => {
     const v = progress.tests?.[key]
@@ -51,6 +61,7 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
   }
   // Vào bài nào cũng bắt đầu từ bước 1 (Học từ)
   const openLesson = (id: string | null) => {
+    if (id === null && openId) returnTo.current = openId
     setSession(null)
     setOpenId(id)
     window.scrollTo({ top: 0 })
@@ -108,10 +119,15 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
 
   // Nút Quay lại của trình duyệt / điện thoại: đóng lần lượt phiên luyện tập → bài học / bài kiểm tra / danh sách ôn
   useBackLayer(!!open, () => openLesson(null), 2)
-  useBackLayer(testUnit !== null, () => {
-    setTestUnit(null)
-    window.scrollTo({ top: 0 })
-  }, 2)
+  useBackLayer(testUnit !== null, closeExam, 2)
+
+  // Vừa thoát bài / bài kiểm tra và lộ trình đã hiện lại: cuộn tới dòng đó
+  const roadmapShown = !open && !session && !kanjiReview && !reviewOpen && testUnit === null
+  useLayoutEffect(() => {
+    if (!roadmapShown || !returnTo.current) return
+    document.querySelector(`[data-return="${returnTo.current}"]`)?.scrollIntoView({ block: 'center' })
+    returnTo.current = null
+  }, [roadmapShown])
   useBackLayer(reviewOpen, () => openReview(false), 2)
   useBackLayer(!!kanjiReview, () => {
     setKanjiReview(null)
@@ -185,10 +201,7 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
         key={testUnit}
         kind={testUnit === 'mock' ? 'mock' : 'unit'}
         unitIndex={testUnit === 'mock' ? 0 : testUnit}
-        onExit={() => {
-          setTestUnit(null)
-          window.scrollTo({ top: 0 })
-        }}
+        onExit={closeExam}
       />
     )
 
@@ -332,7 +345,7 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
                 const state = s.done ? 'done' : l.id === nextLesson.id ? 'now' : 'todo'
                 return (
                   <li key={l.id}>
-                    <button className={`lesson-row ${state}`} onClick={() => openLesson(l.id)}>
+                    <button className={`lesson-row ${state}`} data-return={l.id} onClick={() => openLesson(l.id)}>
                       <span className="lr-dot">{s.done ? <Check size={18} strokeWidth={3} /> : n}</span>
                       <span className="lr-main">
                         <span className="lr-title">{l.title}</span>
@@ -353,6 +366,7 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
             </ol>
             <button
               className={`unit-test-row ${score !== undefined && score >= JLPT_SCALE.pass ? 'pass' : ''}`}
+              data-return={`exam-${ui}`}
               onClick={() => openExam(ui)}
               title={`Bài kiểm tra theo cấu trúc đề JLPT ${LEVEL}, mỗi lần một đề mới`}
             >

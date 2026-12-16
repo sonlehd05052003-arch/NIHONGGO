@@ -207,8 +207,10 @@ const expandVi = (s: string) =>
     .replace(/(^|[^\p{L}])(?:hàng|hằng|hang)\s+(?=(?:buổi\s+|buoi\s+)?(?:ngày|tuần|tháng|năm|sáng|trưa|chiều|tối|đêm|ngay|tuan|thang|nam|sang|trua|chieu|toi|dem)(?![\p{L}]))/gu, '$1mỗi ')
     // 風邪: "cảm cúm" / "cảm lạnh" = "cảm"
     .replace(/(^|[^\p{L}])(cảm|cam)\s+(?:cúm|cum|lạnh|lanh)(?![\p{L}])/gu, '$1$2')
+    // 誕生日: "ngày sinh nhật" = "sinh nhật"
+    .replace(/(^|[^\p{L}])(?:ngày|ngay)\s+(?=sinh\s+(?:nhật|nhat)(?![\p{L}]))/gu, '$1')
     // "vào chủ nhật" / "vào buổi sáng" = "chủ nhật" / "buổi sáng" (vào trước mốc thời gian)
-    .replace(/(^|[^\p{L}])(?:vào|vao)\s+(?=(?:chủ|chu|thứ|thu|ngày|ngay|tuần|tuan|tháng|thang|năm|nam|buổi|buoi|lúc|luc|sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem|hôm|hom|cuối|cuoi|đầu|dau|mùa|mua|dịp|dip)(?![\p{L}]))/gu, '$1')
+    .replace(/(^|[^\p{L}])(?:vào|vao)\s+(?=(?:sinh\s+(?:nhật|nhat)|chủ|chu|thứ|thu|ngày|ngay|tuần|tuan|tháng|thang|năm|nam|buổi|buoi|lúc|luc|sáng|sang|trưa|trua|chiều|chieu|tối|toi|đêm|dem|hôm|hom|cuối|cuoi|đầu|dau|mùa|mua|dịp|dip)(?![\p{L}]))/gu, '$1')
     // "bao gồm" / "gồm có" = "gồm" (từ đệm khi liệt kê)
     .replace(/(^|[^\p{L}])bao\s+gồm(?![\p{L}])/gu, '$1gồm')
     .replace(/(^|[^\p{L}])gồm\s+có(?![\p{L}])/gu, '$1gồm')

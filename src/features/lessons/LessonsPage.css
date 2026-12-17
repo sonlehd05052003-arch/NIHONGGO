@@ -1256,7 +1256,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 0;
+  padding: 5px 10px;
 }
 
 .wr-form {
@@ -1755,7 +1755,7 @@
 
 .cp-model-head .ad-link {
   margin-left: auto;
-  padding: 0;
+  padding: 5px 10px;
 }
 
 .cp-model-jp {
@@ -1905,10 +1905,6 @@
   gap: 4px;
 }
 
-.bd-clear:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
 
 /* ---------- Dịch đoạn văn ---------- */
 .pg-title {
@@ -1933,7 +1929,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 0;
+  padding: 5px 10px;
 }
 
 .pg-gloss ul {

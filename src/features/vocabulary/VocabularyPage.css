@@ -1,7 +1,7 @@
 .vocab-container {
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 40px var(--page-pad);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -216,7 +216,7 @@
 
 /* ---------- Danh sách N5 ---------- */
 .vocab-container {
-  padding: 32px 16px 64px;
+  padding: 32px var(--page-pad) 64px;
   gap: 20px;
   width: 100%;
 }

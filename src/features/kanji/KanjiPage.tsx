@@ -64,7 +64,7 @@ export const KanjiPage: React.FC = () => {
       .map((x) => x.k)
   }, [query, all])
 
-  if (!all) return <div className="kj-container kj-loading">Đang tải chữ Hán…</div>
+  if (!all) return <div className="kj-container kj-wide kj-loading">Đang tải chữ Hán…</div>
 
   const byChar = new Map(all.map((k) => [k.c, k]))
   const n5 = all.filter((k) => k.n5)
@@ -83,7 +83,7 @@ export const KanjiPage: React.FC = () => {
   const tile = (k: KanjiItem) => <KanjiTile key={k.c} k={k} status={statusOf(getKanji(k.c))} onOpen={() => setOpen(k.c)} />
 
   return (
-    <div className="kj-container">
+    <div className="kj-container kj-wide">
       <header>
         <h1 className="kj-title">Tra cứu chữ Hán</h1>
         <p className="kj-sub">

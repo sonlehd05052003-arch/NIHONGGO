@@ -1,4 +1,8 @@
 :root {
+  /* Khung trang chung: navbar, footer và các trang rộng căn thẳng mép theo nhau */
+  --page-max: 1200px;
+  --page-pad: 24px;
+
   --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-japanese: 'Noto Sans JP', sans-serif;
 
@@ -35,6 +39,12 @@
 
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-pad: 16px;
+  }
 }
 
 [data-theme='dark'] {

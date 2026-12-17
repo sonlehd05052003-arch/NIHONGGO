@@ -11,9 +11,10 @@
   --home-hero-img: url('/images/home-hero-light.png');
   --home-hero-pos: right 30% center;
 
-  max-width: 1200px;
+  max-width: var(--page-max);
+  width: 100%;
   margin: 0 auto;
-  padding: 28px 24px 56px;
+  padding: 28px var(--page-pad) 56px;
   display: flex;
   flex-direction: column;
   gap: 20px;

@@ -1,8 +1,8 @@
 .lookup-bar {
-  max-width: 1180px;
+  max-width: var(--page-max);
   width: 100%;
   margin: 0 auto;
-  padding: 20px 16px 0;
+  padding: 20px var(--page-pad) 0;
   display: flex;
   justify-content: center;
 }

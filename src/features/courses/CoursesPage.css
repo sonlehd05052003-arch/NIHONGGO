@@ -20,10 +20,10 @@
 }
 
 .courses-page {
-  max-width: 1180px;
+  max-width: var(--page-max);
   width: 100%;
   margin: 0 auto;
-  padding: 28px 16px 64px;
+  padding: 28px var(--page-pad) 64px;
   display: flex;
   flex-direction: column;
   gap: 26px;

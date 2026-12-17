@@ -8,6 +8,13 @@
   gap: 18px;
 }
 
+/* Danh sách chữ Hán ở Tra cứu: rộng bằng khung trang chung; màn làm bài vẫn hẹp */
+.kj-container.kj-wide {
+  max-width: var(--page-max);
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
 /* Màn làm bài: cùng khoảng cách với Trắc nghiệm ở Luyện tập (.study-container) */
 .kj-quiz {
   display: flex;

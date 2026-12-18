@@ -191,9 +191,9 @@ export function checkJapanese(input: string, ex: WritingExercise, readings: Read
  * ========================================================================= */
 
 /** Từ đệm / loại từ: có hay không cũng không đổi nghĩa câu */
-const FILLER = new Set(['cái', 'chiếc', 'quyển', 'cuốn', 'tờ', 'bức', 'là', 'thì', 'ạ', 'nhé', 'nhỉ', 'ơi', 'à', 'gồm'])
+const FILLER = new Set(['cái', 'chiếc', 'quyển', 'cuốn', 'tờ', 'bức', 'là', 'thì', 'ạ', 'nhé', 'nhỉ', 'ơi', 'à', 'gồm', 'và'])
 /** Khi gõ không dấu: chỉ coi là từ đệm những từ ít bị nhầm với từ có nghĩa khác */
-const FILLER_NO_ACCENT = new Set(['cai', 'chiec', 'quyen', 'cuon', 'buc', 'la'])
+const FILLER_NO_ACCENT = new Set(['cai', 'chiec', 'quyen', 'cuon', 'buc', 'la', 'va'])
 /** Đại từ tương đương khi dịch */
 const VI_SAME: Record<string, string> = { mình: 'tôi', tớ: 'tôi', cùng: 'với', cung: 'voi' }
 
@@ -205,6 +205,8 @@ const expandVi = (s: string) =>
     .replace(/(^|[^\p{L}\p{N}])v\.?\s*v\.?(?![\p{L}\p{N}])/gu, '$1 vân vân ')
     // "hàng tuần" / "hằng tuần" = "mỗi tuần" (cả "hàng buổi sáng"…)
     .replace(/(^|[^\p{L}])(?:hàng|hằng|hang)\s+(?=(?:buổi\s+|buoi\s+)?(?:ngày|tuần|tháng|năm|sáng|trưa|chiều|tối|đêm|ngay|tuan|thang|nam|sang|trua|chieu|toi|dem)(?![\p{L}]))/gu, '$1mỗi ')
+    // 果物: "trái cây" = "hoa quả"
+    .replace(/(^|[^\p{L}])(?:trái\s+cây|trai\s+cay)(?![\p{L}])/gu, '$1hoa quả')
     // 風邪: "cảm cúm" / "cảm lạnh" = "cảm"
     .replace(/(^|[^\p{L}])(cảm|cam)\s+(?:cúm|cum|lạnh|lanh)(?![\p{L}])/gu, '$1$2')
     // 誕生日: "ngày sinh nhật" = "sinh nhật"
@@ -221,6 +223,12 @@ const expandVi = (s: string) =>
     .replace(/(^|[^\p{L}])(chị)\s+gái(?![\p{L}])/gu, '$1$2')
     // Người thân "của tôi": "bố tôi" = "bố", "em gái của tôi" = "em gái" (父 / 妹 đã ngầm là của mình)
     .replace(/(^|[^\p{L}])(bố|ba|mẹ|má|cha|anh|chị|em|ông|bà|cô|chú|bác|dì|cậu|con|cháu|vợ|chồng|trai|gái|đình|bạn)\s+(?:của\s+)?(?:tôi|mình|tớ)(?![\p{L}])/gu, '$1$2')
+    // "phòng của tôi" = "phòng tôi"
+    .replace(/(^|[^\p{L}])(?:của|cua)\s+(?=(?:tôi|mình|tớ|toi|minh)(?![\p{L}]))/gu, '$1')
+    // "Trong phòng tôi có…" / "Ở phòng tôi có…" = "Phòng tôi có…" (đầu câu)
+    .replace(/(^|[.!?…;]\s*)(?:(?:ở|o)\s+trong|trong|ở)\s+/gu, '$1')
+    // "vì … nên …" = "… nên …"
+    .replace(/(^|[^\p{L}])(?:bởi\s+|tại\s+)?vì\s+(?=[\s\S]*(?<![\p{L}])nên(?![\p{L}]))/gu, '$1')
     // "cùng với" = "với"
     .replace(/(^|[^\p{L}])(?:cùng|cung)\s+(với|voi)(?![\p{L}])/gu, '$1$2')
     // "mỗi buổi sáng" = "mỗi sáng"
@@ -312,11 +320,14 @@ export interface ViResult {
  * Từ có hay không cũng không sai nghĩa, tuỳ câu tiếng Nhật:
  * - "tôi": câu tiếng Nhật không nói chủ ngữ (không có 私 / 僕…) → "Một tuần bơi hai lần" vẫn đúng.
  * - "đi": câu không có động từ đi (行く) → "đi bơi" = "bơi" (泳ぎます), "đi ngủ" = "ngủ".
+ * - "một": câu không có số một → "một cái giá sách" = "giá sách".
  */
 function optionalWords(jp: string): Set<string> {
   const drop = new Set<string>()
   if (!/私|わたし|僕|ぼく|あたし/.test(jp)) drop.add('tôi')
   if (!/行|いき(?:ます|ましょう|たい)|いく|いって|いった|いかない|いこう|いけ/.test(jp)) drop.add('đi')
+  // Câu không đếm "một" (一つ, 一人…) → "muốn có một cái giá sách" = "muốn có giá sách"
+  if (!/[一１1]|ひと|いち/.test(jp)) drop.add('một')
   return drop
 }
 

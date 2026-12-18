@@ -95,6 +95,20 @@ button {
   background: none;
 }
 
+/* Nút dạng liên kết (Gợi ý, Hoàn tác, Xem bài mẫu…) — button không tự mang màu chữ của theme */
+.ad-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+
+.ad-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 input, textarea, select {
   font-family: inherit;
 }

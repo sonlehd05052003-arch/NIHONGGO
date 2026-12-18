@@ -202,7 +202,7 @@ const expandVi = (s: string) =>
   s
     .normalize('NFC')
     .toLowerCase()
-    .replace(/(^|\s)v\.?\s*v\.?(?=\s|$|[,;])/g, '$1vân vân')
+    .replace(/(^|[^\p{L}\p{N}])v\.?\s*v\.?(?![\p{L}\p{N}])/gu, '$1 vân vân ')
     // "hàng tuần" / "hằng tuần" = "mỗi tuần" (cả "hàng buổi sáng"…)
     .replace(/(^|[^\p{L}])(?:hàng|hằng|hang)\s+(?=(?:buổi\s+|buoi\s+)?(?:ngày|tuần|tháng|năm|sáng|trưa|chiều|tối|đêm|ngay|tuan|thang|nam|sang|trua|chieu|toi|dem)(?![\p{L}]))/gu, '$1mỗi ')
     // 風邪: "cảm cúm" / "cảm lạnh" = "cảm"

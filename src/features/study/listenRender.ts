@@ -1,4 +1,5 @@
 import { loadOceanBytes } from '@/services/oceanSound'
+import { clipUrl, type AudioManifest } from '@/services/clips'
 import type { ClipKind, Phase, QueueItem, Step } from './listenPlan'
 
 /* =========================================================================
@@ -18,15 +19,7 @@ const DUCK_TAU = 0.3
 const LONG_WAIT_MS = 1000
 const WAVES_GAIN = 0.7
 
-export type AudioManifest = Record<string, string>
-
-let manifestPromise: Promise<AudioManifest> | null = null
-/** Danh sách từ đã có file âm thanh (src/data/audio.json, tải lười) */
-export const loadAudioManifest = () =>
-  (manifestPromise ??= import('@/data/audio.json').then((m) => m.default as AudioManifest).catch(() => ({})))
-
-export const clipUrl = (id: string, kind: ClipKind, ver: string) =>
-  `${import.meta.env.BASE_URL}audio/${id}.${kind}.mp3?v=${ver}`
+export { loadAudioManifest, clipUrl, type AudioManifest } from '@/services/clips'
 
 export const canRender = () =>
   typeof window !== 'undefined' &&

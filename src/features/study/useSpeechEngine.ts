@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLatest } from '@/hooks/useLatest'
 import { createOcean, type Ocean } from '@/services/oceanSound'
+import { bestVoice } from '@/services/voices'
 import type { ListenEngine, Phase, QueueItem, Step } from './listenPlan'
 
 /* =========================================================================
@@ -11,9 +12,7 @@ import type { ListenEngine, Phase, QueueItem, Step } from './listenPlan'
 
 export function pickVoices() {
   const all = 'speechSynthesis' in window ? window.speechSynthesis.getVoices() : []
-  const by = (lang: string) => all.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang))
-  const pick = (vs: SpeechSynthesisVoice[]) => vs.find((v) => v.localService) ?? vs[0]
-  return { ja: pick(by('ja')), vi: pick(by('vi')), loaded: all.length > 0 }
+  return { ja: bestVoice('ja'), vi: bestVoice('vi'), loaded: all.length > 0 }
 }
 
 export type Voices = ReturnType<typeof pickVoices>

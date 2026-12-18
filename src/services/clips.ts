@@ -12,7 +12,7 @@ export type ClipKind = 'w' | 'ws' | 'm' | 'e' | 'es' | 'ev'
 let manifestPromise: Promise<AudioManifest> | null = null
 /** Danh sách từ đã có file âm thanh (src/data/audio.json, tải lười) */
 export const loadAudioManifest = () =>
-  (manifestPromise ??= import('@/data/audio.json').then((m) => m.default as AudioManifest).catch(() => ({})))
+  (manifestPromise ??= import('@/data/audio.json').then((m) => m.default as AudioManifest).catch((): AudioManifest => ({})))
 
 export const clipUrl = (id: string, kind: ClipKind, ver: string) =>
   `${import.meta.env.BASE_URL}audio/${id}.${kind}.mp3?v=${ver}`

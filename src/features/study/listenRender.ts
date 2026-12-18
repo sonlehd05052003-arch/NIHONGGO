@@ -1,6 +1,6 @@
 import { loadOceanBytes } from '@/services/oceanSound'
 import { clipUrl, type AudioManifest } from '@/services/clips'
-import type { ClipKind, Phase, QueueItem, Step } from './listenPlan'
+import type { Phase, QueueItem, Step } from './listenPlan'
 
 /* =========================================================================
  * Ghép cả lượt Ôn bằng tai thành MỘT file âm thanh (WAV) ngay trên máy:

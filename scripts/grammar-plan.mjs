@@ -1,4 +1,4 @@
-// Lộ trình ngữ pháp N5 gắn với 48 bài (mỗi bài 2 mẫu, từ dễ đến khó).
+// Lộ trình ngữ pháp N5 gắn với 48 bài (mỗi bài 2 mẫu, vài bài thêm 1 mục ôn; từ dễ đến khó).
 // Phủ các mẫu N5 chuẩn (tương đương Minna no Nihongo bài 1–25). Nội dung tự biên soạn.
 // [lessonId, [[mẫu, nghĩa ngắn], ...]]
 export const GRAMMAR_PLAN = [
@@ -23,7 +23,7 @@ export const GRAMMAR_PLAN = [
   ['L19', [['N を ください', 'Cho tôi N'], ['N が ほしい です', 'Muốn có N']]],
   ['L20', [['N に N を あげます', 'Cho, tặng ai cái gì'], ['N に N を もらいます', 'Nhận cái gì từ ai']]],
   ['L21', [['(nơi) に N が あります／います', 'Ở … có N'], ['N は (nơi) に あります／います', 'N ở …']]],
-  ['L22', [['N の うえ／した／なか…', 'Vị trí: trên, dưới, trong…'], ['N1 や N2 (など)', 'N1, N2… (liệt kê không hết)']]],
+  ['L22', [['N の うえ／した／なか…', 'Vị trí: trên, dưới, trong…'], ['N1 や N2 (など)', 'N1, N2… (liệt kê không hết)'], ['に・は・が với あります／います (ôn)', 'Khi nào dùng に, は, が']]],
   ['L23', [['Vたい です', 'Muốn làm V'], ['N が あります (sở hữu)', 'Có N (của mình)']]],
   ['L24', [['Vて ください', 'Hãy làm V'], ['Vて います (mặc, đeo)', 'Đang mặc / đang đeo…']]],
   ['L25', [['Vても いいですか', 'Làm V có được không?'], ['Vては いけません', 'Không được làm V']]],

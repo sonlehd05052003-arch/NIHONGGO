@@ -69,7 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <InstallButton />
             <div className="streak-badge" title="Chuỗi ngày học liên tục">
               <Flame size={18} className="streak-icon" />
-              <span className="streak-count">{streak} ngày</span>
+              <span className="streak-count">
+                {streak}
+                <span className="streak-unit"> ngày</span>
+              </span>
             </div>
             <Button
               variant="ghost"

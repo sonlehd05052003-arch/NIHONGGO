@@ -78,6 +78,7 @@ function page({ url, title, description, h1, crumbs = [], body, cta }) {
 <link rel="canonical" href="${canonical}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NihonGo">
 <meta property="og:url" content="${canonical}">

@@ -15,3 +15,9 @@ initCourse()
       </StrictMode>,
     )
   })
+
+// PWA: service worker (dist/sw.js) lưu app để mở được khi mất mạng. Chỉ bản build, không chạy lúc dev.
+if (import.meta.env.PROD && 'serviceWorker' in navigator)
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })

@@ -433,7 +433,7 @@
         "acceptVi": ["Trên bàn có bút và vở", "Trên bàn học có bút, vở v.v.", "Trên bàn có những thứ như bút và vở"] },
       { "level": 2, "dir": "jv", "jp": "{台所|だいどころ}のテーブルの{上|うえ}に{果物|くだもの}やお{菓子|かし}があります。",
         "vi": "Trên bàn trong bếp có trái cây, bánh kẹo...",
-        "acceptVi": ["Trên cái bàn ở bếp có hoa quả và bánh kẹo", "Trên bàn ăn trong bếp có trái cây, bánh kẹo, v.v.", "Trên bàn ở nhà bếp có hoa quả với bánh kẹo"] },
+        "acceptVi": ["Trên bàn bếp có hoa quả, bánh kẹo", "Trên cái bàn ở bếp có hoa quả và bánh kẹo", "Trên bàn ăn trong bếp có trái cây, bánh kẹo, v.v.", "Trên bàn ở nhà bếp có hoa quả với bánh kẹo"] },
       { "level": 2, "dir": "vj", "vi": "Mỗi tối con mèo ngủ ở trên giường của em gái tôi.", "jp": "{毎晩|まいばん}、{猫|ねこ}は{妹|いもうと}のベッドの{上|うえ}で{寝|ね}ます。",
         "acceptJp": ["猫は毎晩妹のベッドの上で寝ます", "毎晩、猫は妹のベッドの上で寝ます"],
         "hint": "まいばん ＋ ねこ は ＋ いもうと の ベッド の うえ で ＋ ねます" },

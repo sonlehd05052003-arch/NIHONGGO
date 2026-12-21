@@ -234,6 +234,19 @@
           { "jp": "{部屋|へや}にテレビやラジオなどがあります。", "vi": "Trong phòng có tivi, radio, v.v." },
           { "jp": "パンや{果物|くだもの}を{食|た}べます。", "vi": "Tôi ăn bánh mì, hoa quả…" }
         ]
+      },
+      {
+        "pattern": "に・は・が với あります／います (ôn)",
+        "meaning": "Khi nào dùng に, は, が",
+        "structure": "Nơi ＋ に ＋ Vật ＋ が ＋ あります（Ở … có …）　／　Vật ＋ は ＋ Nơi ＋ に ＋ あります（… ở …）",
+        "explain": "に luôn đứng sau NƠI CHỐN (つくえの うえに = ở trên bàn). Còn が hay は thì nhìn câu tiếng Việt: câu mở đầu bằng nơi chốn và có chữ \"CÓ\" (Trên bàn có đồng hồ) → đồ vật là thông tin mới, dùng が: つくえの うえに とけいが あります. Câu mở đầu bằng đồ vật và có chữ \"Ở\" (Đồng hồ ở trên bàn) → đồ vật đã biết, đang nói nó ở đâu, dùng は: とけいは つくえの うえに あります. Đây cũng là cặp hỏi – đáp: \"…に なにが ありますか\" (có gì?) và \"…は どこに ありますか\" (ở đâu?).",
+        "note": "なに, だれ đứng làm chủ ngữ luôn đi với が, không bao giờ đi với は. Làm một việc ở đâu (đọc sách trên giường) thì nơi chốn dùng で, không dùng に. Gặp には (へやには…) thì vẫn là nơi chốn, は chỉ thêm ý \"còn ở chỗ này thì…\"; chưa quen thì cứ dùng に.",
+        "examples": [
+          { "jp": "{机|つくえ}の{上|うえ}に{時計|とけい}があります。", "vi": "Trên bàn CÓ đồng hồ. (nơi chốn đứng đầu → が)" },
+          { "jp": "{時計|とけい}は{机|つくえ}の{上|うえ}にあります。", "vi": "Đồng hồ Ở trên bàn. (đồ vật đứng đầu → は)" },
+          { "jp": "ベッドの{下|した}に{誰|だれ}がいますか。", "vi": "Dưới giường có AI vậy? (だれ → luôn dùng が)" },
+          { "jp": "ベッドの{上|うえ}で{本|ほん}を{読|よ}みます。", "vi": "Tôi ĐỌC sách trên giường. (làm việc → で, không phải に)" }
+        ]
       }
     ],
     "exercises": [
@@ -248,7 +261,11 @@
       { "dir": "jv", "jp": "{時計|とけい}はテレビの{横|よこ}にあります。", "vi": "Đồng hồ ở bên cạnh tivi.",
         "acceptVi": ["Cái đồng hồ ở cạnh tivi", "Đồng hồ ở bên cạnh cái ti vi", "Đồng hồ nằm cạnh tivi"] },
       { "dir": "vj", "vi": "Dưới giường có cái gì?", "jp": "ベッドの{下|した}に{何|なに}がありますか。",
-        "acceptJp": ["ベッドの下には何がありますか"], "hint": "ベッド ＋ の ＋ した ＋ に ＋ なに ＋ が ＋ ありますか" }
+        "acceptJp": ["ベッドの下には何がありますか"], "hint": "ベッド ＋ の ＋ した ＋ に ＋ なに ＋ が ＋ ありますか" },
+      { "dir": "vj", "vi": "Trên bàn có con mèo.", "jp": "{机|つくえ}の{上|うえ}に{猫|ねこ}がいます。",
+        "acceptJp": ["テーブルの上に猫がいます", "机の上には猫がいます"], "hint": "câu mở đầu bằng nơi chốn, có chữ \"có\" → つくえ の うえ ＋ に ＋ ねこ ＋ が ＋ います" },
+      { "dir": "jv", "jp": "{猫|ねこ}は{部屋|へや}にいます。{部屋|へや}にベッドがあります。", "vi": "Con mèo ở trong phòng. Trong phòng có cái giường.",
+        "acceptVi": ["Con mèo ở trong phòng. Phòng có giường", "Mèo ở trong phòng. Trong phòng có giường", "Mèo ở trong phòng. Trong phòng có một cái giường","Con mèo ở phòng. Ở trong phòng có một cái giường"] }
     ]
   },
   "L23": {

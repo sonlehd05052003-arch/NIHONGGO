@@ -11,7 +11,15 @@
 /audio/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Service worker + manifest (PWA): luôn hỏi lại để bản mới tới người dùng ngay
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+
 # Không có mã phiên bản: lưu 7 ngày, sau đó hỏi lại
+/icons/*
+  Cache-Control: public, max-age=604800
 /images/*
   Cache-Control: public, max-age=604800
 /sounds/*

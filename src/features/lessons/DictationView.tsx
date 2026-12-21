@@ -247,16 +247,16 @@ export const DictationView: React.FC<{ lessonId: string; reading: Reading }> = (
             </div>
             <div className="wr-actions">
               {!answer.ok && (
-                <button
+                <Button
                   type="button"
-                  className="ad-link"
+                  variant="outline"
                   onClick={() => {
                     setAnswers((a) => ({ ...a, [idx]: { ...a[idx], ok: true, overridden: true } }))
                     addXp(3)
                   }}
                 >
                   Tôi đúng mà
-                </button>
+                </Button>
               )}
               <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
                 {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}

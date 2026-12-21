@@ -5,13 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NihonGo - Japanese Learning App</title>
+    <!-- PWA: cài lên màn hình chính như app (manifest + service worker do scripts/build-sw.mjs sinh) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NihonGo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>NihonGo – Học tiếng Nhật N5, N4 miễn phí: từ vựng, ngữ pháp, chữ Hán</title>
     <!-- Ảnh + mô tả khi chia sẻ link (Messenger, Zalo, Facebook…). Ảnh tạo bằng scripts/build-og-image.mjs -->
-    <meta name="description" content="Học tiếng Nhật từ N5: từ vựng có ảnh minh hoạ, kanji, ngữ pháp, luyện nghe và luyện viết." />
+    <meta name="description" content="Học tiếng Nhật JLPT N5, N4 miễn phí: từ vựng có ảnh minh hoạ, chữ Hán, ngữ pháp có ví dụ, bài đọc có dịch, luyện nghe, luyện viết và thi thử." />
+    <link rel="canonical" href="https://nihongo.hoctiengnhat.workers.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NihonGo" />
     <meta property="og:url" content="https://nihongo.hoctiengnhat.workers.dev/" />
-    <meta property="og:title" content="NihonGo – Học tiếng Nhật từ N5" />
+    <meta property="og:title" content="NihonGo – Học tiếng Nhật N5, N4 miễn phí" />
     <meta property="og:description" content="Từ vựng có ảnh minh hoạ, kanji, ngữ pháp, luyện nghe và luyện viết." />
     <meta property="og:image" content="https://nihongo.hoctiengnhat.workers.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />

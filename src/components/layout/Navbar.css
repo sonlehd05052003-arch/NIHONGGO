@@ -256,7 +256,7 @@
   }
 }
 
-/* Điện thoại nhỏ: chỉ giữ logo để nút đăng nhập không bị tràn */
+/* Điện thoại (tới 420px): chỉ giữ logo để thanh trên cùng thoáng */
 @media (max-width: 420px) {
   .brand-text {
     display: none;
@@ -265,4 +265,64 @@
 
 .navbar-actions .account-btn {
   white-space: nowrap;
+}
+
+/* Logo và nhóm nút bên phải luôn cách nhau, kể cả khi thanh bị chật */
+.navbar-inner {
+  gap: 12px;
+}
+.navbar-actions {
+  flex-shrink: 0;
+}
+
+/* Điện thoại: thu gọn các ô bên phải để thanh trên cùng thoáng hơn */
+@media (max-width: 600px) {
+  .navbar-inner {
+    height: 60px;
+    gap: 8px;
+  }
+  .navbar-brand {
+    gap: 8px;
+  }
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
+  .brand-title {
+    font-size: 1.1rem;
+  }
+  .navbar-actions {
+    gap: 6px;
+  }
+  .nav-level {
+    padding: 0 10px;
+    height: 32px;
+  }
+  .nav-level-num {
+    font-size: 0.8rem;
+  }
+  /* Chuỗi ngày: chỉ giữ ngọn lửa + số */
+  .streak-badge {
+    gap: 4px;
+    padding: 0 10px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+  .streak-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+  .streak-unit {
+    display: none;
+  }
+  .theme-btn,
+  .install-btn,
+  .navbar-actions .account-btn.signed-in {
+    width: 32px;
+    height: 32px;
+  }
+  .navbar-actions .account-btn {
+    height: 32px;
+  }
 }

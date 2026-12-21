@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { applyBestVoice } from '@/services/voices'
 
 /**
  * Trình phát bài đọc kiểu podcast cho Web Speech API.
@@ -109,6 +110,7 @@ export function useReadingPlayer(lines: string[], rate: number) {
     const end = starts[i + 1]
     const u = new SpeechSynthesisUtterance(text)
     u.lang = 'ja-JP'
+    applyBestVoice(u)
     u.rate = rateRef.current
     const info = { from: p, end, t0: now(), boundary: null as number | null }
     u.onstart = () => {

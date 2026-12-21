@@ -10,7 +10,8 @@ export type Phase = 'prompt' | 'think' | 'answer' | 'example' | 'gap'
 export const PHASE_ORDER: Phase[] = ['prompt', 'think', 'answer', 'example', 'gap']
 
 /** Các đoạn âm thanh tạo sẵn của một từ (xem scripts/gen-audio.py) */
-export type ClipKind = 'w' | 'ws' | 'm' | 'e' | 'es' | 'ev'
+export type { ClipKind } from '@/services/clips'
+import type { ClipKind } from '@/services/clips'
 
 export type Step =
   | { say: string; lang: 'ja' | 'vi'; /** tốc độ so với tốc độ đã chọn */ speed: number; clip: ClipKind; phase: Phase }

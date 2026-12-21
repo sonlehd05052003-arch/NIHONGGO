@@ -304,9 +304,9 @@ export const WritingView: React.FC<{ lessonId: string; exercises: WritingExercis
             </div>
             <div className="wr-actions">
               {!answer.ok && (
-                <button type="button" className="ad-link" onClick={override}>
+                <Button type="button" variant="outline" onClick={override}>
                   Tôi đúng mà
-                </button>
+                </Button>
               )}
               <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
                 {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}

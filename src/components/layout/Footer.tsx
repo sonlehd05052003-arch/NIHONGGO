@@ -25,6 +25,22 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Link tới các trang tĩnh (scripts/build-seo.mjs) để Google lần ra nội dung bài học */}
+        <div className="footer-credits">
+          <span className="footer-credits-title">Tài liệu</span>
+          <ul>
+            <li>
+              <a href="/n5/">Bài học tiếng Nhật N5</a>
+            </li>
+            <li>
+              <a href="/n4/">Bài học tiếng Nhật N4</a>
+            </li>
+            <li>
+              <a href="/kanji/">Chữ Hán N5, N4</a>
+            </li>
+          </ul>
+        </div>
+
         <div className="footer-credits">
           <span className="footer-credits-title">Nguồn dữ liệu</span>
           <ul>

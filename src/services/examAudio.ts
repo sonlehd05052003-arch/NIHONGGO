@@ -1,12 +1,13 @@
 // Đọc kịch bản phần nghe (người dẫn + hội thoại nam/nữ) bằng giọng máy của trình duyệt.
 import { rubySpeech } from '@/services/lessons'
 import type { AudioLine } from '@/services/jlptExam'
+import { voicesFor } from '@/services/voices'
 
 const MALE = /ichiro|keita|otoya|daichi|naoki|male|男/i
 
 function jaVoices() {
   if (!('speechSynthesis' in window)) return { female: undefined, male: undefined }
-  const ja = window.speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').startsWith('ja'))
+  const ja = voicesFor('ja')
   const male = ja.find((v) => MALE.test(v.name))
   const female = ja.find((v) => !MALE.test(v.name)) ?? ja[0]
   return { female, male }

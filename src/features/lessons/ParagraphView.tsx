@@ -378,9 +378,9 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
                   </div>
                   <div className="wr-actions">
                     {!answer.ok && (
-                      <button type="button" className="ad-link" onClick={override}>
+                      <Button type="button" variant="outline" onClick={override}>
                         Tôi đúng mà
-                      </button>
+                      </Button>
                     )}
                     <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
                       {pos + 1 >= lines.length ? 'Xem cả đoạn' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}

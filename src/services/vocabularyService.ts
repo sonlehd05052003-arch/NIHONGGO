@@ -4,6 +4,8 @@ import { courseLessons, courseVocab } from '@/services/course'
 import n5Images from '@/data/n5-images.json'
 import aiImages from '@/data/word-images.json'
 import acceptVi from '@/data/accept-vi.json'
+import { applyBestVoice } from '@/services/voices'
+import { playClipFor, prepareClips, stopClip } from '@/services/clips'
 
 /** Các cách nói khác được chấm đúng khi gõ nghĩa (không hiển thị) */
 const ACCEPT_VI = acceptVi as unknown as Record<string, string[] | undefined>
@@ -344,10 +346,20 @@ export function speak(text: string) {
 
 /** Đọc nguyên một câu/đoạn tiếng Nhật */
 export function speakSentence(text: string, rate = 0.9) {
-  if (!('speechSynthesis' in window)) return
-  window.speechSynthesis.cancel()
+  const tts = 'speechSynthesis' in window
+  if (tts) window.speechSynthesis.cancel()
+  stopClip()
+  // Từ / câu ví dụ đã có file giọng neural tạo sẵn → phát file (trường âm rõ hơn giọng máy)
+  if (playClipFor(text, rate, () => tts && speakTts(text, rate))) return
+  if (tts) speakTts(text, rate)
+}
+
+function speakTts(text: string, rate: number) {
   const u = new SpeechSynthesisUtterance(text)
   u.lang = 'ja-JP'
+  applyBestVoice(u)
   u.rate = rate
   window.speechSynthesis.speak(u)
 }
+
+prepareClips()

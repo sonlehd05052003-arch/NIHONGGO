@@ -181,6 +181,9 @@ export function checkJapanese(input: string, ex: WritingExercise, readings: Read
   // Gõ bằng romaji (có thể lẫn khoảng trắng / dấu câu)
   // (đổi từng cụm theo khoảng trắng: "konban isshoni" → こんばん いっしょに, không thành こんばにっしょに)
   if (/[a-z]/i.test(raw)) tries.push(normJa(raw.split(/\s+/).map(romajiToHira).join('')))
+  // Đề có "một (cái)…" mà đáp án không đếm: thêm ひとつ／一つ cũng đúng ("かばんをひとつ買いたいです")
+  if (/(?:^|[^\p{L}])một(?![\p{L}])/iu.test(ex.vi) && !/[一1１]つ|ひとつ/.test(ex.jp + (ex.acceptJp ?? []).join('')))
+    tries.push(...tries.map((t) => t.replace(/ひとつ|[一1]つ/g, '')))
   return tries.some((t) => candidates.some((re) => re.test(t)))
 }
 
@@ -229,6 +232,9 @@ const expandVi = (s: string) =>
     .replace(/(^|[.!?…;]\s*)(?:(?:ở|o)\s+trong|trong|ở)\s+/gu, '$1')
     // "vì … nên …" = "… nên …"
     .replace(/(^|[^\p{L}])(?:bởi\s+|tại\s+)?vì\s+(?=[\s\S]*(?<![\p{L}])nên(?![\p{L}]))/gu, '$1')
+    // 料理: "món ăn Nhật" / "đồ ăn Nhật" = "món Nhật"
+    .replace(/(^|[^\p{L}])(?:món|đồ)\s+ăn(?![\p{L}])/gu, '$1món')
+    .replace(/(^|[^\p{L}])mon\s+an(?![\p{L}])/gu, '$1mon')
     // "cùng với" = "với"
     .replace(/(^|[^\p{L}])(?:cùng|cung)\s+(với|voi)(?![\p{L}])/gu, '$1$2')
     // "mỗi buổi sáng" = "mỗi sáng"
@@ -268,6 +274,7 @@ const viTokensAll = (s: string) =>
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .split(/\s+/)
     .filter(Boolean)
+    .map((w) => VI_SAME[w] ?? w)
 
 /** Hai tiếng chỉ lệch 1 chữ cái (gõ nhầm) */
 function isTypo(x: string, y: string): boolean {

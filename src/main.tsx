@@ -1,5 +1,7 @@
 // Đầu tiên: link /?hoc=… ghi khoá / bài cần mở trước khi course.ts đọc khoá đang học
 import '@/services/deepLink'
+// Giữ sự kiện "có thể cài app" (có thể bắn trước khi React dựng xong) cho nút Cài app
+import '@/services/installPrompt'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

@@ -2,6 +2,7 @@ import React from 'react'
 import { Sun, Moon, Flame, BookOpen, Search, Award, LayoutDashboard } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
+import { InstallButton } from '@/components/layout/InstallButton'
 import { useProgress } from '@/hooks/useProgress'
 import { levelInfo } from '@/services/level'
 import './Navbar.css'
@@ -65,6 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
               </span>
             </div>
+            <InstallButton />
             <div className="streak-badge" title="Chuỗi ngày học liên tục">
               <Flame size={18} className="streak-icon" />
               <span className="streak-count">{streak} ngày</span>

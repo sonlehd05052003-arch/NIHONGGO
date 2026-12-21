@@ -1,0 +1,135 @@
+.install-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-normal);
+}
+
+.install-btn:hover {
+  background: rgba(230, 57, 70, 0.2);
+}
+
+/* Màn vừa / điện thoại: chỉ giữ biểu tượng để thanh trên không bị tràn */
+@media (max-width: 1200px) {
+  .install-btn {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .install-btn span {
+    display: none;
+  }
+}
+
+.install-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.5);
+  animation: install-fade 0.15s ease;
+}
+
+.install-sheet {
+  position: relative;
+  width: min(440px, 100%);
+  margin: 0 12px calc(12px + env(safe-area-inset-bottom));
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main);
+  animation: install-up 0.2s ease;
+}
+
+@media (min-width: 600px) {
+  .install-sheet-backdrop {
+    align-items: center;
+  }
+}
+
+.install-sheet h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 28px 4px 0;
+}
+
+.install-sheet-sub,
+.install-sheet-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.install-sheet ol {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.install-step-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.install-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.install-sheet-close:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+@keyframes install-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes install-up {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}

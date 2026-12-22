@@ -15,6 +15,10 @@ interface Props {
 export const LookupPage: React.FC<Props> = ({ tab, onTabChange }) => (
   <>
     <div className="lookup-bar">
+      <div className="lookup-head">
+        <span>Tra cứu</span>
+        <h1>Tra từ vựng &amp; chữ Hán</h1>
+      </div>
       <div className="lookup-switch" role="tablist" aria-label="Tra cứu">
         <button role="tab" aria-selected={tab === 'vocab'} className={tab === 'vocab' ? 'on' : ''} onClick={() => onTabChange('vocab')}>
           <Layers size={16} /> Từ vựng

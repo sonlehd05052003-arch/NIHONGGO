@@ -466,3 +466,359 @@
 .row-img:hover {
   transform: scale(1.06);
 }
+
+/* =====================================================================
+   Giao diện mới: lưới thẻ từ + khung chi tiết
+   ===================================================================== */
+.vocab-container {
+  max-width: 1180px;
+  padding: 20px 28px 64px;
+}
+.vocab-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.search-input {
+  border-width: 2px;
+  border-radius: 18px;
+}
+.vc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vc-bar .result-count {
+  margin: 0;
+}
+.vc-view {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--bg-sunken);
+}
+.vc-view button {
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.vc-view button.on {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(35, 32, 46, 0.12);
+}
+
+.vc-layout.has-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+  align-items: start;
+}
+.vc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.vc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 12px 12px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font: inherit;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.vc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border-strong);
+}
+.vc-card.on {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+.vc-card .word-img-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.vc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vc-card-head b {
+  font-family: var(--font-japanese);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.vc-card.known .vc-card-head b {
+  color: var(--color-matcha-text);
+}
+.vc-card-head small {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.vc-card-read {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.vc-card-read span {
+  font-family: var(--font-japanese);
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+.vc-card-vi {
+  font-weight: 700;
+}
+.vc-card-star {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--color-gold);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+/* Khung chi tiết */
+.wp {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 22px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+}
+.wp-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wp-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.wp-close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.wp-img {
+  width: 100%;
+}
+.wp-img .word-img-card {
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+  border-radius: 18px;
+}
+.wp-word {
+  font-family: var(--font-japanese);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.wp-read {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.wp-kana {
+  font-family: var(--font-japanese);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+.wp-romaji {
+  color: var(--text-muted);
+}
+.wp-speak,
+.wp-star {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.wp-speak {
+  border: 0;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--color-primary-shadow);
+}
+.wp-star {
+  border: 1.5px solid var(--border-subtle);
+  background: none;
+  color: var(--text-muted);
+}
+.wp-star.on {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+.wp-meaning {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.wp .srs-pill {
+  align-self: flex-start;
+  cursor: default;
+}
+.wp-example {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  font: inherit;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+}
+.wp-example span {
+  font-family: var(--font-japanese);
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+.wp-example small {
+  color: var(--text-muted);
+}
+.wp-tip {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--color-gold-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.wp-kanji {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wp-kanji h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.wp-kanji-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wp-kanji-char {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+  font-family: var(--font-japanese);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.wp-kanji-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wp-kanji-info small {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Màn hẹp: khung chi tiết nổi từ dưới lên */
+@media (max-width: 1100px) {
+  .vc-layout.has-panel {
+    display: block;
+  }
+  .wp {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 60;
+    max-height: 78vh;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 40px rgba(35, 32, 46, 0.25);
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    animation: wp-up 0.22s ease-out both;
+  }
+  @keyframes wp-up {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 600px) {
+  .vocab-container {
+    padding: 16px 14px 48px;
+  }
+  .vc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vc-card-head b {
+    font-size: 1.15rem;
+  }
+  .vc-card-head small {
+    display: none;
+  }
+}
+.wp-img .word-img-card {
+  max-height: 200px;
+}
+@media (max-width: 1100px) {
+  .wp {
+    z-index: 120;
+  }
+}

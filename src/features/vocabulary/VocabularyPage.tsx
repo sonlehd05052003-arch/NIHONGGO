@@ -1,5 +1,8 @@
-import React, { useDeferredValue, useMemo, useState } from 'react'
-import { Search, Volume2, BookOpen, Star } from 'lucide-react'
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { Search, Volume2, BookOpen, Star, LayoutGrid, List } from 'lucide-react'
+import { useLocalStorage } from '@/hooks/useLocalStorage'
+import { LESSONS } from '@/services/lessons'
+import { WordPanel } from './WordPanel'
 import { Button } from '@/components/ui/Button'
 import { WordImage } from '@/components/ui/WordImage'
 import { useProgress } from '@/hooks/useProgress'
@@ -53,6 +56,10 @@ const INDEX = VOCABULARY.map((w) => {
 })
 type Entry = (typeof INDEX)[number]
 
+/** Từ → số bài (1..n) của khoá đang học */
+const LESSON_OF = new Map<string, number>()
+LESSONS.forEach((l, i) => l.words.forEach((id) => LESSON_OF.has(id) || LESSON_OF.set(id, i + 1)))
+
 /**
  * Độ khớp (nhỏ = khớp hơn, null = không khớp):
  * 0 trùng hẳn chữ / cách đọc / một nghĩa · 1 trùng cả một từ trong nghĩa (đúng dấu) ·
@@ -104,12 +111,22 @@ export const VocabularyPage: React.FC = () => {
   }, [])
 
   const resetLimit = () => setLimit(PAGE)
+  const [view, setView] = useLocalStorage<'grid' | 'list'>('nihongo_vocab_view', 'grid')
+  const [openId, setOpenId] = useState<string | null>(null)
+  const openWord = openId ? VOCABULARY.find((w) => w.id === openId) : undefined
+  useEffect(() => {
+    if (!openId) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenId(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openId])
+  const lessonLabel = (id: string) => (LESSON_OF.has(id) ? `Bài ${LESSON_OF.get(id)}` : undefined)
 
   return (
     <div className="vocab-container">
       <div className="vocab-header">
         <div>
-          <h1 className="vocab-title">Từ vựng JLPT {LEVEL}</h1>
+          <h2 className="vocab-title">Từ vựng JLPT {LEVEL}</h2>
           <p className="vocab-sub">
             {VOCABULARY.length} từ · đã thuộc{' '}
             <b>
@@ -166,7 +183,46 @@ export const VocabularyPage: React.FC = () => {
 
       {filtered.length > 0 ? (
         <>
-          <p className="result-count">{filtered.length} từ</p>
+          <div className="vc-bar">
+            <p className="result-count">{filtered.length} từ</p>
+            <div className="vc-view" role="group" aria-label="Cách hiển thị">
+              <button className={view === 'grid' ? 'on' : ''} aria-pressed={view === 'grid'} onClick={() => setView('grid')} title="Lưới thẻ">
+                <LayoutGrid size={16} />
+              </button>
+              <button className={view === 'list' ? 'on' : ''} aria-pressed={view === 'list'} onClick={() => setView('list')} title="Danh sách">
+                <List size={16} />
+              </button>
+            </div>
+          </div>
+          <div className={`vc-layout ${openWord ? 'has-panel' : ''}`}>
+          {view === 'grid' ? (
+            <div className="vc-grid">
+              {filtered.slice(0, limit).map((w) => {
+                const p = get(w.id)
+                return (
+                  <button
+                    key={w.id}
+                    className={`vc-card ${openId === w.id ? 'on' : ''} ${isMastered(p) ? 'known' : ''}`}
+                    onClick={() => {
+                      setOpenId(w.id)
+                      speak(w.kana)
+                    }}
+                  >
+                    <WordImage word={w} size="thumb" />
+                    <span className="vc-card-head">
+                      <b lang="ja">{w.kanji || w.kana}</b>
+                      {lessonLabel(w.id) && <small>{lessonLabel(w.id)}</small>}
+                    </span>
+                    <span className="vc-card-read">
+                      {w.kanji && <span lang="ja">{w.kana}</span>} {w.romaji}
+                    </span>
+                    <span className="vc-card-vi">{w.meaningVi}</span>
+                    {p.starred && <Star size={14} fill="currentColor" className="vc-card-star" aria-label="Đã gắn sao" />}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
           <div className="vocab-list">
             {filtered.slice(0, limit).map((w) => {
               const p = get(w.id)
@@ -206,6 +262,9 @@ export const VocabularyPage: React.FC = () => {
                 </div>
               )
             })}
+          </div>
+          )}
+          {openWord && <WordPanel key={openWord.id} word={openWord} lessonLabel={lessonLabel(openWord.id)} onClose={() => setOpenId(null)} />}
           </div>
           {limit < filtered.length && (
             <div className="load-more">

@@ -78,6 +78,25 @@ export const SessionHeader: React.FC<{
   )
 }
 
+// ---------------------------------------------------------------------------
+// Khung báo đúng / sai (Tama + lời giải + nút đi tiếp), ghim ở cuối màn hình
+// ---------------------------------------------------------------------------
+export const AnswerSheet: React.FC<{
+  ok: boolean
+  title: React.ReactNode
+  children?: React.ReactNode
+  action?: React.ReactNode
+}> = ({ ok, title, children, action }) => (
+  <div className={`ans-sheet ${ok ? 'ok' : 'bad'}`} role="status">
+    <Mascot mood={ok ? 'happy' : 'oops'} size={64} still className="ans-mascot" />
+    <div className="ans-text">
+      <b className="ans-title">{title}</b>
+      {children && <div className="ans-detail">{children}</div>}
+    </div>
+    {action && <div className="ans-action">{action}</div>}
+  </div>
+)
+
 export const WordRow: React.FC<{ word: VocabularyItem; extra?: React.ReactNode }> = ({ word, extra }) => (
   <div className="word-row">
     <WordImage word={word} size="thumb" />
@@ -126,7 +145,7 @@ export const ResultView: React.FC<{
   return (
     <Card glass hoverEffect={false} className="result-card">
       {stars >= 2 && <Confetti />}
-      <Mascot mood={stars >= 2 ? 'happy' : stars === 1 ? 'hello' : 'oops'} size={104} className="result-mascot" />
+      <Mascot mood={stars >= 2 ? 'happy' : stars === 1 ? 'hello' : 'oops'} size={150} className="result-mascot" />
       <div className="result-stars">
         {[0, 1, 2].map((i) => (
           <Star
@@ -142,25 +161,31 @@ export const ResultView: React.FC<{
       <p className="result-score">{scoreText}</p>
       <p className="result-feedback">{FEEDBACK[stars]}</p>
 
-      {game && (
-        <div className="result-stats">
-          <div className="result-stat">
-            <Zap size={18} />
+      <div className="result-stats">
+        <div className="result-stat acc">
+          <b>{Math.round(accuracy * 100)}%</b>
+          <span>chính xác</span>
+        </div>
+        <div className="result-stat">
+          <b>{deck.length}</b>
+          <span>từ trong bộ</span>
+        </div>
+        {game && (
+          <div className="result-stat xp">
             <b>+{game.earned}</b>
-            <span>XP</span>
-          </div>
-          <div className="result-stat">
-            <Flame size={18} />
-            <b>{game.bestCombo}</b>
-            <span>Combo cao nhất</span>
-          </div>
-          <div className="result-stat">
-            <Trophy size={18} />
-            <b>Cấp {lv.level}</b>
             <span>
-              {lv.current}/{lv.needed} XP
+              XP{game.bestCombo >= 2 && <> · combo {game.bestCombo}</>}
             </span>
           </div>
+        )}
+      </div>
+      {game && (
+        <div className="result-level" title="Cấp và XP hiện tại">
+          <Trophy size={16} /> Cấp {lv.level}
+          <span className="result-level-bar">
+            <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
+          </span>
+          {lv.current}/{lv.needed} XP
         </div>
       )}
 

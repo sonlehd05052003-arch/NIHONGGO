@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { CheckCircle2, XCircle, Volume2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, XCircle, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { WordImage } from '@/components/ui/WordImage'
 import { optionMeaning, pickDistractors, preloadImage, shuffle, speak } from '@/services/vocabularyService'
 import { isSoundOn } from '@/services/sound'
 import type { QuizDirection, VocabularyItem } from '@/types'
-import { ResultView, SessionHeader, type ModeProps } from './shared'
+import { AnswerSheet, ResultView, SessionHeader, type ModeProps } from './shared'
 import { isFromControl } from './keys'
 import { useSessionGame } from './useSessionGame'
 
@@ -75,7 +75,7 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
       recordAnswer(q.word.id, ok)
       if (ok) {
         game.hit()
-        timer.current = window.setTimeout(next, 900)
+        timer.current = window.setTimeout(next, 1100)
       } else {
         game.miss()
         setWrong((w) => [...w, q.word])
@@ -163,15 +163,25 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
         })}
       </div>
 
-      {selected !== null && options[selected].id !== word.id && (
-        <div className="q-feedback">
-          <div>
-            <b>{word.kanji || word.kana}</b> {word.kanji && `(${word.kana})`} · {word.romaji} — {word.meaningVi}
-          </div>
-          <Button onClick={next}>
-            Tiếp tục <span className="kbd-hint">(Enter)</span>
-          </Button>
-        </div>
+      {selected !== null && (
+        <AnswerSheet
+          ok={options[selected].id === word.id}
+          title={options[selected].id === word.id ? 'Chính xác!' : 'Chưa đúng rồi'}
+          action={
+            options[selected].id === word.id ? (
+              <Button variant="secondary" className="ans-next ok" onClick={next}>
+                Tiếp tục <ArrowRight size={18} />
+              </Button>
+            ) : (
+              <Button className="ans-next" onClick={next}>
+                Đã hiểu <span className="kbd-hint">(Enter)</span>
+              </Button>
+            )
+          }
+        >
+          <span className="jp">{word.kanji || word.kana}</span>
+          {word.kanji && <span className="jp"> ({word.kana})</span>} · {word.romaji} — {word.meaningVi}
+        </AnswerSheet>
       )}
     </>
   )

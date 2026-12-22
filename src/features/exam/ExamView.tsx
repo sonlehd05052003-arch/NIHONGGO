@@ -528,8 +528,9 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
                 {result.language}/{JLPT_SCALE.language}
               </b>
               <small>
-                Đúng {result.lang.ok}/{result.lang.total} câu · điểm liệt {JLPT_SCALE.minLanguage}
+                Đúng {result.lang.ok}/{result.lang.total} câu
               </small>
+              <small>Điểm liệt {JLPT_SCALE.minLanguage}</small>
             </div>
             <div className={result.listening >= JLPT_SCALE.minListening ? 'ok' : 'bad'}>
               <span lang="ja">聴解</span>
@@ -537,8 +538,9 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
                 {result.listening}/{JLPT_SCALE.listening}
               </b>
               <small>
-                Đúng {result.listen.ok}/{result.listen.total} câu · điểm liệt {JLPT_SCALE.minListening}
+                Đúng {result.listen.ok}/{result.listen.total} câu
               </small>
+              <small>Điểm liệt {JLPT_SCALE.minListening}</small>
             </div>
           </div>
           <div className="ex-bars">
@@ -547,9 +549,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
                 const ok = g.questions.filter((q) => answers[answerId(p.id, q)] === q.answer).length
                 return (
                   <div key={`${p.id}${g.label}`} className="ex-bar">
-                    <span lang="ja">
-                      {p.id === 'moji' ? '文字・語彙' : p.id === 'bunpou' ? '文法・読解' : '聴解'} {g.label}
-                    </span>
+                    <span lang="ja">{groupName(p.id, g.label)}</span>
                     <span className="ex-bar-track">
                       <span style={{ width: `${(ok / g.questions.length) * 100}%` }} />
                     </span>

@@ -100,6 +100,11 @@ const AppShell: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
+    // Màu thanh trạng thái (vùng tai thỏ) theo nút sáng/tối của app, không theo chế độ của điện thoại
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.setAttribute('content', theme === 'dark' ? '#1A1720' : '#FFF8EF')
+      m.removeAttribute('media')
+    })
   }, [theme])
 
   const selectTab = (tab: TabId) => {

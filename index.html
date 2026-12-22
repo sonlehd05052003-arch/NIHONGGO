@@ -13,6 +13,18 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="NihonGo" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Đặt chủ đề đã lưu trước khi app tải: không nháy sáng, thanh trạng thái (tai thỏ) đúng màu ngay từ đầu -->
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('nihongo_theme') || 'null')
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', t)
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          m.setAttribute('content', t === 'dark' ? '#1A1720' : '#FFF8EF')
+          m.removeAttribute('media')
+        })
+      } catch (e) {}
+    </script>
     <title>NihonGo – Học tiếng Nhật N5, N4 miễn phí: từ vựng, ngữ pháp, chữ Hán</title>
     <!-- Ảnh + mô tả khi chia sẻ link (Messenger, Zalo, Facebook…). Ảnh tạo bằng scripts/build-og-image.mjs -->
     <meta name="description" content="Học tiếng Nhật JLPT N5, N4 miễn phí: từ vựng có ảnh minh hoạ, chữ Hán, ngữ pháp có ví dụ, bài đọc có dịch, luyện nghe, luyện viết và thi thử." />

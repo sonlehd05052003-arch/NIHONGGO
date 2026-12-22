@@ -568,3 +568,239 @@
   background: var(--color-primary-light);
   color: var(--color-primary);
 }
+
+/* ========== Giao diện mới: Tra cứu chữ Hán ========== */
+.kj-look {
+  gap: 20px;
+}
+.kj-st-count {
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.filter-btn.active .kj-st-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+.kj-st-btn.st-learning::before,
+.kj-st-btn.st-good::before,
+.kj-st-btn.st-new::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--kj-c);
+}
+.kj-st-btn.st-new {
+  --kj-c: var(--border-strong);
+}
+.kj-search-wrap {
+  flex: 1 1 320px;
+  width: auto;
+}
+.kj-check {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+.kj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.kj-unit-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+.kj-lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.kj-look .kj-lesson {
+  border: 1.5px solid var(--border-subtle);
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  padding: 14px 16px 16px;
+  gap: 10px;
+}
+.kj-lesson-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.kj-look .kj-lesson-num {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--color-sakura);
+  color: var(--color-primary-text, var(--color-primary));
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.kj-lesson-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kj-practice {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  border-bottom-width: 3px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.kj-practice:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.kj-lesson-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.kj-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.kj-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-matcha);
+}
+.kj-look .kj-grid {
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 8px;
+}
+.kj-look .kj-grid.sm {
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+}
+.kj-look .kj-tile {
+  border-width: 1.5px;
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  padding: 8px 4px 6px;
+}
+.kj-look .kj-tile.st-learning {
+  background: var(--color-gold-soft);
+  border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+.kj-look .kj-tile.st-good {
+  background: var(--color-matcha-soft);
+  border-color: color-mix(in srgb, var(--color-matcha) 55%, transparent);
+}
+.kj-look .kj-tile.other {
+  border-style: dashed;
+  border-bottom-width: 1.5px;
+}
+.kj-look .kj-tile.on {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+.kj-look .kj-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.kj-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Khung chi tiết chữ Hán (dùng khung .wp của từ vựng) */
+.wp.kj-panel {
+  align-items: stretch;
+  gap: 14px;
+}
+.kj-panel .kj-d-top {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.kj-panel .kj-d-info {
+  align-self: stretch;
+  align-items: center;
+  text-align: center;
+  padding: 0;
+}
+.kj-panel .kj-d-hv {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.kj-panel .kj-d-tags {
+  justify-content: center;
+}
+.kj-panel .kj-d-read {
+  text-align: left;
+  align-self: stretch;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+.kj-panel .kj-d-tip {
+  background: var(--color-gold-soft);
+  border-radius: 14px;
+}
+.kj-panel .kj-d-actions .app-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .kj-look {
+    padding: 16px 14px 48px;
+    gap: 16px;
+  }
+  .kj-lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kj-look .level-filter-bar .filter-btn {
+    padding: 8px 2px;
+  }
+  .kj-st-btn::before {
+    display: none !important;
+  }
+  .kj-look .kj-st-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .kj-st-count {
+    margin-left: 0;
+    padding: 0 6px;
+  }
+  .kj-check {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}

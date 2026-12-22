@@ -16,7 +16,7 @@ import type { Lesson, QuizDirection, StudyMode } from '@/types'
 import { BuildView, type BuildItem } from './BuildView'
 import { CompositionView } from './CompositionView'
 import { ParticleView } from './ParticleView'
-import { GrammarView } from './GrammarView'
+import { GrammarAside, GrammarView } from './GrammarView'
 import { ParagraphView } from './ParagraphView'
 import { KanjiStep } from './KanjiStep'
 import { LearnFocus } from './LearnFocus'
@@ -365,6 +365,9 @@ export const LessonDetail: React.FC<{
 
       {step === 'write' && (
         <>
+          <div className={grammar?.points.length ? 'wr-layout' : undefined}>
+          {grammar?.points.length ? <GrammarAside points={grammar.points} /> : null}
+          <div className="wr-main">
           <div className="ld-subtabs" role="tablist" aria-label="Phần luyện viết">
             {writeTabs.map((t, i) => (
               <button
@@ -417,6 +420,8 @@ export const LessonDetail: React.FC<{
               )}
             </>
           )}
+          </div>
+          </div>
           <div className="ld-footer">
             <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => go('grammar')}>
               Xem lại ngữ pháp

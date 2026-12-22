@@ -1247,3 +1247,11 @@
     flex: 1;
   }
 }
+
+/* Chế độ tối: màu chàm sáng lên (#9aa8f0) nên chữ trắng trên nền chàm khó đọc, đổi sang chữ tối */
+[data-theme='dark'] .ex-run .ex-opt.selected .ex-opt-num,
+[data-theme='dark'] .ex-side .ex-pal.cur,
+[data-theme='dark'] .ex-parts li.cur .ex-parts-num,
+[data-theme='dark'] .ex-play.on {
+  color: var(--bg-page);
+}

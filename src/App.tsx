@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Navbar, type TabId } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { HomePage } from '@/features/home/HomePage'
@@ -13,7 +13,8 @@ import { LandingPage } from '@/features/landing/LandingPage'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
-import { chooseCourse, hasChosenCourse, takeStartFirstLesson } from '@/services/course'
+import { useCloud } from '@/hooks/useCloud'
+import { COURSE, chooseCourse, hasChosenCourse, takeStartFirstLesson } from '@/services/course'
 import { LESSONS } from '@/services/lessons'
 import { useBackLayer } from '@/hooks/useBackLayer'
 import type { ThemeMode } from '@/types'
@@ -30,7 +31,32 @@ const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').ma
 const normalizeTab = (t: string): TabId =>
   t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'review', 'lookup', 'study', 'achievements'] as const).find((x) => x === t) ?? 'home'
 
-export const App: React.FC = () => {
+/** Đã đăng nhập ở lần mở trước: chờ Firebase thì hiện app luôn, không nháy trang giới thiệu */
+const SIGNED_IN_HINT = 'nihongo_signed_in'
+const readSignedInHint = () => {
+  try {
+    return localStorage.getItem(SIGNED_IN_HINT) === '1'
+  } catch {
+    return false
+  }
+}
+const writeSignedInHint = (on: boolean) => {
+  try {
+    if (on) localStorage.setItem(SIGNED_IN_HINT, '1')
+    else localStorage.removeItem(SIGNED_IN_HINT)
+  } catch {
+    /* bỏ qua */
+  }
+}
+
+export const App: React.FC = () => (
+  <ProgressProvider>
+    <AppShell />
+  </ProgressProvider>
+)
+
+const AppShell: React.FC = () => {
+  const { user, authReady, configured, signInGoogle } = useCloud()
   const [theme, setTheme] = useLocalStorage<ThemeMode>('nihongo_theme', prefersDark() ? 'dark' : 'light')
   // Lần đầu vào app (chưa chọn khoá): mở trang Giáo trình để chọn khoá trước
   const [storedTab, setCurrentTab] = useLocalStorage<string>('nihongo_tab', hasChosenCourse() ? 'home' : 'lessons')
@@ -48,8 +74,14 @@ export const App: React.FC = () => {
   const [chosen, setChosen] = useState(hasChosenCourse)
   /** Khoá Bảng chữ cái Kana (mở từ Giáo trình) */
   const [kanaOpen, setKanaOpen] = useSessionState('nihongo_kana_open', false)
-  /** Trang giới thiệu: tự mở cho người mới (chưa chọn khoá), mở lại từ chân trang */
-  const [landingOpen, setLandingOpen] = useState(() => !hasChosenCourse())
+  /**
+   * Trang giới thiệu: chưa đăng nhập thì mỗi lần mở app đều hiện trước; bấm vào học thì học như khách
+   * (ghi nhớ trong phiên). Đăng nhập rồi thì vào thẳng Tổng quan. Mở lại được từ chân trang.
+   */
+  const [guestIn, setGuestIn] = useSessionState('nihongo_guest_in', false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const signedIn = authReady ? !!user : readSignedInHint()
+  const landingOpen = aboutOpen || (!signedIn && !guestIn)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -96,39 +128,69 @@ export const App: React.FC = () => {
     setKanaOpen(true)
     window.scrollTo({ top: 0 })
   }
-  const closeLanding = () => {
-    setLandingOpen(false)
-    window.scrollTo({ top: 0 })
+  /** Rời trang giới thiệu để vào app */
+  const enterApp = () => {
+    setGuestIn(true)
+    setAboutOpen(false)
   }
-  useBackLayer(chosen && landingOpen, closeLanding, 2)
+  useBackLayer(aboutOpen && !(!signedIn && !guestIn), () => {
+    setAboutOpen(false)
+    window.scrollTo({ top: 0 })
+  }, 2)
   const openLanding = () => {
-    setLandingOpen(true)
+    setAboutOpen(true)
     window.scrollTo({ top: 0 })
   }
+
+  // Theo dõi đăng nhập / đăng xuất
+  const landingRef = useRef(landingOpen)
+  landingRef.current = landingOpen
+  const prevUid = useRef<string | null | undefined>(undefined)
+  const uid = authReady ? (user?.uid ?? null) : undefined
+  useEffect(() => {
+    if (uid === undefined) return
+    writeSignedInHint(!!uid)
+    const prev = prevUid.current
+    prevUid.current = uid
+    if (prev && !uid) {
+      // Vừa đăng xuất: về trang giới thiệu
+      setGuestIn(false)
+      setAboutOpen(false)
+      window.scrollTo({ top: 0 })
+    } else if (uid && (prev === null || !hasChosenCourse()) && landingRef.current) {
+      // Vừa đăng nhập từ trang giới thiệu: vào Tổng quan
+      setAboutOpen(false)
+      if (hasChosenCourse()) selectTab('home')
+      else openCourse(COURSE.id, 'home')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid])
 
   if (landingOpen)
     return (
-      <ProgressProvider>
-        <div className="app-layout app-layout--landing">
-          <main>
-            <LandingPage
-              onStart={(id) => {
-                setLandingOpen(false)
-                openCourse(id, 'start')
-              }}
-              onBrowse={() => {
-                setLandingOpen(false)
-                openCatalog()
-              }}
-            />
-          </main>
-          <Footer />
-        </div>
-      </ProgressProvider>
+      <div className="app-layout app-layout--landing">
+        <main>
+          <LandingPage
+            onStart={(id) => {
+              enterApp()
+              // Đã học khoá này: vào Tổng quan học tiếp; chưa thì mở thẳng Bài 1
+              if (chosen && id === COURSE.id) selectTab('home')
+              else openCourse(id, 'start')
+            }}
+            returning={chosen}
+            onBrowse={() => {
+              enterApp()
+              openCatalog()
+            }}
+            onSignIn={configured && !user ? signInGoogle : undefined}
+          />
+        </main>
+        <Footer />
+      </div>
     )
 
   return (
-    <ProgressProvider>
+    <>
       <div className="app-layout">
         <Navbar
           theme={theme}
@@ -179,7 +241,7 @@ export const App: React.FC = () => {
 
         <Footer onOpenAbout={openLanding} />
       </div>
-    </ProgressProvider>
+    </>
   )
 }
 

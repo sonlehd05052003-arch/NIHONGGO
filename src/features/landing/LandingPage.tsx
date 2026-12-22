@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowRight, BookOpen, History, ImageIcon, PenLine, Smartphone } from 'lucide-react'
+import { ArrowRight, BookOpen, History, ImageIcon, LogIn, PenLine, Smartphone } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
 import { COURSES, isPlayable } from '@/courses/registry'
 import { loadCourseFile } from '@/services/course'
@@ -122,10 +122,28 @@ interface LandingPageProps {
   onStart: (courseId: string) => void
   /** Xem tất cả khoá (danh mục Giáo trình) */
   onBrowse: () => void
+  /** Đăng nhập Google (không truyền khi đã đăng nhập / chưa cấu hình Firebase) */
+  onSignIn?: () => Promise<void>
+  /** Đã học trên máy này (chưa đăng nhập): nút chính là "Học tiếp" */
+  returning?: boolean
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, onSignIn, returning }) => {
   const stats = useCourseStats()
+  const [signing, setSigning] = useState(false)
+  const [signError, setSignError] = useState<string | null>(null)
+  const signIn = async () => {
+    if (!onSignIn) return
+    setSigning(true)
+    setSignError(null)
+    try {
+      await onSignIn()
+    } catch (e) {
+      setSignError(e instanceof Error ? e.message : String(e))
+    } finally {
+      setSigning(false)
+    }
+  }
   const sum = (k: 'lessons' | 'words' | 'kanji') =>
     stats ? Object.values(stats).reduce((n, s) => n + s[k], 0).toLocaleString('vi-VN') : '…'
   const levels = PLAYABLE.map((c) => c.badge).join(', ')
@@ -155,9 +173,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse }) =
             Hỏi đáp
           </a>
         </nav>
-        <button type="button" className="landing-btn landing-btn--red landing-btn--sm" onClick={() => onStart('n5')}>
-          Học miễn phí
-        </button>
+        <div className="landing-header-actions">
+          {onSignIn && (
+            <button type="button" className="landing-signin" onClick={signIn} disabled={signing}>
+              <LogIn size={18} /> {signing ? 'Đang đăng nhập…' : 'Đăng nhập'}
+            </button>
+          )}
+          <button type="button" className="landing-btn landing-btn--red landing-btn--sm" onClick={() => onStart('n5')}>
+            {returning ? 'Học tiếp' : 'Học miễn phí'}
+          </button>
+        </div>
+        {signError && (
+          <p className="landing-signin-error" role="alert">
+            {signError}
+          </p>
+        )}
       </header>
 
       <section className="landing-hero">
@@ -172,7 +202,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse }) =
           </p>
           <div className="landing-actions">
             <button type="button" className="landing-btn landing-btn--red" onClick={() => onStart('n5')}>
-              Bắt đầu Bài 1 <ArrowRight size={18} strokeWidth={2.5} />
+              {returning ? 'Học tiếp' : 'Bắt đầu Bài 1'} <ArrowRight size={18} strokeWidth={2.5} />
             </button>
             <a href="#lo-trinh" className="landing-btn landing-btn--white" onClick={scrollToId('lo-trinh')}>
               Xem lộ trình

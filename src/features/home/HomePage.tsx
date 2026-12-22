@@ -1,14 +1,17 @@
-import React, { useMemo, useState } from 'react'
-import { Sparkles, Trophy, ArrowRight, Volume2, RotateCcw, Flame, CheckCircle2, Target, CalendarCheck, Play } from 'lucide-react'
+import React, { useMemo } from 'react'
+import { ArrowRight, Check, Flag, Headphones, Layers, Lock, Search, Target } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { WordImage } from '@/components/ui/WordImage'
+import { Mascot, type MascotMood } from '@/components/mascot/Mascot'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
-import { VOCABULARY, shuffle, speak } from '@/services/vocabularyService'
+import { useCloud } from '@/hooks/useCloud'
 import { useProgress } from '@/hooks/useProgress'
-import { LESSONS, lessonStats } from '@/services/lessons'
+import { VOCABULARY } from '@/services/vocabularyService'
+import { LESSONS, UNITS, lessonStats, wordById } from '@/services/lessons'
+import { badgeDone, computeBadges, studyCalendar } from '@/services/achievements'
+import { dayKey } from '@/services/srs'
+import { COURSE, LEVEL } from '@/services/course'
 import { StudyReport } from './StudyReport'
 import './HomePage.css'
-import { COURSE, LEVEL } from '@/services/course'
 
 interface HomePageProps {
   onNavigateToVocab: () => void
@@ -19,236 +22,353 @@ interface HomePageProps {
   onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
   /** Về trang Giáo trình để đổi khoá */
   onOpenCatalog: () => void
-  /** Mở thẳng danh sách Ôn tập hôm nay */
+  /** Mở tab Ôn tập */
   onOpenReview: () => void
   /** Mở thẳng một bài học */
   onOpenLesson: (id: string) => void
 }
 
+const GOALS = [10, 20, 30, 50]
+
+/** "Lê Văn Sơn" → "Sơn" (tên gọi đứng cuối) */
+const givenName = (full?: string | null) => full?.trim().split(/\s+/).pop()
+
+const greeting = () => {
+  const h = new Date().getHours()
+  return h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'
+}
+
+const todayLabel = () =>
+  new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
+
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToVocab,
   onNavigateToQuiz,
-  onNavigateToLessons,
   onStartFirstLesson,
   onNavigate,
   onOpenCatalog,
   onOpenReview,
   onOpenLesson,
+  onNavigateToLessons,
 }) => {
-  const { knownCount, streak, todayCount, dueIds, progress, get } = useProgress()
-  /** Chưa học từ nào: chỉ cần một lối vào rõ ràng (Bài 1), chưa cần bảng thống kê toàn số 0 */
+  const { knownCount, streak, todayCount, dueIds, kanjiDue, progress, get } = useProgress()
+  const { user } = useCloud()
+  const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
+
+  /** Chưa học từ nào: chỉ cần một lối vào rõ ràng (Bài 1) */
   const isNew = Object.keys(progress.words).length === 0 && todayCount === 0
-  /** Bài tiếp theo trên lộ trình (như trang Giáo trình) */
-  const nextLesson = useMemo(
-    () => LESSONS.find((l) => !lessonStats(l, get, progress.readings?.[l.id]).done) ?? LESSONS[LESSONS.length - 1],
+
+  const stats = useMemo(
+    () => LESSONS.map((l) => lessonStats(l, get, progress.readings?.[l.id])),
     [get, progress.readings],
   )
-  const nextNum = LESSONS.indexOf(nextLesson) + 1
-  const due = dueIds.length
-  const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
-  // Ưu tiên từ có ảnh; khoá chưa có ảnh (N4) thì lấy từ bất kỳ
-  const [previewCards] = useState(() => {
-    const withImage = VOCABULARY.filter((w) => w.image)
-    return shuffle(withImage.length >= 12 ? withImage : VOCABULARY).slice(0, 12)
-  })
-  const goalPct = Math.min(1, todayCount / goal)
-  const [currentCardIndex, setCurrentCardIndex] = useState(0)
-  const [isFlipped, setIsFlipped] = useState(false)
+  const allDone = stats.every((s) => s.done)
+  const nextIdx = allDone ? LESSONS.length - 1 : stats.findIndex((s) => !s.done)
+  const next = LESSONS[nextIdx]
+  const nextStats = stats[nextIdx]
+  const lessonsDone = stats.filter((s) => s.done).length
+  const pct = Math.round((lessonsDone / LESSONS.length) * 100)
 
-  const activeCard = previewCards[currentCardIndex]
+  const unitIdx = UNITS.findIndex((u) => u.unit === next.unit)
+  const unit = UNITS[unitIdx]
 
-  const handleNextCard = () => {
-    setIsFlipped(false)
-    setCurrentCardIndex((prev) => (prev + 1) % previewCards.length)
-  }
+  const due = dueIds.length + kanjiDue.length
+  const dueSample = dueIds.slice(0, 3).map(wordById)
+  const studiedToday = (progress.studyDays ?? []).includes(dayKey())
 
-  const handlePrevCard = () => {
-    setIsFlipped(false)
-    setCurrentCardIndex((prev) => (prev - 1 + previewCards.length) % previewCards.length)
-  }
+  const calendar = useMemo(() => studyCalendar(progress.studyDays ?? [], 91), [progress.studyDays])
+  const studiedDays = calendar.filter((d) => d.studied).length
 
-  const handleSpeak = (text: string, e: React.MouseEvent) => {
-    e.stopPropagation()
-    speak(text)
-  }
+  const badges = useMemo(
+    () =>
+      computeBadges(progress, {
+        knownCount,
+        lessonsDone,
+        lessonsTotal: LESSONS.length,
+        wordsTotal: VOCABULARY.length,
+      }),
+    [progress, knownCount, lessonsDone],
+  )
+  // Tối đa 3 huy hiệu đã mở + huy hiệu sắp mở nhất
+  const earned = badges.filter(badgeDone)
+  const upcoming = badges.filter((b) => !badgeDone(b)).sort((a, b) => b.value / b.target - a.value / a.target)[0]
+  const shownBadges = [...earned.slice(-3), ...(upcoming ? [upcoming] : [])]
+
+  const missions: { done: boolean; label: string; value?: number; target?: number }[] = [
+    { done: studiedToday, label: streak > 0 ? `Học hôm nay, giữ chuỗi ${streak} ngày` : 'Học hôm nay để bắt đầu chuỗi' },
+    { done: todayCount >= goal, label: `Đạt mục tiêu ${goal} lượt`, value: Math.min(todayCount, goal), target: goal },
+    { done: due === 0, label: due === 0 ? 'Không còn từ đến hạn ôn' : `Ôn hết ${due} từ đến hạn` },
+  ]
+  const missionsDone = missions.filter((m) => m.done).length
+
+  /** Lời Tama theo tình trạng học hôm nay */
+  const tama: { mood: MascotMood; text: React.ReactNode } = isNew
+    ? { mood: 'hello', text: <>Chào bạn! Mình là Tama. Cùng bắt đầu từ <b>Bài 1</b> nhé!</> }
+    : due > 0
+      ? { mood: 'think', text: <>Có <b>{due} từ</b> sắp quên rồi. Ôn trước rồi học bài mới nhé.</> }
+      : todayCount >= goal
+        ? { mood: 'happy', text: <>Đạt mục tiêu hôm nay rồi! Giỏi quá 🎉</> }
+        : { mood: 'hello', text: <>Học tiếp <b>Bài {nextIdx + 1}</b> cùng mình nào!</> }
+
+  const name = givenName(user?.name)
 
   return (
-    <div className="home-container">
-      {/* Hero Section: ảnh nền đổi theo giao diện sáng / tối */}
-      <section className={`hero-section ${isNew ? '' : 'returning'}`}>
-        <div className="hero-bg" aria-hidden="true" />
-        <div className="hero-content">
-          <div className="hero-course">
-            <span className="hero-tag">
-              <Sparkles size={16} />
-              <span>Đang học: {COURSE.name}</span>
+    <div className="dash">
+      <header className="dash-head">
+        <span className="dash-date">{todayLabel()}</span>
+        <h1 className="dash-title">
+          {greeting()}
+          {name ? `, ${name}` : ''}!
+        </h1>
+      </header>
+
+      {/* Hành trình khoá học */}
+      <section className="dash-journey" aria-label="Hành trình khoá học">
+        <span className="dash-journey-glyph" aria-hidden="true">
+          道
+        </span>
+        <div
+          className="dash-ring"
+          style={{ '--pct': pct } as React.CSSProperties}
+          role="img"
+          aria-label={`Đã xong ${lessonsDone}/${LESSONS.length} bài`}
+        >
+          <div>
+            <b>{pct}%</b>
+            <span>
+              {lessonsDone}/{LESSONS.length} bài
             </span>
-            <button className="hero-course-switch" onClick={onOpenCatalog}>
+          </div>
+        </div>
+        <div className="dash-journey-body">
+          <span className="dash-kicker">
+            Hành trình {LEVEL} · Chương {unitIdx + 1}: {next.unit}
+          </span>
+          <h2 className="dash-journey-title">
+            {allDone ? 'Bạn đã xong cả khoá!' : `Bài ${nextIdx + 1}: ${next.title}`}
+          </h2>
+          <p className="dash-journey-sub">
+            {isNew
+              ? `${next.words.length} từ đầu tiên, khoảng 10 phút`
+              : `Đã học ${nextStats.learned}/${nextStats.total} từ của bài`}
+          </p>
+          <div className="dash-journey-cta">
+            <button className="dash-btn-light" onClick={isNew ? onStartFirstLesson : () => onOpenLesson(next.id)}>
+              {isNew ? 'Bắt đầu Bài 1' : 'Học tiếp'}
+              <ArrowRight size={18} />
+            </button>
+            <button className="dash-btn-outline" onClick={onOpenCatalog}>
               Đổi khoá
             </button>
           </div>
-          <h1 className="hero-heading">
-            Chinh phục <br />
-            <span className="hero-highlight">{VOCABULARY.length} từ vựng JLPT {LEVEL}</span>
-          </h1>
-          <p className="hero-description">
-            {LESSONS.length} bài nhỏ theo chủ đề, có ảnh, câu ví dụ, mẹo nhớ và bài đọc. Ôn tập ngắt quãng giúp nhớ lâu.
-            Không cần đăng ký — tiến độ được lưu ngay trên trình duyệt của bạn.
-          </p>
-          {!isNew && (
-            <button className="hero-next" onClick={onNavigateToLessons}>
-              Bài tiếp theo: <b>Bài {nextNum} · {nextLesson.title}</b>
-            </button>
+        </div>
+        <div className="dash-journey-tama">
+          <div className="dash-say" role="status">
+            {tama.text}
+          </div>
+          <Mascot mood={tama.mood} size={170} />
+        </div>
+      </section>
+
+      <div className="dash-grid3">
+        {/* Nhiệm vụ hôm nay */}
+        <section className="dash-card">
+          <div className="dash-card-head">
+            <h2>Nhiệm vụ hôm nay</h2>
+            <span className="dash-muted">
+              {missionsDone}/{missions.length}
+            </span>
+          </div>
+          <ul className="dash-missions">
+            {missions.map((m) => (
+              <li key={m.label} className={m.done ? 'done' : ''}>
+                <span className="dash-check" aria-hidden="true">
+                  {m.done && <Check size={18} strokeWidth={3} />}
+                </span>
+                <span className="dash-mission-text">
+                  <span className="sr-only">{m.done ? 'Đã xong: ' : 'Chưa xong: '}</span>
+                  {m.label}
+                  {m.target !== undefined && !m.done && (
+                    <span className="dash-bar" aria-hidden="true">
+                      <i style={{ width: `${((m.value ?? 0) / m.target) * 100}%` }} />
+                    </span>
+                  )}
+                </span>
+                {m.target !== undefined && (
+                  <span className="dash-muted dash-mission-num">
+                    {m.value}/{m.target}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="dash-goal" role="group" aria-label="Mục tiêu lượt mỗi ngày">
+            <Target size={16} aria-hidden="true" />
+            <span>Mục tiêu</span>
+            {GOALS.map((g) => (
+              <button key={g} className={goal === g ? 'on' : ''} aria-pressed={goal === g} onClick={() => setGoal(g)}>
+                {g}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Cần ôn */}
+        <section className="dash-card dash-review">
+          <h2>Cần ôn</h2>
+          {due > 0 ? (
+            <>
+              <div className="dash-review-num">
+                <b>{due}</b>
+                <span>{kanjiDue.length ? 'từ & chữ Hán sắp quên' : 'từ sắp quên'}</span>
+              </div>
+              <div className="dash-review-chips">
+                {dueSample.map(
+                  (w) =>
+                    w && (
+                      <span key={w.id} lang="ja">
+                        {w.kanji || w.kana}
+                      </span>
+                    ),
+                )}
+                {due > dueSample.length && <span className="more">+{due - dueSample.length}</span>}
+              </div>
+              <Button variant="gold" fullWidth onClick={onOpenReview}>
+                Ôn ngay
+              </Button>
+            </>
+          ) : (
+            <div className="dash-review-empty">
+              <Mascot mood="sleep" size={84} />
+              <p>Không có từ nào đến hạn. Tama đi ngủ đây!</p>
+            </div>
           )}
-          <div className="hero-cta">
-            {isNew ? (
-              <>
-                <Button size="lg" className="hero-btn-main" onClick={onStartFirstLesson}>
-                  Bắt đầu Bài 1 · {LESSONS[0].title}
-                  <ArrowRight size={18} />
-                </Button>
-                <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
-                  Tự luyện
-                </Button>
-                <Button size="lg" variant="ghost" className="hero-btn-ghost" onClick={onNavigateToVocab}>
-                  Danh sách từ
-                </Button>
-              </>
-            ) : (
-              <>
-                {/* Có từ đến hạn: ôn trước (mở thẳng danh sách ôn), học bài mới sau */}
-                <Button size="lg" className="hero-btn-main" onClick={due > 0 ? onOpenReview : () => onOpenLesson(nextLesson.id)}>
-                  {due > 0 ? `Ôn ${due} từ đến hạn` : `Học tiếp Bài ${nextNum}`}
-                  <ArrowRight size={18} />
-                </Button>
-                {due > 0 ? (
-                  <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Play size={18} />} onClick={() => onOpenLesson(nextLesson.id)}>
-                    Học tiếp Bài {nextNum}
-                  </Button>
-                ) : (
-                  <Button size="lg" variant="outline" className="hero-btn-alt" icon={<Trophy size={18} />} onClick={onNavigateToQuiz}>
-                    Tự luyện
-                  </Button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+        </section>
 
-        {/* Interactive Flashcard Preview */}
-        <div className="hero-visual">
-          <div className="flashcard-wrapper">
-            <div
-              className={`flashcard-card ${isFlipped ? 'flipped' : ''}`}
-              onClick={() => setIsFlipped(!isFlipped)}
-            >
-              <div className="card-face card-front">
-                <div className="card-header-badge">
-                  <span className="level-badge">{activeCard.level}</span>
-                  <span className="category-badge">{activeCard.category}</span>
-                </div>
-                <div className="card-kanji">{activeCard.kanji || activeCard.kana}</div>
-                {activeCard.kanji && <div className="card-kana">{activeCard.kana}</div>}
-                <div className="card-hint">
-                  <RotateCcw size={14} /> Nhấn để lật thẻ
-                </div>
-                <button
-                  className="speech-btn"
-                  onClick={(e) => handleSpeak(activeCard.kana, e)}
-                  title="Nghe phát âm"
-                >
-                  <Volume2 size={20} />
-                </button>
+        {/* Lịch học */}
+        <section className="dash-card">
+          <div className="dash-card-head">
+            <h2>90 ngày qua</h2>
+            <span className="dash-muted">{studiedDays} ngày học</span>
+          </div>
+          <div className="dash-heat" role="img" aria-label={`Đã học ${studiedDays} trong 91 ngày qua`}>
+            {calendar.map((d) => (
+              <i key={d.day} className={d.studied ? 'on' : ''} title={d.day} />
+            ))}
+          </div>
+          <div className="dash-heat-legend dash-muted">
+            <i /> Chưa học <i className="on" /> Có học
+          </div>
+        </section>
+      </div>
+
+      <div className="dash-grid2">
+        {/* Chương đang học */}
+        <section className="dash-card">
+          <div className="dash-card-head">
+            <h2>
+              Chương {unitIdx + 1} · {unit.unit}
+            </h2>
+            <button className="dash-link" onClick={onNavigateToLessons}>
+              Tất cả bài
+            </button>
+          </div>
+          <ol className="dash-path">
+            {unit.lessons.map((l) => {
+              const i = LESSONS.indexOf(l)
+              const state = stats[i].done ? 'done' : l.id === next.id ? 'now' : 'todo'
+              return (
+                <li key={l.id} className={state}>
+                  <button onClick={() => onOpenLesson(l.id)} aria-label={`Bài ${i + 1}: ${l.title}`}>
+                    <span className="dash-node">{state === 'done' ? <Check size={26} strokeWidth={3} /> : i + 1}</span>
+                    <span className="dash-node-label">
+                      Bài {i + 1}
+                      <br />
+                      {l.title}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+            <li className="test">
+              <button onClick={onNavigateToLessons} aria-label={`Kiểm tra chương ${unitIdx + 1}`}>
+                <span className="dash-node">
+                  {unit.lessons.every((l) => stats[LESSONS.indexOf(l)].done) ? <Flag size={22} /> : <Lock size={22} />}
+                </span>
+                <span className="dash-node-label">
+                  Kiểm tra
+                  <br />
+                  chương {unitIdx + 1}
+                </span>
+              </button>
+            </li>
+          </ol>
+        </section>
+
+        {/* Huy hiệu */}
+        <section className="dash-card">
+          <div className="dash-card-head">
+            <h2>Huy hiệu</h2>
+            <span className="dash-muted">
+              {earned.length}/{badges.length}
+            </span>
+          </div>
+          <div className="dash-badges">
+            {shownBadges.map((b) => (
+              <div key={b.id} className={`dash-badge ${badgeDone(b) ? 'on' : ''}`} title={b.goal}>
+                <span aria-hidden="true">{b.icon}</span>
+                {b.title}
               </div>
-
-              <div className="card-face card-back">
-                <div className="card-header-badge">
-                  <span className="romaji-badge">Romaji: {activeCard.romaji}</span>
-                </div>
-                <WordImage word={activeCard} credit className="card-photo" />
-                <div className="card-meaning">{activeCard.meaningVi}</div>
-                {activeCard.example && (
-                  <div className="card-example">
-                    <p className="jp-ex">{activeCard.example.japanese}</p>
-                    <p className="vi-ex">{activeCard.example.vietnamese}</p>
-                  </div>
-                )}
-                <div className="card-hint">
-                  <RotateCcw size={14} /> Nhấn để xem chữ Hán
-                </div>
-              </div>
-            </div>
-
-            <div className="card-controls">
-              <Button variant="ghost" size="sm" onClick={handlePrevCard}>
-                Thẻ trước
-              </Button>
-              <span className="card-indicator">
-                {currentCardIndex + 1} / {previewCards.length}
-              </span>
-              <Button variant="ghost" size="sm" onClick={handleNextCard}>
-                Thẻ tiếp theo
-              </Button>
-            </div>
+            ))}
           </div>
-        </div>
+          {upcoming && (
+            <p className="dash-badge-next">
+              {upcoming.goal}: <b>{upcoming.value}</b>/{upcoming.target}
+            </p>
+          )}
+        </section>
+      </div>
+
+      <section className="dash-quick" aria-label="Luyện nhanh">
+        <button onClick={onNavigateToQuiz}>
+          <span className="q-ico sakura">
+            <Layers size={22} />
+          </span>
+          <span>
+            <b>Tự luyện</b>
+            <small>Thẻ, trắc nghiệm, ghép thẻ</small>
+          </span>
+        </button>
+        <button onClick={onNavigateToQuiz}>
+          <span className="q-ico indigo">
+            <Headphones size={22} />
+          </span>
+          <span>
+            <b>Ôn bằng tai</b>
+            <small>Nghe, tự nhớ nghĩa</small>
+          </span>
+        </button>
+        <button onClick={() => onNavigate('kanji')}>
+          <span className="q-ico gold" lang="ja">
+            字
+          </span>
+          <span>
+            <b>Chữ Hán</b>
+            <small>Tra và đố chữ Hán</small>
+          </span>
+        </button>
+        <button onClick={onNavigateToVocab}>
+          <span className="q-ico matcha">
+            <Search size={22} />
+          </span>
+          <span>
+            <b>Tra từ</b>
+            <small>
+              {VOCABULARY.length} từ {COURSE.badge}
+            </small>
+          </span>
+        </button>
       </section>
-
-      {/* Stats Section: người mới chưa có số liệu thì ẩn (hiện lại ngay khi học từ đầu tiên) */}
-      {!isNew && (
-      <section className="stats-section">
-        <div className="stat-card">
-          <div className="goal-ring" style={{ '--pct': goalPct } as React.CSSProperties}>
-            {goalPct >= 1 ? <CheckCircle2 size={26} /> : <Target size={24} />}
-          </div>
-          <div>
-            <div className="stat-value">
-              {Math.min(todayCount, goal)} <span className="stat-of">/ {goal}</span>
-            </div>
-            <div className="stat-label">{goalPct >= 1 ? 'Đã đạt mục tiêu hôm nay' : 'Lượt ôn hôm nay · mục tiêu'}</div>
-            <div className="goal-chips" role="group" aria-label="Chọn mục tiêu mỗi ngày">
-              {[10, 20, 50].map((g) => (
-                <button
-                  key={g}
-                  className={`goal-chip ${goal === g ? 'active' : ''}`}
-                  aria-pressed={goal === g}
-                  onClick={() => setGoal(g)}
-                >
-                  {g}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon-box">
-            <CalendarCheck size={24} />
-          </div>
-          <div className="stat-main">
-            <div className="stat-value">
-              {knownCount} <span className="stat-of">/ {VOCABULARY.length}</span>
-            </div>
-            <div className="stat-label" title="Tự tính theo lịch ôn: trả lời đúng 3 lần liên tiếp vào các ngày khác nhau">
-              Từ đã thuộc ({Math.round((knownCount / VOCABULARY.length) * 100)}%)
-            </div>
-            <div className="stat-bar">
-              <i style={{ width: `${(knownCount / VOCABULARY.length) * 100}%` }} />
-            </div>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon-box">
-            <Flame size={24} />
-          </div>
-          <div className="stat-main">
-            <div className="stat-value">{streak} ngày</div>
-            <div className="stat-label">Chuỗi ngày học liên tục</div>
-          </div>
-        </div>
-      </section>
-      )}
 
       {!isNew && <StudyReport onNavigate={onNavigate} />}
     </div>

@@ -3,38 +3,56 @@
   --page-max: 1200px;
   --page-pad: 24px;
 
-  --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Bộ nhận diện Tama: Be Vietnam Pro cho chữ, Baloo 2 cho tiêu đề, Noto Sans JP cho tiếng Nhật */
+  --font-primary: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Baloo 2', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-japanese: 'Noto Sans JP', sans-serif;
 
-  /* Color Palette - Crimson & Indigo modern luxury */
+  /* Đỏ Maneki (chính), chàm (phụ), vàng koban, xanh matcha */
   --color-primary: #e63946;
-  --color-primary-hover: #d62828;
+  --color-primary-hover: #d62839;
+  --color-primary-shadow: #9e1b28;
+  --color-primary-text: #c81e2f;
   --color-primary-light: rgba(230, 57, 70, 0.12);
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
-  --color-accent-light: rgba(99, 102, 241, 0.12);
+  --color-accent: #2f3e8f;
+  --color-accent-hover: #253273;
+  --color-accent-light: rgba(47, 62, 143, 0.1);
+  --color-gold: #f5b700;
+  --color-gold-shadow: #b98900;
+  --color-gold-text: #8a5a00;
+  --color-gold-ink: #3d2e00;
+  --color-gold-soft: #fff1d6;
+  --color-matcha: #2e9e6a;
+  --color-matcha-shadow: #1f7a50;
+  --color-matcha-text: #1f7a50;
+  --color-matcha-soft: #e2f4ea;
+  --color-sakura: #ffe3e6;
 
-  /* Light Theme */
-  --bg-page: #f8fafc;
+  /* Nền giấy kem */
+  --bg-page: #fff8ef;
   --bg-surface: #ffffff;
-  --bg-surface-glass: rgba(255, 255, 255, 0.85);
+  --bg-surface-glass: rgba(255, 248, 239, 0.88);
   --bg-elevated: #ffffff;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --bg-soft: #fff1e4;
+  --bg-sunken: #f3ebe1;
+  --border-subtle: #efe4d7;
+  --border-strong: #eadfd2;
 
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-faint: #94a3b8;
+  --text-main: #23202e;
+  --text-muted: #6e6878;
+  --text-faint: #a79f95;
   --text-inverse: #ffffff;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px 0 rgba(35, 32, 46, 0.05);
+  --shadow-md: 0 4px 10px -2px rgba(35, 32, 46, 0.08);
+  --shadow-lg: 0 14px 30px -8px rgba(35, 32, 46, 0.14);
   --shadow-glow: 0 0 25px rgba(230, 57, 70, 0.25);
+  /* Nút dày có bóng đáy */
+  --shadow-press: 0 5px 0;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-full: 9999px;
 
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -48,17 +66,30 @@
 }
 
 [data-theme='dark'] {
-  --bg-page: #0b0f19;
-  --bg-surface: #111827;
-  --bg-surface-glass: rgba(17, 24, 39, 0.85);
-  --bg-elevated: #1f2937;
-  --border-subtle: #1f2937;
-  --border-strong: #374151;
+  --bg-page: #1a1720;
+  --bg-surface: #24202b;
+  --bg-surface-glass: rgba(26, 23, 32, 0.88);
+  --bg-elevated: #2e2936;
+  --bg-soft: #2e2936;
+  --bg-sunken: #332d3b;
+  --border-subtle: #352f3d;
+  --border-strong: #463e50;
 
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
-  --text-inverse: #0f172a;
+  --text-main: #f6f0e8;
+  --text-muted: #b5acbd;
+  --text-faint: #857c8e;
+  --text-inverse: #1a1720;
+
+  --color-primary-text: #ff8a94;
+  --color-primary-shadow: #7a1420;
+  --color-accent: #9aa8f0;
+  --color-accent-hover: #b6c0f5;
+  --color-accent-light: rgba(154, 168, 240, 0.14);
+  --color-gold-text: #ffc94a;
+  --color-gold-soft: rgba(245, 183, 0, 0.14);
+  --color-matcha-text: #6fd1a1;
+  --color-matcha-soft: rgba(46, 158, 106, 0.16);
+  --color-sakura: rgba(230, 57, 70, 0.16);
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
@@ -81,6 +112,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Tiêu đề lớn dùng chữ tròn Baloo 2 */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 a {

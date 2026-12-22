@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Play, Pause, SkipBack, SkipForward, Star, Eye, EyeOff, Headphones, RotateCcw, ListChecks, AlertTriangle, Waves, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Ruby } from '@/components/ui/Ruby'
 import { useContent } from '@/hooks/useContent'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -101,7 +102,7 @@ export const ListenMode: React.FC<{
     const starred = deck.filter((w) => get(w.id).starred)
     return (
       <Card glass hoverEffect={false} className="result-card">
-        <Headphones size={48} className="ls-done-icon" />
+        <Mascot mood="happy" size={104} className="result-mascot" />
         <h2 className="result-title">Xong lượt ôn bằng tai!</h2>
         <p className="result-score">
           Đã nghe <b className="hl">{deck.length}</b> từ

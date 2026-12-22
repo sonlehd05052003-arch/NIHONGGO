@@ -3,6 +3,7 @@ import { X, RotateCcw, Repeat, ArrowLeft, Volume2, VolumeX, Flame, Zap, Star, Tr
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Confetti } from '@/components/ui/Confetti'
+import { Mascot } from '@/components/mascot/Mascot'
 import { WordImage } from '@/components/ui/WordImage'
 import { useProgress } from '@/hooks/useProgress'
 import { levelInfo } from '@/services/level'
@@ -125,6 +126,7 @@ export const ResultView: React.FC<{
   return (
     <Card glass hoverEffect={false} className="result-card">
       {stars >= 2 && <Confetti />}
+      <Mascot mood={stars >= 2 ? 'happy' : stars === 1 ? 'hello' : 'oops'} size={104} className="result-mascot" />
       <div className="result-stars">
         {[0, 1, 2].map((i) => (
           <Star

@@ -6,6 +6,7 @@ import { StudyPage } from '@/features/study/StudyPage'
 import { LessonsPage } from '@/features/lessons/LessonsPage'
 import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
+import { ReviewPage } from '@/features/lessons/ReviewPage'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
 import { chooseCourse, hasChosenCourse, takeStartFirstLesson } from '@/services/course'
@@ -23,7 +24,7 @@ const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').ma
 
 /** Tab cũ (trước khi gộp Tra cứu) → tab mới */
 const normalizeTab = (t: string): TabId =>
-  t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'lookup', 'study'] as const).find((x) => x === t) ?? 'home'
+  t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'review', 'lookup', 'study'] as const).find((x) => x === t) ?? 'home'
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useLocalStorage<ThemeMode>('nihongo_theme', prefersDark() ? 'dark' : 'light')
@@ -100,13 +101,7 @@ export const App: React.FC = () => {
                 openRoadmap()
               }}
               onOpenCatalog={openCatalog}
-              onOpenReview={() => {
-                // LessonsPage đọc các trạng thái này khi dựng → mở thẳng danh sách Ôn tập hôm nay
-                localStorage.setItem('nihongo_open_lesson', 'null')
-                sessionStorage.setItem('nihongo_open_exam', 'null')
-                sessionStorage.setItem('nihongo_review_open', 'true')
-                openRoadmap()
-              }}
+              onOpenReview={() => selectTab('review')}
               onOpenLesson={(id) => {
                 sessionStorage.setItem('nihongo_open_exam', 'null')
                 localStorage.setItem('nihongo_open_lesson', JSON.stringify(id))
@@ -121,6 +116,7 @@ export const App: React.FC = () => {
             ) : (
               <LessonsPage onOpenCatalog={openCatalog} />
             ))}
+          {currentTab === 'review' && <ReviewPage onExit={() => selectTab('home')} />}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}
           {currentTab === 'study' && <StudyPage />}
         </main>

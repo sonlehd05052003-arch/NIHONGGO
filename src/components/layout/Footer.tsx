@@ -1,5 +1,6 @@
 import React from 'react'
 import { OCEAN_CREDIT } from '@/services/oceanSound'
+import tamaFace from '@/assets/tama-face.svg'
 import './Footer.css'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -16,7 +17,7 @@ export const Footer: React.FC = () => {
     <footer className="footer-container">
       <div className="footer-inner">
         <div className="footer-brand">
-          <div className="footer-logo">日</div>
+          <img className="footer-logo" src={tamaFace} alt="" width={44} height={36} />
           <div>
             <p className="footer-name">
               Nihon<span>Go</span>

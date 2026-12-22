@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { ArrowLeft, Play } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { MascotSays } from '@/components/mascot/Mascot'
 import { useProgress } from '@/hooks/useProgress'
 import { dayKey } from '@/services/srs'
 import type { KanjiItem } from '@/services/kanji'
@@ -26,7 +27,9 @@ export const ReviewList: React.FC<{
   onStart: (deck: VocabularyItem[]) => void
   onStartKanji: (chars: string[]) => void
   onBack: () => void
-}> = ({ words, kanji, mode, onModeChange, onStart, onStartKanji, onBack }) => {
+  /** Chữ trên nút quay lại (mặc định: về lộ trình) */
+  backLabel?: string
+}> = ({ words, kanji, mode, onModeChange, onStart, onStartKanji, onBack, backLabel }) => {
   const { get, getKanji } = useProgress()
   // Lưu từ bị bỏ chọn (mặc định chọn hết; từ mới đến hạn tự được chọn)
   const [excluded, setExcluded] = useState<Set<string>>(() => new Set())
@@ -67,7 +70,7 @@ export const ReviewList: React.FC<{
   return (
     <div className="lessons-container review-list">
       <Button variant="ghost" size="sm" icon={<ArrowLeft size={16} />} onClick={onBack} className="review-list-back">
-        Lộ trình {LEVEL}
+        {backLabel ?? `Lộ trình ${LEVEL}`}
       </Button>
 
       <div className="lessons-header">
@@ -85,6 +88,12 @@ export const ReviewList: React.FC<{
           )}
         </p>
       </div>
+
+      {total === 0 && (
+        <MascotSays mood="sleep" className="review-empty-mascot">
+          Hết bài ôn rồi, mình đánh một giấc đây. Khi có từ sắp quên, mình sẽ nhắc ở trang Tổng quan nhé!
+        </MascotSays>
+      )}
 
       {sorted.length > 0 && (
         <>

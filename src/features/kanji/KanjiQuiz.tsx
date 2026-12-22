@@ -3,6 +3,7 @@ import { CheckCircle2, XCircle, RotateCcw, Repeat, ArrowLeft } from 'lucide-reac
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Confetti } from '@/components/ui/Confetti'
+import { Mascot } from '@/components/mascot/Mascot'
 import { useProgress } from '@/hooks/useProgress'
 import { buildKanjiQuiz, kanjiLabel, type KanjiItem, type KanjiQuestion } from '@/services/kanji'
 import { speak } from '@/services/vocabularyService'
@@ -151,6 +152,7 @@ const KanjiResult: React.FC<{
   return (
     <Card glass hoverEffect={false} className="result-card">
       {acc >= 0.8 && <Confetti />}
+      <Mascot mood={acc >= 0.8 ? 'happy' : acc >= 0.5 ? 'hello' : 'oops'} size={104} className="result-mascot" />
       <h2 className="result-title">{acc === 1 ? 'Xuất sắc! 🎉' : 'Hoàn thành'}</h2>
       <p className="result-score">
         Đúng <b className="hl">{score}</b> / {total} câu ({Math.round(acc * 100)}%)

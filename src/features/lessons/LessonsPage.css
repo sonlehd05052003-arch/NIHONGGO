@@ -2475,3 +2475,8 @@
     display: none;
   }
 }
+
+/* Hết bài ôn: Tama ngủ */
+.review-empty-mascot {
+  margin: 8px 0 24px;
+}

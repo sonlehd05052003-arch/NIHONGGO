@@ -3,15 +3,15 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
   white-space: nowrap;
   user-select: none;
-}
-
-.app-btn:active {
-  transform: scale(0.98);
 }
 
 .btn-icon {
@@ -22,35 +22,62 @@
 
 /* Sizes */
 .btn-sm {
-  padding: 6px 14px;
-  font-size: 0.85rem;
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
 }
 
 .btn-md {
-  padding: 10px 20px;
+  padding: 11px 22px;
   font-size: 0.95rem;
+  min-height: 44px;
 }
 
 .btn-lg {
   padding: 14px 28px;
   font-size: 1.05rem;
+  min-height: 52px;
 }
 
 .btn-full {
   width: 100%;
 }
 
-/* Variants */
+/* Nút dày có bóng đáy: bấm xuống thì lún theo bóng */
+.btn-primary,
+.btn-gold,
+.btn-outline {
+  margin-bottom: 5px;
+}
+
 .btn-primary {
-  background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+  background: var(--color-primary-hover);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+  box-shadow: var(--shadow-press) var(--color-primary-shadow);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #f04d5a 0%, #e63946 100%);
-  box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
+  background: var(--color-primary);
   transform: translateY(-1px);
+  box-shadow: 0 6px 0 var(--color-primary-shadow);
+}
+
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  box-shadow: var(--shadow-press) var(--color-gold-shadow);
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 var(--color-gold-shadow);
+}
+
+.btn-primary:active,
+.btn-gold:active,
+.btn-outline:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 transparent;
 }
 
 .btn-secondary {
@@ -59,19 +86,19 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(99, 102, 241, 0.2);
-  color: var(--color-accent-hover);
+  background: var(--color-accent);
+  color: var(--text-inverse);
 }
 
 .btn-outline {
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--border-strong);
   color: var(--text-main);
-  background: transparent;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-press) var(--border-strong);
 }
 
 .btn-outline:hover {
-  background: var(--border-subtle);
-  border-color: var(--text-muted);
+  background: var(--bg-soft);
 }
 
 .btn-ghost {
@@ -80,6 +107,20 @@
 }
 
 .btn-ghost:hover {
-  background: var(--border-subtle);
+  background: var(--bg-soft);
   color: var(--text-main);
+}
+
+.app-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-btn,
+  .app-btn:hover,
+  .app-btn:active {
+    transform: none;
+  }
 }

@@ -505,6 +505,35 @@
   height: 100%;
   background: var(--color-accent);
 }
+/* Kết quả luyện tập: đếm đúng / sai / bỏ trống */
+.ex-tally {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.ex-tally > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+.ex-tally > .ok {
+  color: #16a34a;
+  border-color: color-mix(in srgb, #16a34a 35%, transparent);
+  background: color-mix(in srgb, #16a34a 8%, transparent);
+}
+.ex-tally > .bad {
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+}
 .ex-actions {
   display: flex;
   flex-wrap: wrap;

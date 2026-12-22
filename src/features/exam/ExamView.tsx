@@ -302,6 +302,9 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const title = kind === 'mock' ? `Thi thử JLPT ${LEVEL}` : `Kiểm tra chủ đề: ${unit?.unit}`
   const range = unit ? `Bài ${LESSONS.indexOf(unit.lessons[0]) + 1}–${LESSONS.indexOf(unit.lessons[unit.lessons.length - 1]) + 1}` : ''
   const fClass = furigana ? '' : 'no-furigana'
+  /** Tên nhóm câu kèm phần thi. Luyện tổng hợp gộp ba phần làm một nên nhãn nhóm đã có sẵn tên phần. */
+  const groupName = (pid: string, label: string) =>
+    exam?.practice === 'mixed' ? label : `${pid === 'moji' ? '文字・語彙' : pid === 'bunpou' ? '文法・読解' : '聴解'} · ${label}`
   const ptype = exam?.practice === 'mixed' ? PRACTICE_MIXED : exam?.practice ? PRACTICE_TYPES.find((t) => t.key === exam.practice) : undefined
 
   /** Rời màn làm bài về màn chọn (nút ✕ hoặc nút Quay lại). Thi thật thì hỏi trước; trả về false nếu ở lại. */
@@ -447,18 +450,59 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   if (phase === 'result' && result) {
     const wrong = flat.flat().filter((f) => answers[answerId(exam.parts[f.part].id, f.q)] !== f.q.answer)
     const totalQs = flat.flat().length
+    const skippedQs = wrong.filter((f) => {
+      const a = answers[answerId(exam.parts[f.part].id, f.q)]
+      return a === undefined || a === null
+    }).length
+    const okQs = totalQs - wrong.length
     return (
       <div className={`ex ${fClass}`}>
         {mode === 'test' && result.pass && <Confetti />}
         {ptype ? (
           <div className="ex-result">
+            <Mascot mood={okQs === totalQs ? 'happy' : okQs / totalQs >= 0.6 ? 'think' : 'oops'} size={96} />
             <span className="ex-kicker">Luyện tập · {unit?.unit}</span>
             <h2 lang="ja">{ptype.jp}</h2>
-            <div className={`ex-total ${wrong.length === 0 ? 'pass' : ''}`}>
-              {totalQs - wrong.length}
+            <div className={`ex-total ${okQs / totalQs >= 0.8 ? 'pass' : ''}`}>
+              {okQs}
               <small>/{totalQs}</small>
             </div>
-            <p className="ex-muted">{wrong.length === 0 ? 'Đúng hết! 🎉' : `Sai ${wrong.length} câu — xem lại bên dưới.`}</p>
+            <p className="ex-muted">
+              {okQs === totalQs
+                ? 'Đúng hết! 🎉'
+                : skippedQs === totalQs - okQs
+                  ? `Còn ${skippedQs} câu chưa làm — xem đáp án bên dưới.`
+                  : 'Xem lại các câu sai bên dưới.'}
+            </p>
+            <div className="ex-tally">
+              <span className="ok">
+                <CheckCircle2 size={15} /> Đúng {okQs}
+              </span>
+              <span className="bad">
+                <XCircle size={15} /> Sai {wrong.length - skippedQs}
+              </span>
+              {skippedQs > 0 && <span className="skip">Bỏ trống {skippedQs}</span>}
+            </div>
+            {exam.parts[0].groups.length > 1 && (
+              <div className="ex-bars">
+                {exam.parts.map((p) =>
+                  p.groups.map((g) => {
+                    const ok = g.questions.filter((q) => answers[answerId(p.id, q)] === q.answer).length
+                    return (
+                      <div key={`${p.id}${g.label}`} className="ex-bar">
+                        <span lang="ja">{groupName(p.id, g.label)}</span>
+                        <span className="ex-bar-track">
+                          <span style={{ width: `${(ok / g.questions.length) * 100}%` }} />
+                        </span>
+                        <b>
+                          {ok}/{g.questions.length}
+                        </b>
+                      </div>
+                    )
+                  }),
+                )}
+              </div>
+            )}
             <div className="ex-actions">
               <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => setPhase('intro')}>
                 Chọn dạng khác
@@ -541,7 +585,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
               return (
                 <div key={`${p.id}${f.q.num}`} className="ex-review-item">
                   <div className="ex-review-head" lang="ja">
-                    {p.id === 'moji' ? '文字・語彙' : p.id === 'bunpou' ? '文法・読解' : '聴解'} · {f.group.label} · {f.q.num}
+                    {groupName(p.id, f.group.label)} · {f.q.num}
                   </div>
                   {f.group.passage && f.qi === 0 && (
                     <Passage text={f.group.passage.text} title={f.group.passage.title} />

@@ -1,5 +1,8 @@
 .ex {
   max-width: 820px;
+  /* Là con của main (flex): không có min-width 0 thì nội dung dài kéo rộng cả trang trên mobile */
+  min-width: 0;
+  width: 100%;
   margin: 0 auto;
   padding: 24px 16px 60px;
 }
@@ -593,8 +596,41 @@
   .ex-options.numbers {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* Thanh theo dạng câu: tên dạng và số câu một dòng, thanh tiến độ dòng dưới */
   .ex-bar {
-    grid-template-columns: 110px 1fr 40px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'label count' 'track track';
+    gap: 4px 10px;
+  }
+  .ex-bar > span:first-child {
+    grid-area: label;
+  }
+  .ex-bar > .ex-bar-track {
+    grid-area: track;
+  }
+  .ex-bar > b {
+    grid-area: count;
+    text-align: right;
+  }
+  .ex-bars {
+    gap: 10px;
+  }
+  .ex-result {
+    padding: 22px 14px;
+  }
+  .ex-scores {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ex-scores > div {
+    padding: 10px;
+    min-width: 0;
+  }
+  .ex-scores > div span {
+    font-size: 0.85rem;
+  }
+  .ex-review-item {
+    padding: 12px 14px;
+    overflow-wrap: anywhere;
   }
   .ex-stem {
     font-size: 1.15rem;

@@ -382,3 +382,58 @@
     justify-content: center;
   }
 }
+
+/* ---------- Nút tài khoản trên thanh trên (giao diện mới) ---------- */
+.navbar-container .navbar-actions .account-btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: #2f3e8f;
+  color: #fff;
+  font: 700 0.95rem var(--font-primary);
+  box-shadow: 0 4px 0 #1c2763;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.navbar-container .navbar-actions .account-btn:hover:not(:disabled) {
+  background: #2f3e8f;
+  transform: translateY(-1px);
+}
+
+.navbar-container .navbar-actions .account-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1c2763;
+}
+
+/* đã đăng nhập: avatar tròn màu chàm */
+.navbar-container .navbar-actions .account-btn.signed-in {
+  width: 44px;
+  padding: 0;
+  background: #2f3e8f;
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--border-subtle);
+}
+
+.navbar-container .navbar-actions .account-btn.signed-in:active:not(:disabled) {
+  transform: none;
+}
+
+.navbar-container .navbar-actions .account-btn .account-initial {
+  background: #2f3e8f;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .navbar-container .navbar-actions .account-btn {
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    width: 36px;
+    box-shadow: 0 3px 0 #1c2763;
+  }
+  .navbar-container .navbar-actions .account-btn.signed-in {
+    width: 36px;
+  }
+}

@@ -1,0 +1,474 @@
+/* ========== Thành tích ========== */
+.ac-page {
+  max-width: var(--page-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px var(--page-pad) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.ac-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'crumb level' 'title level';
+  align-items: end;
+  gap: 4px 16px;
+}
+.ac-crumb {
+  grid-area: crumb;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.ac-crumb:hover {
+  color: var(--color-primary);
+}
+.ac-crumb span {
+  color: var(--text-faint);
+}
+.ac-head h1 {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  line-height: 1.1;
+}
+.ac-level {
+  grid-area: level;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  font-weight: 800;
+  color: var(--color-gold-text, #8a5a00);
+  white-space: nowrap;
+}
+.ac-level-bar {
+  width: 110px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.ac-level-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+}
+.ac-level small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ac-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.ac-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  min-width: 0;
+}
+.ac-stat-ico {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.ac-stat-ico.sakura {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+.ac-stat-ico.gold {
+  background: var(--color-gold-soft);
+}
+.ac-stat-ico.accent {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+.ac-stat-ico.matcha {
+  background: var(--color-matcha-soft);
+  color: var(--color-matcha-shadow);
+}
+.ac-stat > span:last-child {
+  min-width: 0;
+}
+.ac-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+.ac-stat small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.ac-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+.ac-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 22px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ac-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.ac-card-head h2,
+.ac-goal h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+.ac-card-head > span {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Lịch học */
+.ac-cal {
+  display: flex;
+  gap: 10px;
+}
+.ac-cal-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ac-cal-months,
+.ac-cal-grid {
+  display: grid;
+  grid-template-columns: 26px repeat(var(--weeks), minmax(0, 1fr));
+  gap: 6px;
+}
+.ac-cal-day {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ac-cal-months {
+  height: 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ac-cal-grid {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+}
+.ac-cal-grid i,
+.ac-cal-legend i {
+  display: block;
+  aspect-ratio: 1;
+  max-height: 34px;
+  border-radius: 7px;
+  background: var(--bg-sunken);
+}
+.ac-cal-grid i.pad {
+  background: none;
+}
+.ac-cal-grid .lv1,
+.ac-cal-legend .lv1 {
+  background: color-mix(in srgb, var(--color-primary) 28%, var(--bg-surface));
+}
+.ac-cal-grid .lv2,
+.ac-cal-legend .lv2 {
+  background: color-mix(in srgb, var(--color-primary) 52%, var(--bg-surface));
+}
+.ac-cal-grid .lv3,
+.ac-cal-legend .lv3 {
+  background: color-mix(in srgb, var(--color-primary) 76%, var(--bg-surface));
+}
+.ac-cal-grid .lv4,
+.ac-cal-legend .lv4 {
+  background: var(--color-primary);
+}
+.ac-cal-grid i.today {
+  box-shadow: 0 0 0 2.5px var(--text-main);
+}
+.ac-cal-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ac-cal-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+/* Mục tiêu */
+.ac-goal {
+  background: var(--color-gold-soft);
+  border-color: color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+.ac-goal-tama {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ac-say {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--bg-surface);
+  border: 1.5px solid color-mix(in srgb, var(--color-gold) 35%, transparent);
+  line-height: 1.5;
+}
+.ac-goal-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ac-goal-bar > span {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.ac-goal-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+}
+.ac-goal-pick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ac-goal-pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--color-gold) 35%, transparent);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+}
+.ac-goal-pick b {
+  font-size: 1.25rem;
+}
+.ac-goal-pick span {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+.ac-goal-pick button.on {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface);
+}
+.ac-goal-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Huy hiệu */
+.ac-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ac-card-head > span b {
+  color: var(--text-main);
+}
+.ac-badge-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ac-group {
+  gap: 14px;
+  padding: 18px;
+}
+.ac-group h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ac-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ac-badge-ico {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--bg-sunken);
+  font-size: 1.35rem;
+  font-weight: 800;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.ac-badge-ico.jp {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.ac-badge.on .ac-badge-ico {
+  background: var(--color-gold-soft);
+  box-shadow: 0 3px 0 var(--color-gold);
+  filter: none;
+  opacity: 1;
+  color: var(--color-gold-text, #8a5a00);
+}
+.ac-badge-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ac-badge-text b {
+  font-size: 0.95rem;
+}
+.ac-badge-text small {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.ac-badge-bar {
+  margin-top: 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.ac-badge-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+}
+.ac-badge-check {
+  flex: none;
+  color: var(--color-matcha);
+}
+
+@media (max-width: 1200px) {
+  .ac-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .ac-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .ac-page {
+    padding: 16px 14px 48px;
+    gap: 16px;
+  }
+  .ac-head {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'crumb' 'title' 'level';
+  }
+  .ac-level {
+    justify-self: start;
+    margin-top: 8px;
+  }
+  .ac-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ac-stat {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 18px;
+  }
+  .ac-stat-ico {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+  }
+  .ac-stat b {
+    font-size: 1.5rem;
+  }
+  .ac-stat small {
+    font-size: 0.78rem;
+  }
+  .ac-stat:last-child {
+    grid-column: 1 / -1;
+  }
+  .ac-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .ac-cal,
+  .ac-cal-main,
+  .ac-cal-months,
+  .ac-cal-grid {
+    gap: 3px;
+  }
+  .ac-cal-months,
+  .ac-cal-grid {
+    grid-template-columns: 20px repeat(var(--weeks), minmax(0, 1fr));
+  }
+  .ac-cal-day {
+    font-size: 0.65rem;
+  }
+  .ac-cal-grid i {
+    border-radius: 4px;
+  }
+  .ac-cal-months {
+    font-size: 0.65rem;
+  }
+}

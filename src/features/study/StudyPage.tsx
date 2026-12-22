@@ -1,22 +1,25 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones } from 'lucide-react'
+import { Mascot } from '@/components/mascot/Mascot'
+import { wordById } from '@/services/lessons'
 import { Button } from '@/components/ui/Button'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
-import { CATEGORIES, buildDeck, shuffle } from '@/services/vocabularyService'
+import { CATEGORIES, buildDeck, shuffle, speak } from '@/services/vocabularyService'
 import type { DeckFilter, QuizDirection, StudyMode, StudySettings, VocabularyItem } from '@/types'
 import { StudySession, type Session } from './StudySession'
 import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
 import { LEVEL } from '@/services/course'
 import { useBackLayer } from '@/hooks/useBackLayer'
+import { GamesView } from '@/features/games/GamesView'
 
-const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode }[] = [
-  { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={22} /> },
-  { id: 'quiz', label: 'Trắc nghiệm', desc: 'Chọn 1 trong 4 đáp án', icon: <ListChecks size={22} /> },
-  { id: 'typing', label: 'Gõ đáp án', desc: 'Gõ nghĩa tiếng Việt hoặc gõ kana / romaji', icon: <Keyboard size={22} /> },
-  { id: 'match', label: 'Ghép thẻ', desc: 'Ghép từ với nghĩa nhanh nhất có thể', icon: <Puzzle size={22} /> },
-  { id: 'listen', label: 'Ôn bằng tai', desc: 'Nhắm mắt nghe, tự nhớ nghĩa trong khoảng dừng', icon: <Headphones size={22} /> },
+const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode; tone: string }[] = [
+  { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={24} />, tone: 'red' },
+  { id: 'quiz', label: 'Trắc nghiệm', desc: 'Chọn 1 trong 4 đáp án', icon: <ListChecks size={24} />, tone: 'indigo' },
+  { id: 'typing', label: 'Gõ đáp án', desc: 'Gõ nghĩa tiếng Việt hoặc gõ kana / romaji', icon: <Keyboard size={24} />, tone: 'green' },
+  { id: 'match', label: 'Ghép thẻ', desc: 'Ghép từ với nghĩa nhanh nhất có thể', icon: <Puzzle size={24} />, tone: 'gold' },
+  { id: 'listen', label: 'Ôn bằng tai', desc: 'Nhắm mắt nghe, tự nhớ nghĩa trong khoảng dừng', icon: <Headphones size={24} />, tone: 'purple' },
 ]
 
 const FILTERS: { id: DeckFilter; label: string }[] = [
@@ -56,6 +59,7 @@ export const StudyPage: React.FC = () => {
   const { progress } = useProgress()
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
+  const [tab, setTab] = useLocalStorage<'modes' | 'games'>('nihongo_study_tab', 'modes')
   const [session, setSession] = useState<Session | null>(null)
   useBackLayer(!!session, () => {
     setSession(null)
@@ -70,6 +74,19 @@ export const StudyPage: React.FC = () => {
   )
 
   const patch = (p: Partial<StudySettings>) => setSettings((s) => ({ ...s, ...p }))
+
+  /** Số từ hay sai (cả khoá) và 5 từ sai nhiều nhất */
+  const hardCount = useMemo(() => buildDeck([], 'hard', progress).length, [progress])
+  const hardest = useMemo(
+    () =>
+      Object.entries(progress.words)
+        .filter(([, p]) => (p.wrong ?? 0) > 0)
+        .sort((a, b) => (b[1].wrong ?? 0) - (a[1].wrong ?? 0) || (a[1].correct ?? 0) - (b[1].correct ?? 0))
+        .map(([id, p]) => ({ w: wordById(id), wrong: p.wrong ?? 0 }))
+        .filter((x): x is { w: VocabularyItem; wrong: number } => !!x.w)
+        .slice(0, 5),
+    [progress.words],
+  )
 
   // Bộ từ mặc định: đã học ≥ 10 từ thì luyện các từ đã học thay vì cả khoá (toàn từ chưa gặp).
   // Chỉ đổi khi người học chưa tự chọn bộ lọc lần nào; tự chọn rồi thì giữ nguyên.
@@ -108,164 +125,217 @@ export const StudyPage: React.FC = () => {
     )
   }
 
+  const tabs = (
+    <div className="ss-tabs" role="tablist" aria-label="Cách tự luyện">
+      <button role="tab" aria-selected={tab === 'modes'} className={`chip ${tab === 'modes' ? 'active' : ''}`} onClick={() => setTab('modes')}>
+        Luyện theo cách
+      </button>
+      <button role="tab" aria-selected={tab === 'games'} className={`chip ${tab === 'games' ? 'active' : ''}`} onClick={() => setTab('games')}>
+        Trò chơi
+      </button>
+    </div>
+  )
+  if (tab === 'games')
+    return (
+      <div className="study-container ss">
+        <GamesView tabs={tabs} />
+      </div>
+    )
+
   const total = Math.min(settings.count || pool.length, pool.length, mode === 'listen' ? LISTEN_MAX : Infinity)
   const minNeeded = mode === 'match' ? 2 : 1
+  const modeLabel = MODES.find((m) => m.id === mode)?.label ?? ''
+  const tip =
+    pool.length === 0
+      ? settings.filter === 'learned'
+        ? 'Chưa có từ nào đã học. Học vài bài trong Giáo trình hoặc chọn nhóm "Tất cả" nhé!'
+        : 'Không có từ nào khớp bộ lọc này. Thử chọn nhóm khác nhé!'
+      : settings.filter === 'hard'
+        ? `Có ${pool.length} từ hay sai. Luyện ${modeLabel} ${total} từ cho nhớ chắc nhé!`
+        : `${total} / ${pool.length} từ phù hợp sẽ được trộn ngẫu nhiên.${mode === 'listen' && pool.length > LISTEN_MAX && (!settings.count || settings.count > LISTEN_MAX) ? ` Mỗi lượt nghe tối đa ${LISTEN_MAX} từ.` : ''}`
 
   return (
-    <div className="study-container">
-      <div className="study-header">
-        <h1 className="study-title">Tự luyện từ vựng {LEVEL}</h1>
-        <p className="study-sub">Chọn chế độ học và bộ từ, tiến độ được lưu tự động trên trình duyệt này.</p>
-      </div>
+    <div className="study-container ss">
+      <header className="ss-head">
+        <span>Tự luyện · {LEVEL}</span>
+        <h1>Luyện theo ý bạn</h1>
+      </header>
+      {tabs}
 
-      <section className="setup-block">
-        <h2 className="setup-label">1. Chế độ học</h2>
-        <div className="mode-grid">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              className={`mode-card ${mode === m.id ? 'active' : ''}`}
-              onClick={() => {
-                setMode(m.id)
-                // Ôn bằng tai dùng để ôn từ đã học, không phải học từ mới
-                if (m.id === 'listen' && settings.filter === 'all') patch({ filter: 'learned' })
-              }}
-            >
-              <span className="mode-icon">{m.icon}</span>
-              <span className="mode-name">{m.label}</span>
-              <span className="mode-desc">{m.desc}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="setup-block">
-        <h2 className="setup-label">2. Bộ từ</h2>
-        <div className="setup-row">
-          <span className="setup-row-label">Loại từ</span>
-          <div className="chip-group chip-grid" style={cols(3)}>
-            <button
-              className={`chip ${settings.categories.length === 0 ? 'active' : ''}`}
-              onClick={() => patch({ categories: [] })}
-            >
-              Tất cả
-            </button>
-            {CATEGORIES.map((c) => (
-              <button
-                key={c}
-                className={`chip ${settings.categories.includes(c) ? 'active' : ''}`}
-                onClick={() => toggleCategory(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="setup-row">
-          <span className="setup-row-label">Lọc</span>
-          <div className="chip-group chip-grid" style={cols(3)}>
-            {FILTERS.map((f) => (
-              <button
-                key={f.id}
-                className={`chip ${settings.filter === f.id ? 'active' : ''}`}
-                onClick={() => chooseFilter(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="setup-row">
-          <span className="setup-row-label">Số từ</span>
-          <div className="chip-group chip-grid" style={cols(4)}>
-            {COUNTS.map((n) => (
-              <button
-                key={n}
-                className={`chip ${settings.count === n ? 'active' : ''}`}
-                onClick={() => patch({ count: n })}
-              >
-                {n === 0 ? 'Tất cả' : n}
-              </button>
-            ))}
-          </div>
-        </div>
-        {(mode === 'quiz' || mode === 'typing') && (
-          <div className="setup-row">
-            <span className="setup-row-label">Chiều hỏi</span>
-            <div className="chip-group chip-grid" style={cols(3)}>
-              {DIRECTIONS.map((d) => (
+      <div className="ss-layout">
+        <div className="ss-main">
+          <section className="ss-card">
+            <h2 className="ss-step">1 · Chọn từ</h2>
+            <div className="setup-row">
+              <span className="setup-row-label">Loại từ</span>
+              <div className="chip-group chip-grid" style={cols(3)}>
                 <button
-                  key={d.id}
-                  className={`chip ${settings.direction === d.id ? 'active' : ''}`}
-                  onClick={() => patch({ direction: d.id })}
+                  className={`chip ${settings.categories.length === 0 ? 'active' : ''}`}
+                  onClick={() => patch({ categories: [] })}
                 >
-                  {d.label}
+                  Tất cả
                 </button>
-              ))}
+                {CATEGORIES.map((c) => (
+                  <button
+                    key={c}
+                    className={`chip ${settings.categories.includes(c) ? 'active' : ''}`}
+                    onClick={() => toggleCategory(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-      </section>
+            <div className="setup-row">
+              <span className="setup-row-label">Nhóm từ</span>
+              <div className="chip-group chip-grid" style={cols(3)}>
+                {FILTERS.map((f) => (
+                  <button
+                    key={f.id}
+                    className={`chip ${settings.filter === f.id ? 'active' : ''}`}
+                    onClick={() => chooseFilter(f.id)}
+                  >
+                    {f.label}
+                    {f.id === 'hard' && hardCount > 0 && <> · {hardCount}</>}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {(mode === 'quiz' || mode === 'typing') && (
+              <div className="setup-row">
+                <span className="setup-row-label">Chiều hỏi</span>
+                <div className="chip-group chip-grid" style={cols(3)}>
+                  {DIRECTIONS.map((d) => (
+                    <button
+                      key={d.id}
+                      className={`chip ${settings.direction === d.id ? 'active' : ''}`}
+                      onClick={() => patch({ direction: d.id })}
+                    >
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
 
-      {mode === 'listen' && (
-        <section className="setup-block">
-          <h2 className="setup-label">3. Cách nghe</h2>
-          <div className="setup-row">
-            <span className="setup-row-label">Kiểu ôn</span>
-            <div className="chip-group chip-grid" style={cols(1)}>
-              <button className={`chip ${listen.direction === 'jp-vi' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'jp-vi' })}>
-                Nghe từ → tự nhớ nghĩa
-              </button>
-              <button className={`chip ${listen.direction === 'vi-jp' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'vi-jp' })}>
-                Nghe nghĩa → tự nói tiếng Nhật
-              </button>
-            </div>
-          </div>
-          <div className="setup-row">
-            <span className="setup-row-label">Dừng để nhớ</span>
-            <div className="chip-group chip-grid" style={cols(4)}>
-              {PAUSES.map((n) => (
-                <button key={n} className={`chip ${listen.pause === n ? 'active' : ''}`} onClick={() => patchListen({ pause: n })}>
-                  {n} giây
+          <section>
+            <h2 className="ss-step">2 · Chọn cách luyện</h2>
+            <div className="ss-modes">
+              {MODES.map((m) => (
+                <button
+                  key={m.id}
+                  className={`ss-mode ${mode === m.id ? 'active' : ''}`}
+                  aria-pressed={mode === m.id}
+                  onClick={() => {
+                    setMode(m.id)
+                    // Ôn bằng tai dùng để ôn từ đã học, không phải học từ mới
+                    if (m.id === 'listen' && settings.filter === 'all') patch({ filter: 'learned' })
+                  }}
+                >
+                  <span className={`ss-mode-icon ${m.tone}`}>{m.icon}</span>
+                  <b>{m.label}</b>
+                  <span>{m.desc}</span>
                 </button>
               ))}
             </div>
-          </div>
-          <div className="setup-row">
-            <span className="setup-row-label">Tốc độ</span>
-            <div className="chip-group chip-grid" style={cols(3)}>
-              {RATES.map((r) => (
-                <button key={r.v} className={`chip ${listen.rate === r.v ? 'active' : ''}`} onClick={() => patchListen({ rate: r.v })}>
-                  {r.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="setup-row">
-            <span className="setup-row-label">Câu ví dụ</span>
-            <div className="chip-group chip-grid" style={cols(2)}>
-              <button className={`chip ${listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: true })}>
-                Có
-              </button>
-              <button className={`chip ${!listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: false })}>
-                Không
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
 
-      <div className="start-bar">
-        <span className="start-info">
-          {pool.length === 0
-            ? settings.filter === 'learned'
-              ? 'Chưa có từ nào đã học: hãy học vài bài hoặc chọn lọc "Tất cả"'
-              : 'Không có từ nào khớp bộ lọc'
-            : `${total} / ${pool.length} từ phù hợp sẽ được trộn ngẫu nhiên${mode === 'listen' && pool.length > LISTEN_MAX && (!settings.count || settings.count > LISTEN_MAX) ? ` (mỗi lượt nghe tối đa ${LISTEN_MAX} từ)` : ''}`}
-        </span>
-        <Button size="lg" icon={<Play size={18} />} onClick={() => start()} disabled={total < minNeeded}>
-          Bắt đầu
-        </Button>
+          {mode === 'listen' && (
+            <section className="ss-card">
+              <h2 className="ss-step">3 · Cách nghe</h2>
+              <div className="setup-row">
+                <span className="setup-row-label">Kiểu ôn</span>
+                <div className="chip-group chip-grid" style={cols(1)}>
+                  <button className={`chip ${listen.direction === 'jp-vi' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'jp-vi' })}>
+                    Nghe từ → tự nhớ nghĩa
+                  </button>
+                  <button className={`chip ${listen.direction === 'vi-jp' ? 'active' : ''}`} onClick={() => patchListen({ direction: 'vi-jp' })}>
+                    Nghe nghĩa → tự nói tiếng Nhật
+                  </button>
+                </div>
+              </div>
+              <div className="setup-row">
+                <span className="setup-row-label">Dừng để nhớ</span>
+                <div className="chip-group chip-grid" style={cols(4)}>
+                  {PAUSES.map((n) => (
+                    <button key={n} className={`chip ${listen.pause === n ? 'active' : ''}`} onClick={() => patchListen({ pause: n })}>
+                      {n} giây
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="setup-row">
+                <span className="setup-row-label">Tốc độ</span>
+                <div className="chip-group chip-grid" style={cols(3)}>
+                  {RATES.map((r) => (
+                    <button key={r.v} className={`chip ${listen.rate === r.v ? 'active' : ''}`} onClick={() => patchListen({ rate: r.v })}>
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="setup-row">
+                <span className="setup-row-label">Câu ví dụ</span>
+                <div className="chip-group chip-grid" style={cols(2)}>
+                  <button className={`chip ${listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: true })}>
+                    Có
+                  </button>
+                  <button className={`chip ${!listen.example ? 'active' : ''}`} onClick={() => patchListen({ example: false })}>
+                    Không
+                  </button>
+                </div>
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside className="ss-side">
+          <section className="ss-card ss-start">
+            <Mascot mood={pool.length === 0 ? 'sleep' : 'think'} size={130} />
+            <p className="ss-bubble">{tip}</p>
+            <div className="ss-count">
+              <span>Số từ</span>
+              <div className="chip-group">
+                {COUNTS.map((n) => (
+                  <button key={n} className={`chip ${settings.count === n ? 'active' : ''}`} onClick={() => patch({ count: n })}>
+                    {n === 0 ? 'Tất cả' : n}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <Button variant="gold" size="lg" fullWidth icon={<Play size={18} />} onClick={() => start()} disabled={total < minNeeded}>
+              Bắt đầu {modeLabel}
+            </Button>
+          </section>
+
+          {hardest.length > 0 && (
+            <section className="ss-card ss-hard">
+              <h2>Hay sai nhất</h2>
+              <ul>
+                {hardest.map(({ w, wrong }) => (
+                  <li key={w.id}>
+                    <button onClick={() => speak(w.kana)} title="Nghe phát âm" lang="ja" className="ss-hard-jp">
+                      {w.kanji || w.kana}
+                    </button>
+                    <span className="ss-hard-sub">
+                      {w.kanji && (
+                        <span lang="ja" className="ss-hard-kana">
+                          {w.kana}
+                        </span>
+                      )}
+                      <span>{w.meaningVi}</span>
+                    </span>
+                    <span className="ss-hard-n">sai {wrong} lần</span>
+                  </li>
+                ))}
+              </ul>
+              <button className="ss-hard-link" onClick={() => chooseFilter('hard')} disabled={settings.filter === 'hard'}>
+                {settings.filter === 'hard' ? 'Đang luyện nhóm Hay sai' : 'Luyện nhóm Hay sai →'}
+              </button>
+            </section>
+          )}
+        </aside>
       </div>
     </div>
   )

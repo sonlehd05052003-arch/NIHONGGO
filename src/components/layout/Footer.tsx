@@ -1,5 +1,6 @@
 import React from 'react'
 import { OCEAN_CREDIT } from '@/services/oceanSound'
+import tamaFace from '@/assets/tama-face.svg'
 import './Footer.css'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -11,12 +12,13 @@ const CREDITS: { label: string; href: string; license: string }[] = [
   { label: `Tiếng sóng: ${OCEAN_CREDIT.author}`, href: OCEAN_CREDIT.url, license: OCEAN_CREDIT.license },
 ]
 
-export const Footer: React.FC = () => {
+/** onOpenAbout: mở trang giới thiệu (không truyền khi đang ở chính trang đó) */
+export const Footer: React.FC<{ onOpenAbout?: () => void }> = ({ onOpenAbout }) => {
   return (
     <footer className="footer-container">
       <div className="footer-inner">
         <div className="footer-brand">
-          <div className="footer-logo">日</div>
+          <img className="footer-logo" src={tamaFace} alt="" width={44} height={36} />
           <div>
             <p className="footer-name">
               Nihon<span>Go</span>
@@ -29,6 +31,19 @@ export const Footer: React.FC = () => {
         <div className="footer-credits">
           <span className="footer-credits-title">Tài liệu</span>
           <ul>
+            {onOpenAbout && (
+              <li>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenAbout()
+                  }}
+                >
+                  Giới thiệu NihonGo
+                </a>
+              </li>
+            )}
             <li>
               <a href="/n5/">Bài học tiếng Nhật N5</a>
             </li>

@@ -1,0 +1,52 @@
+/* Nút lên đầu trang: góc phải dưới, chỉ desktop */
+.scroll-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 40;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #1c2763;
+  background: #2f3e8f;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1c2763, 0 10px 24px rgba(35, 32, 46, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.scroll-top.show:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1c2763, 0 14px 28px rgba(35, 32, 46, 0.22);
+}
+.scroll-top.show:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1c2763, 0 4px 10px rgba(35, 32, 46, 0.18);
+}
+.scroll-top:focus-visible {
+  outline: 3px solid var(--color-gold, #f5b700);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .scroll-top {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    transition: none;
+  }
+}

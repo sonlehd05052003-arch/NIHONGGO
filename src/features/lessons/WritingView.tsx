@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
-import { CheckCircle2, XCircle, Lightbulb, Volume2, RotateCcw, ArrowRight, PenLine } from 'lucide-react'
+import { Lightbulb, Volume2, RotateCcw, ArrowRight } from 'lucide-react'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
@@ -155,7 +156,10 @@ export const WritingView: React.FC<{ lessonId: string; exercises: WritingExercis
       <div className="writing">
         {filterBar}
         <div className={`wr-result ${correct === queue.length ? 'perfect' : ''}`}>
-          <PenLine size={28} />
+          <Mascot
+            mood={correct === queue.length ? 'happy' : correct / queue.length >= 0.5 ? 'hello' : 'oops'}
+            size={110}
+          />
           <h3>
             Đúng {correct}/{queue.length} câu{correct === queue.length ? ' — xuất sắc! 🎉' : ''}
           </h3>
@@ -265,8 +269,8 @@ export const WritingView: React.FC<{ lessonId: string; exercises: WritingExercis
 
         {answer && (
           <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
+            <Mascot mood={answer.ok ? 'happy' : answer.close ? 'think' : 'oops'} size={64} still className="wr-mascot" />
             <p className="wr-verdict">
-              {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
               {answer.ok
                 ? answer.overridden
                   ? 'Đã tính là đúng'

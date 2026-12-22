@@ -7,6 +7,14 @@ import { EMPTY_PROGRESS, mergeProgress } from '@/services/progressMerge'
 import { dayKey as today, isDue, isMastered, nextSrs } from '@/services/srs'
 import type { ProgressState, SkillStat, WordProgress } from '@/types'
 
+/** Cộng một lượt vào nhật ký ngày, chỉ giữ 120 ngày gần nhất */
+function bumpLog(log: Record<string, number> | undefined, d: string): Record<string, number> {
+  const next = { ...log, [d]: (log?.[d] ?? 0) + 1 }
+  const keys = Object.keys(next).sort()
+  for (const k of keys.slice(0, Math.max(0, keys.length - 120))) delete next[k]
+  return next
+}
+
 function computeStreak(days: string[]): number {
   const set = new Set(days)
   const d = new Date()
@@ -152,6 +160,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             },
             studyDays: prev.studyDays.includes(d) ? prev.studyDays : [...prev.studyDays, d].slice(-400),
             daily: { date: d, count: count + 1 },
+            dayLog: bumpLog(prev.dayLog, d),
           }
         }),
       recordAnswer: (id, correct) => {
@@ -163,7 +172,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setProgress((prev) => {
           const t = today()
           const count = prev.daily?.date === t ? prev.daily.count : 0
-          return { ...prev, daily: { date: t, count: count + 1 } }
+          return { ...prev, daily: { date: t, count: count + 1 }, dayLog: bumpLog(prev.dayLog, t) }
         })
       },
       recordSkills: (scope, results) =>

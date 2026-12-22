@@ -1,19 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Dumbbell, Search } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useBackLayer } from '@/hooks/useBackLayer'
 import { LESSONS, UNITS } from '@/services/lessons'
-import { kanjiStatus as statusOf, loadKanji, type KanjiItem } from '@/services/kanji'
+import { kanjiStatus as statusOf, loadKanji, type KanjiItem, type KanjiStatus } from '@/services/kanji'
 import { foldVi } from '@/services/vocabularyService'
 import { romajiToHira } from '@/services/sentenceCheck'
 
 const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
 import { KanjiQuiz } from './KanjiQuiz'
-import { KanjiDetail, KanjiTile } from './KanjiDetail'
+import { KanjiPanel, KanjiTile } from './KanjiDetail'
+import '@/features/vocabulary/VocabularyPage.css'
 import './KanjiPage.css'
 import { LEVEL } from '@/services/course'
+
+type StatusFilter = 'all' | KanjiStatus
+
+const STATUS_TABS: { id: StatusFilter; label: string }[] = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'new', label: 'Chưa học' },
+  { id: 'learning', label: 'Đang học' },
+  { id: 'good', label: 'Nhớ tốt' },
+]
 
 interface QuizSpec {
   title: string
@@ -27,7 +36,15 @@ export const KanjiPage: React.FC = () => {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<string | null>(null)
   const [quiz, setQuiz] = useSessionState<QuizSpec | null>('nihongo_kanji_quiz', null)
+  const [stFilter, setStFilter] = useSessionState<StatusFilter>('nihongo_kanji_status', 'all')
   useBackLayer(!!open, () => setOpen(null), 3)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
   useBackLayer(!!quiz, () => setQuiz(null), 4)
 
   useEffect(() => {
@@ -68,7 +85,11 @@ export const KanjiPage: React.FC = () => {
 
   const byChar = new Map(all.map((k) => [k.c, k]))
   const n5 = all.filter((k) => k.n5)
-  const n5Good = n5.filter((k) => statusOf(getKanji(k.c)) === 'good').length
+  const stOf = (k: KanjiItem) => statusOf(getKanji(k.c))
+  const counts = { all: n5.length, new: 0, learning: 0, good: 0 } as Record<StatusFilter, number>
+  for (const k of n5) counts[stOf(k)]++
+  const pct = n5.length ? Math.round((counts.good / n5.length) * 100) : 0
+  const keep = (k: KanjiItem) => stFilter === 'all' || stOf(k) === stFilter
   const openItem = open ? byChar.get(open) : undefined
 
   if (quiz) {
@@ -80,113 +101,137 @@ export const KanjiPage: React.FC = () => {
     )
   }
 
-  const tile = (k: KanjiItem) => <KanjiTile key={k.c} k={k} status={statusOf(getKanji(k.c))} onOpen={() => setOpen(k.c)} />
+  const tile = (k: KanjiItem) => (
+    <KanjiTile key={k.c} k={k} status={stOf(k)} on={open === k.c} onOpen={() => setOpen(open === k.c ? null : k.c)} />
+  )
+
+  const lessonCards = (lessons: typeof LESSONS) =>
+    lessons.map((l) => {
+      const num = LESSONS.indexOf(l) + 1
+      const ks = byLesson.get(num) ?? []
+      const main = ks.filter((k) => k.n5)
+      const others = ks.filter((k) => !k.n5)
+      const shownMain = main.filter(keep)
+      const shownOthers = showOthers ? others.filter(keep) : []
+      if (!shownMain.length && !shownOthers.length) return null
+      const practice = main.length ? main : others
+      const good = main.filter((k) => stOf(k) === 'good').length
+      return (
+        <div key={l.id} className="kj-lesson">
+          <div className="kj-lesson-head">
+            <h3>
+              <span className="kj-lesson-num">Bài {num}</span>
+              <span className="kj-lesson-name">{l.title}</span>
+            </h3>
+            {practice.length > 0 && (
+              <button
+                className="kj-practice"
+                title="Luyện chữ Hán bài này"
+                onClick={() => setQuiz({ title: `Chữ Hán bài ${num}`, chars: (showOthers ? ks : practice).map((k) => k.c) })}
+              >
+                <Dumbbell size={15} /> Luyện
+              </button>
+            )}
+          </div>
+          {main.length > 0 && (
+            <div className="kj-lesson-meter">
+              <div className="kj-bar">
+                <i style={{ width: `${(good / main.length) * 100}%` }} />
+              </div>
+              <span>
+                {good}/{main.length} nhớ tốt
+              </span>
+            </div>
+          )}
+          {shownMain.length > 0 && <div className="kj-grid">{shownMain.map(tile)}</div>}
+          {shownOthers.length > 0 && (
+            <div className="kj-others">
+              <span className="kj-others-label">Chữ khác trong bài</span>
+              <div className="kj-grid sm">{shownOthers.map(tile)}</div>
+            </div>
+          )}
+        </div>
+      )
+    })
 
   return (
-    <div className="kj-container kj-wide">
-      <header>
-        <h1 className="kj-title">Tra cứu chữ Hán</h1>
-        <p className="kj-sub">
-          <b>{n5.length}</b> chữ Hán {LEVEL} xếp theo bài đầu tiên có từ chứa chữ đó — đã nhớ tốt <b>{n5Good}</b> / {n5.length}.
-          Chữ Hán được học ở bước <b>Chữ Hán</b> trong từng bài và ôn cùng từ vựng ở mục <b>Ôn tập hôm nay</b>; trang này để
-          tra cứu. Chữ ngoài {LEVEL} trong từ vựng ({all.length - n5.length} chữ) chỉ để tham khảo.
-        </p>
-      </header>
+    <div className="kj-container kj-wide kj-look">
+      <div className="vocab-header">
+        <div>
+          <h2 className="vocab-title">Chữ Hán JLPT {LEVEL}</h2>
+          <p className="vocab-sub">
+            {n5.length} chữ · nhớ tốt <b>{counts.good}</b> ({pct}%) · xếp theo bài đầu tiên có từ chứa chữ đó
+          </p>
+        </div>
+        <div className="level-filter-bar">
+          {STATUS_TABS.map((t) => (
+            <button key={t.id} className={`filter-btn kj-st-btn st-${t.id} ${stFilter === t.id ? 'active' : ''}`} onClick={() => setStFilter(t.id)}>
+              {t.label} <span className="kj-st-count">{counts[t.id]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="kj-toolbar">
-        <label className="kj-search">
-          <Search size={16} />
+        <div className="search-bar-wrapper kj-search-wrap">
+          <Search size={18} className="search-icon" />
           <input
+            className="search-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm chữ, âm Hán Việt, nghĩa, âm đọc…"
+            placeholder="Tìm chữ, Hán Việt, nghĩa, âm đọc…"
+            title="Gõ chữ Hán, âm Hán Việt, nghĩa tiếng Việt hoặc âm đọc (nichi, にち)"
           />
-        </label>
+        </div>
         <label className="kj-check">
           <input type="checkbox" checked={showOthers} onChange={(e) => setShowOthers(e.target.checked)} />
           Hiện chữ ngoài {LEVEL}
         </label>
       </div>
 
-      <div className="kj-legend">
-        <span className="st-new">Chưa học</span>
-        <span className="st-learning">Đang học</span>
-        <span className="st-good">Nhớ tốt</span>
-        <span className="other">Ngoài {LEVEL}</span>
-      </div>
-
-      {filtered ? (
-        <section className="kj-lesson">
-          <div className="kj-lesson-head">
-            <h3>Kết quả tìm kiếm ({filtered.length})</h3>
-          </div>
-          <div className="kj-grid">{filtered.map(tile)}</div>
-        </section>
-      ) : (
-        UNITS.map((u) => {
-          const lessons = u.lessons.filter((l) => {
-            const ks = byLesson.get(LESSONS.indexOf(l) + 1) ?? []
-            return ks.some((k) => k.n5) || (showOthers && ks.length)
-          })
-          if (!lessons.length) return null
-          return (
-            <section key={u.unit} className="kj-unit">
-              <h2 className="kj-unit-title">{u.unit}</h2>
-              {lessons.map((l) => {
-                const num = LESSONS.indexOf(l) + 1
-                const ks = byLesson.get(num) ?? []
-                const main = ks.filter((k) => k.n5)
-                const others = ks.filter((k) => !k.n5)
-                const practice = main.length ? main : others
-                return (
-                  <div key={l.id} className="kj-lesson">
-                    <div className="kj-lesson-head">
-                      <h3>
-                        <span className="kj-lesson-num">Bài {num}</span> {l.title}
-                      </h3>
-                      {(main.length > 0 || showOthers) && practice.length > 0 && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          icon={<Dumbbell size={15} />}
-                          onClick={() =>
-                            setQuiz({ title: `Chữ Hán bài ${num}`, chars: (showOthers ? ks : practice).map((k) => k.c) })
-                          }
-                        >
-                          Luyện tập
-                        </Button>
-                      )}
-                    </div>
-                    {main.length > 0 && <div className="kj-grid">{main.map(tile)}</div>}
-                    {showOthers && others.length > 0 && (
-                      <div className="kj-others">
-                        <span className="kj-others-label">Chữ khác trong bài</span>
-                        <div className="kj-grid sm">{others.map(tile)}</div>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
+      <div className={`vc-layout ${openItem ? 'has-panel' : ''}`}>
+        <div className="kj-list">
+          {filtered ? (
+            <section className="kj-unit">
+              <h2 className="kj-unit-title">Kết quả tìm kiếm ({filtered.length})</h2>
+              {filtered.length ? (
+                <div className="kj-lesson">
+                  <div className="kj-grid">{filtered.map(tile)}</div>
+                </div>
+              ) : (
+                <p className="kj-empty">Không thấy chữ nào khớp “{query.trim()}”.</p>
+              )}
             </section>
-          )
-        })
-      )}
+          ) : (
+            UNITS.map((u) => {
+              const cards = lessonCards(u.lessons).filter(Boolean)
+              if (!cards.length) return null
+              return (
+                <section key={u.unit} className="kj-unit">
+                  <h2 className="kj-unit-title">{u.unit}</h2>
+                  <div className="kj-lessons">{cards}</div>
+                </section>
+              )
+            })
+          )}
 
-      <p className="kj-credit">
-        Âm On/Kun: KANJIDIC (© EDRDG, CC BY-SA 4.0) qua kanji-data. Thứ tự nét: KanjiVG (© Ulrich Apel, CC BY-SA 3.0).
-      </p>
+          <p className="kj-credit">
+            Âm On/Kun: KANJIDIC (© EDRDG, CC BY-SA 4.0) qua kanji-data. Thứ tự nét: KanjiVG (© Ulrich Apel, CC BY-SA 3.0).
+          </p>
+        </div>
 
-      {openItem && (
-        <KanjiDetail
-          k={openItem}
-          onClose={() => setOpen(null)}
-          onPractice={() => {
-            setOpen(null)
-            setQuiz({ title: `Chữ ${openItem.c}`, chars: [openItem.c] })
-          }}
-        />
-      )}
+        {openItem && (
+          <KanjiPanel
+            key={openItem.c}
+            k={openItem}
+            onClose={() => setOpen(null)}
+            onPractice={() => {
+              setOpen(null)
+              setQuiz({ title: `Chữ ${openItem.c}`, chars: [openItem.c] })
+            }}
+          />
+        )}
+      </div>
     </div>
   )
 }
-

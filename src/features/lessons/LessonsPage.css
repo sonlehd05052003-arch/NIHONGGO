@@ -160,17 +160,86 @@
 }
 
 .ld-unit {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ld-unit button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ld-unit button:hover {
+  color: var(--color-primary-text);
+  text-decoration: underline;
 }
 
 .ld-title {
-  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
-  font-weight: 800;
-  line-height: 1.25;
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.lessons-container.ld-page {
+  max-width: 1180px;
+  padding: 28px 28px 64px;
+}
+
+.ld-top > .icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.ld-learn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.ld-learn-bar .ld-hint {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+}
+
+.ld-view {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+}
+
+.ld-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ld-view button.on {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(35, 32, 46, 0.12);
 }
 
 .ld-top .chip {
@@ -233,10 +302,10 @@
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 8px;
-  padding: 6px;
+  padding: 8px 8px 12px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-subtle);
 }
 
 .ld-step {
@@ -260,6 +329,7 @@
 .ld-step.active {
   background: var(--color-primary);
   color: #fff;
+  box-shadow: 0 4px 0 var(--color-primary-shadow);
 }
 
 .ld-step-num {
@@ -274,7 +344,7 @@
 }
 
 .ld-step.done .ld-step-num {
-  background: #22c55e;
+  background: var(--color-matcha);
   color: #fff;
 }
 
@@ -2469,5 +2539,236 @@
   .ld-step > svg,
   .ld-step > .ld-step-kanji {
     display: none;
+  }
+}
+
+/* Hết bài ôn: Tama ngủ */
+.review-empty-mascot {
+  margin: 8px 0 24px;
+}
+
+@media (max-width: 600px) {
+  .lessons-container.ld-page {
+    padding: 18px 14px 48px;
+  }
+  .ld-view button {
+    padding: 6px 10px;
+  }
+}
+
+/* =====================================================================
+   Giao diện mới: Viết câu (khung Mẫu câu bên trái, nhận xét có Tama)
+   ===================================================================== */
+.wr-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.wr-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.gr-aside {
+  position: sticky;
+  top: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+.gr-aside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gr-aside-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.gr-aside-tabs {
+  display: flex;
+  gap: 4px;
+}
+.gr-aside-tabs button {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-subtle);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.gr-aside-tabs button.on {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+.gr-aside-pattern {
+  margin: 4px 0 0;
+  font-family: var(--font-japanese);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.gr-aside-meaning {
+  margin: 0;
+  color: var(--text-muted);
+}
+.gr-aside-structure {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.gr-aside-explain {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+.gr-aside-examples {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1.5px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gr-aside-examples li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gr-aside-examples button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-japanese);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+}
+.gr-aside-examples button:hover {
+  color: var(--color-primary-text);
+}
+.gr-aside-examples span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Bốn phần của Viết câu: viên tròn */
+.ld-subtabs {
+  padding: 0;
+  gap: 8px;
+  border: 0;
+  background: none;
+}
+.ld-subtab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.ld-subtab.active {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-page);
+}
+.ld-subtab.done:not(.active) {
+  color: var(--color-matcha-text);
+}
+
+/* Thẻ câu hỏi + nhận xét có Tama */
+.wr-card {
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: none;
+}
+.wr-card .type-input {
+  font-size: 1.2rem;
+}
+.wr-feedback {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 8px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+}
+.wr-feedback > * {
+  grid-column: 2;
+}
+.wr-feedback > .wr-mascot {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.wr-feedback > .wr-actions {
+  grid-column: 1 / -1;
+}
+.wr-feedback.ok {
+  background: var(--color-matcha-soft);
+  border-color: color-mix(in srgb, var(--color-matcha) 40%, transparent);
+}
+.wr-feedback.bad {
+  background: var(--color-sakura);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+.wr-verdict {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.wr-feedback.ok .wr-verdict {
+  color: var(--color-matcha-text);
+}
+.wr-feedback.bad .wr-verdict {
+  color: var(--color-primary-text);
+}
+.wr-result {
+  border: 1.5px solid var(--border-subtle);
+  background: radial-gradient(circle at 50% 0%, var(--color-sakura) 0, transparent 65%), var(--bg-surface);
+}
+
+@media (max-width: 1100px) {
+  .wr-layout {
+    grid-template-columns: 1fr;
+  }
+  .wr-layout > .gr-aside {
+    position: static;
+    max-height: none;
+    order: 2;
+  }
+}
+@media (max-width: 600px) {
+  .wr-feedback {
+    padding: 14px;
+    column-gap: 10px;
+  }
+  .wr-feedback > .wr-mascot {
+    width: 48px;
+    height: 48px;
   }
 }

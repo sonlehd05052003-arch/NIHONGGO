@@ -1,3 +1,235 @@
+/*
+ * Khung điều hướng
+ * - ≥ 1200px: thanh bên rộng (biểu tượng + chữ)
+ * - 901–1199px: thanh bên hẹp (chỉ biểu tượng)
+ * - ≤ 900px: không có thanh bên; thanh trên cùng có logo + thanh dưới 5 mục
+ */
+:root {
+  --sidebar-w: 0px;
+}
+
+@media (min-width: 901px) {
+  :root {
+    --sidebar-w: 88px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --sidebar-w: 248px;
+  }
+}
+
+/* Chừa chỗ cho thanh bên cố định */
+.app-layout {
+  padding-left: var(--sidebar-w);
+}
+
+/* ---------- Logo ---------- */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 36px;
+  flex: none;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.brand-highlight {
+  color: var(--color-primary);
+}
+
+/* ---------- Mục điều hướng (dùng chung cho thanh bên và thanh dưới) ---------- */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.nav-link.active {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+
+.nav-link-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg-page);
+}
+
+/* Số ở cuối dòng: chỉ dùng ở thanh bên rộng */
+.nav-count {
+  display: none;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+@media (min-width: 1200px) {
+  .sidebar .nav-count {
+    display: inline-block;
+  }
+  .sidebar .nav-badge {
+    display: none;
+  }
+}
+
+/* ---------- Thanh bên ---------- */
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 110;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 18px 14px 20px;
+    background: var(--bg-page);
+    border-right: 1.5px solid var(--border-strong);
+    overflow-y: auto;
+  }
+  .sidebar .navbar-brand {
+    padding: 4px 6px;
+  }
+  .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sidebar-sub {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .sidebar-level {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-subtle);
+  }
+  .sidebar-level-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .sidebar-level-xp {
+    color: var(--text-muted);
+  }
+  /* Trên máy tính, cấp đã ở thanh bên */
+  .navbar-container .nav-level,
+  .navbar-brand-mobile {
+    display: none;
+  }
+}
+
+/* Thanh bên hẹp: chỉ biểu tượng */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .sidebar {
+    align-items: center;
+    padding: 18px 10px;
+  }
+  .sidebar .brand-title,
+  .sidebar .nav-link-label {
+    display: none;
+  }
+  .sidebar .navbar-brand {
+    padding: 4px 0;
+  }
+  .sidebar .nav-link {
+    justify-content: center;
+    padding: 12px;
+  }
+  .sidebar-level {
+    padding: 10px;
+    width: 100%;
+  }
+  .sidebar-level-row {
+    justify-content: center;
+  }
+  .sidebar-level-xp {
+    display: none;
+  }
+}
+
+/* Thanh cấp độ */
+.level-bar {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.level-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+  transition: width 0.4s ease;
+}
+
+/* ---------- Thanh trên cùng ---------- */
 .navbar-container {
   position: sticky;
   top: 0;
@@ -5,8 +237,7 @@
   background: var(--bg-surface-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: all var(--transition-normal);
+  border-bottom: 1.5px solid var(--border-subtle);
 }
 
 .navbar-inner {
@@ -16,87 +247,23 @@
   height: 68px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.navbar-brand {
-  display: flex;
-  align-items: center;
+  justify-content: flex-end;
   gap: 12px;
-  cursor: pointer;
-  user-select: none;
 }
 
-.logo-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, #e63946 0%, #b5171e 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-japanese);
-  font-weight: 700;
-  font-size: 1.4rem;
-  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-title {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: var(--text-main);
-}
-
-.brand-highlight {
-  color: var(--color-primary);
-}
-
-.brand-sub {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-}
-
-.navbar-menu {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: all var(--transition-fast);
-}
-
-.nav-link:hover {
-  color: var(--text-main);
-  background: var(--bg-surface);
-}
-
-.nav-link.active {
-  color: var(--color-primary);
-  background: var(--color-primary-light);
+.navbar-brand-mobile {
+  margin-right: auto;
 }
 
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.navbar-actions .account-btn {
+  white-space: nowrap;
 }
 
 .streak-badge {
@@ -104,25 +271,35 @@
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  padding: 6px 12px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: var(--radius-full);
-  background: rgba(249, 115, 22, 0.12);
-  color: #ea580c;
-  font-size: 0.85rem;
-  font-weight: 700;
-  border: 1px solid rgba(249, 115, 22, 0.25);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: 1.5px solid var(--border-subtle);
 }
 
 .streak-icon {
+  color: #ff7a1a;
+  fill: #ff7a1a;
   animation: pulse-flame 2s infinite ease-in-out;
 }
 
 @keyframes pulse-flame {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
   }
   50% {
     transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-icon {
+    animation: none;
   }
 }
 
@@ -136,12 +313,29 @@
   justify-content: center;
 }
 
-@media (max-width: 900px) {
-  .navbar-menu {
-    display: none;
-  }
+.nav-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
 }
 
+.nav-level-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav-level .level-bar {
+  width: 54px;
+  height: 7px;
+}
+
+/* ---------- Thanh dưới (điện thoại) ---------- */
 .bottom-nav {
   display: none;
 }
@@ -149,130 +343,50 @@
 @media (max-width: 900px) {
   .bottom-nav {
     display: grid;
-    /* Chia đều theo số mục (4 tab) — không cố định số cột */
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    gap: 4px;
+    gap: 2px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 100;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: var(--bg-surface-glass);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1.5px solid var(--border-subtle);
   }
   .bottom-nav .nav-link {
     flex-direction: column;
-    gap: 2px;
-    padding: 6px 4px;
-    font-size: 0.72rem;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 0.7rem;
     justify-content: center;
+    border-radius: 12px;
   }
-  .brand-sub {
-    display: none;
+  .bottom-nav .nav-link.active {
+    background: transparent;
+  }
+  .bottom-nav .nav-link.active .nav-link-icon {
+    background: var(--color-sakura);
+  }
+  .bottom-nav .nav-link-icon {
+    padding: 3px 14px;
+    border-radius: var(--radius-full);
+  }
+  .bottom-nav .nav-badge {
+    left: 28px;
   }
   body {
     padding-bottom: 68px;
   }
 }
 
-.nav-level {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-light);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-}
-
-.nav-level-num {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--color-accent);
-  white-space: nowrap;
-}
-
-.nav-level-bar {
-  width: 54px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: rgba(99, 102, 241, 0.2);
-  overflow: hidden;
-}
-
-.nav-level-bar span {
-  display: block;
-  height: 100%;
-  background: var(--color-accent);
-  transition: width 0.4s ease;
-}
-
 @media (max-width: 480px) {
-  .nav-level-bar {
+  .nav-level .level-bar {
     display: none;
   }
-  .navbar-actions {
-    gap: 6px;
-  }
-}
-
-/* Biểu tượng tab Kanji (chữ 字 thay cho icon) */
-.nav-kanji-icon {
-  font-family: var(--font-japanese);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 18px;
-  width: 18px;
-  text-align: center;
-}
-
-/* 5 tab: không cho chữ xuống dòng, thu gọn trên màn vừa */
-.nav-link,
-.brand-sub {
-  white-space: nowrap;
-}
-
-@media (min-width: 901px) and (max-width: 1200px) {
-  .navbar-menu {
-    gap: 2px;
-  }
-  .navbar-menu .nav-link {
-    padding: 8px 10px;
-  }
-  .brand-sub,
-  .nav-level-bar {
-    display: none;
-  }
-}
-
-@media (min-width: 901px) and (max-width: 960px) {
-  .navbar-menu .nav-link svg,
-  .navbar-menu .nav-kanji-icon {
-    display: none;
-  }
-}
-
-/* Điện thoại (tới 420px): chỉ giữ logo để thanh trên cùng thoáng */
-@media (max-width: 420px) {
-  .brand-text {
-    display: none;
-  }
-}
-
-.navbar-actions .account-btn {
-  white-space: nowrap;
-}
-
-/* Logo và nhóm nút bên phải luôn cách nhau, kể cả khi thanh bị chật */
-.navbar-inner {
-  gap: 12px;
-}
-.navbar-actions {
-  flex-shrink: 0;
 }
 
 /* Điện thoại: thu gọn các ô bên phải để thanh trên cùng thoáng hơn */
@@ -284,13 +398,12 @@
   .navbar-brand {
     gap: 8px;
   }
-  .logo-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 1.2rem;
+  .brand-logo {
+    width: 38px;
+    height: 31px;
   }
   .brand-title {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
   .navbar-actions {
     gap: 6px;
@@ -324,5 +437,107 @@
   }
   .navbar-actions .account-btn {
     height: 32px;
+  }
+}
+
+/* Điện thoại hẹp: chỉ giữ biểu tượng logo */
+@media (max-width: 420px) {
+  .navbar-brand-mobile .brand-title {
+    display: none;
+  }
+}
+
+/* Thẻ cấp bấm được: mở Thành tích */
+.sidebar-level,
+.nav-level {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-level:hover,
+.sidebar-level.active {
+  border-color: var(--color-gold) !important;
+}
+.nav-level {
+  border: 0;
+  background: none;
+}
+
+/* ---------- Thanh trên: các ô dạng viên thuốc theo giao diện mới (Tổng quan) ---------- */
+.navbar-actions {
+  gap: 10px;
+}
+
+.streak-badge,
+.nav-level,
+.theme-btn {
+  height: 44px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.streak-badge {
+  padding: 0 16px;
+  font-size: 1rem;
+}
+
+.nav-level {
+  padding: 0 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.nav-level-num {
+  font-size: 0.95rem;
+  color: var(--color-gold-text);
+}
+
+[data-theme='dark'] .nav-level-num {
+  color: #ffc94a;
+}
+
+.nav-level:hover,
+.theme-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-btn {
+  width: 44px;
+  border-radius: 50%;
+}
+
+.theme-btn:hover {
+  background: var(--bg-surface);
+}
+
+@media (max-width: 600px) {
+  .navbar-actions {
+    gap: 6px;
+  }
+  .streak-badge,
+  .nav-level,
+  .theme-btn {
+    height: 36px;
+  }
+  .streak-badge {
+    padding: 0 10px;
+    font-size: 0.85rem;
+  }
+  .nav-level {
+    padding: 0 10px;
+  }
+  .nav-level-num {
+    font-size: 0.82rem;
+  }
+  .theme-btn {
+    width: 36px;
+  }
+  .navbar-container .install-btn {
+    width: 36px;
+    height: 36px;
   }
 }

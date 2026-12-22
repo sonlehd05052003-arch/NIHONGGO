@@ -25,15 +25,8 @@
 
 .footer-logo {
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 36px;
+  width: 44px;
   height: 36px;
-  border-radius: var(--radius-md);
-  font-family: var(--font-japanese);
-  font-weight: 700;
-  color: #fff;
-  background: var(--color-primary);
 }
 
 .footer-name {

@@ -1,71 +1,129 @@
 import React from 'react'
-import { Sun, Moon, Flame, BookOpen, Search, Award, LayoutDashboard } from 'lucide-react'
+import { Sun, Moon, Flame, BookOpen, Search, Dumbbell, Home, RotateCcw, Sparkles } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
 import { InstallButton } from '@/components/layout/InstallButton'
 import { useProgress } from '@/hooks/useProgress'
 import { levelInfo } from '@/services/level'
+import tamaFace from '@/assets/tama-face.svg'
 import './Navbar.css'
 
-export type TabId = 'home' | 'lessons' | 'lookup' | 'study'
+export type TabId = 'about' | 'home' | 'lessons' | 'review' | 'study' | 'lookup' | 'achievements'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
   onToggleTheme: () => void
   currentTab: TabId
   onSelectTab: (tab: TabId) => void
+  /** Trang gốc khi bấm logo: Tổng quan (đã đăng nhập) hoặc Giới thiệu (khách) */
+  homeTab?: TabId
 }
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'lessons', label: 'Giáo trình', icon: <BookOpen size={18} /> },
-  { id: 'home', label: 'Tổng quan', icon: <LayoutDashboard size={18} /> },
-  { id: 'lookup', label: 'Tra cứu', icon: <Search size={18} /> },
-  { id: 'study', label: 'Tự luyện', icon: <Award size={18} /> },
+  { id: 'home', label: 'Tổng quan', icon: <Home size={22} /> },
+  { id: 'lessons', label: 'Giáo trình', icon: <BookOpen size={22} /> },
+  { id: 'review', label: 'Ôn tập', icon: <RotateCcw size={22} /> },
+  { id: 'study', label: 'Tự luyện', icon: <Dumbbell size={22} /> },
+  { id: 'lookup', label: 'Tra cứu', icon: <Search size={22} /> },
 ]
 
-export const Navbar: React.FC<NavbarProps> = ({
-  theme,
-  onToggleTheme,
-  currentTab,
-  onSelectTab,
-}) => {
-  const { streak, xp } = useProgress()
+const Brand: React.FC<{ onClick: () => void; className?: string }> = ({ onClick, className = '' }) => (
+  <button type="button" className={`navbar-brand ${className}`} onClick={onClick} aria-label="NihonGo · Trang chính">
+    <img src={tamaFace} alt="" className="brand-logo" width={44} height={36} />
+    <span className="brand-title">
+      Nihon<span className="brand-highlight">Go</span>
+    </span>
+  </button>
+)
+
+/**
+ * Khung điều hướng: thanh bên trái (máy tính), thanh trên cùng (chuỗi ngày, tài khoản…)
+ * và thanh dưới (điện thoại). Cùng một danh sách 5 mục.
+ */
+export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab, onSelectTab, homeTab = 'home' }) => {
+  const { streak, xp, dueIds, kanjiDue } = useProgress()
   const lv = levelInfo(xp)
+  const due = dueIds.length + kanjiDue.length
 
   const links = TABS.map((t) => (
     <button
       key={t.id}
+      type="button"
       className={`nav-link ${currentTab === t.id ? 'active' : ''}`}
+      aria-current={currentTab === t.id ? 'page' : undefined}
       onClick={() => onSelectTab(t.id)}
+      title={t.label}
     >
-      {t.icon}
-      <span>{t.label}</span>
+      <span className="nav-link-icon">
+        {t.icon}
+        {t.id === 'review' && due > 0 && (
+          <span className="nav-badge" aria-label={`${due} mục cần ôn`}>
+            {due > 99 ? '99+' : due}
+          </span>
+        )}
+      </span>
+      <span className="nav-link-label">{t.label}</span>
+      {t.id === 'review' && due > 0 && (
+        <span className="nav-count" aria-hidden="true">
+          {due > 99 ? '99+' : due}
+        </span>
+      )}
     </button>
   ))
 
+  const levelTitle = `Cấp ${lv.level} · ${lv.current}/${lv.needed} XP tới cấp tiếp theo`
+
   return (
     <>
+      <aside className="sidebar" aria-label="Thanh điều hướng">
+        <Brand onClick={() => onSelectTab(homeTab)} />
+        <nav className="sidebar-menu" aria-label="Mục chính">
+          {links}
+        </nav>
+        <nav className="sidebar-menu sidebar-sub" aria-label="Khác">
+          <button
+            type="button"
+            className={`nav-link ${currentTab === 'about' ? 'active' : ''}`}
+            aria-current={currentTab === 'about' ? 'page' : undefined}
+            onClick={() => onSelectTab('about')}
+            title="Giới thiệu NihonGo"
+          >
+            <span className="nav-link-icon">
+              <Sparkles size={22} />
+            </span>
+            <span className="nav-link-label">Giới thiệu</span>
+          </button>
+        </nav>
+        <button
+          type="button"
+          className={`sidebar-level ${currentTab === 'achievements' ? 'active' : ''}`}
+          title={`${levelTitle} · Xem thành tích`}
+          onClick={() => onSelectTab('achievements')}
+        >
+          <div className="sidebar-level-row">
+            <span>Cấp {lv.level}</span>
+            <span className="sidebar-level-xp">
+              {lv.current}/{lv.needed} XP
+            </span>
+          </div>
+          <span className="level-bar">
+            <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
+          </span>
+        </button>
+      </aside>
+
       <header className="navbar-container">
         <div className="navbar-inner">
-          <div className="navbar-brand" onClick={() => onSelectTab('lessons')}>
-            <div className="logo-icon">日</div>
-            <div className="brand-text">
-              <span className="brand-title">
-                Nihon<span className="brand-highlight">Go</span>
-              </span>
-              <span className="brand-sub">日本語マスター</span>
-            </div>
-          </div>
-
-          <nav className="navbar-menu">{links}</nav>
-
+          <Brand onClick={() => onSelectTab(homeTab)} className="navbar-brand-mobile" />
           <div className="navbar-actions">
-            <div className="nav-level" title={`Cấp ${lv.level} · ${lv.current}/${lv.needed} XP tới cấp tiếp theo`}>
-              <span className="nav-level-num">Lv {lv.level}</span>
-              <span className="nav-level-bar">
+            <button type="button" className="nav-level" title={`${levelTitle} · Xem thành tích`} onClick={() => onSelectTab('achievements')}>
+              <span className="nav-level-num">
+                <span aria-hidden="true">⭐</span> Cấp {lv.level}
+              </span>
+              <span className="level-bar">
                 <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
               </span>
-            </div>
+            </button>
             <InstallButton />
             <div className="streak-badge" title="Chuỗi ngày học liên tục">
               <Flame size={18} className="streak-icon" />
@@ -87,7 +145,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
       </header>
-      <nav className="bottom-nav">{links}</nav>
+
+      <nav className="bottom-nav" aria-label="Mục chính">
+        {links}
+      </nav>
     </>
   )
 }

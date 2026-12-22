@@ -45,3 +45,49 @@
   font-family: var(--font-japanese);
   font-size: 16px;
 }
+
+/* Giao diện mới: tiêu đề + công tắc Từ vựng / Chữ Hán dạng nút đỏ */
+.lookup-bar {
+  max-width: 1180px;
+  padding: 28px 28px 0;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lookup-head span {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.lookup-head h1 {
+  margin: 2px 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.lookup-switch {
+  padding: 5px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+}
+.lookup-switch button {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.lookup-switch button.on {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--color-primary-shadow);
+}
+@media (max-width: 600px) {
+  .lookup-bar {
+    padding: 18px 14px 0;
+  }
+  .lookup-switch {
+    width: 100%;
+  }
+  .lookup-switch button {
+    flex: 1;
+    justify-content: center;
+  }
+}

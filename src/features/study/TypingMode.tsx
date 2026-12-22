@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, XCircle, Lightbulb, Volume2 } from 'lucide-react'
+import { Lightbulb, Volume2 } from 'lucide-react'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Button } from '@/components/ui/Button'
 import { useProgress } from '@/hooks/useProgress'
 import { WordImage } from '@/components/ui/WordImage'
@@ -200,7 +201,7 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
         ) : (
           <div ref={resultRef} className={`type-result ${status}`}>
             <div className="type-result-head">
-              {status === 'correct' ? <CheckCircle2 size={22} /> : <XCircle size={22} />}
+              <Mascot mood={status === 'correct' ? 'happy' : 'oops'} size={56} still className="ans-mascot" />
               <span>{status === 'correct' ? 'Chính xác!' : 'Chưa đúng, đáp án là:'}</span>
             </div>
             {status === 'correct' && form && (

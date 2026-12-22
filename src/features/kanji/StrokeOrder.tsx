@@ -11,7 +11,7 @@ interface StrokeData {
 
 const cache = new Map<string, Promise<StrokeData>>()
 
-function loadStrokes(c: string): Promise<StrokeData> {
+export function loadStrokes(c: string): Promise<StrokeData> {
   const hex = c.codePointAt(0)!.toString(16).padStart(5, '0')
   let p = cache.get(hex)
   if (!p) {

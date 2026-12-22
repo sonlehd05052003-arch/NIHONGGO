@@ -2,7 +2,7 @@ import React from 'react'
 import './Button.css'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
+  variant?: 'primary' | 'gold' | 'secondary' | 'outline' | 'ghost'
   size?: 'sm' | 'md' | 'lg'
   icon?: React.ReactNode
   fullWidth?: boolean

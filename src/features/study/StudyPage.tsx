@@ -12,6 +12,7 @@ import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
 import { LEVEL } from '@/services/course'
 import { useBackLayer } from '@/hooks/useBackLayer'
+import { GamesView } from '@/features/games/GamesView'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode; tone: string }[] = [
   { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={24} />, tone: 'red' },
@@ -58,6 +59,7 @@ export const StudyPage: React.FC = () => {
   const { progress } = useProgress()
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
+  const [tab, setTab] = useLocalStorage<'modes' | 'games'>('nihongo_study_tab', 'modes')
   const [session, setSession] = useState<Session | null>(null)
   useBackLayer(!!session, () => {
     setSession(null)
@@ -123,6 +125,23 @@ export const StudyPage: React.FC = () => {
     )
   }
 
+  const tabs = (
+    <div className="ss-tabs" role="tablist" aria-label="Cách tự luyện">
+      <button role="tab" aria-selected={tab === 'modes'} className={`chip ${tab === 'modes' ? 'active' : ''}`} onClick={() => setTab('modes')}>
+        Luyện theo cách
+      </button>
+      <button role="tab" aria-selected={tab === 'games'} className={`chip ${tab === 'games' ? 'active' : ''}`} onClick={() => setTab('games')}>
+        Trò chơi
+      </button>
+    </div>
+  )
+  if (tab === 'games')
+    return (
+      <div className="study-container ss">
+        <GamesView tabs={tabs} />
+      </div>
+    )
+
   const total = Math.min(settings.count || pool.length, pool.length, mode === 'listen' ? LISTEN_MAX : Infinity)
   const minNeeded = mode === 'match' ? 2 : 1
   const modeLabel = MODES.find((m) => m.id === mode)?.label ?? ''
@@ -141,6 +160,7 @@ export const StudyPage: React.FC = () => {
         <span>Tự luyện · {LEVEL}</span>
         <h1>Luyện theo ý bạn</h1>
       </header>
+      {tabs}
 
       <div className="ss-layout">
         <div className="ss-main">

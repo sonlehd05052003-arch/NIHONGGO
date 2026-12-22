@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Brain, Check, ChevronRight, ClipboardCheck, GraduationCap, Play, Star, Trophy, CalendarClock } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, CalendarClock, Check, Clock, Flag, Star, Trophy } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Mascot } from '@/components/mascot/Mascot'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useKanjiList } from '@/hooks/useKanjiList'
 import type { KanjiItem } from '@/services/kanji'
@@ -15,17 +17,15 @@ import { ReviewList } from './ReviewList'
 import { ExamView } from '@/features/exam/ExamView'
 import { JLPT_SCALE, MOCK_MINUTES } from '@/services/jlptExam'
 import { COURSE, LEVEL, MOCK_KEY, unitKey } from '@/services/course'
-import { COURSE_GROUPS, PHOTO_CREDITS, PHOTO_PLACES, photoStyle, unitPhoto } from '@/courses/registry'
+import { PHOTO_CREDITS, PHOTO_PLACES, photoStyle, unitPhoto } from '@/courses/registry'
 import '@/features/courses/CoursesPage.css'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useBackLayer } from '@/hooks/useBackLayer'
 import './LessonsPage.css'
+import './Roadmap.css'
 
-const REVIEW_MODES: { mode: StudyMode; label: string }[] = [
-  { mode: 'quiz', label: 'Trắc nghiệm' },
-  { mode: 'typing', label: 'Gõ đáp án' },
-  { mode: 'flashcard', label: 'Thẻ ghi nhớ' },
-]
+/** Ba phần của đề thi thử */
+const MOCK_PARTS = ['文字・語彙', '文法・読解', '聴解']
 
 interface Props {
   /** Về danh mục khoá học */
@@ -73,6 +73,9 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
   )
   const nextLesson = LESSONS.find((l) => !stats.get(l.id)!.done) ?? LESSONS[LESSONS.length - 1]
   const doneCount = LESSONS.filter((l) => stats.get(l.id)!.done).length
+  /** Chương chứa bài tiếp theo; chương đang xem trên lộ trình (mặc định chương đó) */
+  const nextUnit = UNITS.findIndex((u) => u.lessons.includes(nextLesson))
+  const [viewUnit, setViewUnit] = useSessionState<number | null>('nihongo_view_unit', null)
 
   // Số từ đến hạn ngày mai (để người học biết trước khối lượng)
   const tomorrowCount = useMemo(() => {
@@ -205,184 +208,218 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
       />
     )
 
+  const unitIdx = Math.min(Math.max(viewUnit ?? nextUnit, 0), UNITS.length - 1)
+  const { unit, lessons } = UNITS[unitIdx]
+  const unitScore = examScore(unitKey(unitIdx))
+  const unitDone = lessons.filter((l) => stats.get(l.id)!.done).length
+  const unitState = unitDone === lessons.length ? 'done' : unitIdx === nextUnit ? 'now' : unitDone > 0 ? 'now' : 'todo'
+  const unitsDone = UNITS.filter((u) => u.lessons.every((l) => stats.get(l.id)!.done)).length
+  const wordsLearned = LESSONS.reduce((n, l) => n + stats.get(l.id)!.learned, 0)
+  const mockBest = examScore(MOCK_KEY)
+  const pickUnit = (i: number) => {
+    setViewUnit(i)
+    document.getElementById('gt-unit')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
-    <div className="lessons-container">
-      <nav className="course-crumbs" aria-label="Vị trí">
-        <button onClick={onOpenCatalog}>Giáo trình</button>
-        <ChevronRight size={14} aria-hidden="true" />
-        <span>{COURSE_GROUPS.find((g) => g.id === COURSE.group)?.title}</span>
-        <ChevronRight size={14} aria-hidden="true" />
-        <b>{COURSE.name}</b>
-      </nav>
-
-      <section className="course-banner" style={photoStyle(COURSE.photo)}>
-        <span className="photo-place">{PHOTO_PLACES[COURSE.photo]}</span>
-        <div className="course-banner-inner">
-          <span className="course-banner-glyph jp">{COURSE.glyph}</span>
-          <div className="course-banner-main">
-            <div className="course-banner-title">
-              <h1>{COURSE.name}</h1>
-              {COURSE.status === 'growing' && <span className="course-tag">Đang bổ sung</span>}
-            </div>
-            <p>
-              {LESSONS.length} bài nhỏ theo chủ đề · mỗi bài ~12 từ, có câu ví dụ, mẹo nhớ và bài đọc.
-            </p>
-            <span className="course-banner-next">
-              {doneCount === LESSONS.length ? 'Đã học hết · bài cuối' : 'Bài tiếp theo'}:{' '}
-              <b>
-                Bài {LESSONS.indexOf(nextLesson) + 1} · {nextLesson.title}
-              </b>
-            </span>
-            {COURSE.status === 'growing' && (
-              <span className="course-banner-note">
-                Các bài tiếp theo sẽ được thêm dần và giữ nguyên tiến độ của bạn.
-              </span>
-            )}
-            <div className="cc-progress">
-              <span className="cc-bar">
-                <span style={{ width: `${(doneCount / LESSONS.length) * 100}%` }} />
-              </span>
-              <span>
-                {doneCount}/{LESSONS.length} bài
-              </span>
-            </div>
-          </div>
-          <button className="courses-btn primary" onClick={() => openLesson(nextLesson.id)}>
-            <Play size={16} /> Học tiếp
+    <div className="lessons-container gt">
+      <header className="gt-head">
+        <div>
+          <button className="gt-crumb" onClick={onOpenCatalog}>
+            Giáo trình
           </button>
+          <h1>
+            {COURSE.name}
+            {COURSE.status === 'growing' && <span className="gt-tag">Đang bổ sung</span>}
+          </h1>
         </div>
-      </section>
+        <button className="gt-switch" onClick={onOpenCatalog}>
+          <ArrowLeftRight size={16} /> Đổi khoá
+        </button>
+      </header>
 
-      <div className="rm-quick">
-        <section className="rm-card review">
-          <div className="rm-card-head">
-            <span className="rm-icon">
-              <Brain size={22} />
+      <div className="gt-top">
+        <section className="gt-unit" id="gt-unit" aria-labelledby="gt-unit-title">
+          <div className="gt-unit-photo" style={photoStyle(unitPhoto(COURSE, unit, unitIdx))}>
+            <span className="photo-place">{PHOTO_PLACES[unitPhoto(COURSE, unit, unitIdx)]}</span>
+            <div className="gt-unit-text">
+              <span className={`gt-state ${unitState}`}>
+                {unitState === 'done' ? 'Đã xong' : unitState === 'now' ? 'Đang học' : 'Chưa học'}
+              </span>
+              <h2 id="gt-unit-title">
+                Chương {unitIdx + 1} · {unit}
+              </h2>
+            </div>
+            <span className="gt-unit-count">
+              {unitDone}/{lessons.length} bài
             </span>
-            <div className="rm-card-text">
-              <h2>Ôn tập hôm nay</h2>
-              <p title="Trả lời đúng: hẹn ôn lại sau 1 → 3 → 7 → 14 → 30 → 60 ngày. Sai thì ôn lại ngay hôm nay.">
-                {dueTotal > 0 ? (
-                  <>
-                    {dueIds.length > 0 && <b>{dueIds.length} từ</b>}
-                    {dueIds.length > 0 && dueKanji.length > 0 && ' và '}
-                    {dueKanji.length > 0 && <b>{dueKanji.length} chữ Hán</b>} sắp quên cần ôn
-                  </>
-                ) : (
-                  <>
-                    Không có mục nào đến hạn
-                    {tomorrowCount > 0 && (
-                      <span className="review-muted">
-                        {' '}
-                        · <CalendarClock size={13} /> mai {tomorrowCount} mục
+          </div>
+
+          <ol className="gt-rows">
+            {lessons.map((l) => {
+              const s = stats.get(l.id)!
+              const n = LESSONS.indexOf(l) + 1
+              const state = s.done ? 'done' : l.id === nextLesson.id ? 'now' : 'todo'
+              return (
+                <li key={l.id}>
+                  <button className={`gt-row ${state}`} data-return={l.id} onClick={() => openLesson(l.id)}>
+                    <span className="gt-dot">{s.done ? <Check size={22} strokeWidth={3} /> : n}</span>
+                    <span className="gt-row-main">
+                      <span className="gt-row-title">
+                        Bài {n} · {l.title}
+                      </span>
+                      <span className="gt-row-sub">
+                        {state === 'todo' && s.learned === 0 ? `${s.total} từ` : `${s.learned}/${s.total} từ đã học`}
+                      </span>
+                    </span>
+                    {s.stars > 0 && (
+                      <span className="gt-stars" title="⭐ học 80% · ⭐ học hết · ⭐ bài đọc đúng hết">
+                        {[0, 1, 2].map((i) => (
+                          <Star key={i} size={14} className={i < s.stars ? 'on' : ''} fill="currentColor" />
+                        ))}
                       </span>
                     )}
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-          <div className="rm-card-foot">
-            <div className="rm-chips" role="group" aria-label="Cách ôn">
-              {REVIEW_MODES.map((m) => (
-                <button
-                  key={m.mode}
-                  className={reviewMode === m.mode ? 'on' : ''}
-                  aria-pressed={reviewMode === m.mode}
-                  onClick={() => setReviewMode(m.mode)}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-            <button className="courses-btn primary sm" onClick={() => openReview(true)} disabled={dueTotal === 0}>
-              <Play size={15} /> Ôn ngay
-            </button>
-          </div>
+                    {state === 'now' ? (
+                      <span className="gt-go">{s.learned > 0 ? 'Học tiếp' : 'Bắt đầu'}</span>
+                    ) : (
+                      <ArrowRight size={18} className="gt-arrow" aria-hidden="true" />
+                    )}
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+
+          <button
+            className={`gt-test ${unitScore !== undefined && unitScore >= JLPT_SCALE.pass ? 'pass' : ''}`}
+            data-return={`exam-${unitIdx}`}
+            onClick={() => openExam(unitIdx)}
+            title={`Bài kiểm tra theo cấu trúc đề JLPT ${LEVEL}, mỗi lần một đề mới`}
+          >
+            <span className="gt-test-icon">
+              <Flag size={20} />
+            </span>
+            <span className="gt-row-main">
+              <span className="gt-row-title">Kiểm tra chương {unitIdx + 1}</span>
+              <span className="gt-row-sub">
+                {unitDone < lessons.length
+                  ? `Nên làm sau khi xong ${lessons.length} bài · thang 180 điểm như đề thật`
+                  : 'Đề kiểu JLPT: từ vựng, ngữ pháp · đọc, nghe · thang 180 điểm'}
+              </span>
+            </span>
+            <span className="gt-test-score">{unitScore !== undefined ? `${unitScore}/180` : 'Làm bài'}</span>
+          </button>
         </section>
 
-        <section className="rm-card mock">
-          <div className="rm-card-head">
-            <span className="rm-icon">
-              <GraduationCap size={22} />
-            </span>
-            <div className="rm-card-text">
-              <h2>Thi thử JLPT {LEVEL}</h2>
-              <p>
-                3 phần · {MOCK_MINUTES[0]} + {MOCK_MINUTES[1]} + {MOCK_MINUTES[2]} phút · thang 180, mỗi lần một đề mới
-              </p>
-            </div>
-          </div>
-          <div className="rm-card-foot">
-            <span className="rm-score">
-              Điểm cao nhất: <b>{examScore(MOCK_KEY) !== undefined ? `${examScore(MOCK_KEY)}/180` : 'chưa làm'}</b>
-            </span>
-            <button className="courses-btn sm" onClick={() => openExam('mock')}>
-              <Play size={15} /> Vào thi
-            </button>
-          </div>
-        </section>
-      </div>
-
-      {UNITS.map(({ unit, lessons }, ui) => {
-        const score = examScore(unitKey(ui))
-        const unitDone = lessons.filter((l) => stats.get(l.id)!.done).length
-        return (
-          <section key={unit} className="unit-card">
-            <div className="unit-photo" style={photoStyle(unitPhoto(COURSE, unit, ui))}>
-              <span className="unit-photo-text">
-                <small>CHƯƠNG {ui + 1}</small>
-                <strong>{unit}</strong>
-              </span>
-              <span className="unit-photo-meta">
-                {unitDone}/{lessons.length} bài
-              </span>
-            </div>
-            <ol className="lesson-rows">
-              {lessons.map((l) => {
-                const s = stats.get(l.id)!
-                const n = LESSONS.indexOf(l) + 1
-                const state = s.done ? 'done' : l.id === nextLesson.id ? 'now' : 'todo'
-                return (
-                  <li key={l.id}>
-                    <button className={`lesson-row ${state}`} data-return={l.id} onClick={() => openLesson(l.id)}>
-                      <span className="lr-dot">{s.done ? <Check size={18} strokeWidth={3} /> : n}</span>
-                      <span className="lr-main">
-                        <span className="lr-title">{l.title}</span>
-                        <span className="lr-sub">
-                          {s.learned}/{s.total} từ
-                          <span className="lr-stars" title="⭐ học 80% · ⭐ học hết · ⭐ bài đọc đúng hết">
-                            {[0, 1, 2].map((i) => (
-                              <Star key={i} size={12} className={i < s.stars ? 'on' : ''} fill="currentColor" />
-                            ))}
-                          </span>
+        <aside className="gt-side">
+          <section className="gt-card gt-review">
+            <div className="gt-review-head">
+              <Mascot mood={dueTotal > 0 ? 'think' : 'sleep'} size={64} still />
+              <div>
+                <h2>Ôn tập</h2>
+                <p>
+                  {dueTotal > 0 ? (
+                    <>
+                      {dueIds.length > 0 && <b>{dueIds.length} từ</b>}
+                      {dueIds.length > 0 && dueKanji.length > 0 && ' và '}
+                      {dueKanji.length > 0 && <b>{dueKanji.length} chữ Hán</b>} sắp quên
+                    </>
+                  ) : (
+                    <>
+                      Hôm nay không có mục nào đến hạn
+                      {tomorrowCount > 0 && (
+                        <span className="gt-muted">
+                          {' '}
+                          · <CalendarClock size={13} /> mai {tomorrowCount} mục
                         </span>
-                      </span>
-                      <span className="lr-cta">{state === 'done' ? 'Ôn lại' : state === 'now' ? 'Học tiếp' : 'Bắt đầu'}</span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ol>
-            <button
-              className={`unit-test-row ${score !== undefined && score >= JLPT_SCALE.pass ? 'pass' : ''}`}
-              data-return={`exam-${ui}`}
-              onClick={() => openExam(ui)}
-              title={`Bài kiểm tra theo cấu trúc đề JLPT ${LEVEL}, mỗi lần một đề mới`}
-            >
-              <span className="lr-dot">
-                <ClipboardCheck size={18} />
-              </span>
-              <span className="lr-main">
-                <span className="lr-title">Kiểm tra chương {ui + 1}</span>
-                <span className="lr-sub">Đề kiểu JLPT 3 phần: từ vựng, ngữ pháp · đọc, nghe</span>
-              </span>
-              <span className="lr-score">{score !== undefined ? `${score}/180` : 'Chưa làm'}</span>
-              <span className="lr-cta">Làm bài</span>
+                      )}
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <Button variant="gold" fullWidth onClick={() => openReview(true)} disabled={dueTotal === 0}>
+              Ôn ngay
+            </Button>
+          </section>
+
+          <section className="gt-card gt-mock">
+            <span className="gt-mock-tag">Thi thử</span>
+            <h2>Đề JLPT {LEVEL} đầy đủ</h2>
+            <ul>
+              {MOCK_PARTS.map((p, i) => (
+                <li key={p}>
+                  <Clock size={15} aria-hidden="true" />
+                  <span className="jp">{p}</span> · {MOCK_MINUTES[i]} phút
+                </li>
+              ))}
+            </ul>
+            <p>
+              Đỗ: từ {JLPT_SCALE.pass}/180 điểm
+              {mockBest !== undefined && (
+                <>
+                  {' '}
+                  · cao nhất <b>{mockBest}</b>
+                </>
+              )}
+            </p>
+            <button className="gt-mock-btn" onClick={() => openExam('mock')}>
+              Vào thi
             </button>
           </section>
-        )
-      })}
+
+          <section className="gt-card gt-progress">
+            <div className="gt-progress-head">
+              <h2>Tiến độ {LEVEL}</h2>
+              <b>
+                {doneCount}/{LESSONS.length}
+              </b>
+            </div>
+            <span className="gt-bar">
+              <span style={{ width: `${(doneCount / LESSONS.length) * 100}%` }} />
+            </span>
+            <p>
+              {unitsDone} chương đã xong · {wordsLearned} từ đã học
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <h2 className="gt-section">Các chương</h2>
+      <div className="gt-units">
+        {UNITS.map((u, i) => {
+          const done = u.lessons.filter((l) => stats.get(l.id)!.done).length
+          const all = done === u.lessons.length
+          const photo = unitPhoto(COURSE, u.unit, i)
+          return (
+            <button
+              key={u.unit}
+              className={`gt-unit-card${i === unitIdx ? ' on' : ''}${all ? ' done' : ''}`}
+              aria-pressed={i === unitIdx}
+              onClick={() => pickUnit(i)}
+            >
+              <span className="gt-unit-card-photo" style={photoStyle(photo)}>
+                {all && (
+                  <span className="gt-done-tag">
+                    <Check size={13} strokeWidth={3} /> Xong
+                  </span>
+                )}
+                {!all && i === nextUnit && <span className="gt-now-tag">Đang học</span>}
+              </span>
+              <span className="gt-unit-card-body">
+                <small>Chương {i + 1}</small>
+                <b>{u.unit}</b>
+                <span className="gt-unit-card-bar">
+                  <span className="gt-bar">
+                    <span style={{ width: `${(done / u.lessons.length) * 100}%` }} />
+                  </span>
+                  {done}/{u.lessons.length}
+                </span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
 
       {doneCount === LESSONS.length && (
         <p className="all-done">

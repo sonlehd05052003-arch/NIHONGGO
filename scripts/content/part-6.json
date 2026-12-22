@@ -42,7 +42,7 @@
     "n5-528": { "jp": "{父|ちち}は{毎朝|まいあさ}{早|はや}く{起|お}きます。", "vi": "Bố tôi dậy sớm mỗi sáng.", "tip": "Hán Việt: TẢO. 早い = SỚM (thời gian). Khác 速い = NHANH (tốc độ). ↔ 遅い." },
     "n5-507": { "jp": "{昨日|きのう}は{遅|おそ}く{寝|ね}ました。", "vi": "Hôm qua tôi ngủ muộn.", "tip": "Hán Việt: TRÌ. Hai nghĩa: muộn (↔ 早い) và chậm (↔ 速い). 遅く寝る = ngủ muộn." },
     "n5-529": { "jp": "{電車|でんしゃ}はバスより{速|はや}いです。", "vi": "Tàu điện nhanh hơn xe buýt.", "tip": "Hán Việt: TỐC (tốc độ). 速い = nhanh về tốc độ; 早い = sớm. ↔ 遅い." },
-    "n5-530": { "jp": "この{部屋|へや}は{広|ひろ}くて{明|あか}るいです。", "vi": "Căn phòng này rộng và sáng sủa.", "tip": "Hán Việt: QUẢNG. Tính từ い. ↔ 狭い." },
+    "n5-530": { "jp": "この{部屋|へや}は{広|ひろ}いです。", "vi": "Căn phòng này rộng.", "tip": "Hán Việt: QUẢNG. Tính từ い. ↔ 狭い." },
     "n5-520": { "jp": "{私|わたし}のアパートは{狭|せま}いです。", "vi": "Căn hộ của tôi chật hẹp.", "tip": "Hán Việt: HIỆP (chật hẹp). Tính từ い. ↔ 広い." },
     "n5-497": { "jp": "{冬|ふゆ}は{厚|あつ}いコートを{着|き}ます。", "vi": "Mùa đông tôi mặc áo khoác dày.", "tip": "Hán Việt: HẬU (dày). Ba chữ あつい: 厚い (dày), 暑い (trời nóng), 熱い (vật nóng). ↔ 薄い (mỏng)." },
     "n5-531": { "jp": "この{木|き}はとても{太|ふと}いです。", "vi": "Cái cây này rất to (thân to).", "tip": "Hán Việt: THÁI. To, dày (thân cây, nét bút); người béo thường nói 太っている. ↔ 細い." },
@@ -99,7 +99,33 @@
     "n5-549": { "jp": "コーヒーはもう{結構|けっこう}です。", "vi": "Cà phê thì tôi đủ rồi (không cần nữa).", "tip": "Hán Việt: KẾT CẤU. もう結構です = đủ rồi, không cần (từ chối lịch sự). Còn nghĩa “khá”: 結構おいしい." },
     "n5-545": { "jp": "{京都|きょうと}でいろいろな{所|ところ}へ{行|い}きました。", "vi": "Tôi đã đi nhiều nơi ở Kyoto.", "tip": "Tính từ な: いろいろな＋N = nhiều loại, đa dạng. Kanji: 色々 (々 = lặp lại chữ trước)." },
     "n5-79": { "jp": "{兄|あに}と{私|わたし}は{同|おな}じ{学校|がっこう}です。", "vi": "Anh tôi và tôi học cùng một trường.", "tip": "Hán Việt: ĐỒNG. Bẫy: đứng trước danh từ KHÔNG có な: 同じ本 (không nói 同じな本)." },
-    "n5-327": { "jp": "それは{本当|ほんとう}ですか。", "vi": "Chuyện đó có thật không?", "tip": "Hán Việt: BẢN ĐƯƠNG. 本当ですか = Thật không? 本当に = thật sự (本当にありがとう)." }
+    "n5-327": { "jp": "それは{本当|ほんとう}ですか。", "vi": "Chuyện đó có thật không?", "tip": "Hán Việt: BẢN ĐƯƠNG. 本当ですか = Thật không? 本当に = thật sự (本当にありがとう)." },
+    "n5-605": { "jp": "{近|ちか}くに{友達|ともだち}がいます。", "vi": "Ở gần đây có bạn tôi.", "tip": "近く (danh từ) = chỗ gần, gần đây; từ tính từ 近い. 駅の近く = gần ga." },
+    "n5-606": { "jp": "{寒|さむ}いですから、{帽子|ぼうし}をかぶります。", "vi": "Trời lạnh nên tôi đội mũ.", "tip": "かぶる dùng cho thứ đội trên đầu (mũ, nón); thường viết bằng kana. Mặc áo: 着る; quần, giày: はく." },
+    "n5-607": { "jp": "ネクタイを{締|し}めます。", "vi": "Tôi thắt cà vạt.", "tip": "締める = thắt (cà vạt, dây lưng). Đồng âm với 閉める (đóng cửa) nhưng khác chữ Hán." },
+    "n5-608": { "jp": "{駅|えき}の{前|まえ}に{本屋|ほんや}があります。", "vi": "Trước ga có hiệu sách.", "tip": "本 (sách) + 屋 (cửa hàng) → hiệu sách. 〜屋 = cửa hàng bán…: 花屋, パン屋." },
+    "n5-609": { "jp": "{花屋|はなや}で{花|はな}を{買|か}いました。", "vi": "Tôi đã mua hoa ở tiệm hoa.", "tip": "花 (hoa) + 屋 (cửa hàng) → tiệm hoa. Cùng khuôn: 本屋 (hiệu sách)." },
+    "n5-610": { "jp": "{田中|たなか}さんはとても{親切|しんせつ}です。", "vi": "Anh Tanaka rất tốt bụng.", "tip": "Hán Việt: THÂN THIẾT. Tính từ な: 親切な人 = người tốt bụng, hay giúp đỡ người khác." },
+    "n5-611": { "jp": "{冬|ふゆ}は{雪|ゆき}が{降|ふ}ります。", "vi": "Mùa đông có tuyết rơi.", "tip": "Hán Việt: TUYẾT. Tuyết rơi: 雪が降ります (giống mưa: 雨が降ります)." },
+    "n5-612": { "jp": "{明日|あした}は{晴|は}れです。", "vi": "Ngày mai trời nắng.", "tip": "Danh từ của 晴れる (trời quang). Hay gặp trong dự báo thời tiết: 晴れ・曇り・雨." },
+    "n5-613": { "jp": "{青|あお}は{私|わたし}の{好|す}きな{色|いろ}です。", "vi": "Màu xanh là màu tôi thích.", "tip": "Danh từ chỉ màu; thêm い thành tính từ 青い. 青 gồm cả xanh dương và xanh lá (đèn xanh: 青信号)." },
+    "n5-614": { "jp": "{赤|あか}と{白|しろ}と、どちらがいいですか。", "vi": "Màu đỏ và màu trắng, bạn chọn màu nào?", "tip": "Danh từ chỉ màu đỏ; tính từ là 赤い (赤い花 = bông hoa đỏ)." },
+    "n5-615": { "jp": "{白|しろ}はきれいな{色|いろ}です。", "vi": "Màu trắng là một màu đẹp.", "tip": "Danh từ chỉ màu trắng; tính từ là 白い. Hán Việt: BẠCH." },
+    "n5-616": { "jp": "{寝|ね}る{前|まえ}に{電気|でんき}を{消|け}します。", "vi": "Trước khi ngủ tôi tắt đèn.", "tip": "Tha động từ, dùng を: tắt đèn, tắt tivi, xoá chữ. Tự động từ: 消える (đèn tắt). Bật: つける." },
+    "n5-617": { "jp": "{遠|とお}くへ{行|い}きたいです。", "vi": "Tôi muốn đi đến nơi xa.", "tip": "遠く (danh từ) = nơi xa; từ tính từ 遠い. 遠くから来ました = đến từ nơi xa." },
+    "n5-618": { "jp": "この{道|みち}を{通|とお}って、{駅|えき}へ{行|い}きます。", "vi": "Tôi đi qua con đường này để đến ga.", "tip": "通る = đi qua (một con đường, một nơi). Trợ từ を chỉ nơi đi qua: 道を通ります." },
+    "n5-619": { "jp": "この{時計|とけい}の{値段|ねだん}はいくらですか。", "vi": "Cái đồng hồ này giá bao nhiêu?", "tip": "Hán Việt: TRỊ ĐOẠN – giá cả. Hỏi giá thường nói ngắn: いくらですか." },
+    "n5-620": { "jp": "おつりは{三百円|さんびゃくえん}です。", "vi": "Tiền thừa là 300 yên.", "tip": "おつり = tiền thối lại khi trả dư. Chữ Hán là お釣り nhưng thường viết bằng kana." },
+    "n5-621": { "jp": "{袋|ふくろ}に{入|い}れてください。", "vi": "Hãy cho vào túi giúp tôi.", "tip": "Hán Việt: ĐẠI – cái túi. Ở cửa hàng hay được hỏi: 袋はいりますか (có cần túi không?)." },
+    "n5-622": { "jp": "{雨|あめ}ですから、{傘|かさ}を{差|さ}します。", "vi": "Trời mưa nên tôi che ô.", "tip": "傘を差す = giương ô, che ô. Thường viết bằng kana: かさを さす." },
+    "n5-623": { "jp": "{大|おお}きな{家|いえ}に{住|す}みたいです。", "vi": "Tôi muốn sống trong một ngôi nhà lớn.", "tip": "大きな chỉ đứng trước danh từ: 大きな家 = 大きい家. Không nói 家は大きなです. Cặp: 小さな." },
+    "n5-624": { "jp": "{弟|おとうと}は{背|せ}が{低|ひく}いです。", "vi": "Em trai tôi thấp.", "tip": "Hán Việt: ĐÊ – thấp. Trái nghĩa: 高い (cao). Người thấp: 背が低い." },
+    "n5-625": { "jp": "この{本|ほん}は{薄|うす}いです。", "vi": "Cuốn sách này mỏng.", "tip": "Hán Việt: BẠC – mỏng; cũng dùng cho vị nhạt, màu nhạt. Trái nghĩa: 厚い (dày)." },
+    "n5-626": { "jp": "{富士山|ふじさん}は{有名|ゆうめい}な{山|やま}です。", "vi": "Núi Phú Sĩ là ngọn núi nổi tiếng.", "tip": "Hán Việt: HỮU DANH – có tên tuổi → nổi tiếng. Tính từ な: 有名な人." },
+    "n5-627": { "jp": "このテストは{易|やさ}しかったです。", "vi": "Bài kiểm tra này dễ.", "tip": "易しい = dễ; trái nghĩa 難しい. Đồng âm với 優しい (hiền, tốt bụng) nhưng khác chữ Hán." },
+    "n5-628": { "jp": "{私|わたし}は{歌|うた}が{下手|へた}です。", "vi": "Tôi hát dở.", "tip": "下手 = kém, dở (ở một kỹ năng); trái nghĩa 上手. Nói về mình thì khiêm tốn; chê người khác nên tránh." },
+    "n5-629": { "jp": "{田中|たなか}さんは{真面目|まじめ}な{学生|がくせい}です。", "vi": "Tanaka là một sinh viên chăm chỉ.", "tip": "真面目 = nghiêm túc, chăm chỉ. Thường viết bằng kana まじめ. Tính từ な: まじめな人." },
+    "n5-630": { "jp": "これは{私|わたし}の{傘|かさ}と{違|ちが}います。", "vi": "Cái này khác với ô của tôi.", "tip": "違う = khác; còn dùng để nói \"không phải, sai rồi\": いいえ、違います. Trái nghĩa: 同じ." }
   },
   "readings": {
     "L41": {
@@ -170,7 +196,7 @@
       ],
       "questions": [
         { "q": "Căn hộ mới của B thế nào?", "options": ["Gần ga và tiện lợi", "Xa ga", "Rất rộng"], "answer": 0 },
-        { "q": "Căn hộ trước có điểm gì bất tiện?", "options": ["Hẹp", "Xa công ty", "Tối"], "answer": 1 },
+        { "q": "Căn hộ trước có điểm gì không tốt?", "options": ["Hẹp", "Xa công ty", "Tối"], "answer": 1 },
         { "q": "Trước đây mỗi sáng B làm gì?", "options": ["Dậy muộn", "Đi xe buýt", "Dậy sớm và đi tàu nhanh"], "answer": 2 }
       ]
     },
@@ -189,7 +215,7 @@
       "questions": [
         { "q": "Món cà ri thế nào?", "options": ["Cay nhưng ngon", "Ngọt và dở", "Không cay"], "answer": 0 },
         { "q": "Món nào hơi dở?", "options": ["Cà ri", "Bánh ngọt", "Cà phê"], "answer": 2 },
-        { "q": "Nhân viên quán như thế nào?", "options": ["Lớn tuổi", "Trẻ và tử tế", "Ồn ào"], "answer": 1 }
+        { "q": "Nhân viên quán như thế nào?", "options": ["Lớn tuổi", "Trẻ và tử tế", "Không tử tế"], "answer": 1 }
       ]
     },
     "L46": {

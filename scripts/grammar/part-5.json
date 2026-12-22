@@ -152,8 +152,8 @@
       }
     ],
     "exercises": [
-      { "dir": "jv", "jp": "ここでたばこを{吸|す}わないでください。", "vi": "Xin đừng hút thuốc ở đây.",
-        "acceptVi": ["Đừng hút thuốc ở đây", "Vui lòng không hút thuốc ở đây", "Xin vui lòng đừng hút thuốc ở đây"] },
+      { "dir": "jv", "jp": "ここで{写真|しゃしん}を{撮|と}らないでください。", "vi": "Xin đừng chụp ảnh ở đây.",
+        "acceptVi": ["Đừng chụp ảnh ở đây", "Vui lòng không chụp ảnh ở đây", "Xin vui lòng đừng chụp hình ở đây"] },
       { "dir": "vj", "vi": "Xin đừng bật tivi.", "jp": "テレビをつけないでください。",
         "acceptJp": [], "hint": "つけます → つけない ＋ で ください" },
       { "dir": "jv", "jp": "{今日|きょう}は{洗濯|せんたく}しなければなりません。", "vi": "Hôm nay tôi phải giặt đồ.",

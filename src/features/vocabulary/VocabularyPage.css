@@ -355,7 +355,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-faint);
+  color: var(--text-muted);
   transition: all var(--transition-fast);
 }
 

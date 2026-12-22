@@ -217,9 +217,9 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
             <div className="type-meaning">{word.meaningVi}</div>
             <div className="type-actions">
               {status === 'wrong' && input && (
-                <Button type="button" variant="ghost" onClick={override}>
+                <button type="button" className="ad-link" onClick={override}>
                   Tôi đúng mà
-                </Button>
+                </button>
               )}
               <Button ref={nextRef} type="submit">
                 Tiếp tục <span className="kbd-hint">(Enter)</span>

@@ -152,6 +152,40 @@ input, textarea, select {
   font-family: inherit;
 }
 
+/* Nút dạng chữ phụ (Xoá hết, Tôi đúng mà, Xem gợi ý, Xem bài mẫu, Bỏ chỗ vừa điền…):
+   màu nhấn + nền nhạt để nhìn ra là nút, không chìm vào nền tối */
+.ad-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-light);
+  color: var(--color-accent-hover);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ad-link:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.22);
+}
+
+.ad-link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+[data-theme='dark'] .ad-link {
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.16);
+}
+
+[data-theme='dark'] .ad-link:hover:not(:disabled) {
+  background: rgba(129, 140, 248, 0.28);
+}
+
 /* Viền focus chỉ hiện khi điều hướng bằng bàn phím (Tab), không hiện khi bấm chuột */
 :focus {
   outline: none;

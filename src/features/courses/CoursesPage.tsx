@@ -12,12 +12,14 @@ import {
 } from '@/courses/registry'
 import { useCourseSummaries, type CourseSummary } from '@/courses/useCourseSummaries'
 import { COURSE, hasChosenCourse } from '@/services/course'
+import { KanaCard } from '@/features/kana/KanaCard'
 import './CoursesPage.css'
 
 interface Props {
   /** Vào học một khoá: Tổng quan hoặc thẳng lộ trình (khoá khác khoá đang học thì đổi khoá) */
   /** dest 'start': khoá chưa học → vào thẳng Bài 1 */
   onOpenCourse: (id: string, dest: 'home' | 'roadmap' | 'start') => void
+  onOpenKana: () => void
 }
 
 const pct = (s?: CourseSummary) => (s && s.lessons ? Math.round((s.done / s.lessons) * 100) : 0)
@@ -25,7 +27,7 @@ const pct = (s?: CourseSummary) => (s && s.lessons ? Math.round((s.done / s.less
 const facts = (c: CourseDef, s?: CourseSummary) =>
   !isPlayable(c) || !s ? [] : [`${s.lessons} bài`, `${s.units} chương`, `${s.words} từ`]
 
-export const CoursesPage: React.FC<Props> = ({ onOpenCourse }) => {
+export const CoursesPage: React.FC<Props> = ({ onOpenCourse, onOpenKana }) => {
   const sums = useCourseSummaries()
   const chosen = hasChosenCourse()
 
@@ -41,6 +43,14 @@ export const CoursesPage: React.FC<Props> = ({ onOpenCourse }) => {
           </p>
         </div>
         <span className="photo-place">{PHOTO_PLACES.inari}</span>
+      </section>
+
+      <section className="courses-group">
+        <div className="courses-group-head">
+          <h2>Bắt đầu từ số 0</h2>
+          <span>Chưa đọc được chữ Nhật? Học bảng chữ cái trước khi vào khoá N5</span>
+        </div>
+        <KanaCard onOpen={onOpenKana} />
       </section>
 
       {COURSE_GROUPS.map((g) => {

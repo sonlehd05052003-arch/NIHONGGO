@@ -1,3 +1,4 @@
+import { KanaCard } from '@/features/kana/KanaCard'
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, ArrowRight, CalendarClock, Check, Clock, Flag, Star, Trophy } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -30,9 +31,10 @@ const MOCK_PARTS = ['文字・語彙', '文法・読解', '聴解']
 interface Props {
   /** Về danh mục khoá học */
   onOpenCatalog: () => void
+  onOpenKana: () => void
 }
 
-export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
+export const LessonsPage: React.FC<Props> = ({ onOpenCatalog, onOpenKana }) => {
   const { get, progress, dueIds, reachedIds, kanjiDue } = useProgress()
   const allKanji = useKanjiList()
   const [openId, setOpenId] = useLocalStorage<string | null>('nihongo_open_lesson', null)
@@ -382,6 +384,8 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
               {unitsDone} chương đã xong · {wordsLearned} từ đã học
             </p>
           </section>
+
+          <KanaCard onOpen={onOpenKana} compact />
         </aside>
       </div>
 

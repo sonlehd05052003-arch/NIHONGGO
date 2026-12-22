@@ -7,6 +7,8 @@ import { LessonsPage } from '@/features/lessons/LessonsPage'
 import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
 import { ReviewPage } from '@/features/lessons/ReviewPage'
+import { KanaPage } from '@/features/kana/KanaPage'
+import { useSessionState } from '@/hooks/useSessionState'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
 import { chooseCourse, hasChosenCourse, takeStartFirstLesson } from '@/services/course'
@@ -42,6 +44,8 @@ export const App: React.FC = () => {
   const [showCatalog, setShowCatalog] = useState(false)
   /** Đã chọn khoá chưa (state để chọn khoá xong thì vẽ lại ngay, kể cả khi đang ở sẵn tab Giáo trình) */
   const [chosen, setChosen] = useState(hasChosenCourse)
+  /** Khoá Bảng chữ cái Kana (mở từ Giáo trình) */
+  const [kanaOpen, setKanaOpen] = useSessionState('nihongo_kana_open', false)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -49,6 +53,7 @@ export const App: React.FC = () => {
 
   const selectTab = (tab: TabId) => {
     setShowCatalog(false)
+    setKanaOpen(false)
     setCurrentTab(tab)
     window.scrollTo({ top: 0 })
   }
@@ -79,6 +84,14 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0 })
   }, 2)
   useBackLayer(chosen && currentTab !== 'home', () => selectTab('home'), 1)
+  useBackLayer(currentTab === 'lessons' && kanaOpen, () => {
+    setKanaOpen(false)
+    window.scrollTo({ top: 0 })
+  }, 3)
+  const openKana = () => {
+    setKanaOpen(true)
+    window.scrollTo({ top: 0 })
+  }
 
   return (
     <ProgressProvider>
@@ -111,10 +124,17 @@ export const App: React.FC = () => {
             />
           )}
           {currentTab === 'lessons' &&
-            (catalogOpen ? (
-              <CoursesPage onOpenCourse={openCourse} />
+            (kanaOpen ? (
+              <KanaPage
+                onBack={() => {
+                  setKanaOpen(false)
+                  window.scrollTo({ top: 0 })
+                }}
+              />
+            ) : catalogOpen ? (
+              <CoursesPage onOpenCourse={openCourse} onOpenKana={openKana} />
             ) : (
-              <LessonsPage onOpenCatalog={openCatalog} />
+              <LessonsPage onOpenCatalog={openCatalog} onOpenKana={openKana} />
             ))}
           {currentTab === 'review' && <ReviewPage onExit={() => selectTab('home')} />}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}

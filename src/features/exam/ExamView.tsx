@@ -162,6 +162,26 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const aid = cur && curPart ? answerId(curPart.id, cur.q) : ''
   const picked = aid ? (answers[aid] ?? null) : null
   const reveal = phase === 'result' || (mode === 'practice' && picked !== null)
+  /**
+   * Luyện tập: chọn xong thì đáp án đúng và lời giải hiện ở dưới, trên mobile thường bị thanh nút ghim che.
+   * Cuộn vừa đủ để lời giải nằm trên thanh nút (không cuộn nếu đã thấy).
+   */
+  const explainRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (phase !== 'run' || mode !== 'practice' || !reveal) return
+    const id = requestAnimationFrame(() => {
+      const el = explainRef.current
+      if (!el) return
+      const nav = document.querySelector('.ex-run .ex-nav')
+      const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight
+      const over = el.getBoundingClientRect().bottom - limit + 12
+      if (over > 0) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollBy({ top: over, behavior: reduce ? 'auto' : 'smooth' })
+      }
+    })
+    return () => cancelAnimationFrame(id)
+  }, [phase, mode, reveal, aid])
 
   // ------------------------------------------------------------ bắt đầu / nộp
   const start = async (m: Mode, only?: PracticeKey) => {
@@ -759,7 +779,20 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       </div>
 
       {reveal && (
-        <div className="ex-explain">
+        <div className="ex-explain" ref={explainRef}>
+          {mode === 'practice' && (
+            <p className={`ex-verdict ${picked === cur.q.answer ? 'ok' : 'bad'}`}>
+              {picked === cur.q.answer ? (
+                <>
+                  <CheckCircle2 size={17} /> Chính xác!
+                </>
+              ) : (
+                <>
+                  <XCircle size={17} /> Chưa đúng · đáp án đúng là {cur.q.answer + 1}
+                </>
+              )}
+            </p>
+          )}
           {cur.q.script && (
             <div className="ex-script">
               {cur.q.script.map((l, i) => (

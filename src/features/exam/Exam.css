@@ -458,6 +458,19 @@
 .ex-opt.dim {
   opacity: 0.55;
 }
+.ex-verdict {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 800;
+}
+.ex-verdict.ok {
+  color: #16a34a;
+}
+.ex-verdict.bad {
+  color: var(--color-primary);
+}
 .ex-explain {
   margin-top: 12px;
   padding: 12px 14px;
@@ -1005,6 +1018,17 @@
 .ex-side .ex-pal.done {
   background: color-mix(in srgb, var(--color-accent) 14%, var(--bg-surface));
   color: var(--color-accent);
+}
+/* Luyện tập: ô đã làm tô theo đúng / sai (phải đứng sau .done để không bị đè) */
+.ex-side .ex-pal.right {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #16a34a;
+}
+.ex-side .ex-pal.wrong {
+  background: var(--color-primary-light);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  color: var(--color-primary);
 }
 .ex-side .ex-pal.flag {
   border-color: var(--color-gold);

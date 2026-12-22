@@ -699,3 +699,303 @@
   gap: 6px;
   font-size: 1.05rem;
 }
+
+/* =====================================================================
+   Giao diện mới: màn làm bài hai cột (câu hỏi · bảng câu hỏi + phần thi)
+   ===================================================================== */
+.ex.ex-run {
+  max-width: 1180px;
+  padding: 16px 28px 60px;
+}
+.ex-run .ex-bar-top {
+  background: var(--bg-page);
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+.ex-run .ex-bar-top > .icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.ex-run .ex-bar-title > span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.ex-run .ex-timer {
+  padding: 8px 14px;
+  border: 0;
+  background: var(--text-main);
+  color: var(--bg-page);
+  font-size: 1.05rem;
+}
+.ex-run .ex-timer.low {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 18px;
+}
+.ex-main {
+  min-width: 0;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+}
+.ex-main .ex-group {
+  margin-top: 0;
+}
+.ex-main .ex-q {
+  background: var(--bg-soft);
+  border-color: transparent;
+  border-radius: 18px;
+}
+
+/* Đáp án: nút dày */
+.ex-run .ex-opt {
+  min-height: 60px;
+  border-radius: 16px;
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 0 var(--border-strong);
+}
+.ex-run .ex-opt:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+.ex-run .ex-opt:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+.ex-run .ex-opt.selected {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--bg-surface));
+  box-shadow: 0 4px 0 var(--color-accent);
+}
+.ex-run .ex-opt.selected .ex-opt-num {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.ex-run .ex-opt.correct {
+  border-color: var(--color-matcha);
+  background: var(--color-matcha-soft);
+  box-shadow: 0 4px 0 var(--color-matcha);
+}
+.ex-run .ex-opt.incorrect {
+  border-color: var(--color-primary);
+  background: var(--color-sakura);
+  box-shadow: 0 4px 0 var(--color-primary);
+}
+
+.ex-run .ex-nav {
+  padding-top: 16px;
+  border-top: 1.5px solid var(--border-subtle);
+}
+.ex-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.ex-flag.on {
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-text);
+}
+
+/* Cột phải */
+.ex-side {
+  position: sticky;
+  top: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ex-card {
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+}
+.ex-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+.ex-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ex-card-head span {
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.ex-side .ex-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+.ex-side .ex-pal {
+  min-width: 0;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  font-weight: 700;
+}
+.ex-side .ex-pal.done {
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--bg-surface));
+  color: var(--color-accent);
+}
+.ex-side .ex-pal.flag {
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
+  color: var(--color-gold-text);
+}
+.ex-side .ex-pal.cur {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+.ex-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ex-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.ex-legend .done::before {
+  background: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+}
+.ex-legend .flag::before {
+  background: var(--color-gold-soft);
+  border: 1.5px solid var(--color-gold);
+}
+.ex-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ex-parts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.ex-parts li.cur {
+  color: var(--text-main);
+}
+.ex-parts small {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ex-parts-num {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  background: var(--bg-sunken);
+}
+.ex-parts li.cur .ex-parts-num {
+  background: var(--color-accent);
+  color: #fff;
+}
+.ex-parts li.done .ex-parts-num {
+  background: var(--color-matcha);
+  color: #fff;
+}
+.ex-submit {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  font: inherit;
+  font-weight: 800;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--border-strong);
+}
+.ex-submit:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+@media (max-width: 1000px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+  .ex-side {
+    position: static;
+    order: -1;
+  }
+  .ex-side .ex-palette {
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  }
+  .ex-side .ex-card:has(.ex-parts),
+  .ex-submit {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .ex.ex-run {
+    padding: 8px 14px 48px;
+  }
+  .ex-main {
+    padding: 16px 14px;
+  }
+}
+.ex-run .ex-nav {
+  background: var(--bg-surface);
+}
+.ex-parts li > span[lang] {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.ex-parts small {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .ex-flag {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 600px) {
+  .ex-run .ex-bar-title > span {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}

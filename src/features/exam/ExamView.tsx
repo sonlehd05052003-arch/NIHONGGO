@@ -8,6 +8,7 @@ import {
   Dumbbell,
   Eye,
   EyeOff,
+  Flag,
   Headphones,
   Play,
   RotateCcw,
@@ -18,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Confetti } from '@/components/ui/Confetti'
 import { Ruby } from '@/components/ui/Ruby'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
@@ -127,6 +129,8 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const [deadline, setDeadline] = useSessionState<number | null>(`${k}_deadline`, null)
   /** Câu nghe đã phát (thi thử chỉ được nghe một lần như thi thật) */
   const [played, setPlayed] = useSessionState<string[]>(`${k}_played`, [])
+  /** Câu đánh dấu để xem lại trước khi nộp */
+  const [flags, setFlags] = useSessionState<string[]>(`${k}_flags`, [])
   const [furigana, setFurigana] = useLocalStorage(`nihongo_exam_furigana_${kind}`, kind === 'unit')
   const [loading, setLoading] = useState(false)
   const [avail, setAvail] = useState<Record<PracticeType, number> | null>(null)
@@ -161,6 +165,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
     setExam(e)
     setAnswers({})
     setPlayed([])
+    setFlags([])
     setMode(m)
     setPart(0)
     setIdx(0)
@@ -465,6 +470,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
           </div>
         ) : (
         <div className="ex-result">
+          <Mascot mood={result.pass ? 'happy' : 'oops'} size={120} />
           <span className="ex-kicker">{title}</span>
           <div className={`ex-total ${result.pass ? 'pass' : ''}`}>
             {result.total}
@@ -580,10 +586,23 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const canReplay = !strict || !played.includes(aid)
   const noJaVoice = !('speechSynthesis' in window) || (voices.loaded && !voices.ja)
   const lastPart = part === exam.parts.length - 1
+  const flagId = answerId(curPart.id, cur.q)
+  const flagged = flags.includes(flagId)
+  const toggleFlag = () => setFlags(flagged ? flags.filter((f) => f !== flagId) : [...flags, flagId])
+  const submitPart = () => {
+    const left = partQs.length - answered
+    if (ptype) {
+      if (!left || window.confirm(`Còn ${left} câu chưa làm. Xem kết quả?`)) finish()
+      return
+    }
+    const msg = lastPart ? 'Nộp bài?' : 'Kết thúc phần này và sang phần tiếp? Không quay lại được phần này.'
+    if (window.confirm(left > 0 ? `Còn ${left} câu chưa làm. ${msg}` : msg)) nextPart()
+  }
+  const submitLabel = ptype ? 'Xem kết quả' : lastPart ? 'Nộp bài' : 'Nộp phần này'
 
   // ============================================================ Làm bài
   return (
-    <div className={`ex ${fClass}`}>
+    <div className={`ex ex-run ${fClass}`}>
       <div className="ex-bar-top">
         <button
           className="icon-btn"
@@ -617,24 +636,8 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
         )}
       </div>
 
-      <div className="ex-palette">
-        {partQs.map((f, i) => {
-          const a = answers[answerId(curPart.id, f.q)]
-          const done = a !== undefined && a !== null
-          const res = mode === 'practice' && done ? (a === f.q.answer ? 'right' : 'wrong') : ''
-          return (
-            <button
-              key={i}
-              className={`ex-pal ${i === idx ? 'cur' : ''} ${done ? 'done' : ''} ${res}`}
-              onClick={() => setIdx(i)}
-              title={f.group.label}
-            >
-              {f.q.num}
-            </button>
-          )
-        })}
-      </div>
-
+      <div className="ex-layout">
+      <div className="ex-main">
       <div className="ex-group">
         {(!ptype || ptype.key === 'mixed') && (
           <span className="ex-mondai" lang="ja">
@@ -724,29 +727,71 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
           Câu trước
         </Button>
         <span className="ex-gap" />
-        <span className="ex-count">
-          Đã làm {answered}/{partQs.length}
-        </span>
+        <button className={`ex-flag ${flagged ? 'on' : ''}`} onClick={toggleFlag} aria-pressed={flagged}>
+          <Flag size={14} /> {flagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
+        </button>
+        <span className="ex-gap" />
         {idx < partQs.length - 1 ? (
           <Button icon={<ArrowRight size={16} />} onClick={() => setIdx(idx + 1)}>
             Câu tiếp
           </Button>
         ) : (
-          <Button
-            icon={<ArrowRight size={16} />}
-            onClick={() => {
-              const left = partQs.length - answered
-              if (ptype) {
-                if (!left || window.confirm(`Còn ${left} câu chưa làm. Xem kết quả?`)) finish()
-                return
-              }
-              const msg = lastPart ? 'Nộp bài?' : 'Kết thúc phần này và sang phần tiếp? Không quay lại được phần này.'
-              if (window.confirm(left > 0 ? `Còn ${left} câu chưa làm. ${msg}` : msg)) nextPart()
-            }}
-          >
-            {ptype ? 'Xem kết quả' : lastPart ? 'Nộp bài' : 'Sang phần tiếp'}
+          <Button icon={<ArrowRight size={16} />} onClick={submitPart}>
+            {submitLabel}
           </Button>
         )}
+      </div>
+      </div>
+
+      <aside className="ex-side">
+        <section className="ex-card">
+          <div className="ex-card-head">
+            <h2>Bảng câu hỏi</h2>
+            <span>
+              {answered}/{partQs.length}
+            </span>
+          </div>
+      <div className="ex-palette">
+        {partQs.map((f, i) => {
+          const a = answers[answerId(curPart.id, f.q)]
+          const done = a !== undefined && a !== null
+          const res = mode === 'practice' && done ? (a === f.q.answer ? 'right' : 'wrong') : ''
+          return (
+            <button
+              key={i}
+              className={`ex-pal ${i === idx ? 'cur' : ''} ${done ? 'done' : ''} ${res} ${flags.includes(answerId(curPart.id, f.q)) ? 'flag' : ''}`}
+              onClick={() => setIdx(i)}
+              title={f.group.label}
+            >
+              {f.q.num}
+            </button>
+          )
+        })}
+      </div>
+
+          <div className="ex-legend">
+            <span className="done">Đã làm</span>
+            <span className="flag">Xem lại</span>
+          </div>
+        </section>
+        {!ptype && (
+          <section className="ex-card">
+            <h2>{exam.parts.length} phần thi</h2>
+            <ol className="ex-parts">
+              {exam.parts.map((p, i) => (
+                <li key={p.id} className={i === part ? 'cur' : i < part ? 'done' : ''}>
+                  <span className="ex-parts-num">{i < part ? <CheckCircle2 size={14} /> : i + 1}</span>
+                  <span lang="ja">{p.title}</span>
+                  <small>{p.minutes} phút</small>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        <button className="ex-submit" onClick={submitPart}>
+          {submitLabel}
+        </button>
+      </aside>
       </div>
     </div>
   )

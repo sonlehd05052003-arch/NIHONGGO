@@ -46,6 +46,8 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
   }
   const daily = mergeDaily(a.daily, b.daily)
   if (daily) out.daily = daily
+  const dayLog = maxMap(a.dayLog, b.dayLog)
+  if (dayLog) out.dayLog = dayLog
   return out
 }
 

@@ -51,6 +51,8 @@ export interface ProgressState {
   xp?: number
   /** Số lượt ôn trong ngày, để tính mục tiêu hằng ngày */
   daily?: { date: string; count: number }
+  /** Số lượt ôn từng ngày (giữ ~120 ngày gần nhất), để vẽ lịch học đậm / nhạt */
+  dayLog?: Record<string, number>
   /** Điểm cao nhất phần đọc hiểu của từng bài (0..1) */
   readings?: Record<string, number>
   /** Điểm cao nhất phần viết câu của từng bài (0..1) */

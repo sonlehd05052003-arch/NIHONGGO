@@ -441,3 +441,20 @@
     display: none;
   }
 }
+
+/* Thẻ cấp bấm được: mở Thành tích */
+.sidebar-level,
+.nav-level {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-level:hover,
+.sidebar-level.active {
+  border-color: var(--color-gold) !important;
+}
+.nav-level {
+  border: 0;
+  background: none;
+}

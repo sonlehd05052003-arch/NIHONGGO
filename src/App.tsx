@@ -8,6 +8,7 @@ import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
 import { ReviewPage } from '@/features/lessons/ReviewPage'
 import { KanaPage } from '@/features/kana/KanaPage'
+import { AchievementsPage } from '@/features/achievements/AchievementsPage'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
@@ -26,7 +27,7 @@ const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').ma
 
 /** Tab cũ (trước khi gộp Tra cứu) → tab mới */
 const normalizeTab = (t: string): TabId =>
-  t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'review', 'lookup', 'study'] as const).find((x) => x === t) ?? 'home'
+  t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'review', 'lookup', 'study', 'achievements'] as const).find((x) => x === t) ?? 'home'
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useLocalStorage<ThemeMode>('nihongo_theme', prefersDark() ? 'dark' : 'light')
@@ -121,6 +122,7 @@ export const App: React.FC = () => {
                 openRoadmap()
               }}
               onNavigate={(t) => (t === 'kanji' ? openLookup('kanji') : t === 'lessons' ? openRoadmap() : selectTab(t))}
+              onOpenAchievements={() => selectTab('achievements')}
             />
           )}
           {currentTab === 'lessons' &&
@@ -139,6 +141,7 @@ export const App: React.FC = () => {
           {currentTab === 'review' && <ReviewPage onExit={() => selectTab('home')} />}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}
           {currentTab === 'study' && <StudyPage />}
+          {currentTab === 'achievements' && <AchievementsPage onBack={() => selectTab('home')} />}
         </main>
 
         <Footer />

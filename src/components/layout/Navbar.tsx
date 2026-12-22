@@ -8,7 +8,7 @@ import { levelInfo } from '@/services/level'
 import tamaFace from '@/assets/tama-face.svg'
 import './Navbar.css'
 
-export type TabId = 'home' | 'lessons' | 'review' | 'study' | 'lookup'
+export type TabId = 'home' | 'lessons' | 'review' | 'study' | 'lookup' | 'achievements'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
@@ -78,7 +78,12 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
         <nav className="sidebar-menu" aria-label="Mục chính">
           {links}
         </nav>
-        <div className="sidebar-level" title={levelTitle}>
+        <button
+          type="button"
+          className={`sidebar-level ${currentTab === 'achievements' ? 'active' : ''}`}
+          title={`${levelTitle} · Xem thành tích`}
+          onClick={() => onSelectTab('achievements')}
+        >
           <div className="sidebar-level-row">
             <span>Cấp {lv.level}</span>
             <span className="sidebar-level-xp">
@@ -88,19 +93,19 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
           <span className="level-bar">
             <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
           </span>
-        </div>
+        </button>
       </aside>
 
       <header className="navbar-container">
         <div className="navbar-inner">
           <Brand onClick={() => onSelectTab('home')} className="navbar-brand-mobile" />
           <div className="navbar-actions">
-            <div className="nav-level" title={levelTitle}>
+            <button type="button" className="nav-level" title={`${levelTitle} · Xem thành tích`} onClick={() => onSelectTab('achievements')}>
               <span className="nav-level-num">Cấp {lv.level}</span>
               <span className="level-bar">
                 <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
               </span>
-            </div>
+            </button>
             <InstallButton />
             <div className="streak-badge" title="Chuỗi ngày học liên tục">
               <Flame size={18} className="streak-icon" />

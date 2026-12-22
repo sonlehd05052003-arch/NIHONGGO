@@ -11,6 +11,7 @@ import { badgeDone, computeBadges, studyCalendar } from '@/services/achievements
 import { dayKey } from '@/services/srs'
 import { COURSE, LEVEL } from '@/services/course'
 import { StudyReport } from './StudyReport'
+import { KANA_KEY, KANA_TOTAL, kanaLearned, type KanaProgress } from '@/features/kana/KanaPage'
 import './HomePage.css'
 
 interface HomePageProps {
@@ -22,6 +23,7 @@ interface HomePageProps {
   onNavigate: (tab: 'lessons' | 'study' | 'kanji') => void
   /** Về trang Giáo trình để đổi khoá */
   onOpenCatalog: () => void
+  onOpenAchievements: () => void
   /** Mở tab Ôn tập */
   onOpenReview: () => void
   /** Mở thẳng một bài học */
@@ -47,6 +49,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onStartFirstLesson,
   onNavigate,
   onOpenCatalog,
+  onOpenAchievements,
   onOpenReview,
   onOpenLesson,
   onNavigateToLessons,
@@ -54,6 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { knownCount, streak, todayCount, dueIds, kanjiDue, progress, get } = useProgress()
   const { user } = useCloud()
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
+  const [kanaProg] = useLocalStorage<KanaProgress>(KANA_KEY, { h: [], k: [] })
 
   /** Chưa học từ nào: chỉ cần một lối vào rõ ràng (Bài 1) */
   const isNew = Object.keys(progress.words).length === 0 && todayCount === 0
@@ -86,8 +90,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         lessonsDone,
         lessonsTotal: LESSONS.length,
         wordsTotal: VOCABULARY.length,
+        kana: { h: kanaLearned(kanaProg, 'h'), k: kanaLearned(kanaProg, 'k'), total: KANA_TOTAL },
       }),
-    [progress, knownCount, lessonsDone],
+    [progress, knownCount, lessonsDone, kanaProg],
   )
   // Tối đa 3 huy hiệu đã mở + huy hiệu sắp mở nhất
   const earned = badges.filter(badgeDone)
@@ -249,7 +254,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         <section className="dash-card">
           <div className="dash-card-head">
             <h2>90 ngày qua</h2>
-            <span className="dash-muted">{studiedDays} ngày học</span>
+            <button className="dash-link" onClick={onOpenAchievements}>
+              {studiedDays} ngày học · Chi tiết
+            </button>
           </div>
           <div className="dash-heat" role="img" aria-label={`Đã học ${studiedDays} trong 91 ngày qua`}>
             {calendar.map((d) => (
@@ -309,9 +316,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         <section className="dash-card">
           <div className="dash-card-head">
             <h2>Huy hiệu</h2>
-            <span className="dash-muted">
-              {earned.length}/{badges.length}
-            </span>
+            <button className="dash-link" onClick={onOpenAchievements}>
+              {earned.length}/{badges.length} · Xem tất cả
+            </button>
           </div>
           <div className="dash-badges">
             {shownBadges.map((b) => (

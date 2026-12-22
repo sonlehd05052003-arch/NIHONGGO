@@ -117,7 +117,9 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
           <Brand onClick={() => onSelectTab(homeTab)} className="navbar-brand-mobile" />
           <div className="navbar-actions">
             <button type="button" className="nav-level" title={`${levelTitle} · Xem thành tích`} onClick={() => onSelectTab('achievements')}>
-              <span className="nav-level-num">Cấp {lv.level}</span>
+              <span className="nav-level-num">
+                <span aria-hidden="true">⭐</span> Cấp {lv.level}
+              </span>
               <span className="level-bar">
                 <span style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
               </span>

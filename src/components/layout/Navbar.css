@@ -463,3 +463,81 @@
   border: 0;
   background: none;
 }
+
+/* ---------- Thanh trên: các ô dạng viên thuốc theo giao diện mới (Tổng quan) ---------- */
+.navbar-actions {
+  gap: 10px;
+}
+
+.streak-badge,
+.nav-level,
+.theme-btn {
+  height: 44px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.streak-badge {
+  padding: 0 16px;
+  font-size: 1rem;
+}
+
+.nav-level {
+  padding: 0 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.nav-level-num {
+  font-size: 0.95rem;
+  color: var(--color-gold-text);
+}
+
+[data-theme='dark'] .nav-level-num {
+  color: #ffc94a;
+}
+
+.nav-level:hover,
+.theme-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-btn {
+  width: 44px;
+  border-radius: 50%;
+}
+
+.theme-btn:hover {
+  background: var(--bg-surface);
+}
+
+@media (max-width: 600px) {
+  .navbar-actions {
+    gap: 6px;
+  }
+  .streak-badge,
+  .nav-level,
+  .theme-btn {
+    height: 36px;
+  }
+  .streak-badge {
+    padding: 0 10px;
+    font-size: 0.85rem;
+  }
+  .nav-level {
+    padding: 0 10px;
+  }
+  .nav-level-num {
+    font-size: 0.82rem;
+  }
+  .theme-btn {
+    width: 36px;
+  }
+  .navbar-container .install-btn {
+    width: 36px;
+    height: 36px;
+  }
+}

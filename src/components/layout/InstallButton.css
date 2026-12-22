@@ -1,29 +1,34 @@
 .install-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   white-space: nowrap;
-  height: 36px;
-  padding: 0 14px;
+  height: 44px;
+  padding: 0 16px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(230, 57, 70, 0.3);
-  background: var(--color-primary-light);
-  color: var(--color-primary);
+  border: 1.5px solid transparent;
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: background var(--transition-normal);
+  transition: background var(--transition-normal), transform var(--transition-fast);
+}
+
+[data-theme='dark'] .install-btn {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
 
 .install-btn:hover {
-  background: rgba(230, 57, 70, 0.2);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  transform: translateY(-1px);
 }
 
 /* Màn vừa / điện thoại: chỉ giữ biểu tượng để thanh trên không bị tràn */
 @media (max-width: 1200px) {
   .install-btn {
-    width: 36px;
+    width: 44px;
     padding: 0;
     justify-content: center;
   }

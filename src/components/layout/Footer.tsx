@@ -12,7 +12,8 @@ const CREDITS: { label: string; href: string; license: string }[] = [
   { label: `Tiếng sóng: ${OCEAN_CREDIT.author}`, href: OCEAN_CREDIT.url, license: OCEAN_CREDIT.license },
 ]
 
-export const Footer: React.FC = () => {
+/** onOpenAbout: mở trang giới thiệu (không truyền khi đang ở chính trang đó) */
+export const Footer: React.FC<{ onOpenAbout?: () => void }> = ({ onOpenAbout }) => {
   return (
     <footer className="footer-container">
       <div className="footer-inner">
@@ -30,6 +31,19 @@ export const Footer: React.FC = () => {
         <div className="footer-credits">
           <span className="footer-credits-title">Tài liệu</span>
           <ul>
+            {onOpenAbout && (
+              <li>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenAbout()
+                  }}
+                >
+                  Giới thiệu NihonGo
+                </a>
+              </li>
+            )}
             <li>
               <a href="/n5/">Bài học tiếng Nhật N5</a>
             </li>

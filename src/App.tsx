@@ -9,6 +9,7 @@ import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
 import { ReviewPage } from '@/features/lessons/ReviewPage'
 import { KanaPage } from '@/features/kana/KanaPage'
 import { AchievementsPage } from '@/features/achievements/AchievementsPage'
+import { LandingPage } from '@/features/landing/LandingPage'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { ProgressProvider } from '@/hooks/useProgress'
@@ -47,6 +48,8 @@ export const App: React.FC = () => {
   const [chosen, setChosen] = useState(hasChosenCourse)
   /** Khoá Bảng chữ cái Kana (mở từ Giáo trình) */
   const [kanaOpen, setKanaOpen] = useSessionState('nihongo_kana_open', false)
+  /** Trang giới thiệu: tự mở cho người mới (chưa chọn khoá), mở lại từ chân trang */
+  const [landingOpen, setLandingOpen] = useState(() => !hasChosenCourse())
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -93,6 +96,36 @@ export const App: React.FC = () => {
     setKanaOpen(true)
     window.scrollTo({ top: 0 })
   }
+  const closeLanding = () => {
+    setLandingOpen(false)
+    window.scrollTo({ top: 0 })
+  }
+  useBackLayer(chosen && landingOpen, closeLanding, 2)
+  const openLanding = () => {
+    setLandingOpen(true)
+    window.scrollTo({ top: 0 })
+  }
+
+  if (landingOpen)
+    return (
+      <ProgressProvider>
+        <div className="app-layout app-layout--landing">
+          <main>
+            <LandingPage
+              onStart={(id) => {
+                setLandingOpen(false)
+                openCourse(id, 'start')
+              }}
+              onBrowse={() => {
+                setLandingOpen(false)
+                openCatalog()
+              }}
+            />
+          </main>
+          <Footer />
+        </div>
+      </ProgressProvider>
+    )
 
   return (
     <ProgressProvider>
@@ -144,7 +177,7 @@ export const App: React.FC = () => {
           {currentTab === 'achievements' && <AchievementsPage onBack={() => selectTab('home')} />}
         </main>
 
-        <Footer />
+        <Footer onOpenAbout={openLanding} />
       </div>
     </ProgressProvider>
   )

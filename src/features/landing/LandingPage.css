@@ -1,17 +1,10 @@
-/* Trang giới thiệu (board "Trang giới thiệu" trong thiết kế) */
-
-/* Trang này không có thanh bên / thanh tab: bỏ chỗ chừa của khung app */
-.app-layout.app-layout--landing {
-  padding-left: 0;
-  padding-bottom: 0;
-}
+/* Trang Giới thiệu (board "Trang giới thiệu" trong thiết kế), nằm trong khung app */
 
 .landing {
   --landing-max: 1200px;
   background: var(--bg-page);
   color: var(--text-main);
   font-family: var(--font-primary);
-  min-height: 100vh;
 }
 
 .landing .jp {
@@ -97,97 +90,11 @@
   box-shadow: 0 5px 0 var(--btn-shadow);
 }
 
-.landing-btn--sm {
-  padding: 12px 22px;
-}
-
-/* ---------- đầu trang ---------- */
-.landing-header {
-  max-width: var(--landing-max);
-  margin: 0 auto;
-  padding: 20px var(--page-pad);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-}
-
-.landing-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-main);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 28px;
-}
-
-.landing-brand b {
-  color: var(--color-primary);
-  font-weight: 800;
-}
-
-.landing-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 24px;
-  flex: 1 1 auto;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-.landing-nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.landing-nav a:hover {
-  color: var(--color-primary-text);
-}
-
-.landing-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.landing-signin {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text-main);
-  font: 700 16px var(--font-primary);
-  cursor: pointer;
-}
-
-.landing-signin:hover {
-  background: var(--bg-sunken);
-}
-
-.landing-signin:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.landing-signin-error {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--color-primary-text);
-  font-size: 14px;
-  text-align: right;
-}
-
 /* ---------- hero ---------- */
 .landing-hero {
   max-width: var(--landing-max);
   margin: 0 auto;
-  padding: 32px var(--page-pad) 72px;
+  padding: 40px var(--page-pad) 72px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -629,47 +536,8 @@
 
 /* ---------- điện thoại ---------- */
 @media (max-width: 640px) {
-  .landing-nav {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .landing-header {
-    gap: 12px 8px;
-  }
-
-  .landing-brand {
-    font-size: 23px;
-    gap: 6px;
-  }
-
-  .landing-brand img {
-    width: 36px;
-    height: 30px;
-  }
-
-  .landing-header-actions {
-    margin-left: auto;
-    gap: 2px;
-  }
-
-  .landing-signin {
-    padding: 0 8px;
-    font-size: 15px;
-  }
-
-  .landing-signin svg {
-    display: none;
-  }
-
-  .landing-header .landing-btn--sm {
-    min-height: 42px;
-    padding: 9px 14px;
-    font-size: 15px;
-  }
-
   .landing-hero {
-    padding-top: 12px;
+    padding-top: 20px;
     padding-bottom: 48px;
   }
 

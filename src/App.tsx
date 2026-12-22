@@ -29,9 +29,11 @@ const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').ma
 
 /** Tab cũ (trước khi gộp Tra cứu) → tab mới */
 const normalizeTab = (t: string): TabId =>
-  t === 'kanji' || t === 'vocab' ? 'lookup' : (['home', 'lessons', 'review', 'lookup', 'study', 'achievements'] as const).find((x) => x === t) ?? 'home'
+  t === 'kanji' || t === 'vocab'
+    ? 'lookup'
+    : (['about', 'home', 'lessons', 'review', 'lookup', 'study', 'achievements'] as const).find((x) => x === t) ?? 'home'
 
-/** Đã đăng nhập ở lần mở trước: chờ Firebase thì hiện app luôn, không nháy trang giới thiệu */
+/** Đã đăng nhập ở lần mở trước (Firebase chưa trả lời thì tạm coi như vậy) */
 const SIGNED_IN_HINT = 'nihongo_signed_in'
 const readSignedInHint = () => {
   try {
@@ -49,6 +51,23 @@ const writeSignedInHint = (on: boolean) => {
   }
 }
 
+/**
+ * Mỗi lần mở app (phiên mới) mà chưa đăng nhập: vào trang Giới thiệu.
+ * Link vào thẳng bài (/?hoc=…) đã đánh dấu phiên trong services/deepLink nên không bị đổi.
+ */
+const SESSION_KEY = 'nihongo_session_open'
+const openedOnAbout = (() => {
+  try {
+    const isNew = sessionStorage.getItem(SESSION_KEY) === null
+    sessionStorage.setItem(SESSION_KEY, '1')
+    if (!isNew || readSignedInHint()) return false
+    localStorage.setItem('nihongo_tab', JSON.stringify('about'))
+    return true
+  } catch {
+    return false
+  }
+})()
+
 export const App: React.FC = () => (
   <ProgressProvider>
     <AppShell />
@@ -56,7 +75,7 @@ export const App: React.FC = () => (
 )
 
 const AppShell: React.FC = () => {
-  const { user, authReady, configured, signInGoogle } = useCloud()
+  const { user, authReady } = useCloud()
   const [theme, setTheme] = useLocalStorage<ThemeMode>('nihongo_theme', prefersDark() ? 'dark' : 'light')
   // Lần đầu vào app (chưa chọn khoá): mở trang Giáo trình để chọn khoá trước
   const [storedTab, setCurrentTab] = useLocalStorage<string>('nihongo_tab', hasChosenCourse() ? 'home' : 'lessons')
@@ -74,14 +93,9 @@ const AppShell: React.FC = () => {
   const [chosen, setChosen] = useState(hasChosenCourse)
   /** Khoá Bảng chữ cái Kana (mở từ Giáo trình) */
   const [kanaOpen, setKanaOpen] = useSessionState('nihongo_kana_open', false)
-  /**
-   * Trang giới thiệu: chưa đăng nhập thì mỗi lần mở app đều hiện trước; bấm vào học thì học như khách
-   * (ghi nhớ trong phiên). Đăng nhập rồi thì vào thẳng Tổng quan. Mở lại được từ chân trang.
-   */
-  const [guestIn, setGuestIn] = useSessionState('nihongo_guest_in', false)
-  const [aboutOpen, setAboutOpen] = useState(false)
+  /** Trang gốc (bấm logo, nút Quay lại về tới): Tổng quan khi đã đăng nhập, Giới thiệu khi là khách */
   const signedIn = authReady ? !!user : readSignedInHint()
-  const landingOpen = aboutOpen || (!signedIn && !guestIn)
+  const homeTab: TabId = signedIn ? 'home' : 'about'
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -113,13 +127,17 @@ const AppShell: React.FC = () => {
     openRoadmap()
   }
 
-  // Nút Quay lại: đang ở danh mục khoá → về lộ trình; đang ở tab khác → về Tổng quan
+  // Nút Quay lại: đang ở danh mục khoá → về lộ trình; đang ở tab khác → về trang gốc
   const catalogOpen = currentTab === 'lessons' && (showCatalog || !chosen)
   useBackLayer(chosen && currentTab === 'lessons' && showCatalog, () => {
     setShowCatalog(false)
     window.scrollTo({ top: 0 })
   }, 2)
-  useBackLayer(chosen && currentTab !== 'home', () => selectTab('home'), 1)
+  useBackLayer(chosen && currentTab !== 'home' && currentTab !== 'about', () => selectTab('home'), 1)
+  // Khách: Tổng quan (và các tab khác) → Quay lại thêm lần nữa thì về trang Giới thiệu
+  useBackLayer(!signedIn && currentTab !== 'about', () => selectTab('about'), 0)
+  // Đã đăng nhập mà đang xem Giới thiệu: Quay lại thì về Tổng quan
+  useBackLayer(signedIn && currentTab === 'about', () => selectTab('home'), 1)
   useBackLayer(currentTab === 'lessons' && kanaOpen, () => {
     setKanaOpen(false)
     window.scrollTo({ top: 0 })
@@ -128,23 +146,9 @@ const AppShell: React.FC = () => {
     setKanaOpen(true)
     window.scrollTo({ top: 0 })
   }
-  /** Rời trang giới thiệu để vào app */
-  const enterApp = () => {
-    setGuestIn(true)
-    setAboutOpen(false)
-  }
-  useBackLayer(aboutOpen && !(!signedIn && !guestIn), () => {
-    setAboutOpen(false)
-    window.scrollTo({ top: 0 })
-  }, 2)
-  const openLanding = () => {
-    setAboutOpen(true)
-    window.scrollTo({ top: 0 })
-  }
-
   // Theo dõi đăng nhập / đăng xuất
-  const landingRef = useRef(landingOpen)
-  landingRef.current = landingOpen
+  const tabRef = useRef(currentTab)
+  tabRef.current = currentTab
   const prevUid = useRef<string | null | undefined>(undefined)
   const uid = authReady ? (user?.uid ?? null) : undefined
   useEffect(() => {
@@ -153,41 +157,15 @@ const AppShell: React.FC = () => {
     const prev = prevUid.current
     prevUid.current = uid
     if (prev && !uid) {
-      // Vừa đăng xuất: về trang giới thiệu
-      setGuestIn(false)
-      setAboutOpen(false)
-      window.scrollTo({ top: 0 })
-    } else if (uid && (prev === null || !hasChosenCourse()) && landingRef.current) {
-      // Vừa đăng nhập từ trang giới thiệu: vào Tổng quan
-      setAboutOpen(false)
+      // Vừa đăng xuất: về trang Giới thiệu
+      selectTab('about')
+    } else if (uid && tabRef.current === 'about' && (prev === null || (prev === undefined && openedOnAbout))) {
+      // Vừa đăng nhập (hoặc mở app ở trang Giới thiệu nhưng thật ra đã đăng nhập): vào Tổng quan
       if (hasChosenCourse()) selectTab('home')
       else openCourse(COURSE.id, 'home')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid])
-
-  if (landingOpen)
-    return (
-      <div className="app-layout app-layout--landing">
-        <main>
-          <LandingPage
-            onStart={(id) => {
-              enterApp()
-              // Đã học khoá này: vào Tổng quan học tiếp; chưa thì mở thẳng Bài 1
-              if (chosen && id === COURSE.id) selectTab('home')
-              else openCourse(id, 'start')
-            }}
-            returning={chosen}
-            onBrowse={() => {
-              enterApp()
-              openCatalog()
-            }}
-            onSignIn={configured && !user ? signInGoogle : undefined}
-          />
-        </main>
-        <Footer />
-      </div>
-    )
 
   return (
     <>
@@ -197,9 +175,21 @@ const AppShell: React.FC = () => {
           onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
           currentTab={currentTab}
           onSelectTab={selectTab}
+          homeTab={homeTab}
         />
 
         <main className="main-content">
+          {currentTab === 'about' && (
+            <LandingPage
+              onStart={(id) => {
+                // Đã học khoá này: vào Tổng quan học tiếp; chưa thì mở thẳng Bài 1
+                if (chosen && id === COURSE.id) selectTab('home')
+                else openCourse(id, 'start')
+              }}
+              returning={chosen}
+              onBrowse={openCatalog}
+            />
+          )}
           {currentTab === 'home' && (
             <HomePage
               onNavigateToVocab={() => openLookup('vocab')}
@@ -239,7 +229,7 @@ const AppShell: React.FC = () => {
           {currentTab === 'achievements' && <AchievementsPage onBack={() => selectTab('home')} />}
         </main>
 
-        <Footer onOpenAbout={openLanding} />
+        <Footer onOpenAbout={currentTab === 'about' ? undefined : () => selectTab('about')} />
       </div>
     </>
   )

@@ -11,6 +11,8 @@ try {
   const hoc = params.get('hoc')
   const tra = params.get('tra')
   if (hoc || tra) {
+    // Mở app bằng link này: không chuyển sang trang Giới thiệu như lúc mở app bình thường (xem App.tsx)
+    sessionStorage.setItem('nihongo_session_open', '1')
     const [courseId, lessonId] = (hoc ?? '').split(':')
     const course = courseById(courseId)
     if (hoc && course && isPlayable(course) && /^[A-Za-z0-9]+$/.test(lessonId ?? '')) {

@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowRight, BookOpen, History, ImageIcon, LogIn, PenLine, Smartphone } from 'lucide-react'
+import { ArrowRight, BookOpen, History, ImageIcon, PenLine, Smartphone } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
 import { COURSES, isPlayable } from '@/courses/registry'
 import { loadCourseFile } from '@/services/course'
-import tamaFace from '@/assets/tama-face.svg'
 import type { Lesson } from '@/types'
 import './LandingPage.css'
 
 /**
- * Trang giới thiệu: hiện cho người mới vào lần đầu (chưa chọn khoá),
- * mở lại được từ chân trang. Số liệu tính từ dữ liệu khoá thật.
+ * Trang Giới thiệu (một trang trong app): khách mở app vào đây, mở lại từ thanh bên / chân trang.
+ * Số liệu tính từ dữ liệu khoá thật.
  */
 
 interface CourseStat {
@@ -122,28 +121,12 @@ interface LandingPageProps {
   onStart: (courseId: string) => void
   /** Xem tất cả khoá (danh mục Giáo trình) */
   onBrowse: () => void
-  /** Đăng nhập Google (không truyền khi đã đăng nhập / chưa cấu hình Firebase) */
-  onSignIn?: () => Promise<void>
   /** Đã học trên máy này (chưa đăng nhập): nút chính là "Học tiếp" */
   returning?: boolean
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, onSignIn, returning }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, returning }) => {
   const stats = useCourseStats()
-  const [signing, setSigning] = useState(false)
-  const [signError, setSignError] = useState<string | null>(null)
-  const signIn = async () => {
-    if (!onSignIn) return
-    setSigning(true)
-    setSignError(null)
-    try {
-      await onSignIn()
-    } catch (e) {
-      setSignError(e instanceof Error ? e.message : String(e))
-    } finally {
-      setSigning(false)
-    }
-  }
   const sum = (k: 'lessons' | 'words' | 'kanji') =>
     stats ? Object.values(stats).reduce((n, s) => n + s[k], 0).toLocaleString('vi-VN') : '…'
   const levels = PLAYABLE.map((c) => c.badge).join(', ')
@@ -155,40 +138,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, onS
 
   return (
     <div className="landing" id="gioi-thieu">
-      <header className="landing-header">
-        <a href="#gioi-thieu" className="landing-brand" onClick={scrollToId('gioi-thieu')}>
-          <img src={tamaFace} alt="" width={46} height={38} />
-          <span>
-            Nihon<b>Go</b>
-          </span>
-        </a>
-        <nav className="landing-nav" aria-label="Trang giới thiệu">
-          <a href="#lo-trinh" onClick={scrollToId('lo-trinh')}>
-            Lộ trình
-          </a>
-          <a href="#tinh-nang" onClick={scrollToId('tinh-nang')}>
-            Tính năng
-          </a>
-          <a href="#hoi-dap" onClick={scrollToId('hoi-dap')}>
-            Hỏi đáp
-          </a>
-        </nav>
-        <div className="landing-header-actions">
-          {onSignIn && (
-            <button type="button" className="landing-signin" onClick={signIn} disabled={signing}>
-              <LogIn size={18} /> {signing ? 'Đang đăng nhập…' : 'Đăng nhập'}
-            </button>
-          )}
-          <button type="button" className="landing-btn landing-btn--red landing-btn--sm" onClick={() => onStart('n5')}>
-            {returning ? 'Học tiếp' : 'Học miễn phí'}
-          </button>
-        </div>
-        {signError && (
-          <p className="landing-signin-error" role="alert">
-            {signError}
-          </p>
-        )}
-      </header>
 
       <section className="landing-hero">
         <div className="landing-hero-text">

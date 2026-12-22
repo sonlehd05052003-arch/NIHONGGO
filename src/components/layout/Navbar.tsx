@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sun, Moon, Flame, BookOpen, Search, Dumbbell, Home, RotateCcw } from 'lucide-react'
+import { Sun, Moon, Flame, BookOpen, Search, Dumbbell, Home, RotateCcw, Sparkles } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
 import { InstallButton } from '@/components/layout/InstallButton'
@@ -8,13 +8,15 @@ import { levelInfo } from '@/services/level'
 import tamaFace from '@/assets/tama-face.svg'
 import './Navbar.css'
 
-export type TabId = 'home' | 'lessons' | 'review' | 'study' | 'lookup' | 'achievements'
+export type TabId = 'about' | 'home' | 'lessons' | 'review' | 'study' | 'lookup' | 'achievements'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
   onToggleTheme: () => void
   currentTab: TabId
   onSelectTab: (tab: TabId) => void
+  /** Trang gốc khi bấm logo: Tổng quan (đã đăng nhập) hoặc Giới thiệu (khách) */
+  homeTab?: TabId
 }
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
@@ -26,7 +28,7 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
 ]
 
 const Brand: React.FC<{ onClick: () => void; className?: string }> = ({ onClick, className = '' }) => (
-  <button type="button" className={`navbar-brand ${className}`} onClick={onClick} aria-label="NihonGo · Tổng quan">
+  <button type="button" className={`navbar-brand ${className}`} onClick={onClick} aria-label="NihonGo · Trang chính">
     <img src={tamaFace} alt="" className="brand-logo" width={44} height={36} />
     <span className="brand-title">
       Nihon<span className="brand-highlight">Go</span>
@@ -38,7 +40,7 @@ const Brand: React.FC<{ onClick: () => void; className?: string }> = ({ onClick,
  * Khung điều hướng: thanh bên trái (máy tính), thanh trên cùng (chuỗi ngày, tài khoản…)
  * và thanh dưới (điện thoại). Cùng một danh sách 5 mục.
  */
-export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab, onSelectTab }) => {
+export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab, onSelectTab, homeTab = 'home' }) => {
   const { streak, xp, dueIds, kanjiDue } = useProgress()
   const lv = levelInfo(xp)
   const due = dueIds.length + kanjiDue.length
@@ -74,9 +76,23 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
   return (
     <>
       <aside className="sidebar" aria-label="Thanh điều hướng">
-        <Brand onClick={() => onSelectTab('home')} />
+        <Brand onClick={() => onSelectTab(homeTab)} />
         <nav className="sidebar-menu" aria-label="Mục chính">
           {links}
+        </nav>
+        <nav className="sidebar-menu sidebar-sub" aria-label="Khác">
+          <button
+            type="button"
+            className={`nav-link ${currentTab === 'about' ? 'active' : ''}`}
+            aria-current={currentTab === 'about' ? 'page' : undefined}
+            onClick={() => onSelectTab('about')}
+            title="Giới thiệu NihonGo"
+          >
+            <span className="nav-link-icon">
+              <Sparkles size={22} />
+            </span>
+            <span className="nav-link-label">Giới thiệu</span>
+          </button>
         </nav>
         <button
           type="button"
@@ -98,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
 
       <header className="navbar-container">
         <div className="navbar-inner">
-          <Brand onClick={() => onSelectTab('home')} className="navbar-brand-mobile" />
+          <Brand onClick={() => onSelectTab(homeTab)} className="navbar-brand-mobile" />
           <div className="navbar-actions">
             <button type="button" className="nav-level" title={`${levelTitle} · Xem thành tích`} onClick={() => onSelectTab('achievements')}>
               <span className="nav-level-num">Cấp {lv.level}</span>

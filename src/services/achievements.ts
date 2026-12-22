@@ -72,7 +72,7 @@ export function computeBadges(
     'Chuỗi ngày': 'ngày',
     'Từ vựng': 'từ',
     'Bài học': 'bài',
-    'Chữ Hán & thi': '',
+    'Thử thách': '',
     'Kana & viết': '',
   }
   const b = (
@@ -115,11 +115,11 @@ export function computeBadges(
     b('Bài học', '📚', 'lessons-10', '10 bài', 'Xong 10 bài', lessonsDone, 10),
     b('Bài học', '🎒', 'lessons-half', 'Nửa chặng', `Xong ${Math.ceil(lessonsTotal / 2)} bài`, lessonsDone, Math.ceil(lessonsTotal / 2)),
     b('Bài học', '🎓', 'lessons-all', 'Về đích', `Xong cả ${lessonsTotal} bài`, lessonsDone, lessonsTotal),
-    b('Chữ Hán & thi', '字', 'kanji-10', '10 chữ Hán', 'Thuộc 10 chữ Hán', kanjiKnown, 10, 'chữ'),
-    b('Chữ Hán & thi', '漢', 'kanji-50', '50 chữ Hán', 'Thuộc 50 chữ Hán', kanjiKnown, 50, 'chữ'),
-    b('Chữ Hán & thi', '🎯', 'mock-pass', 'Đỗ thi thử', `Từ ${JLPT_SCALE.pass}/180 điểm`, mockScore, JLPT_SCALE.pass, 'điểm'),
-    b('Chữ Hán & thi', '⭐', 'mock-150', '150 điểm', 'Thi thử đạt 150/180', mockScore, 150, 'điểm'),
-    b('Chữ Hán & thi', '🐟', 'fish-king', 'Vua câu cá', `Đạt ${FISH_KING} trong Tama câu cá`, opts.fishBest ?? 0, FISH_KING, 'con cá'),
+    b('Thử thách', '字', 'kanji-10', '10 chữ Hán', 'Thuộc 10 chữ Hán', kanjiKnown, 10, 'chữ'),
+    b('Thử thách', '漢', 'kanji-50', '50 chữ Hán', 'Thuộc 50 chữ Hán', kanjiKnown, 50, 'chữ'),
+    b('Thử thách', '🎯', 'mock-pass', 'Đỗ thi thử', `Từ ${JLPT_SCALE.pass}/180 điểm`, mockScore, JLPT_SCALE.pass, 'điểm'),
+    b('Thử thách', '⭐', 'mock-150', '150 điểm', 'Thi thử đạt 150/180', mockScore, 150, 'điểm'),
+    b('Thử thách', '🐟', 'fish-king', 'Vua câu cá', `Đạt ${FISH_KING} trong Tama câu cá`, opts.fishBest ?? 0, FISH_KING, 'con cá'),
     ...kanaBadges,
   ]
 }

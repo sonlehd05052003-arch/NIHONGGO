@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Dumbbell, FileText, GraduationCap, PenLine, Headphones, Volume2, Star, Lightbulb, Check, Eye, EyeOff } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, LayoutGrid, Square, Dumbbell, FileText, GraduationCap, PenLine, Headphones, Volume2, Star, Lightbulb, Check, Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Ruby } from '@/components/ui/Ruby'
 import { WordImage } from '@/components/ui/WordImage'
@@ -7,7 +7,7 @@ import { useContent } from '@/hooks/useContent'
 import { useKanjiList } from '@/hooks/useKanjiList'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
-import { lessonStats, lessonWords, rubySpeech } from '@/services/lessons'
+import { UNITS, lessonStats, lessonWords, rubySpeech } from '@/services/lessons'
 import { kanjiStatus } from '@/services/kanji'
 import { isLearned } from '@/services/srs'
 import { makeTiles } from '@/services/sentenceBuild'
@@ -19,6 +19,7 @@ import { ParticleView } from './ParticleView'
 import { GrammarView } from './GrammarView'
 import { ParagraphView } from './ParagraphView'
 import { KanjiStep } from './KanjiStep'
+import { LearnFocus } from './LearnFocus'
 import { ListenStep } from './ListenStep'
 import { ReadingView } from './ReadingView'
 import { WritingView } from './WritingView'
@@ -67,6 +68,9 @@ export const LessonDetail: React.FC<{
   }, [])
   const [furigana, setFurigana] = useLocalStorage('nihongo_furigana', true)
   const [direction, setDirection] = useLocalStorage<QuizDirection>('nihongo_lesson_direction', 'jp-vi')
+  /** Bước Học từ: từng thẻ (mặc định) hay cả bài một lượt */
+  const [learnView, setLearnView] = useLocalStorage<'focus' | 'all'>('nihongo_learn_view', 'focus')
+  const unitIdx = UNITS.findIndex((u) => u.unit === lesson.unit)
   const words = lessonWords(lesson)
   const stats = lessonStats(lesson, get, progress.readings?.[lesson.id])
   const reading = content?.readings[lesson.id]
@@ -145,9 +149,11 @@ export const LessonDetail: React.FC<{
         </button>
         <div className="ld-heading">
           <span className="ld-unit">
-            Bài {index + 1} · {lesson.unit}
+            <button onClick={onBack}>Giáo trình</button> / Chương {unitIdx + 1} · {lesson.unit}
           </span>
-          <h1 className="ld-title">{lesson.title}</h1>
+          <h1 className="ld-title">
+            Bài {index + 1} · {lesson.title}
+          </h1>
         </div>
         <button
           className={`chip ${furigana ? 'active' : ''}`}
@@ -187,9 +193,32 @@ export const LessonDetail: React.FC<{
 
       {step === 'learn' && (
         <>
-          <p className="ld-hint">
-            Đọc to từng từ, xem ảnh và câu ví dụ. Khi thấy đã quen mặt hết thì sang bước <b>Luyện tập</b>.
-          </p>
+          <div className="ld-learn-bar">
+            <p className="ld-hint">
+              Đọc to từng từ, xem ảnh và câu ví dụ. Khi thấy đã quen mặt hết thì sang bước <b>Luyện tập</b>.
+            </p>
+            <div className="ld-view" role="group" aria-label="Cách xem">
+              <button className={learnView === 'focus' ? 'on' : ''} aria-pressed={learnView === 'focus'} onClick={() => setLearnView('focus')}>
+                <Square size={15} /> Từng từ
+              </button>
+              <button className={learnView === 'all' ? 'on' : ''} aria-pressed={learnView === 'all'} onClick={() => setLearnView('all')}>
+                <LayoutGrid size={15} /> Cả bài
+              </button>
+            </div>
+          </div>
+          {learnView === 'focus' ? (
+            <LearnFocus
+              key={lesson.id}
+              words={words}
+              examples={content?.examples}
+              allKanji={allKanji}
+              lessonKanji={lessonKanji.map((k) => k.c)}
+              onOpenKanji={() => go('kanji')}
+              nextLabel={hasKanji ? 'Sang bước Chữ Hán' : 'Sang bước Ngữ pháp'}
+              onNext={() => go(hasKanji ? 'kanji' : 'grammar')}
+            />
+          ) : (
+          <>
           <div className="word-cards">
             {words.map((w) => {
               const ex = content?.examples[w.id]
@@ -251,6 +280,8 @@ export const LessonDetail: React.FC<{
               </Button>
             )}
           </div>
+          </>
+          )}
         </>
       )}
 

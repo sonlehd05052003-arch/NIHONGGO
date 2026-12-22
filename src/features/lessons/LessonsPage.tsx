@@ -155,7 +155,7 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog }) => {
       <>
         {sessionView}
         {/* Giữ trang bài học trong DOM để quay lại đúng bước đang làm */}
-        <div className="lessons-container" hidden={!!session}>
+        <div className="lessons-container ld-page" hidden={!!session}>
           <LessonDetail
             key={open.id}
             lesson={open}

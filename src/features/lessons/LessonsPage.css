@@ -160,17 +160,86 @@
 }
 
 .ld-unit {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ld-unit button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ld-unit button:hover {
+  color: var(--color-primary-text);
+  text-decoration: underline;
 }
 
 .ld-title {
-  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
-  font-weight: 800;
-  line-height: 1.25;
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.lessons-container.ld-page {
+  max-width: 1180px;
+  padding: 28px 28px 64px;
+}
+
+.ld-top > .icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.ld-learn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.ld-learn-bar .ld-hint {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+}
+
+.ld-view {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+}
+
+.ld-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ld-view button.on {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(35, 32, 46, 0.12);
 }
 
 .ld-top .chip {
@@ -233,10 +302,10 @@
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 8px;
-  padding: 6px;
+  padding: 8px 8px 12px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-subtle);
 }
 
 .ld-step {
@@ -260,6 +329,7 @@
 .ld-step.active {
   background: var(--color-primary);
   color: #fff;
+  box-shadow: 0 4px 0 var(--color-primary-shadow);
 }
 
 .ld-step-num {
@@ -274,7 +344,7 @@
 }
 
 .ld-step.done .ld-step-num {
-  background: #22c55e;
+  background: var(--color-matcha);
   color: #fff;
 }
 
@@ -2479,4 +2549,13 @@
 /* Hết bài ôn: Tama ngủ */
 .review-empty-mascot {
   margin: 8px 0 24px;
+}
+
+@media (max-width: 600px) {
+  .lessons-container.ld-page {
+    padding: 18px 14px 48px;
+  }
+  .ld-view button {
+    padding: 6px 10px;
+  }
 }

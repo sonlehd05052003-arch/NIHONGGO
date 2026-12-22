@@ -9,6 +9,7 @@ import { useBackLayer } from '@/hooks/useBackLayer'
 import { VOCABULARY, buildDeck } from '@/services/vocabularyService'
 import { LEVEL } from '@/services/course'
 import { sfx } from '@/services/sound'
+import { FISH_KING } from '@/services/achievements'
 import { ROMAJI, ROWS, rowChars, inScript, type Script } from '@/features/kana/kanaData'
 import { KANA_KEY, type KanaProgress } from '@/features/kana/KanaPage'
 import { WordRow } from '@/features/study/shared'
@@ -189,6 +190,38 @@ export const GamesView: React.FC<{ tabs: React.ReactNode }> = ({ tabs }) => {
   )
 }
 
+/** Tama câu cá: báo mở huy hiệu "Vua câu cá", hoặc còn bao nhiêu con cá nữa */
+const FishKing: React.FC<{ score: number; prev?: number }> = ({ score, prev = 0 }) => {
+  if (prev >= FISH_KING) return null
+  if (score >= FISH_KING)
+    return (
+      <div className="gm-badge-unlock" role="status">
+        <span className="gm-badge-icon" aria-hidden="true">
+          🐟
+        </span>
+        <span>
+          <small>Mở huy hiệu mới</small>
+          <b>Vua câu cá</b>
+          <span>Đạt {FISH_KING} con cá trong Tama câu cá. Xem ở trang Thành tích.</span>
+        </span>
+      </div>
+    )
+  const best = Math.max(prev, score)
+  return (
+    <div className="gm-badge-next">
+      <span className="gm-badge-icon locked" aria-hidden="true">
+        🐟
+      </span>
+      <span>
+        Còn <b>{FISH_KING - best} con cá</b> nữa là mở huy hiệu <b>Vua câu cá</b>
+        <span className="gm-badge-bar">
+          <i style={{ width: `${(best / FISH_KING) * 100}%` }} />
+        </span>
+      </span>
+    </div>
+  )
+}
+
 const ResultCard: React.FC<{
   r: GameResult & { xp: number; record: boolean; prev?: number }
   onAgain: () => void
@@ -226,6 +259,7 @@ const ResultCard: React.FC<{
           </span>
         )}
       </div>
+      {r.game === 'fish' && <FishKing score={r.score} prev={r.prev} />}
       <div className="gm-result-actions">
         <Button variant="primary" icon={<RotateCcw size={16} />} onClick={onAgain}>
           Chơi lại

@@ -43,6 +43,9 @@ export interface Badge {
 
 export const badgeDone = (b: Badge) => b.value >= b.target
 
+/** Huy hiệu "Vua câu cá": đạt từ chừng này con cá trong một ván Tama câu cá */
+export const FISH_KING = 30
+
 /** Huy hiệu tính thẳng từ tiến độ đang lưu, không cần lưu thêm gì */
 export function computeBadges(
   progress: ProgressState,
@@ -53,6 +56,8 @@ export function computeBadges(
     wordsTotal: number
     /** Số chữ Kana đã thuộc (khoá Bảng chữ cái); bỏ trống thì không tính nhóm Kana */
     kana?: { h: number; k: number; total: number }
+    /** Kỷ lục Tama câu cá (trò chơi trong Tự luyện) */
+    fishBest?: number
   },
 ): Badge[] {
   const streakBest = longestStreak(progress.studyDays ?? [])
@@ -114,6 +119,7 @@ export function computeBadges(
     b('Chữ Hán & thi', '漢', 'kanji-50', '50 chữ Hán', 'Thuộc 50 chữ Hán', kanjiKnown, 50, 'chữ'),
     b('Chữ Hán & thi', '🎯', 'mock-pass', 'Đỗ thi thử', `Từ ${JLPT_SCALE.pass}/180 điểm`, mockScore, JLPT_SCALE.pass, 'điểm'),
     b('Chữ Hán & thi', '⭐', 'mock-150', '150 điểm', 'Thi thử đạt 150/180', mockScore, 150, 'điểm'),
+    b('Chữ Hán & thi', '🐟', 'fish-king', 'Vua câu cá', `Đạt ${FISH_KING} trong Tama câu cá`, opts.fishBest ?? 0, FISH_KING, 'con cá'),
     ...kanaBadges,
   ]
 }

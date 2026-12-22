@@ -10,6 +10,7 @@ import { badgeDone, computeBadges, longestStreak, studyHeat, type Badge } from '
 import { isMastered, dayKey } from '@/services/srs'
 import { levelInfo } from '@/services/level'
 import { KANA_KEY, KANA_TOTAL, kanaLearned, type KanaProgress } from '@/features/kana/KanaPage'
+import { BEST_KEY, type Bests } from '@/features/games/games'
 import './Achievements.css'
 
 const GOALS = [
@@ -26,6 +27,7 @@ export const AchievementsPage: React.FC<{ onBack: () => void }> = ({ onBack }) =
   const { user } = useCloud()
   const [goal, setGoal] = useLocalStorage<number>('nihongo_daily_goal', 20)
   const [kanaProg] = useLocalStorage<KanaProgress>(KANA_KEY, { h: [], k: [] })
+  const [gameBests] = useLocalStorage<Bests>(BEST_KEY, {})
 
   const lessonsDone = useMemo(
     () => LESSONS.filter((l) => lessonStats(l, get, progress.readings?.[l.id]).done).length,
@@ -39,8 +41,9 @@ export const AchievementsPage: React.FC<{ onBack: () => void }> = ({ onBack }) =
         lessonsTotal: LESSONS.length,
         wordsTotal: VOCABULARY.length,
         kana: { h: kanaLearned(kanaProg, 'h'), k: kanaLearned(kanaProg, 'k'), total: KANA_TOTAL },
+        fishBest: gameBests.fish,
       }),
-    [progress, knownCount, lessonsDone, kanaProg],
+    [progress, knownCount, lessonsDone, kanaProg, gameBests.fish],
   )
   const groups = useMemo(() => {
     const m = new Map<string, Badge[]>()

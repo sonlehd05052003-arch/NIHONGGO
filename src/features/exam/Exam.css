@@ -109,6 +109,86 @@
   opacity: 0.6;
 }
 
+/* ---------- Màn mở đầu trên mobile ---------- */
+@media (max-width: 600px) {
+  .ex-intro {
+    padding: 18px 16px;
+  }
+  /* Nút bắt đầu và điểm cao nhất lên ngay sau đoạn giới thiệu; bảng và luật chấm xuống dưới */
+  .ex-intro > p:first-child {
+    order: 0;
+  }
+  .ex-intro > .ex-best {
+    order: 1;
+  }
+  .ex-intro > .ex-modes {
+    order: 2;
+  }
+  .ex-intro > .ex-table {
+    order: 3;
+  }
+  .ex-intro > .ex-muted {
+    order: 4;
+    font-size: 0.85rem;
+  }
+  /* Bảng 3 cột quá chật: mỗi phần thi thành một thẻ (tên + giờ một dòng, dạng câu dòng dưới) */
+  .ex-table thead {
+    display: none;
+  }
+  .ex-table,
+  .ex-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ex-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'name time' 'types types';
+    gap: 4px 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-page);
+  }
+  .ex-table td {
+    padding: 0;
+    border: 0;
+  }
+  .ex-table td:nth-child(1) {
+    grid-area: name;
+  }
+  .ex-table td:nth-child(2) {
+    grid-area: time;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .ex-table td:nth-child(3) {
+    grid-area: types;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  /* Nút bắt đầu: nút nhấn đỏ son như các nút chính khác */
+  .ex-mode.primary {
+    background: #e63946;
+    border-color: #e63946;
+    color: #fff;
+    box-shadow: 0 4px 0 #9e1b28;
+  }
+  .ex-mode.primary svg,
+  .ex-mode.primary span {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .ex-mode.primary b {
+    color: #fff;
+    font-size: 1.05rem;
+  }
+  .ex-mode.primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #9e1b28;
+  }
+}
+
 /* ---------- Làm bài ---------- */
 .ex-bar-top {
   position: sticky;

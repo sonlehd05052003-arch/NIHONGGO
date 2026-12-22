@@ -43,12 +43,12 @@
     "n5-394": { "jp": "{朝|あさ}シャワーを{浴|あ}びます。", "vi": "Buổi sáng tôi tắm vòi sen.", "tip": "Hán Việt: DỤC (浴) – tắm. Nhóm II. Đi với シャワーを浴びる. Tắm bồn thì nói お風呂に入る." },
     "n5-395": { "jp": "{食|た}べる{前|まえ}に{手|て}を{洗|あら}います。", "vi": "Tôi rửa tay trước khi ăn.", "tip": "Hán Việt: TẨY (洗) – rửa, như 'tẩy rửa'. Nhóm I: 洗います. 手を洗う, 顔を洗う." },
     "n5-210": { "jp": "{日曜日|にちようび}に{洗濯|せんたく}をします。", "vi": "Chủ nhật tôi giặt đồ.", "tip": "Hán Việt: TẨY TRẠC (洗濯) – giặt giũ. 洗濯する = giặt quần áo; còn 洗う là rửa nói chung." },
-    "n5-211": { "jp": "{部屋|へや}の{掃除|そうじ}は{大変|たいへん}です。", "vi": "Việc dọn phòng thật vất vả.", "tip": "Hán Việt: TẢO TRỪ (掃除) – quét dọn. Đây là danh từ: 掃除が好き, 掃除の時間. Thêm する thành động từ." },
+    "n5-211": { "jp": "{毎朝|まいあさ}{部屋|へや}の{掃除|そうじ}をします。", "vi": "Mỗi sáng tôi dọn phòng.", "tip": "Hán Việt: TẢO TRỪ (掃除) – quét dọn. Đây là danh từ: 掃除が好き, 掃除の時間. Thêm する thành động từ." },
     "n5-432": { "jp": "{毎週|まいしゅう}{部屋|へや}を{掃除|そうじ}します。", "vi": "Tuần nào tôi cũng dọn phòng.", "tip": "Động từ nhóm III = danh từ 掃除 + する. Dùng ～を掃除する: 部屋を掃除する." },
     "n5-441": { "jp": "{暗|くら}いですから、{電気|でんき}をつけてください。", "vi": "Tối quá, hãy bật đèn lên.", "tip": "Tha động từ nhóm II: 電気/テレビをつける (bật). Trái nghĩa: 消す (tắt). Cặp tự động từ: つく / 消える." },
     "n5-415": { "jp": "{部屋|へや}の{電気|でんき}が{消|き}えています。", "vi": "Đèn trong phòng đang tắt.", "tip": "Hán Việt: TIÊU (消). Tự động từ, dùng が: 電気が消える (đèn tắt). Tha động từ: 電気を消す (tắt đèn)." },
     "n5-438": { "jp": "{今日|きょう}はとても{疲|つか}れました。", "vi": "Hôm nay tôi rất mệt.", "tip": "Hán Việt: BÌ (疲) – mệt. Nhóm II. Nói 'tôi mệt' dùng 疲れました / 疲れています." },
-    "n5-481": { "jp": "{疲|つか}れましたから、{少|すこ}し{休|やす}みます。", "vi": "Vì mệt rồi nên tôi nghỉ một chút.", "tip": "休 = người (亻) tựa gốc cây (木) → NGHỈ (Hán Việt: HƯU). Nhóm I. 会社を休む = nghỉ làm." },
+    "n5-481": { "jp": "{今日|きょう}は{少|すこ}し{休|やす}みます。", "vi": "Hôm nay tôi nghỉ một chút.", "tip": "休 = người (亻) tựa gốc cây (木) → NGHỈ (Hán Việt: HƯU). Nhóm I. 会社を休む = nghỉ làm." },
     "n5-188": { "jp": "{寝|ね}る{前|まえ}にシャワーを{浴|あ}びます。", "vi": "Tôi tắm vòi sen trước khi đi ngủ.", "tip": "Từ tiếng Anh 'shower'. Tắm vòi sen: シャワーを浴びる (あびる)." },
 
     "n5-397": { "jp": "{駅|えき}まで{歩|ある}いて{行|い}きます。", "vi": "Tôi đi bộ đến nhà ga.", "tip": "Hán Việt: BỘ (歩) – đi bộ, như 'bộ hành'. Nhóm I. を chỉ nơi đi qua: 道を歩く." },
@@ -105,7 +105,7 @@
     "n5-463": { "jp": "{映画|えいが}は7{時|じ}に{始|はじ}まります。", "vi": "Bộ phim bắt đầu lúc 7 giờ.", "tip": "Hán Việt: THỦY (始) – bắt đầu, như 'khởi thủy'. Tự động từ, dùng が: 映画が始まる. Tha động từ: 始める." },
     "n5-464": { "jp": "{来月|らいげつ}から{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めます。", "vi": "Từ tháng sau tôi bắt đầu học tiếng Nhật.", "tip": "Tha động từ nhóm II, dùng を: (ai đó) bắt đầu việc gì. So sánh: 授業が始まる (tự bắt đầu)." },
     "n5-390": { "jp": "{銀行|ぎんこう}は9{時|じ}に{開|あ}きます。", "vi": "Ngân hàng mở cửa lúc 9 giờ.", "tip": "Hán Việt: KHAI (開) – mở. Tự động từ, dùng が: ドアが開く (cửa mở). Tha động từ: ドアを開ける." },
-    "n5-391": { "jp": "{暑|あつ}いですから、{窓|まど}を{開|あ}けてください。", "vi": "Nóng quá, hãy mở cửa sổ ra.", "tip": "Tha động từ nhóm II, dùng を: ai đó mở cái gì. Cặp tự động từ: 開く (が). Trái nghĩa: 閉める." },
+    "n5-391": { "jp": "{窓|まど}を{開|あ}けてください。", "vi": "Hãy mở cửa sổ ra.", "tip": "Tha động từ nhóm II, dùng を: ai đó mở cái gì. Cặp tự động từ: 開く (が). Trái nghĩa: 閉める." },
     "n5-425": { "jp": "{風|かぜ}でドアが{閉|し}まりました。", "vi": "Cửa đã đóng lại vì gió.", "tip": "Hán Việt: BẾ (閉) – đóng, như 'bế mạc'. Tự động từ, dùng が: ドアが閉まる. Tha động từ: 閉める." },
     "n5-426": { "jp": "{寒|さむ}いですから、{窓|まど}を{閉|し}めましょう。", "vi": "Lạnh quá, đóng cửa sổ lại nào.", "tip": "Tha động từ nhóm II, dùng を: 窓を閉める. Cặp tự động từ: 閉まる (dùng が). Trái nghĩa: 開ける." }
   },

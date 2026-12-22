@@ -46,13 +46,13 @@
       "tip": "あちら: lịch sự của あそこ; nhân viên cửa hàng hay dùng khi chỉ đường."
     },
     "n5-159": {
-      "jp": "こっちに{来|き}てください。",
-      "vi": "Lại đây (phía này) đi.",
+      "jp": "こっちは{私|わたし}のかばんです。",
+      "vi": "Cái bên này là cặp của tôi.",
       "tip": "こっち = dạng thân mật của こちら, dùng với bạn bè, người nhà."
     },
     "n5-212": {
-      "jp": "そっちは{寒|さむ}いですか。",
-      "vi": "Bên đó có lạnh không?",
+      "jp": "そっちは{何|なん}ですか。",
+      "vi": "Cái bên đó là gì vậy?",
       "tip": "そっち = thân mật của そちら. Bộ: こっち・そっち・あっち・どっち."
     },
     "n5-580": {
@@ -61,8 +61,8 @@
       "tip": "その + danh từ (その本 = quyển sách đó). Không đứng một mình; đứng một mình dùng それ."
     },
     "n5-166": {
-      "jp": "こんな{家|いえ}に{住|す}みたいです。",
-      "vi": "Tôi muốn sống trong ngôi nhà như thế này.",
+      "jp": "こんなかばんはどうですか。",
+      "vi": "Cái cặp như thế này thì sao?",
       "tip": "こんな + danh từ = …như thế này. Bộ: こんな・そんな・あんな・どんな."
     },
     "n5-594": {
@@ -76,8 +76,8 @@
       "tip": "どちら: lịch sự của どこ; cũng dùng hỏi 'cái nào' khi chọn 1 trong 2."
     },
     "n5-596": {
-      "jp": "コーヒーとお{茶|ちゃ}と、どっちが{好|す}きですか。",
-      "vi": "Cà phê và trà, bạn thích cái nào hơn?",
+      "jp": "コーヒーとお{茶|ちゃ}と、どっちがいいですか。",
+      "vi": "Cà phê và trà, bạn chọn cái nào?",
       "tip": "どっち = thân mật của どちら, hỏi chọn 1 trong 2 thứ."
     },
     "n5-597": {
@@ -86,8 +86,8 @@
       "tip": "どれ = cái nào (trong 3 thứ trở lên). Chọn 1 trong 2 thì dùng どちら/どっち."
     },
     "n5-600": {
-      "jp": "{朝|あさ}ご{飯|はん}に{何|なに}を{食|た}べましたか。",
-      "vi": "Bữa sáng bạn đã ăn gì?",
+      "jp": "{朝|あさ}ご{飯|はん}は{何|なん}ですか。",
+      "vi": "Bữa sáng là món gì vậy?",
       "tip": "Hán Việt: HÀ (何). Đọc なん trước です/の/từ đếm (何時), đọc なに trước を/が (何を)."
     },
     "n5-585": {
@@ -126,8 +126,8 @@
       "tip": "いかが: lịch sự của どう; いかがですか hay dùng để mời đồ ăn uống."
     },
     "n5-592": {
-      "jp": "どうして{昨日|きのう}{休|やす}みましたか。",
-      "vi": "Tại sao hôm qua bạn nghỉ?",
+      "jp": "どうしてですか。",
+      "vi": "Tại sao vậy?",
       "tip": "どうして = tại sao (văn nói). Trả lời bằng ～から: 風邪ですから."
     },
     "n5-598": {
@@ -176,13 +176,13 @@
       "tip": "Hán Việt: NHẤT ĐỘ (一度) = một lần. もう一度 = thêm một lần nữa; câu cửa miệng khi nghe không rõ."
     },
     "n5-578": {
-      "jp": "{日本語|にほんご}は{難|むずか}しいです。しかし、{面白|おもしろ}いです。",
-      "vi": "Tiếng Nhật khó. Tuy nhiên, rất thú vị.",
+      "jp": "{日本語|にほんご}の{本|ほん}です。しかし、{私|わたし}の{本|ほん}じゃありません。",
+      "vi": "Đó là sách tiếng Nhật. Tuy nhiên, không phải sách của tôi.",
       "tip": "しかし = tuy nhiên, trang trọng/văn viết; trong hội thoại thường dùng でも."
     },
     "n5-581": {
-      "jp": "{顔|かお}を{洗|あら}います。それから、{朝|あさ}ご{飯|はん}を{食|た}べます。",
-      "vi": "Tôi rửa mặt. Sau đó, ăn sáng.",
+      "jp": "{朝|あさ}ご{飯|はん}を{食|た}べます。それから、{本|ほん}を{読|よ}みます。",
+      "vi": "Tôi ăn sáng. Sau đó, đọc sách.",
       "tip": "それから = sau đó; nối hành động theo thứ tự, hoặc 'thêm nữa' khi liệt kê."
     },
     "n5-568": {
@@ -251,8 +251,8 @@
       "tip": "Hán Việt: NHẤT TỰ (一緒). 一緒に = cùng nhau; ～ませんか = lời mời lịch sự."
     },
     "n5-590": {
-      "jp": "{次|つぎ}の{駅|えき}で{降|お}ります。",
-      "vi": "Tôi xuống ở ga tiếp theo.",
+      "jp": "{次|つぎ}の{駅|えき}で{待|ま}ちます。",
+      "vi": "Tôi đợi ở ga tiếp theo.",
       "tip": "Hán Việt: THỨ (次) = kế tiếp. 次の + danh từ: 次の日 = ngày hôm sau."
     },
     "n5-577": {
@@ -316,8 +316,8 @@
       "tip": "Hán Việt: LƯỠNG THÂN (両親) = hai đấng sinh thành → bố mẹ. Bố mẹ người khác: ご両親."
     },
     "n5-64": {
-      "jp": "{田中|たなか}さんの{奥|おく}さんは{料理|りょうり}が{上手|じょうず}です。",
-      "vi": "Vợ anh Tanaka nấu ăn giỏi.",
+      "jp": "{田中|たなか}さんの{奥|おく}さんはよく{料理|りょうり}を{作|つく}ります。",
+      "vi": "Vợ anh Tanaka hay nấu ăn.",
       "tip": "奥 Hán Việt: ÁO = phía trong. 奥さん = vợ người khác; vợ mình gọi là 妻 (つま) hoặc 家内."
     },
     "n5-162": {
@@ -356,8 +356,8 @@
       "tip": "お姉さん = chị gái người khác (hoặc gọi chị mình); kể về chị mình: 姉 (あね)."
     },
     "n5-82": {
-      "jp": "おばあさんは{毎朝|まいあさ}{散歩|さんぽ}します。",
-      "vi": "Bà đi dạo mỗi sáng.",
+      "jp": "おばあさんは{毎朝|まいあさ}テレビを{見|み}ます。",
+      "vi": "Bà xem tivi mỗi sáng.",
       "tip": "おばあさん (âm あ kéo dài) = bà; おばさん (ngắn) = cô, dì. Chú ý trường âm!"
     },
     "n5-67": {
@@ -381,8 +381,8 @@
       "tip": "Hán Việt: GIAI (皆) = tất cả. 皆さん = các bạn, quý vị (lịch sự); thân mật: みんな."
     },
     "n5-348": {
-      "jp": "みんなで{写真|しゃしん}を{撮|と}りましょう。",
-      "vi": "Mọi người cùng chụp ảnh nào.",
+      "jp": "みんなでご{飯|はん}を{食|た}べましょう。",
+      "vi": "Mọi người cùng ăn cơm nào.",
       "tip": "みんな = mọi người, tất cả (thân mật). Lịch sự khi nói trước đám đông: 皆さん."
     },
     "n5-100": {
@@ -401,8 +401,8 @@
       "tip": "Hán Việt: NAM (男) = 田 (ruộng) + 力 (sức). Nói lịch sự: 男の人 thay vì chỉ 男."
     },
     "n5-74": {
-      "jp": "{男|おとこ}の{子|こ}が{公園|こうえん}で{遊|あそ}んでいます。",
-      "vi": "Cậu bé đang chơi ở công viên.",
+      "jp": "{男|おとこ}の{子|こ}が{歌|うた}を{歌|うた}っています。",
+      "vi": "Cậu bé đang hát.",
       "tip": "男の子 = bé trai (男 + の + 子 'con'). Đối lại: 女の子 (bé gái)."
     },
     "n5-88": {
@@ -426,7 +426,7 @@
       "tip": "Hán Việt: NGOẠI QUỐC (外国) – giống hệt tiếng Việt 'ngoại quốc'."
     },
     "n5-90": {
-      "jp": "この{町|まち}は{外国人|がいこくじん}が{多|おお}いです。",
+      "jp": "この{町|まち}には{外国人|がいこくじん}がたくさんいます。",
       "vi": "Thị trấn này có nhiều người nước ngoài.",
       "tip": "Hán Việt: NGOẠI QUỐC NHÂN (外国人). Cách nói tắt 外人 nghe thiếu lịch sự, nên tránh."
     },
@@ -486,8 +486,8 @@
       "tip": "Hán Việt: BỐI (背). せ = lưng, vóc dáng: 背が高い = cao. 'Cái lưng' thường nói 背中 (せなか)."
     },
     "n5-230": {
-      "jp": "{食|た}べる{前|まえ}に{手|て}を{洗|あら}います。",
-      "vi": "Tôi rửa tay trước khi ăn.",
+      "jp": "{手|て}が{痛|いた}いです。",
+      "vi": "Tôi bị đau tay.",
       "tip": "Hán Việt: THỦ (手) như 'thủ công'. 上手 = giỏi, 下手 = kém, 切手 = tem."
     },
     "n5-271": {
@@ -563,7 +563,7 @@
       ],
       "questions": [
         {
-          "q": "Cái mà Linh hỏi đầu tiên là gì?",
+          "q": "\"Cái này\" (これ) mà Linh hỏi là gì?",
           "options": [
             "Tạp chí",
             "Từ điển tiếng Nhật",
@@ -697,7 +697,7 @@
           "options": [
             "Nói lại một lần nữa",
             "Viết lên bảng",
-            "Nói chậm lại"
+            "Đọc chậm lại"
           ],
           "answer": 0
         },

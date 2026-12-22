@@ -5,7 +5,7 @@
     "n5-86": { "jp": "おまわりさんに{道|みち}を{聞|き}きました。", "vi": "Tôi đã hỏi đường chú cảnh sát.", "tip": "Cách gọi thân mật, lịch sự cho cảnh sát khu vực (お巡りさん = người đi tuần). Trang trọng hơn: 警官." },
     "n5-144": { "jp": "{交番|こうばん}に{警官|けいかん}がいます。", "vi": "Ở bốt cảnh sát có cảnh sát.", "tip": "Hán Việt: CẢNH QUAN. Từ trang trọng, hay gặp trong văn viết; nói chuyện hằng ngày thường dùng おまわりさん." },
     "n5-91": { "jp": "{会社|かいしゃ}は{駅|えき}の{近|ちか}くです。", "vi": "Công ty ở gần nhà ga.", "tip": "Hán Việt: HỘI XÃ (会社) = công ty. 会社員 (かいしゃいん) = nhân viên công ty." },
-    "n5-178": { "jp": "{今日|きょう}は{仕事|しごと}が{多|おお}いです。", "vi": "Hôm nay có nhiều việc.", "tip": "Hán Việt: SĨ SỰ. お仕事 là cách nói lịch sự khi hỏi về công việc của người khác." },
+    "n5-178": { "jp": "{今日|きょう}は{仕事|しごと}を{休|やす}みます。", "vi": "Hôm nay tôi nghỉ làm.", "tip": "Hán Việt: SĨ SỰ. お仕事 là cách nói lịch sự khi hỏi về công việc của người khác." },
     "n5-442": { "jp": "{父|ちち}は{銀行|ぎんこう}に{勤|つと}めています。", "vi": "Bố tôi làm việc cho ngân hàng.", "tip": "Hán Việt: CẦN. 勤める đi với に (làm cho tổ chức nào); 働く đi với で (lao động ở đâu). Thường dùng dạng 勤めています." },
     "n5-466": { "jp": "{姉|あね}は{病院|びょういん}で{働|はたら}いています。", "vi": "Chị gái tôi làm việc ở bệnh viện.", "tip": "働 = người (亻) + động (動) → người vận động = LAO ĐỘNG. Dùng で + nơi làm việc; khác 勤める (に + công ty)." },
     "n5-152": { "jp": "{交番|こうばん}は{駅|えき}の{前|まえ}にあります。", "vi": "Bốt cảnh sát ở trước nhà ga.", "tip": "Hán Việt: GIAO PHIÊN (番 = phiên trực). Bốt cảnh sát nhỏ ở góc phố, nơi có おまわりさん." },
@@ -23,7 +23,7 @@
     "n5-300": { "jp": "このペンは{百円|ひゃくえん}です。", "vi": "Cây bút này giá 100 yên.", "tip": "Hán Việt: BÁCH. Biến âm: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく. 100 chỉ nói 百, không nói いちひゃく." },
     "n5-206": { "jp": "このかばんは{三千円|さんぜんえん}です。", "vi": "Cái cặp này giá 3.000 yên.", "tip": "Hán Việt: THIÊN. Biến âm: 三千 さんぜん, 八千 はっせん. 1.000 chỉ nói 千 (せん)." },
     "n5-337": { "jp": "{一万円|いちまんえん}はちょっと{高|たか}いです。", "vi": "10.000 yên thì hơi đắt.", "tip": "Hán Việt: VẠN = 10.000. Người Nhật đếm theo nhóm 4 chữ số: 10.000 = 一万 (không nói 十千), 100.000 = 十万." },
-    "n5-205": { "jp": "{電話番号|でんわばんごう}はゼロから{始|はじ}まります。", "vi": "Số điện thoại bắt đầu bằng số 0.", "tip": "Từ tiếng Anh 'zero'. Cũng có れい (零); khi đọc số điện thoại người Nhật hay nói ゼロ." },
+    "n5-205": { "jp": "{電話番号|でんわばんごう}の{最初|さいしょ}はゼロです。", "vi": "Số đầu tiên của số điện thoại là số 0.", "tip": "Từ tiếng Anh 'zero'. Cũng có れい (零); khi đọc số điện thoại người Nhật hay nói ゼロ." },
     "n5-286": { "jp": "{今|いま}、{三時半|さんじはん}です。", "vi": "Bây giờ là 3 giờ rưỡi.", "tip": "Hán Việt: BÁN. Đứng sau số: 三時半 = 3 giờ rưỡi, 一年半 = một năm rưỡi. Khác 半分 (một nửa của vật)." },
     "n5-292": { "jp": "ケーキを{半分|はんぶん}{食|た}べました。", "vi": "Tôi đã ăn một nửa cái bánh.", "tip": "Hán Việt: BÁN PHÂN. 半分 = một nửa (của vật/lượng); còn 半 thường đứng sau số: 三時半." },
     "n5-290": { "jp": "{電話番号|でんわばんごう}を{教|おし}えてください。", "vi": "Hãy cho tôi biết số điện thoại.", "tip": "Hán Việt: PHIÊN HIỆU = số thứ tự, mã số. 電話番号 = số điện thoại, 番号 khác 数 (số lượng)." },
@@ -61,7 +61,7 @@
     "n5-132": { "jp": "{金曜日|きんようび}の{夜|よる}、{友|とも}だちと{飲|の}みます。", "vi": "Tối thứ Sáu tôi đi uống với bạn.", "tip": "Hán Việt: KIM – sao Kim (金 = vàng, tiền). Thứ tự cả tuần: 月火水木金土日." },
     "n5-253": { "jp": "{土曜日|どようび}は{学校|がっこう}がありません。", "vi": "Thứ Bảy không có giờ học.", "tip": "Hán Việt: THỔ – sao Thổ (土 = đất). Đọc ど, không đọc つち." },
     "n5-264": { "jp": "{日曜日|にちようび}に{洗濯|せんたく}をします。", "vi": "Chủ nhật tôi giặt đồ.", "tip": "Hán Việt: NHẬT – ngày Mặt Trời (giống Sunday). Đọc にち, không đọc ひ." },
-    "n5-330": { "jp": "{毎週|まいしゅう}{日本語|にほんご}を{習|なら}っています。", "vi": "Tuần nào tôi cũng học tiếng Nhật.", "tip": "Hán Việt: MỖI CHU. 毎 = mỗi: 毎日, 毎朝, 毎月 cùng một khuôn." },
+    "n5-330": { "jp": "{毎週|まいしゅう}{日本語|にほんご}を{勉強|べんきょう}します。", "vi": "Tuần nào tôi cũng học tiếng Nhật.", "tip": "Hán Việt: MỖI CHU. 毎 = mỗi: 毎日, 毎朝, 毎月 cùng một khuôn." },
     "n5-208": { "jp": "{先週|せんしゅう}、{京都|きょうと}へ{行|い}きました。", "vi": "Tuần trước tôi đã đi Kyoto.", "tip": "Hán Việt: TIÊN CHU. 先 = trước: 先週, 先月. Thường đi với thì quá khứ ～ました." },
     "n5-165": { "jp": "{今週|こんしゅう}はとても{忙|いそが}しいです。", "vi": "Tuần này rất bận.", "tip": "Hán Việt: KIM CHU. 今 = nay: 今週, 今月 (nhưng 今年 đọc đặc biệt ことし)." },
     "n5-374": { "jp": "{来週|らいしゅう}、{国|くに}へ{帰|かえ}ります。", "vi": "Tuần sau tôi về nước.", "tip": "Hán Việt: LAI CHU. 来 = sắp đến. Bộ ba: 先週 – 今週 – 来週." },
@@ -71,7 +71,7 @@
     "n5-303": { "jp": "{昼|ひる}ご{飯|はん}はいつも{十二時|じゅうにじ}に{食|た}べます。", "vi": "Tôi luôn ăn trưa lúc 12 giờ.", "tip": "Hán Việt: TRÚ. 昼 = buổi trưa / ban ngày (đối lập 夜). 昼ご飯 = cơm trưa, 昼休み = nghỉ trưa." },
     "n5-156": { "jp": "{午後|ごご}{三時|さんじ}に{会|あ}いましょう。", "vi": "Gặp nhau lúc 3 giờ chiều nhé.", "tip": "Hán Việt: NGỌ HẬU = sau giờ Ngọ (12h trưa) → buổi chiều, PM. Đặt trước giờ: 午後3時." },
     "n5-158": { "jp": "{銀行|ぎんこう}は{午前|ごぜん}{九時|くじ}からです。", "vi": "Ngân hàng mở từ 9 giờ sáng.", "tip": "Hán Việt: NGỌ TIỀN = trước giờ Ngọ → AM. Dùng khi nói giờ; còn 朝 là 'buổi sáng' chung. 九時 đọc くじ." },
-    "n5-365": { "jp": "{夕方|ゆうがた}、{公園|こうえん}を{散歩|さんぽ}します。", "vi": "Chiều tối tôi đi dạo ở công viên.", "tip": "Hán Việt: TỊCH PHƯƠNG. Lúc chạng vạng (khoảng 4–7 giờ chiều), trước 晩/夜." },
+    "n5-365": { "jp": "{夕方|ゆうがた}、{家|うち}へ{帰|かえ}ります。", "vi": "Chiều tối tôi về nhà.", "tip": "Hán Việt: TỊCH PHƯƠNG. Lúc chạng vạng (khoảng 4–7 giờ chiều), trước 晩/夜." },
     "n5-287": { "jp": "{晩|ばん}ご{飯|はん}に{魚|さかな}を{食|た}べました。", "vi": "Bữa tối tôi đã ăn cá.", "tip": "Hán Việt: VÃN. 晩 = buổi tối, hay gặp trong 晩ご飯, 今晩, 毎晩. 夜 rộng hơn, gồm cả đêm khuya." },
     "n5-372": { "jp": "{昨日|きのう}の{夜|よる}、{雨|あめ}が{降|ふ}りました。", "vi": "Tối hôm qua trời mưa.", "tip": "Hán Việt: DẠ. 夜 = ban đêm (đối lập 昼). Lời chào buổi tối là こんばんは (từ 晩), không dùng 夜." },
     "n5-167": { "jp": "{今晩|こんばん}、{電話|でんわ}します。", "vi": "Tối nay tôi sẽ gọi điện.", "tip": "Hán Việt: KIM VÃN = tối nay. Lời chào こんばんは chính là 今晩は." },
@@ -79,7 +79,7 @@
     "n5-43": { "jp": "{今|いま}、{何時|なんじ}ですか。", "vi": "Bây giờ là mấy giờ?", "tip": "Hán Việt: KIM = bây giờ. Là gốc của 今日, 今週, 今月, 今晩." },
     "n5-177": { "jp": "{今日|きょう}は{時間|じかん}がありません。", "vi": "Hôm nay tôi không có thời gian.", "tip": "Hán Việt: THỜI GIAN – giống tiếng Việt. Còn là 'tiếng đồng hồ': 3時 = 3 giờ, 3時間 = 3 tiếng." },
 
-    "n5-125": { "jp": "{今日|きょう}はとても{暑|あつ}いです。", "vi": "Hôm nay rất nóng.", "tip": "Đọc đặc biệt きょう (Hán Việt: KIM NHẬT). Chỉ đọc こんにち trong lời chào こんにちは." },
+    "n5-125": { "jp": "{今日|きょう}はとても{寒|さむ}いです。", "vi": "Hôm nay rất lạnh.", "tip": "Đọc đặc biệt きょう (Hán Việt: KIM NHẬT). Chỉ đọc こんにち trong lời chào こんにちは." },
     "n5-122": { "jp": "{昨日|きのう}、{友|とも}だちに{会|あ}いました。", "vi": "Hôm qua tôi đã gặp bạn.", "tip": "Đọc đặc biệt きのう (Hán Việt: TẠC NHẬT). Đi với thì quá khứ ～ました / ～でした." },
     "n5-5": { "jp": "{明日|あした}、{海|うみ}へ{行|い}きます。", "vi": "Ngày mai tôi sẽ đi biển.", "tip": "Đọc đặc biệt あした (Hán Việt: MINH NHẬT). Cách nói trang trọng hơn: あす." },
     "n5-3": { "jp": "あさって、{母|はは}が{国|くに}から{来|き}ます。", "vi": "Ngày kia mẹ tôi từ quê nhà sang.", "tip": "= ngày kia (sau ngày mai), kanji 明後日. Đối xứng với おととい (hôm kia)." },
@@ -246,7 +246,7 @@
       ],
       "questions": [
         { "q": "Người viết đến Nhật khi nào?", "options": ["Năm ngoái", "Năm kia", "Năm nay"], "answer": 1 },
-        { "q": "Kỳ nghỉ hè năm nay người viết đã làm gì?", "options": ["Đi biển với bạn", "Về Việt Nam", "Đi leo núi"], "answer": 0 },
+        { "q": "Kỳ nghỉ hè năm nay người viết đã làm gì?", "options": ["Đi biển với bạn", "Về Việt Nam", "Đi núi"], "answer": 0 },
         { "q": "Năm sau nữa ai sẽ đến Nhật?", "options": ["Bạn bè", "Giáo viên", "Gia đình"], "answer": 2 }
       ]
     }

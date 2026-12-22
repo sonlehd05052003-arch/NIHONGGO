@@ -620,7 +620,7 @@
         "acceptVi": ["Tôi lấy cái áo len này. Sau đó cho tôi xem cái mũ kia", "Cho tôi chiếc áo len này. Rồi cho tôi xem cái mũ đằng kia nữa", "Lấy cho tôi cái áo len này. Với lại cho tôi xem cái mũ kia"] }
     ],
     "particles": [
-      { "jp": "{部屋|へや}[で]{帽子|ぼうし}[を]{取|と}ってください。", "vi": "Trong phòng xin hãy bỏ mũ ra.",
+      { "jp": "{部屋|へや}[で]{帽子|ぼうし}[を]{脱|ぬ}いでください。", "vi": "Trong phòng xin hãy bỏ mũ ra.",
         "options": ["で", "を", "に", "が"],
         "explain": "で chỉ nơi diễn ra hành động (trong phòng); 帽子 là thứ được bỏ ra nên dùng を." },
       { "jp": "{先生|せんせい}[は]{青|あお}いネクタイ[を]しています。", "vi": "Thầy giáo đang đeo cà vạt xanh.",

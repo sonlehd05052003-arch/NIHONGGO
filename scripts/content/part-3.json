@@ -46,8 +46,8 @@
       "tip": "Hán Việt: LIỆU LÝ. Vừa là \"món ăn\", vừa là \"nấu ăn\": 料理をします = nấu ăn."
     },
     "n5-193": {
-      "jp": "{大学|だいがく}の{食堂|しょくどう}は{安|やす}いです。",
-      "vi": "Nhà ăn của trường đại học rẻ.",
+      "jp": "{大学|だいがく}の{食堂|しょくどう}で{昼|ひる}ご{飯|はん}を{食|た}べます。",
+      "vi": "Tôi ăn trưa ở nhà ăn của trường đại học.",
       "tip": "Hán Việt: THỰC ĐƯỜNG (食 ăn + 堂 gian phòng lớn). Nhà ăn ở trường, công ty; bình dân hơn レストラン."
     },
     "n5-218": {
@@ -201,8 +201,8 @@
       "tip": "Từ tiếng Anh \"fork\" – cái dĩa (nĩa)."
     },
     "n5-256": {
-      "jp": "ナイフで{肉|にく}を{切|き}ります。",
-      "vi": "Tôi cắt thịt bằng dao.",
+      "jp": "ナイフで{食|た}べます。",
+      "vi": "Tôi ăn bằng dao.",
       "tip": "Từ tiếng Anh \"knife\" – dao ăn. Dao làm bếp gọi là 包丁 (ほうちょう)."
     },
     "n5-102": {
@@ -231,8 +231,8 @@
       "tip": "Từ tiếng Anh \"apartment\" (rút gọn). Thường là nhà cho thuê thấp tầng; cao cấp hơn là マンション."
     },
     "n5-317": {
-      "jp": "{私|わたし}の{部屋|へや}は{狭|せま}いです。",
-      "vi": "Phòng của tôi chật.",
+      "jp": "{私|わたし}の{部屋|へや}は{小|ちい}さいです。",
+      "vi": "Phòng của tôi nhỏ.",
       "tip": "Cách đọc đặc biệt: 部 (BỘ) + 屋 (ỐC) → へや. Không đọc theo âm Hán."
     },
     "n5-84": {
@@ -251,13 +251,13 @@
       "tip": "Từ tiếng Anh \"toilet\". Dùng hằng ngày; お手洗い lịch sự hơn."
     },
     "n5-148": {
-      "jp": "{玄関|げんかん}で{靴|くつ}を{脱|ぬ}ぎます。",
-      "vi": "Tôi cởi giày ở lối vào.",
+      "jp": "{玄関|げんかん}に{靴|くつ}があります。",
+      "vi": "Ở lối vào có giày.",
       "tip": "Hán Việt: HUYỀN QUAN. Khoảng sàn thấp ở cửa vào nhà Nhật, nơi cởi giày."
     },
     "n5-384": {
-      "jp": "{廊下|ろうか}を{走|はし}らないでください。",
-      "vi": "Xin đừng chạy ở hành lang.",
+      "jp": "{廊下|ろうか}は{静|しず}かです。",
+      "vi": "Hành lang yên tĩnh.",
       "tip": "Hán Việt: LANG HẠ – hành lang. Câu quen thuộc ở trường học Nhật."
     },
     "n5-92": {
@@ -296,8 +296,8 @@
       "tip": "Hán Việt: MÔN – cổng (hình hai cánh cổng). 門 là cổng ngoài; 玄関 là cửa vào nhà."
     },
     "n5-29": {
-      "jp": "{椅子|いす}に{座|すわ}ってください。",
-      "vi": "Mời ngồi xuống ghế.",
+      "jp": "ここに{椅子|いす}があります。",
+      "vi": "Ở đây có cái ghế.",
       "tip": "Hán Việt: Y TỬ – cái ghế. Thường viết bằng kana いす."
     },
     "n5-229": {
@@ -790,7 +790,7 @@
           "options": [
             "Mới và nhỏ",
             "Cũ nhưng rộng",
-            "Cũ và chật"
+            "Cũ và nhỏ"
           ],
           "answer": 1
         },

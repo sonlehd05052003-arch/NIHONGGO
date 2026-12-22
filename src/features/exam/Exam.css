@@ -1019,11 +1019,12 @@
 
 @media (max-width: 1000px) {
   .ex-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ex-side {
     position: static;
     order: -1;
+    min-width: 0;
   }
   .ex-side .ex-palette {
     grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
@@ -1062,5 +1063,83 @@
   .ex-run .ex-bar-title > span {
     font-size: 1rem;
     line-height: 1.3;
+  }
+}
+.ex-flag-short {
+  display: none;
+}
+
+/* ---------- Làm bài trên mobile ---------- */
+@media (max-width: 600px) {
+  /* Thanh trên của app trên mobile cao ~61px: ghim sát để không hở khe cho nội dung lọt qua */
+  .ex-bar-top {
+    top: 60px;
+  }
+  .ex-run .ex-bar-top {
+    padding: 8px 0;
+  }
+  .ex-run .ex-bar-top > .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .ex-layout {
+    margin-top: 12px;
+    gap: 12px;
+  }
+  /* Bảng câu hỏi: một hàng cuộn ngang thay vì nhiều hàng, để câu hỏi và đáp án lên màn hình đầu */
+  .ex-side .ex-card {
+    padding: 10px 12px;
+  }
+  .ex-card-head h2 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+  }
+  .ex-side .ex-palette {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .ex-side .ex-palette::-webkit-scrollbar {
+    display: none;
+  }
+  .ex-side .ex-pal {
+    flex: none;
+    width: 38px;
+    height: 34px;
+  }
+  .ex-legend {
+    display: none;
+  }
+  /* Ba nút một hàng: Câu trước chỉ còn mũi tên, Đánh dấu rút gọn chữ */
+  .ex-run .ex-nav {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .ex-prev .ex-nav-label {
+    display: none;
+  }
+  .ex-prev {
+    flex: none;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .ex-flag-long {
+    display: none;
+  }
+  .ex-flag-short {
+    display: inline;
+  }
+  .ex-flag {
+    white-space: nowrap;
+  }
+  .ex-run .ex-nav .ex-gap {
+    display: none;
+  }
+  .ex-run .ex-nav > .app-btn:last-child {
+    flex: 1;
   }
 }

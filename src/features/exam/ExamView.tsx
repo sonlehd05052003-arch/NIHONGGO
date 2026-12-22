@@ -137,6 +137,14 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
   const [now, setNow] = useState(() => Date.now())
   const [playing, setPlaying] = useState(false)
   const stopAudio = useRef<() => void>(() => {})
+  /** Bảng câu hỏi: trên mobile là một hàng cuộn ngang, giữ ô câu đang làm trong tầm nhìn (chỉ cuộn ngang, không kéo trang) */
+  const paletteRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = paletteRef.current
+    const cell = el?.children[idx] as HTMLElement | undefined
+    if (!el || !cell || el.scrollWidth <= el.clientWidth) return
+    el.scrollTo({ left: cell.offsetLeft - el.clientWidth / 2 + cell.offsetWidth / 2, behavior: 'smooth' })
+  }, [idx, part])
   const voices = useVoices(true)
 
   const strict = mode === 'test' && kind === 'mock'
@@ -767,12 +775,20 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
       )}
 
       <div className="ex-nav">
-        <Button variant="outline" icon={<ArrowLeft size={16} />} onClick={() => setIdx(idx - 1)} disabled={idx === 0}>
-          Câu trước
+        <Button
+          className="ex-prev"
+          variant="outline"
+          icon={<ArrowLeft size={16} />}
+          onClick={() => setIdx(idx - 1)}
+          disabled={idx === 0}
+          aria-label="Câu trước"
+        >
+          <span className="ex-nav-label">Câu trước</span>
         </Button>
         <span className="ex-gap" />
         <button className={`ex-flag ${flagged ? 'on' : ''}`} onClick={toggleFlag} aria-pressed={flagged}>
-          <Flag size={14} /> {flagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
+          <Flag size={14} /> <span className="ex-flag-long">{flagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}</span>
+          <span className="ex-flag-short">{flagged ? 'Đã đánh dấu' : 'Xem lại'}</span>
         </button>
         <span className="ex-gap" />
         {idx < partQs.length - 1 ? (
@@ -795,7 +811,7 @@ export const ExamView: React.FC<{ kind: 'unit' | 'mock'; unitIndex?: number; onE
               {answered}/{partQs.length}
             </span>
           </div>
-      <div className="ex-palette">
+      <div className="ex-palette" ref={paletteRef}>
         {partQs.map((f, i) => {
           const a = answers[answerId(curPart.id, f.q)]
           const done = a !== undefined && a !== null

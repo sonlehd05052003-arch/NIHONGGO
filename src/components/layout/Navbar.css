@@ -115,8 +115,26 @@
   font-weight: 800;
 }
 
+/* Nhãn "MỚI" cho mục mới (chỉ thanh bên rộng) */
+.nav-new {
+  display: none;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-matcha, #2e9e6a);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+/* Mục chỉ có ở thanh bên máy tính */
+.bottom-nav .nav-desk {
+  display: none !important;
+}
+
 @media (min-width: 1200px) {
-  .sidebar .nav-count {
+  .sidebar .nav-count,
+  .sidebar .nav-new {
     display: inline-block;
   }
   .sidebar .nav-badge {
@@ -365,10 +383,12 @@
     justify-content: center;
     border-radius: 12px;
   }
-  .bottom-nav .nav-link.active {
+  .bottom-nav .nav-link.active,
+  .bottom-nav .nav-link.sub-active {
     background: transparent;
   }
-  .bottom-nav .nav-link.active .nav-link-icon {
+  .bottom-nav .nav-link.active .nav-link-icon,
+  .bottom-nav .nav-link.sub-active .nav-link-icon {
     background: var(--color-sakura);
   }
   .bottom-nav .nav-link-icon {

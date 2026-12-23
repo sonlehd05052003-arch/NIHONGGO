@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones } from 'lucide-react'
+import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones, Mic } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
 import { wordById } from '@/services/lessons'
 import { Button } from '@/components/ui/Button'
@@ -55,7 +55,7 @@ const DEFAULT_SETTINGS: StudySettings = { categories: [], filter: 'all', count: 
 const FILTER_CHOSEN_KEY = 'nihongo_study_filter_chosen'
 const MIN_LEARNED_DEFAULT = 10
 
-export const StudyPage: React.FC = () => {
+export const StudyPage: React.FC<{ onOpenSpeaking?: () => void }> = ({ onOpenSpeaking }) => {
   const { progress } = useProgress()
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
@@ -133,6 +133,11 @@ export const StudyPage: React.FC = () => {
       <button role="tab" aria-selected={tab === 'games'} className={`chip ${tab === 'games' ? 'active' : ''}`} onClick={() => setTab('games')}>
         Trò chơi
       </button>
+      {onOpenSpeaking && (
+        <button type="button" className="chip ss-speak" onClick={onOpenSpeaking}>
+          <Mic size={16} aria-hidden="true" /> Luyện nói <span className="ss-new">MỚI</span>
+        </button>
+      )}
     </div>
   )
   if (tab === 'games')

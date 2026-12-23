@@ -1989,3 +1989,29 @@ section > .ss-step {
     height: 90px;
   }
 }
+
+/* Lối vào Luyện nói (cạnh 2 tab Tự luyện; trên điện thoại đây là đường vào chính) */
+.ss-tabs .ss-speak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  border-color: var(--color-primary);
+  color: var(--color-primary-text, var(--color-primary));
+}
+.ss-new {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-matcha, #2e9e6a);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+@media (max-width: 600px) {
+  .ss-tabs {
+    flex-wrap: wrap;
+  }
+  .ss-tabs .ss-speak {
+    margin-left: 0;
+  }
+}

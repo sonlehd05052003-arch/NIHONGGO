@@ -204,3 +204,56 @@ export interface StudySettings {
   count: number // 0 = tất cả
   direction: QuizDirection
 }
+
+/* ---------- Luyện nói (shadowing) theo video YouTube kênh Nhật Ngữ 365 ---------- */
+
+export type SpeakingLevel = 'N5' | 'N4' | 'N3' | 'N2'
+/** Chủ đề: hang-ngay · cong-so · nha-xuong · phong-van · combini-nha-hang · truong-hoc */
+export type SpeakingTopic = 'hang-ngay' | 'cong-so' | 'nha-xuong' | 'phong-van' | 'combini-nha-hang' | 'truong-hoc'
+
+/** Một câu thoại: mốc thời gian trong video (giây), vai nói, câu có furigana dạng {漢字|かな}, nghĩa tiếng Việt */
+export interface SpeakingLine {
+  s: number
+  e: number
+  spk: string
+  jp: string
+  vi: string
+}
+
+/** Một hội thoại trong video (video của kênh thường gộp 10–50 hội thoại) */
+export interface SpeakingConversation {
+  n: number
+  /** Tên ngắn tiếng Việt, vd "Trả tiền bằng tiền mặt" */
+  title: string
+  /** Đoạn video của lần đọc đầu tiên (lần đọc lại để shadowing không tính) */
+  s: number
+  e: number
+  /** Tên vai tiếng Việt theo mã vai trong spk, vd { A: 'Khách', B: 'Nhân viên' } */
+  roles: Record<string, string>
+  lines: SpeakingLine[]
+}
+
+export interface SpeakingVideo {
+  id: string
+  /** Tên video gọn, tiếng Việt */
+  title: string
+  level: SpeakingLevel
+  topics: SpeakingTopic[]
+  duration: number
+  conversations: SpeakingConversation[]
+}
+
+/** Mục trong src/data/speaking/index.json (sinh bằng scripts/speaking/build-index.mjs) */
+export interface SpeakingVideoMeta {
+  id: string
+  title: string
+  level: SpeakingLevel
+  topics: SpeakingTopic[]
+  duration: number
+  /** Số hội thoại */
+  count: number
+  /** Tổng số câu (để tính % đã luyện) */
+  lines: number
+  /** Tên các hội thoại (ô tìm kiếm, thẻ "đang luyện dở") */
+  convs: string[]
+}

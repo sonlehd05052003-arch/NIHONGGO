@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sun, Moon, Flame, BookOpen, Search, Dumbbell, Home, RotateCcw, Sparkles } from 'lucide-react'
+import { Sun, Moon, Flame, BookOpen, Search, Dumbbell, Home, RotateCcw, Sparkles, Mic } from 'lucide-react'
 import { AccountButton } from '@/components/account/AccountMenu'
 import { Button } from '@/components/ui/Button'
 import { InstallButton } from '@/components/layout/InstallButton'
@@ -8,7 +8,7 @@ import { levelInfo } from '@/services/level'
 import tamaFace from '@/assets/tama-face.svg'
 import './Navbar.css'
 
-export type TabId = 'about' | 'home' | 'lessons' | 'review' | 'study' | 'lookup' | 'achievements'
+export type TabId = 'about' | 'home' | 'lessons' | 'review' | 'study' | 'speaking' | 'lookup' | 'achievements'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
@@ -19,11 +19,13 @@ interface NavbarProps {
   homeTab?: TabId
 }
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
+/** desk: chỉ hiện ở thanh bên máy tính (điện thoại vào qua Tự luyện để thanh dưới giữ 5 mục) */
+const TABS: { id: TabId; label: string; icon: React.ReactNode; desk?: boolean; badge?: string }[] = [
   { id: 'home', label: 'Tổng quan', icon: <Home size={22} /> },
   { id: 'lessons', label: 'Giáo trình', icon: <BookOpen size={22} /> },
   { id: 'review', label: 'Ôn tập', icon: <RotateCcw size={22} /> },
   { id: 'study', label: 'Tự luyện', icon: <Dumbbell size={22} /> },
+  { id: 'speaking', label: 'Luyện nói', icon: <Mic size={22} />, desk: true, badge: 'MỚI' },
   { id: 'lookup', label: 'Tra cứu', icon: <Search size={22} /> },
 ]
 
@@ -49,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
     <button
       key={t.id}
       type="button"
-      className={`nav-link ${currentTab === t.id ? 'active' : ''}`}
+      className={`nav-link ${currentTab === t.id ? 'active' : ''} ${t.desk ? 'nav-desk' : ''} ${t.id === 'study' && currentTab === 'speaking' ? 'sub-active' : ''}`}
       aria-current={currentTab === t.id ? 'page' : undefined}
       onClick={() => onSelectTab(t.id)}
       title={t.label}
@@ -63,6 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, currentTab
         )}
       </span>
       <span className="nav-link-label">{t.label}</span>
+      {t.badge && <span className="nav-new">{t.badge}</span>}
       {t.id === 'review' && due > 0 && (
         <span className="nav-count" aria-hidden="true">
           {due > 99 ? '99+' : due}

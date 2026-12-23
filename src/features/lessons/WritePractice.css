@@ -1,0 +1,1611 @@
+/* =========================================================================
+ * "Viết câu" — 4 phần (Ghép câu, Trợ từ, Dịch câu, Viết đoạn) chung một bộ giao diện:
+ * thẻ bài lớn bên trái, cột tiến độ (ô vuông mỗi câu) bên phải, nút dày có bóng đáy.
+ * Tiền tố wpx- để không đụng các lớp cũ trong LessonsPage.css.
+ * ========================================================================= */
+
+.wpx {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--text-main);
+}
+
+.wpx .jp,
+.wpx [lang='ja'] {
+  font-family: var(--font-japanese);
+}
+
+.wpx rt {
+  font-size: 0.5em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.wpx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wpx-grow {
+  flex: 1;
+}
+
+/* ---------- Bố cục ---------- */
+
+.wpx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.wpx-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.wpx-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.wpx-main {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wpx-h2,
+.wpx-h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.wpx-h2 {
+  font-size: 26px;
+}
+
+.wpx-h3 {
+  font-size: 19px;
+}
+
+/* ---------- Thanh chọn chiều dịch ---------- */
+
+.wpx-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wpx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wpx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  font: 700 14px var(--font-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.wpx-chip:hover {
+  color: var(--text-main);
+  background: var(--bg-soft);
+}
+
+.wpx-chip.on {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface);
+}
+
+/* ---------- Nhãn trên đầu thẻ bài ---------- */
+
+.wpx-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wpx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wpx-tag.dir {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.wpx-tag.lv,
+.wpx-lv {
+  background: var(--color-gold-soft);
+  color: var(--color-gold-text);
+}
+
+.wpx-tag.lv.l2,
+.wpx-lv.l2 {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+
+.wpx-tag.lv.l3,
+.wpx-lv.l3 {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.wpx-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.wpx-direction,
+.wpx-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.wpx-direction {
+  margin-bottom: -8px;
+}
+
+.wpx-prompt {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.wpx-prompt.jp {
+  font-weight: 500;
+  line-height: 1.8;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wpx-sub {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Gợi ý ---------- */
+
+.wpx-hint p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-gold-soft);
+  color: var(--color-gold-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wpx-hint p svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.wpx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font: 700 15px var(--font-primary);
+  color: var(--color-accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Ô nhập ---------- */
+
+.wpx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wpx-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.wpx-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  font: 500 22px var(--font-primary);
+  line-height: 1.5;
+  color: var(--text-main);
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.wpx-input.jp {
+  font-family: var(--font-japanese);
+}
+
+.wpx-input::placeholder {
+  color: var(--text-faint);
+  font-size: 17px;
+}
+
+.wpx-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.wpx-input:focus-visible {
+  outline: 3px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+.wpx-input.ok {
+  border-color: var(--color-matcha);
+  background: var(--color-matcha-soft);
+}
+
+.wpx-input.bad {
+  border-color: var(--color-primary);
+  background: var(--color-sakura);
+}
+
+.wpx-textarea {
+  font-size: 19px;
+  line-height: 1.8;
+  resize: vertical;
+  min-height: 180px;
+}
+
+.wpx-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.wpx-meta-count {
+  font-weight: 800;
+}
+
+.wpx-meta-count.ok {
+  color: var(--color-matcha-text);
+}
+
+/* ---------- Nút dày có bóng đáy ---------- */
+
+.wpx-btn {
+  --wp-sh: var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 0;
+  font: 700 16px var(--font-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--wp-sh);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter var(--transition-fast);
+  margin-bottom: 5px;
+}
+
+.wpx-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.wpx-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--wp-sh);
+}
+
+.wpx-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wpx-btn.red {
+  --wp-sh: var(--color-primary-shadow);
+  background: var(--color-primary-hover);
+  color: #fff;
+}
+
+.wpx-btn.gold {
+  --wp-sh: var(--color-gold-shadow);
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+}
+
+.wpx-btn.green {
+  --wp-sh: var(--color-matcha-shadow);
+  background: var(--color-matcha);
+  color: #fff;
+}
+
+.wpx-btn.indigo {
+  --wp-sh: #1c2763;
+  background: #2f3e8f;
+  color: #fff;
+}
+
+.wpx-btn.ghost {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 2px solid var(--border-strong);
+}
+
+.wpx-kbd {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (hover: none) {
+  .wpx-kbd {
+    display: none;
+  }
+}
+
+.wpx-play {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--color-primary-shadow);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.wpx-play:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-primary-shadow);
+}
+
+.wpx-play.sm {
+  width: 44px;
+  height: 44px;
+}
+
+.wpx-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wpx-actions.center {
+  justify-content: center;
+}
+
+.wpx-note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---------- Kết quả sau khi chấm ---------- */
+
+.wpx-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-bottom: 96px;
+}
+
+.wpx-fb {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: 18px;
+  padding: 14px 16px;
+  animation: wpx-pop 0.25s ease-out;
+}
+
+.wpx-fb.ok {
+  background: var(--color-matcha-soft);
+  color: var(--color-matcha-text);
+}
+
+.wpx-fb.no {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+
+.wpx-fb-mascot {
+  flex: none;
+}
+
+.wpx-fb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wpx-fb-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.wpx-fb-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.wpx-fb-explain,
+.wpx-explain {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.wpx-fb-explain svg,
+.wpx-explain svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-gold-text);
+}
+
+.wpx-diff {
+  font-size: 20px;
+  line-height: 1.9;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.wpx-diff.jp {
+  font-size: 22px;
+}
+
+.wpx-del,
+.wpx-ins {
+  border-radius: 6px;
+  padding: 0 4px;
+}
+
+.wpx-del {
+  background: rgba(230, 57, 70, 0.22);
+  color: var(--color-primary-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.wpx-ins {
+  background: rgba(46, 158, 106, 0.24);
+  color: var(--color-matcha-text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.wpx-fb-note .wpx-del,
+.wpx-fb-note .wpx-ins {
+  padding: 0 3px;
+}
+
+/* Đáp án */
+.wpx-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.wpx-answer-row,
+.wpx-answer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wpx-answer-main {
+  flex: 1;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.wpx-answer-main.jp {
+  font-size: 26px;
+  line-height: 1.9;
+}
+
+.wpx-answer-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Ghép câu: khung ghép + thẻ ---------- */
+
+.wpx-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px dashed var(--border-strong);
+  background: var(--bg-page);
+}
+
+.wpx-slot.ok {
+  border-style: solid;
+  border-color: var(--color-matcha);
+  background: var(--color-matcha-soft);
+}
+
+.wpx-slot.bad {
+  border-style: solid;
+  border-color: var(--color-primary);
+  background: var(--color-sakura);
+}
+
+.wpx-slot-ph {
+  color: var(--text-faint);
+  font-family: var(--font-primary);
+  font-size: 15px;
+  padding: 0 6px;
+}
+
+.wpx-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wpx-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font: 500 20px var(--font-japanese);
+  line-height: 1.6;
+  box-shadow: 0 4px 0 var(--border-strong);
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity var(--transition-fast);
+}
+
+.wpx-tile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+.wpx-tile.placed {
+  border-color: var(--color-accent);
+  box-shadow: 0 4px 0 var(--color-accent);
+}
+
+.wpx-tile.placed:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.wpx-slot.ok .wpx-tile.placed {
+  border-color: var(--color-matcha);
+  box-shadow: 0 4px 0 var(--color-matcha);
+}
+
+.wpx-slot.bad .wpx-tile.placed {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-primary);
+}
+
+.wpx-tile.used {
+  opacity: 0.25;
+  box-shadow: none;
+  border-style: dashed;
+  cursor: default;
+}
+
+.wpx-key {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font: 800 11px var(--font-primary);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-strong);
+}
+
+@media (hover: none) {
+  .wpx-key {
+    display: none;
+  }
+}
+
+/* ---------- Trợ từ: chỗ trống + lựa chọn ---------- */
+
+.wpx-pt-sentence {
+  display: block;
+  font-size: 28px;
+  line-height: 2;
+}
+
+.wpx-blank {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 2em;
+  justify-content: center;
+  margin: 0 4px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 2px dashed var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-faint);
+  line-height: 1.5;
+  vertical-align: baseline;
+}
+
+.wpx-blank.active {
+  border: 2.5px solid var(--color-primary);
+  color: var(--color-primary-text);
+  background: var(--bg-surface);
+}
+
+.wpx-blank.filled {
+  border-style: solid;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.wpx-blank.ok {
+  border-style: solid;
+  border-color: var(--color-matcha);
+  background: var(--color-matcha-soft);
+  color: var(--color-matcha-text);
+}
+
+.wpx-blank.bad {
+  border-style: solid;
+  border-color: var(--color-primary);
+  background: var(--bg-surface);
+}
+
+.wpx-opts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wpx-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 22px;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--border-strong);
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color var(--transition-fast);
+}
+
+.wpx-opt:hover {
+  border-color: var(--color-accent);
+}
+
+.wpx-opt:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+.wpx-opt-n {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font: 800 13px var(--font-primary);
+  color: var(--text-muted);
+}
+
+/* ---------- Viết đoạn ---------- */
+
+.wpx-cp-topic {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.wpx-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.wpx-frame ol {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.wpx-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.wpx-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wpx-checks li svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.wpx-checks li.ok {
+  color: var(--color-matcha-text);
+  font-weight: 600;
+}
+
+.wpx-checks.side li {
+  font-size: 14px;
+  color: var(--text-main);
+  align-items: center;
+}
+
+.wpx-checks.side li.miss {
+  color: var(--color-primary-text);
+}
+
+.wpx-checks.side .wpx-sq {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  aspect-ratio: auto;
+}
+
+.wpx-cp-model {
+  font-size: 20px;
+  line-height: 2;
+}
+
+.wpx-tips {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wpx-tips li svg {
+  vertical-align: -2px;
+}
+
+/* ---------- Cột tiến độ ---------- */
+
+.wpx-side {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wpx-side-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wpx-best {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-matcha-text);
+  background: var(--color-matcha-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.wpx-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.wpx-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold));
+  transition: width var(--transition-normal);
+}
+
+.wpx-squares {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wpx-sq {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  box-sizing: border-box;
+}
+
+.wpx-sq.ok {
+  background: var(--color-matcha);
+}
+
+.wpx-sq.bad {
+  background: var(--color-primary);
+}
+
+.wpx-sq.close {
+  background: var(--color-gold);
+}
+
+.wpx-sq.cur {
+  border: 2.5px solid var(--color-primary);
+}
+
+.wpx-sq.todo.cur {
+  background: var(--bg-surface);
+}
+
+.wpx-sq.cur:not(.todo) {
+  box-shadow: 0 0 0 2px var(--bg-surface) inset;
+}
+
+.wpx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wpx-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wpx-legend .wpx-sq {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.wpx-legend .wpx-sq.cur {
+  border-width: 2px;
+}
+
+.wpx-levels {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  font-size: 14px;
+  align-items: start;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--border-subtle);
+}
+
+.wpx-levels dt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.wpx-levels dd {
+  margin: 0;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.wpx-lv {
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.wpx-lv-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wpx-tip {
+  padding: 18px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--color-gold-soft);
+  border-color: transparent;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.wpx-tip > svg,
+.wpx-tip > :first-child {
+  flex: none;
+}
+
+.wpx-tip b {
+  color: var(--color-gold-text);
+}
+
+.wpx-tip-keys {
+  color: var(--text-muted);
+}
+
+@media (hover: none) {
+  .wpx-tip-keys {
+    display: none;
+  }
+}
+
+/* ---------- Kết quả cả lượt ---------- */
+
+.wpx-result {
+  align-items: center;
+  text-align: center;
+}
+
+.wpx-review {
+  align-self: stretch;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.wpx-review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.wpx-review-q {
+  margin: 0;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.wpx-review-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.wpx-review-row .wpx-label {
+  font-size: 12px;
+  flex: none;
+  min-width: 72px;
+}
+
+.wpx-review-row .wpx-diff {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ---------- Chuyển động ---------- */
+
+@keyframes wpx-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpx-fb {
+    animation: none;
+  }
+  .wpx-btn,
+  .wpx-play,
+  .wpx-tile,
+  .wpx-opt,
+  .wpx-chip,
+  .wpx-bar i {
+    transition: none;
+  }
+  .wpx-btn:active:not(:disabled),
+  .wpx-play:active,
+  .wpx-tile:active:not(:disabled),
+  .wpx-opt:active {
+    transform: none;
+  }
+}
+
+/* ---------- Màn hẹp ---------- */
+
+@media (max-width: 900px) {
+  .wpx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wpx-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .wpx-squares {
+    grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+  }
+}
+
+/* Mẹo thu gọn + tiêu đề tiến độ gọn: chỉ hiện trên điện thoại */
+.wpx-only-phone,
+.wpx-tip-m {
+  display: none;
+}
+
+/* =========================================================================
+ * Điện thoại (≤600px): thẻ bài full chiều ngang trước, tiến độ gọn bên dưới,
+ * mẹo thu thành một dòng, nút hành động thành một hàng hai nút.
+ * ========================================================================= */
+@media (max-width: 600px) {
+  .wpx {
+    gap: 12px;
+  }
+  .wpx-grid,
+  .wpx-aside {
+    gap: 12px;
+  }
+  .wpx-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wpx-card {
+    border-radius: 20px;
+  }
+  .wpx-main {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  /* Thanh chọn chiều dịch: một hàng phân đoạn */
+  .wpx-top {
+    flex-wrap: nowrap;
+  }
+  .wpx-chips {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-sunken);
+  }
+  .wpx-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 8px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .wpx-chip:hover {
+    background: transparent;
+  }
+  .wpx-chip.on {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: 0 1px 3px rgba(35, 32, 46, 0.14);
+  }
+
+  /* Đầu thẻ + đề bài */
+  .wpx-tags {
+    gap: 6px;
+  }
+  .wpx-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+  .wpx-count {
+    font-size: 13px;
+  }
+  .wpx-direction {
+    display: none;
+  }
+  .wpx-prompt {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .wpx-prompt.jp {
+    font-family: var(--font-japanese);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.8;
+    gap: 10px;
+  }
+  .wpx-pt-sentence {
+    font-size: 22px;
+    line-height: 2;
+  }
+  .wpx-sub {
+    font-size: 14px;
+  }
+  .wpx-cp-topic {
+    font-size: 24px;
+  }
+  .wpx-hint p {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  /* Ô nhập */
+  .wpx-input {
+    font-size: 19px;
+    padding: 12px 14px;
+  }
+  .wpx-input::placeholder {
+    font-size: 15px;
+  }
+  .wpx-form-row {
+    flex-direction: column;
+  }
+  .wpx-form-row .wpx-btn {
+    width: 100%;
+  }
+  .wpx-textarea {
+    font-size: 17px;
+    min-height: 160px;
+  }
+
+  /* Nút: một hàng hai nút — phụ (ghost) flex 1, chính (đỏ) flex 1.3 */
+  .wpx-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .wpx-actions .wpx-grow {
+    display: none;
+  }
+  .wpx-actions .wpx-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+  .wpx-actions .wpx-btn.red {
+    flex-grow: 1.3;
+  }
+  .wpx-actions .wpx-btn svg {
+    flex: none;
+  }
+  .wpx-kbd,
+  .wpx-tip-keys {
+    display: none;
+  }
+  /* Trợ từ nhiều chỗ trống: lời nhắc một dòng riêng, nút bên dưới */
+  .wpx-actions:has(.wpx-note) {
+    flex-wrap: wrap;
+  }
+  .wpx-note {
+    flex: 1 1 100%;
+    font-size: 13px;
+  }
+
+  /* Ghép câu: thẻ nhỏ hơn, tự xuống dòng */
+  .wpx-slot {
+    min-height: 64px;
+    padding: 10px;
+    gap: 6px;
+  }
+  .wpx-pool {
+    gap: 8px;
+  }
+  .wpx-tile {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 18px;
+    padding: 4px 12px;
+    max-width: 100%;
+  }
+
+  /* Trợ từ: 2 lựa chọn mỗi hàng */
+  .wpx-opts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wpx-opt {
+    min-height: 52px;
+    padding: 10px 12px;
+    font-size: 20px;
+    gap: 10px;
+  }
+
+  /* Viết đoạn: dàn ý gọn */
+  .wpx-frame {
+    padding: 12px 14px;
+  }
+  .wpx-frame ol {
+    font-size: 14px;
+    padding-left: 20px;
+  }
+
+  /* Khối nhận xét: một khối nền ấm — linh vật + kết luận, chỗ sai, giải thích, gạch ngang, đáp án */
+  .wpx-feedback {
+    gap: 0;
+  }
+  .wpx-fb {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--bg-page);
+  }
+  .wpx-fb:not(:last-child) {
+    border-radius: 16px 16px 0 0;
+    padding-bottom: 10px;
+  }
+  .wpx-fb.ok,
+  .wpx-fb.no {
+    background: var(--bg-page);
+  }
+  .wpx-fb-mascot {
+    width: 34px;
+    height: 34px;
+  }
+  .wpx-fb-body {
+    display: contents;
+  }
+  .wpx-fb-body > :not(.wpx-fb-title) {
+    grid-column: 1 / -1;
+  }
+  .wpx-fb-title {
+    font-family: var(--font-primary);
+    font-size: 15px;
+  }
+  .wpx-fb-note,
+  .wpx-fb-explain {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .wpx-fb-explain {
+    color: var(--text-muted);
+  }
+  .wpx-checks {
+    font-size: 14px;
+  }
+  .wpx-diff,
+  .wpx-diff.jp {
+    font-size: 19px;
+    line-height: 1.7;
+  }
+  .wpx-fb + .wpx-answer {
+    border: 0;
+    border-radius: 0 0 16px 16px;
+    padding-top: 0;
+  }
+  .wpx-fb + .wpx-answer::before {
+    content: '';
+    display: block;
+    height: 1.5px;
+    margin-bottom: 4px;
+    background: var(--border-subtle);
+  }
+  .wpx-fb + .wpx-answer + .wpx-actions {
+    margin-top: 12px;
+  }
+  .wpx-answer {
+    padding: 12px;
+    gap: 2px;
+    border-radius: 16px;
+  }
+  .wpx-answer-row,
+  .wpx-answer-head {
+    gap: 10px;
+  }
+  .wpx-answer-head {
+    flex-wrap: wrap;
+  }
+  .wpx-answer-main {
+    font-size: 17px;
+  }
+  .wpx-answer-main.jp {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+  .wpx-cp-model {
+    font-size: 18px;
+  }
+  .wpx-label {
+    font-size: 12px;
+  }
+  /* Nút nghe nhỏ 36px, vùng bấm vẫn 44px */
+  .wpx-play,
+  .wpx-play.sm {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 3px 0 var(--color-primary-shadow);
+  }
+  .wpx-play::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+
+  /* Thẻ tiến độ gọn: tiêu đề + "Tốt nhất", một lưới ô nhỏ (tối đa 16 cột), các mức trên một dòng */
+  .wpx-side {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .wpx-side-head {
+    align-items: center;
+  }
+  .wpx-side .wpx-h3 {
+    font-size: 16px;
+  }
+  .wpx-best {
+    font-size: 12px;
+  }
+  .wpx-only-wide {
+    display: none;
+  }
+  .wpx-only-phone {
+    display: inline;
+  }
+  .wpx-prog .wpx-bar,
+  .wpx-prog .wpx-legend {
+    display: none;
+  }
+  .wpx-squares {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .wpx-squares .wpx-sq {
+    border-radius: 5px;
+  }
+  .wpx-squares .wpx-sq.cur {
+    border-width: 2px;
+  }
+  .wpx-levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 12px;
+  }
+  .wpx-levels dt {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .wpx-levels dt .wpx-lv {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 12px;
+  }
+  .wpx-levels dt .wpx-lv::after {
+    content: ' ·';
+  }
+  .wpx-levels dt .wpx-lv-count {
+    font-weight: 700;
+  }
+  .wpx-levels dd {
+    display: none;
+  }
+  .wpx-checks.side li {
+    font-size: 13px;
+  }
+
+  /* Mẹo: thu thành một dòng bấm để mở */
+  .wpx-tip {
+    display: none;
+  }
+  .wpx-tip-m {
+    display: block;
+    padding: 0;
+    background: var(--color-gold-soft);
+    border-color: transparent;
+    border-radius: 16px;
+  }
+  .wpx-tip-m summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    list-style: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--color-gold-text);
+  }
+  .wpx-tip-m summary::-webkit-details-marker {
+    display: none;
+  }
+  .wpx-tip-m summary svg {
+    flex: none;
+  }
+  .wpx-tip-m-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-main);
+  }
+  .wpx-tip-m-chev {
+    transition: transform var(--transition-fast);
+  }
+  .wpx-tip-m[open] .wpx-tip-m-chev {
+    transform: rotate(180deg);
+  }
+  .wpx-tip-m summary:focus-visible {
+    outline: 3px solid var(--color-accent-light);
+    outline-offset: -3px;
+    border-radius: 16px;
+  }
+  .wpx-tip-m-body {
+    padding: 0 14px 12px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+
+  /* Kết quả cả lượt */
+  .wpx-result .wpx-h2 {
+    font-size: 22px;
+  }
+  .wpx-review-item {
+    padding: 12px;
+  }
+  .wpx-review-row .wpx-label {
+    min-width: 64px;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .wpx-tip-m-chev {
+    transition: none;
+  }
+}

@@ -1,0 +1,1213 @@
+/* ---------- Bước Chữ Hán trong bài (tiền tố ks-) ---------- */
+.ks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  color: var(--text-main);
+}
+
+.ks-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ks-between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ks-muted {
+  color: var(--text-muted);
+}
+
+/* Lời chào của Tama */
+.ks-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ks-intro .mascot {
+  flex: none;
+}
+
+.ks-say {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Bố cục 2 cột */
+.ks-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.ks-layout > * {
+  min-width: 0;
+}
+
+.ks-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.ks-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ks-h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+/* ---------- Thẻ chữ đang xem ---------- */
+.ks-main {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  scroll-margin-top: 80px;
+}
+
+.ks-left,
+.ks-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ks-right {
+  gap: 16px;
+}
+
+/* Ô 田 viết chữ */
+.ks-write {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: var(--bg-page);
+  border: 2px solid color-mix(in srgb, var(--color-primary) 22%, var(--border-strong));
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.ks-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+
+.ks-grid-main {
+  stroke: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+
+.ks-grid-diag {
+  stroke: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 10;
+}
+
+.ks-write-char {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-japanese);
+  font-weight: 500;
+  font-size: 200px;
+  font-size: 71cqi;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.ks-write-char:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -6px;
+}
+
+/* Hoạt ảnh thứ tự nét (StrokeOrder) lấp đầy ô 田 */
+.ks-write .kj-stroke {
+  position: absolute;
+  inset: 0;
+  width: auto !important;
+  gap: 0;
+}
+
+.ks-write .kj-stroke-box {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.ks-write .kj-stroke-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ks-write .kj-guide {
+  display: none;
+}
+
+.ks-write .kj-stroke-fallback {
+  font-size: 200px;
+  font-size: 71cqi;
+}
+
+.ks-write .kj-stroke-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+
+.ks-write .kj-stroke-actions .icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--bg-surface);
+}
+
+.ks-strokes {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 10px;
+  letter-spacing: 0.02em;
+  background: var(--text-main);
+  color: var(--bg-surface);
+}
+
+/* Nút bấm có bóng ép */
+.ks-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 14px;
+  font: 700 16px var(--font-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ks-btn:active {
+  transform: translateY(3px);
+}
+
+.ks-btn.red {
+  background: var(--color-primary-hover);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--color-primary-shadow);
+}
+
+.ks-btn.red:active {
+  box-shadow: 0 2px 0 var(--color-primary-shadow);
+}
+
+.ks-btn.gold {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  box-shadow: 0 5px 0 var(--color-gold-shadow);
+}
+
+.ks-btn.gold:active {
+  box-shadow: 0 2px 0 var(--color-gold-shadow);
+}
+
+.ks-btn.ghost {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 5px 0 var(--border-strong);
+}
+
+.ks-btn.ghost:active {
+  box-shadow: 0 2px 0 var(--border-strong);
+}
+
+.ks-btn:focus-visible,
+.ks-icon:focus-visible,
+.ks-play:focus-visible,
+.ks-chip:focus-visible,
+.ks-tile:focus-visible,
+.ks-read:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.ks-actions {
+  gap: 10px;
+  max-width: 280px;
+}
+
+.ks-actions .ks-btn {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.2;
+  padding: 12px 10px;
+  font-size: 15px;
+}
+
+/* Thẻ nhãn */
+.ks-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 4px 10px;
+  letter-spacing: 0.02em;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+}
+
+.ks-tag.lv {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+
+.ks-tag.soft {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+.ks-nav {
+  gap: 8px;
+}
+
+.ks-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.ks-icon:hover {
+  background: var(--bg-soft);
+}
+
+.ks-hv-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ks-hv {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-primary-text);
+  letter-spacing: 0.03em;
+  font-size: 44px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.ks-vi {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.ks-play {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--color-primary-shadow);
+  cursor: pointer;
+}
+
+.ks-play:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-primary-shadow);
+}
+
+/* 36px nhìn thấy, vùng bấm vẫn 44px */
+.ks-play.sm {
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 3px 0 var(--color-primary-shadow);
+  position: relative;
+}
+
+.ks-play.sm::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+/* Âm On / Kun */
+.ks-kv {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  align-items: center;
+  background: var(--bg-page);
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
+.ks-kv dt {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.ks-kv dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+.ks-read {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-japanese);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.ks-read:not(:last-child)::after {
+  content: '、';
+  color: var(--text-faint);
+  margin-left: 2px;
+}
+
+.ks-read:hover {
+  background: var(--bg-soft);
+}
+
+/* Mẹo nhớ */
+.ks-tip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--color-gold-soft);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ks-tip .mascot {
+  flex: none;
+}
+
+.ks-tip b {
+  color: var(--color-gold-text);
+}
+
+.ks-tip p {
+  margin: 2px 0 0;
+}
+
+/* Từ ví dụ */
+.ks-words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ks-label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ks-ex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  min-width: 0;
+}
+
+.ks-ex > b,
+.ks-ex-ruby {
+  font-family: var(--font-japanese);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ks-ex-kana {
+  font-family: var(--font-japanese);
+  color: var(--text-muted);
+}
+
+.ks-ex-vi {
+  flex: 1;
+  min-width: 6em;
+}
+
+/* ---------- Cột phải ---------- */
+.ks-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ks-count {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ks-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.ks-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-matcha);
+  transition: width var(--transition-normal);
+}
+
+.ks-chips {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ks-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  font: 700 14px var(--font-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ks-chip.on {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-surface);
+}
+
+.ks-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ks-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 8px 2px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+  font: inherit;
+}
+
+.ks-tile:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-soft);
+}
+
+.ks-tile.st-learning {
+  border-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  background: var(--color-gold-soft);
+}
+
+.ks-tile.st-good {
+  border-color: color-mix(in srgb, var(--color-matcha) 40%, transparent);
+  background: var(--color-matcha-soft);
+}
+
+.ks-tile.cur {
+  border: 2.5px solid var(--color-primary);
+  background: var(--color-sakura);
+  padding: 7px 1px 5px;
+}
+
+.ks-tile-c {
+  font-family: var(--font-japanese);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.ks-tile-hv {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--color-primary-text);
+}
+
+.ks-lv {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--color-primary-text);
+  background: var(--color-sakura);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+
+.ks-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ks-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ks-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.ks-legend i.good {
+  border: 0;
+  background: var(--color-matcha);
+}
+
+.ks-legend i.learning {
+  border: 0;
+  background: var(--color-gold);
+}
+
+.ks-legend i.cur {
+  border: 2.5px solid var(--color-primary);
+  background: transparent;
+}
+
+/* Luyện chữ Hán */
+.ks-practice {
+  background: var(--color-gold-soft);
+  border-color: color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
+.ks-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.ks-modes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ks-modes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-surface);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.ks-mode-ic {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 20px;
+  font-family: var(--font-japanese);
+}
+
+.ks-mode-ic.red {
+  background: var(--color-sakura);
+  color: var(--color-primary-text);
+}
+
+.ks-mode-ic.indigo {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font: 800 13px var(--font-display);
+}
+
+.ks-mode-ic.green {
+  background: var(--color-matcha-soft);
+  color: var(--color-matcha-text);
+}
+
+.ks-practice-btns {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ks-practice-btns .ks-btn.gold {
+  flex: 1;
+}
+
+/* Chỉ dùng trên điện thoại: lời chào ngắn, nút "+ N từ nữa" */
+.ks-say-m,
+.ks-more {
+  display: none;
+}
+
+/* ---------- Đáp ứng ---------- */
+@media (max-width: 1180px) {
+  .ks-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .ks-left {
+    align-items: center;
+  }
+
+  .ks-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .ks-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ks-main {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ks-left {
+    align-items: stretch;
+  }
+
+  .ks-tiles {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ks-main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .ks-left {
+    align-items: center;
+  }
+}
+
+/* ---------- Điện thoại: dải chữ cuộn ngang → thẻ chữ → luyện ---------- */
+@media (max-width: 600px) {
+  .ks {
+    gap: 16px;
+  }
+
+  .ks-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .ks-intro {
+    gap: 10px;
+  }
+
+  .ks-intro .mascot {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ks-say {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px 14px;
+  }
+
+  .ks-say-d {
+    display: none;
+  }
+
+  .ks-say-m {
+    display: block;
+  }
+
+  .ks-d {
+    display: none;
+  }
+
+  /* Dải chữ lên trước thẻ chữ (bỏ cột phải) */
+  .ks-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ks-side {
+    display: contents;
+  }
+
+  .ks-list {
+    order: -1;
+  }
+
+  /* Danh sách chữ: không khung, tiêu đề + chip lọc một hàng, một dải cuộn ngang */
+  .ks-card.ks-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .ks-list > .ks-between {
+    grid-column: 1;
+    column-gap: 6px;
+    row-gap: 0;
+    justify-content: flex-start;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  .ks-list .ks-h3 {
+    font-size: 17px;
+  }
+
+  .ks-list .ks-count {
+    font-size: 13px;
+  }
+
+  .ks-list .ks-count::before {
+    content: '· ';
+  }
+
+  .ks-list .ks-bar,
+  .ks-legend {
+    display: none;
+  }
+
+  .ks-list > .ks-chips {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .ks-chip {
+    position: relative;
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  /* Vùng bấm vẫn 44px */
+  .ks-chip::after {
+    content: '';
+    position: absolute;
+    inset: -5px -3px;
+  }
+
+  .ks-chip-all {
+    order: -1;
+  }
+
+  .ks-tiles {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    /* chừa chỗ cho nhãn N5 nhô ra góc trên phải */
+    padding: 7px 4px 4px 0;
+  }
+
+  .ks-tiles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ks-tile {
+    flex: none;
+    width: 58px;
+    min-height: 0;
+    height: 64px;
+    padding: 4px 2px;
+    scroll-snap-align: center;
+  }
+
+  .ks-tile.cur {
+    padding: 3px 1px;
+  }
+
+  .ks-tile-c {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .ks-tile-hv {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+
+  .ks-tile.st-good .ks-tile-hv {
+    color: var(--color-matcha-text);
+  }
+
+  .ks-tile.st-learning .ks-tile-hv {
+    color: var(--color-gold-text);
+  }
+
+  .ks-lv {
+    top: -6px;
+    right: -4px;
+    line-height: 1.4;
+    border-radius: 999px;
+    padding: 0 5px;
+    background: var(--color-primary-hover);
+    color: #fff;
+  }
+
+  /* Thẻ chữ: ô viết bên trái, thông tin bên phải, rồi nút và chi tiết */
+  .ks-main {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 16px;
+    scroll-margin-top: 72px;
+  }
+
+  .ks-left,
+  .ks-right {
+    display: contents;
+  }
+
+  .ks-write {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 132px;
+    max-width: none;
+    border-radius: 18px;
+  }
+
+  .ks-strokes {
+    top: 8px;
+    left: 8px;
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .ks-write .kj-stroke-actions {
+    right: 4px;
+    bottom: 4px;
+    gap: 2px;
+  }
+
+  .ks-right > .ks-between .ks-tag {
+    max-width: 100%;
+    line-height: 1.3;
+  }
+
+  .ks-right > .ks-between {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .ks-nav {
+    display: none;
+  }
+
+  .ks-info {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .ks-hv-row {
+    display: contents;
+  }
+
+  .ks-hv {
+    font-size: 30px;
+    min-width: 0;
+  }
+
+  .ks-hv-row .ks-tag.soft {
+    order: 2;
+  }
+
+  .ks-vi {
+    order: 1;
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .ks-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: none;
+    width: 100%;
+    margin: 8px 0 4px;
+  }
+
+  .ks-actions .ks-btn {
+    gap: 6px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  .ks-main > .ks-right > :not(.ks-between):not(.ks-info) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  .ks-kv {
+    gap: 2px 10px;
+    padding: 6px 12px;
+    border-radius: 14px;
+  }
+
+  .ks-kv dt {
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .ks-read {
+    font-size: 16px;
+    padding: 4px 6px;
+  }
+
+  .ks-tip {
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ks-tip .mascot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ks-label {
+    font-size: 12px;
+  }
+
+  .ks-ex {
+    min-height: 48px;
+    padding: 6px 6px 6px 12px;
+    gap: 4px 10px;
+  }
+
+  .ks-ex > b,
+  .ks-ex-ruby {
+    font-size: 16px;
+  }
+
+  .ks-ex-kana {
+    font-size: 13px;
+  }
+
+  .ks-ex-vi {
+    font-size: 14px;
+    min-width: 5em;
+  }
+
+  .ks-ex-more {
+    display: none;
+  }
+
+  .ks-more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary-text);
+    font: 700 14px var(--font-primary);
+    cursor: pointer;
+  }
+
+  .ks-more:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Luyện chữ Hán: 3 kiểu thành 3 ô nhỏ */
+  .ks-practice {
+    gap: 12px;
+  }
+
+  .ks-sub {
+    font-size: 13px;
+  }
+
+  .ks-modes {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .ks-modes li {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .ks-modes li br,
+  .ks-modes li .ks-muted {
+    display: none;
+  }
+
+  .ks-mode-ic {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .ks-mode-ic.indigo {
+    font-size: 12px;
+  }
+
+  .ks-practice-btns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .ks-practice-btns .ks-btn {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-btn,
+  .ks-bar i {
+    transition: none;
+  }
+
+  .ks-btn:active,
+  .ks-play:active {
+    transform: none;
+  }
+}

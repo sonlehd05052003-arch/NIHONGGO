@@ -168,7 +168,8 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog, onOpenKana }) => {
                 ? () => openLesson(LESSONS[openIdx + 1].id)
                 : undefined
             }
-            onPractice={(mode, direction) => start(mode, shuffle(lessonWords(open)), direction)}
+            nextTitle={openIdx < LESSONS.length - 1 ? LESSONS[openIdx + 1].title : undefined}
+            onPractice={(mode, direction, words) => start(mode, shuffle(words ?? lessonWords(open)), direction)}
           />
         </div>
       </>

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react'
-import { CheckCircle2, XCircle, Lightbulb, Volume2, RotateCcw, ArrowRight, Languages, BookOpen } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Check, X, Lightbulb, Volume2, RotateCcw, ArrowRight, Languages, BookOpen } from 'lucide-react'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useKanjiReadings } from '@/hooks/useKanjiReadings'
@@ -12,6 +12,7 @@ import { makeTiles, shuffleTiles, speakerOf, stripSpeaker, stripSpeakerVi } from
 import { sfx } from '@/services/sound'
 import { speakSentence } from '@/services/vocabularyService'
 import type { Reading, WritingExercise } from '@/types'
+import './ReadListen.css'
 
 type Dir = 'vj' | 'jv'
 const DIRS: [Dir, string][] = [
@@ -147,9 +148,9 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
   /** Câu nguồn (đề bài) của một dòng */
   const source = (l: Line) =>
     isVJ ? (
-      <span className="pg-src">{l.vi}</span>
+      <span className="rl-pg-src">{l.vi}</span>
     ) : (
-      <span className="pg-src jp" lang="ja">
+      <span className="rl-pg-src jp" lang="ja">
         <Ruby text={l.jp} />
       </span>
     )
@@ -166,45 +167,53 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
 
   const speaker = (l: Line) =>
     l.speakerJp ? (
-      <span className="pg-speaker">{isVJ ? l.speakerVi ?? <Ruby text={l.speakerJp} /> : <Ruby text={l.speakerJp} />}</span>
+      <span className="rl-pg-speaker">{isVJ ? l.speakerVi ?? <Ruby text={l.speakerJp} /> : <Ruby text={l.speakerJp} />}</span>
     ) : null
 
   const top = (
-    <>
-      <div className="wr-top">
-        <div className="chip-group" role="radiogroup" aria-label="Chiều dịch">
+    <div className="rl-pg-top">
+      <div className="rl-pg-title">
+        <h2 className="rl-title" lang="ja">
+          <Ruby text={reading.title} />
+        </h2>
+        <span className="rl-sub">
+          {reading.titleVi} · {lines.length} câu
+        </span>
+      </div>
+      <div className="rl-pg-tools">
+        <div className="rl-seg" role="radiogroup" aria-label="Chiều dịch">
           {DIRS.map(([d, label]) => (
             <button
               key={d}
+              type="button"
               role="radio"
               aria-checked={dir === d}
-              className={`chip ${dir === d ? 'active' : ''}`}
+              className={dir === d ? 'on' : ''}
               onClick={() => start(d)}
             >
               {label}
             </button>
           ))}
         </div>
-        {best !== undefined && <span className="reading-best">Tốt nhất: {Math.round(best * 100)}%</span>}
-      </div>
-      <div className="pg-title">
-        <h3 lang="ja">
-          <Ruby text={reading.title} />
-        </h3>
-        <span>{reading.titleVi}</span>
+        {best !== undefined && <span className="rl-count">Tốt nhất: {Math.round(best * 100)}%</span>}
       </div>
       {reading.glossary && reading.glossary.length > 0 && (
-        <div className="pg-gloss">
-          <button type="button" className="ad-link" onClick={() => setGlossary(!glossary)}>
+        <div className="rl-pg-gloss">
+          <button
+            type="button"
+            className={`rl-chip sm ${glossary ? 'on' : ''}`}
+            aria-expanded={glossary}
+            onClick={() => setGlossary(!glossary)}
+          >
             <BookOpen size={14} /> {glossary ? 'Ẩn từ mới' : `Từ mới trong đoạn (${reading.glossary.length})`}
           </button>
           {glossary && (
-            <ul>
+            <ul className="rl-words">
               {reading.glossary.map((g, i) => (
-                <li key={i}>
-                  <span lang="ja">
+                <li key={i} className="rl-word static">
+                  <b lang="ja">
                     <Ruby text={g.jp} />
-                  </span>
+                  </b>
                   <span>{g.vi}</span>
                 </li>
               ))}
@@ -212,192 +221,221 @@ export const ParagraphView: React.FC<{ lessonId: string; reading: Reading }> = (
           )}
         </div>
       )}
-    </>
+    </div>
   )
 
   if (done) {
     const correct = lines.filter((_, i) => answers[i]?.ok).length
     const all = correct === lines.length
     return (
-      <div className="writing">
-        {top}
-        <div className={`wr-result ${all ? 'perfect' : ''}`}>
-          <Languages size={28} />
-          <h3>
-            Dịch đúng {correct}/{lines.length} câu{all ? ' — xuất sắc! 🎉' : ''}
-          </h3>
-          <div className="wr-result-actions">
-            <Button icon={<RotateCcw size={16} />} onClick={() => start(dir)}>
-              Dịch lại đoạn này
-            </Button>
-            <Button variant="outline" icon={<Languages size={16} />} onClick={() => start(isVJ ? 'jv' : 'vj')}>
-              Thử chiều {isVJ ? 'Nhật → Việt' : 'Việt → Nhật'}
-            </Button>
+      <div className="rl rl-pg">
+        <section className="rl-card rl-pg-card">
+          {top}
+          <div className={`rl-result ${all ? 'perfect' : ''}`}>
+            <Mascot mood={all ? 'happy' : correct >= lines.length / 2 ? 'hello' : 'oops'} size={88} />
+            <h3 className="rl-h2">
+              Dịch đúng {correct}/{lines.length} câu{all ? ' — xuất sắc! 🎉' : ''}
+            </h3>
+            <div className="rl-actions center">
+              <button type="button" className="rl-btn red" onClick={() => start(dir)}>
+                <RotateCcw size={16} /> Dịch lại đoạn này
+              </button>
+              <button type="button" className="rl-btn ghost" onClick={() => start(isVJ ? 'jv' : 'vj')}>
+                <Languages size={16} /> Thử chiều {isVJ ? 'Nhật → Việt' : 'Việt → Nhật'}
+              </button>
+            </div>
           </div>
-        </div>
-        <div className="pg-compare">
-          <div>
-            <h4>Đoạn văn của bạn</h4>
-            {lines.map((l, i) => (
-              <p key={i} className={answers[i]?.ok ? 'ok' : 'bad'} lang={isVJ ? 'ja' : 'vi'}>
-                {l.speakerJp && <b>{isVJ ? l.speakerVi ?? rubyPlain(l.speakerJp) : rubyPlain(l.speakerJp)}: </b>}
-                {answers[i]?.input || '—'}
-              </p>
-            ))}
+          <div className="rl-pg-compare">
+            <div>
+              <h4 className="rl-label">ĐOẠN VĂN CỦA BẠN</h4>
+              {lines.map((l, i) => (
+                <p key={i} className={answers[i]?.ok ? 'ok' : 'bad'} lang={isVJ ? 'ja' : 'vi'}>
+                  {l.speakerJp && <b>{isVJ ? l.speakerVi ?? rubyPlain(l.speakerJp) : rubyPlain(l.speakerJp)}: </b>}
+                  {answers[i]?.input || '—'}
+                </p>
+              ))}
+            </div>
+            <div>
+              <h4 className="rl-label">BẢN MẪU</h4>
+              {lines.map((l, i) => (
+                <p key={i}>
+                  {l.speakerJp && <b>{isVJ ? l.speakerVi ?? rubyPlain(l.speakerJp) : rubyPlain(l.speakerJp)}: </b>}
+                  {target(l)}
+                </p>
+              ))}
+            </div>
           </div>
-          <div>
-            <h4>Bản mẫu</h4>
-            {lines.map((l, i) => (
-              <p key={i}>
-                {l.speakerJp && <b>{isVJ ? l.speakerVi ?? rubyPlain(l.speakerJp) : rubyPlain(l.speakerJp)}: </b>}
-                {target(l)}
-              </p>
-            ))}
-          </div>
-        </div>
+        </section>
       </div>
     )
   }
 
   return (
-    <div className="writing">
-      {top}
+    <div className="rl rl-pg">
+      <section className="rl-card rl-pg-card">
+        {top}
 
-      <div className="wr-progress">
-        <span>
-          Câu {pos + 1}/{lines.length}
-        </span>
-        <span className="wr-bar">
-          <span style={{ width: `${(pos / lines.length) * 100}%` }} />
-        </span>
-      </div>
+        <div className="rl-pg-progress">
+          <span>
+            Câu {pos + 1}/{lines.length}
+          </span>
+          <span className="rl-bar" aria-hidden="true">
+            <i style={{ width: `${(pos / lines.length) * 100}%` }} />
+          </span>
+        </div>
 
-      <ol className="pg-lines">
-        {lines.map((l, i) => {
-          const a = answers[i]
-          if (i < pos)
+        <ol className="rl-pg-lines">
+          {lines.map((l, i) => {
+            const a = answers[i]
+            if (i < pos)
+              return (
+                <li key={i} className={`rl-pg-line done ${a?.ok ? 'ok' : 'bad'}`}>
+                  <span className="rl-pg-n" aria-hidden="true">
+                    {a?.ok ? <Check size={13} strokeWidth={3.5} /> : <X size={13} strokeWidth={3.5} />}
+                  </span>
+                  <div className="rl-pg-body">
+                    <div className="rl-pg-row">
+                      {speaker(l)}
+                      {source(l)}
+                    </div>
+                    <div className="rl-pg-done">
+                      <span lang={isVJ ? 'ja' : 'vi'}>{a?.input || '—'}</span>
+                    </div>
+                    {!a?.ok && <div className="rl-pg-fix">→ {target(l)}</div>}
+                  </div>
+                </li>
+              )
+            if (i > pos)
+              return (
+                <li key={i} className="rl-pg-line todo">
+                  <span className="rl-pg-n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div className="rl-pg-body">
+                    <div className="rl-pg-row">
+                      {speaker(l)}
+                      {source(l)}
+                    </div>
+                  </div>
+                </li>
+              )
             return (
-              <li key={i} className={`pg-line done ${a?.ok ? 'ok' : 'bad'}`}>
-                <div className="pg-row">
-                  {speaker(l)}
-                  {source(l)}
-                </div>
-                <div className="pg-done">
-                  {a?.ok ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                  <span lang={isVJ ? 'ja' : 'vi'}>{a?.input || '—'}</span>
-                </div>
-                {!a?.ok && <div className="pg-fix">→ {target(l)}</div>}
-              </li>
-            )
-          if (i > pos)
-            return (
-              <li key={i} className="pg-line todo">
-                <div className="pg-row">
-                  {speaker(l)}
-                  {source(l)}
-                </div>
-              </li>
-            )
-          return (
-            <li key={i} ref={currentRef} className="pg-line current">
-              <div className="pg-row">
-                {speaker(l)}
-                {source(l)}
-                {!isVJ && (
-                  <button type="button" className="icon-btn sm" onClick={() => speak(l.jp)} title="Nghe câu">
-                    <Volume2 size={16} />
-                  </button>
-                )}
-              </div>
+              <li key={i} ref={currentRef} className="rl-pg-line current" aria-current="step">
+                <span className="rl-pg-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div className="rl-pg-body">
+                  <div className="rl-pg-row">
+                    {speaker(l)}
+                    {source(l)}
+                    {!isVJ && (
+                      <button type="button" className="rl-say left" onClick={() => speak(l.jp)} aria-label="Nghe câu" title="Nghe câu">
+                        <Volume2 size={16} />
+                      </button>
+                    )}
+                  </div>
 
-              {isVJ && !answer && (
-                <div className="wr-hint">
-                  {hint ? (
-                    <p className="pg-hint" lang="ja">
-                      <Lightbulb size={14} />
-                      {hintTiles.map((t) => (
-                        <span key={t.id} className="pg-chunk">
-                          <Ruby text={t.ruby} />
-                        </span>
-                      ))}
-                    </p>
-                  ) : (
-                    <button type="button" className="ad-link" onClick={() => setHint(true)}>
-                      <Lightbulb size={14} /> Gợi ý: các cụm từ cần dùng
-                    </button>
+                  {isVJ && !answer && (
+                    <div className="rl-hint">
+                      {hint ? (
+                        <p className="rl-pg-hint" lang="ja">
+                          <Lightbulb size={15} />
+                          {hintTiles.map((t) => (
+                            <span key={t.id} className="rl-pg-chunk">
+                              <Ruby text={t.ruby} />
+                            </span>
+                          ))}
+                        </p>
+                      ) : (
+                        <button type="button" className="rl-chip sm" onClick={() => setHint(true)}>
+                          <Lightbulb size={14} /> Gợi ý: các cụm từ cần dùng
+                        </button>
+                      )}
+                    </div>
                   )}
-                </div>
-              )}
 
-              <form onSubmit={onSubmit} className="wr-form">
-                <input
-                  ref={inputRef}
-                  className={`type-input ${answer ? (answer.ok ? 'correct' : 'wrong') : ''}`}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  readOnly={!!answer}
-                  lang={isVJ ? 'ja' : 'vi'}
-                  placeholder={isVJ ? 'Gõ câu tiếng Nhật (kana, kanji hoặc romaji)…' : 'Gõ câu tiếng Việt…'}
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  aria-label="Câu dịch của bạn"
-                />
-                {!answer && (
-                  <Button type="submit" disabled={!input.trim()}>
-                    Kiểm tra
-                  </Button>
-                )}
-              </form>
+                  <form onSubmit={onSubmit} className="rl-form-row">
+                    <input
+                      ref={inputRef}
+                      className={`rl-input ${answer ? (answer.ok ? 'ok' : 'no') : ''}`}
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      readOnly={!!answer}
+                      lang={isVJ ? 'ja' : 'vi'}
+                      placeholder={isVJ ? 'Gõ câu tiếng Nhật (kana, kanji hoặc romaji)…' : 'Gõ câu tiếng Việt…'}
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      aria-label="Câu dịch của bạn"
+                    />
+                    {!answer && (
+                      <button type="submit" className="rl-btn red" disabled={!input.trim()}>
+                        Kiểm tra
+                      </button>
+                    )}
+                  </form>
 
-              {answer && (
-                <div ref={feedbackRef} className={`wr-feedback ${answer.ok ? 'ok' : 'bad'}`} role="status">
-                  <p className="wr-verdict">
-                    {answer.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
-                    {answer.ok
-                      ? answer.overridden
-                        ? 'Đã tính là đúng'
-                        : 'Chính xác!'
-                      : answer.close
-                        ? 'Gần đúng rồi — so sánh với bản mẫu nhé'
-                        : 'Chưa đúng'}
-                  </p>
-                  <div className="wr-answer">
-                    <span className="wr-label">Bản mẫu</span>
-                    {isVJ ? (
-                      <div className="wr-answer-jp" lang="ja">
-                        <Ruby text={l.jp} />
-                        <button type="button" className="icon-btn sm" onClick={() => speak(l.jp)} title="Nghe">
-                          <Volume2 size={16} />
+                  {answer && (
+                    <div ref={feedbackRef} className="rl-dict-fb">
+                      <div className={`rl-fb ${answer.ok ? 'ok' : answer.close ? 'mid' : 'no'}`} role="status">
+                        <Mascot mood={answer.ok ? 'happy' : answer.close ? 'think' : 'oops'} size={44} still />
+                        <div className="rl-fb-txt">
+                          <b>
+                            {answer.ok
+                              ? answer.overridden
+                                ? 'Đã tính là đúng'
+                                : 'Chính xác!'
+                              : answer.close
+                                ? 'Gần đúng rồi — so sánh với bản mẫu nhé'
+                                : 'Chưa đúng'}
+                          </b>
+                        </div>
+                      </div>
+                      <div className="rl-answer">
+                        <span className="rl-label">BẢN MẪU</span>
+                        {isVJ ? (
+                          <div className="rl-answer-row">
+                            <span className="rl-answer-jp" lang="ja">
+                              <Ruby text={l.jp} />
+                            </span>
+                            <button type="button" className="rl-say left" onClick={() => speak(l.jp)} aria-label="Nghe" title="Nghe">
+                              <Volume2 size={18} />
+                            </button>
+                          </div>
+                        ) : (
+                          <p className="rl-answer-vi big">{l.vi}</p>
+                        )}
+                        {isVJ && rubyKana(l.jp) !== rubyPlain(l.jp) && (
+                          <span className="rl-answer-vi" lang="ja">
+                            {rubyKana(l.jp)}
+                          </span>
+                        )}
+                      </div>
+                      <div className="rl-actions">
+                        {!answer.ok && (
+                          <button type="button" className="rl-btn ghost" onClick={override}>
+                            Tôi đúng mà
+                          </button>
+                        )}
+                        <span className="rl-grow" />
+                        <button type="button" ref={nextRef} className="rl-btn red" onClick={next}>
+                          {pos + 1 >= lines.length ? 'Xem cả đoạn' : 'Câu tiếp'} <ArrowRight size={18} />
                         </button>
                       </div>
-                    ) : (
-                      <p className="wr-answer-vi">{l.vi}</p>
-                    )}
-                    {isVJ && <p className="wr-answer-sub">{rubyKana(l.jp) !== rubyPlain(l.jp) ? rubyKana(l.jp) : ''}</p>}
-                  </div>
-                  <div className="wr-actions">
-                    {!answer.ok && (
-                      <Button type="button" variant="outline" onClick={override}>
-                        Tôi đúng mà
-                      </Button>
-                    )}
-                    <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
-                      {pos + 1 >= lines.length ? 'Xem cả đoạn' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
-                    </Button>
-                  </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </li>
-          )
-        })}
-      </ol>
+              </li>
+            )
+          })}
+        </ol>
 
-      <p className="reading-help">
-        {isVJ
-          ? 'Dịch từng câu của đoạn văn sang tiếng Nhật. Gõ được bằng hiragana, kanji hoặc romaji; không cần gõ tên người nói.'
-          : 'Dịch từng câu sang tiếng Việt. Câu dịch được chấm gần đúng — ý đúng mà máy chấm sai thì bấm "Tôi đúng mà".'}
-      </p>
+        <p className="rl-help">
+          {isVJ
+            ? 'Dịch từng câu của đoạn văn sang tiếng Nhật. Gõ được bằng hiragana, kanji hoặc romaji; không cần gõ tên người nói.'
+            : 'Dịch từng câu sang tiếng Việt. Câu dịch được chấm gần đúng — ý đúng mà máy chấm sai thì bấm "Tôi đúng mà".'}
+        </p>
+      </section>
     </div>
   )
 }

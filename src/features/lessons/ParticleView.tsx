@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
-import { CheckCircle2, XCircle, Volume2, RotateCcw, ArrowRight, Lightbulb } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Volume2, RotateCcw, ArrowRight, Lightbulb, Undo2 } from 'lucide-react'
+import { Mascot } from '@/components/mascot/Mascot'
 import { Ruby } from '@/components/ui/Ruby'
 import { useSessionState } from '@/hooks/useSessionState'
 import { useProgress } from '@/hooks/useProgress'
@@ -9,6 +9,8 @@ import { rubySpeech } from '@/services/lessons'
 import { sfx } from '@/services/sound'
 import { speakSentence } from '@/services/vocabularyService'
 import type { ParticleItem } from '@/types'
+import { WpProgress, WpTip, type WpSquare } from './WritingView'
+import './WritePractice.css'
 
 type Part = { text: string } | { blank: number; answer: string }
 
@@ -111,141 +113,192 @@ export const ParticleView: React.FC<{ lessonId: string; items: ParticleItem[] }>
 
   if (!items.length) return <p className="ld-hint">Bài này chưa có câu điền trợ từ.</p>
 
-  const header =
-    best !== undefined ? (
-      <div className="wr-top">
-        <span />
-        <span className="reading-best">Tốt nhất: {Math.round(best * 100)}%</span>
-      </div>
-    ) : null
+  const squares: WpSquare[] = queue.map((i, q) => {
+    const r = results[i]
+    return { state: !r ? 'todo' : r.ok ? 'ok' : 'bad', cur: !done && q === pos }
+  })
+  const side = (
+    <div className="wpx-aside">
+      <WpProgress title="Trợ từ · tiến độ" squares={squares} best={best} />
+      <WpTip title="Đọc kỹ giải thích">
+        Trợ từ quyết định nghĩa của câu. Sau mỗi câu, đọc phần giải thích vì sao dùng trợ từ đó.
+        <span className="wpx-tip-keys"> Phím tắt: số 1–4 chọn trợ từ, Backspace bỏ chỗ vừa điền, Enter sang câu tiếp.</span>
+      </WpTip>
+    </div>
+  )
 
   if (done) {
     const correct = queue.filter((i) => results[i]?.ok).length
     const wrong = queue.filter((i) => !results[i]?.ok)
+    const perfect = correct === queue.length
     return (
-      <div className="writing">
-        {header}
-        <div className={`wr-result ${correct === queue.length ? 'perfect' : ''}`}>
-          <span className="pt-result-icon" lang="ja">
-            は
-          </span>
-          <h3>
-            Đúng {correct}/{queue.length} câu{correct === queue.length ? ' — xuất sắc! 🎉' : ''}
-          </h3>
-          <div className="wr-result-actions">
+      <div className="wpx">
+        <div className="wpx-grid">
+          <section className="wpx-card wpx-main wpx-result" aria-label="Kết quả">
+            <Mascot mood={perfect ? 'happy' : correct / queue.length >= 0.5 ? 'hello' : 'oops'} size={110} />
+            <h3 className="wpx-h2">
+              Đúng {correct}/{queue.length} câu{perfect ? ' — xuất sắc! 🎉' : ''}
+            </h3>
+            <div className="wpx-actions center">
+              {wrong.length > 0 && (
+                <button type="button" className="wpx-btn red" onClick={() => start(wrong)}>
+                  <RotateCcw size={18} aria-hidden="true" /> Làm lại {wrong.length} câu sai
+                </button>
+              )}
+              <button type="button" className="wpx-btn ghost" onClick={() => start()}>
+                <RotateCcw size={18} aria-hidden="true" /> Làm lại từ đầu
+              </button>
+            </div>
             {wrong.length > 0 && (
-              <Button icon={<RotateCcw size={16} />} onClick={() => start(wrong)}>
-                Làm lại {wrong.length} câu sai
-              </Button>
-            )}
-            <Button variant="outline" icon={<RotateCcw size={16} />} onClick={() => start()}>
-              Làm lại từ đầu
-            </Button>
-          </div>
-        </div>
-        {wrong.length > 0 && (
-          <div className="wr-review">
-            <h4>Xem lại câu sai</h4>
-            {wrong.map((i) => (
-              <div key={i} className="wr-review-item">
-                <p className="wr-ans" lang="ja">
-                  <Ruby text={parsed[i].full} />
-                </p>
-                <p className="wr-yours">Bạn chọn: {results[i]?.picks.join('、') || '—'}</p>
-                <p className="pt-explain">
-                  <Lightbulb size={14} /> {items[i].explain}
-                </p>
+              <div className="wpx-review">
+                <h4 className="wpx-h3">Xem lại câu sai</h4>
+                {wrong.map((i) => (
+                  <div key={i} className="wpx-review-item">
+                    <p className="wpx-review-q jp" lang="ja">
+                      <Ruby text={parsed[i].full} />
+                    </p>
+                    <div className="wpx-review-row">
+                      <span className="wpx-label">Bạn chọn</span>
+                      <span className="jp" lang="ja">
+                        {results[i]?.picks.join('、') || '—'}
+                      </span>
+                    </div>
+                    <p className="wpx-explain">
+                      <Lightbulb size={16} aria-hidden="true" /> {items[i].explain}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        )}
+            )}
+          </section>
+          {side}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="writing">
-      {header}
-      <div className="wr-progress">
-        <span>
-          Câu {pos + 1}/{queue.length}
-        </span>
-        <span className="wr-bar">
-          <span style={{ width: `${(pos / queue.length) * 100}%` }} />
-        </span>
-      </div>
-
-      <div className="wr-card">
-        <span className="wr-dir jv">Chọn trợ từ đúng</span>
-        <p className="pt-sentence" lang="ja">
-          {p.parts.map((part, i) =>
-            'text' in part ? (
-              <Ruby key={i} text={part.text} />
-            ) : (
-              <span
-                key={i}
-                className={`pt-blank ${part.blank === active ? 'active' : ''} ${
-                  result ? (result.picks[part.blank] === part.answer ? 'ok' : 'bad') : filled[part.blank] ? 'filled' : ''
-                }`}
-              >
-                {filled[part.blank] ?? '?'}
-                {result && result.picks[part.blank] !== part.answer && <b className="pt-correct">{part.answer}</b>}
-              </span>
-            ),
-          )}
-        </p>
-        <p className="pt-vi">{item.vi}</p>
-
-        {!result && (
-          <div className="pt-options" lang="ja">
-            {item.options.map((o, i) => (
-              <button key={o} type="button" className="bd-tile pt-option" onClick={() => choose(o)}>
-                <span className="bd-key">{i + 1}</span>
-                {o}
-              </button>
-            ))}
+    <div className="wpx">
+      <div className="wpx-grid">
+        <section className="wpx-card wpx-main" aria-label="Câu đang làm">
+          <div className="wpx-tags">
+            <span className="wpx-tag dir">Chọn trợ từ</span>
+            {p.answers.length > 1 && <span className="wpx-tag lv l1">{p.answers.length} chỗ trống</span>}
+            <span className="wpx-grow" />
+            <span className="wpx-count">
+              Câu {pos + 1}/{queue.length}
+            </span>
           </div>
-        )}
-        {!result && p.answers.length > 1 && (
-          <p className="reading-help pt-note">
-            Câu này có {p.answers.length} chỗ trống — điền lần lượt từ trái sang phải.
-            {filled.length > 0 && (
-              <>
-                {' '}
-                <button type="button" className="ad-link" onClick={undo}>
-                  Bỏ chỗ vừa điền
-                </button>
-              </>
+          <span className="wpx-direction">Điền trợ từ đúng vào chỗ trống</span>
+          <p className="wpx-prompt jp wpx-pt-sentence" lang="ja">
+            {p.parts.map((part, i) =>
+              'text' in part ? (
+                <Ruby key={i} text={part.text} />
+              ) : (
+                <span
+                  key={i}
+                  className={`wpx-blank ${part.blank === active ? 'active' : ''} ${
+                    result
+                      ? result.picks[part.blank] === part.answer
+                        ? 'ok'
+                        : 'bad'
+                      : filled[part.blank]
+                        ? 'filled'
+                        : ''
+                  }`}
+                >
+                  {result && result.picks[part.blank] !== part.answer ? (
+                    <>
+                      <del className="wpx-del">
+                        <span className="wpx-sr">bạn chọn </span>
+                        {filled[part.blank] ?? '?'}
+                      </del>
+                      <ins className="wpx-ins">
+                        <span className="wpx-sr">đúng là </span>
+                        {part.answer}
+                      </ins>
+                    </>
+                  ) : (
+                    (filled[part.blank] ?? '?')
+                  )}
+                </span>
+              ),
             )}
           </p>
-        )}
+          <p className="wpx-sub">{item.vi}</p>
 
-        {result && (
-          <div ref={feedbackRef} className={`wr-feedback ${result.ok ? 'ok' : 'bad'}`} role="status">
-            <p className="wr-verdict">
-              {result.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
-              {result.ok ? 'Chính xác!' : 'Chưa đúng'}
-              <button
-                type="button"
-                className="icon-btn sm"
-                onClick={() => speakSentence(rubySpeech(p.full), 0.85)}
-                title="Nghe câu"
-              >
-                <Volume2 size={16} />
-              </button>
-            </p>
-            <p className="pt-explain">
-              <Lightbulb size={14} /> {item.explain}
-            </p>
-            <div className="wr-actions">
-              <Button ref={nextRef} icon={<ArrowRight size={16} />} onClick={next}>
-                {pos + 1 >= queue.length ? 'Xem kết quả' : <>Câu tiếp <span className="kbd-hint">(Enter)</span></>}
-              </Button>
+          {!result && (
+            <div className="wpx-opts" lang="ja">
+              {item.options.map((o, i) => (
+                <button key={o} type="button" className="wpx-opt" onClick={() => choose(o)}>
+                  <span className="wpx-opt-n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="jp">{o}</span>
+                </button>
+              ))}
             </div>
-          </div>
-        )}
+          )}
+          {!result && p.answers.length > 1 && (
+            <div className="wpx-actions">
+              <span className="wpx-note">
+                Câu này có {p.answers.length} chỗ trống — điền lần lượt từ trái sang phải.
+              </span>
+              <span className="wpx-grow" />
+              {filled.length > 0 && (
+                <button type="button" className="wpx-btn ghost" onClick={undo}>
+                  <Undo2 size={18} aria-hidden="true" /> Bỏ chỗ vừa điền
+                </button>
+              )}
+            </div>
+          )}
+
+          {result && (
+            <div ref={feedbackRef} className="wpx-feedback">
+              <div className={`wpx-fb ${result.ok ? 'ok' : 'no'}`} role="status">
+                <Mascot mood={result.ok ? 'happy' : 'oops'} size={48} still className="wpx-fb-mascot" />
+                <div className="wpx-fb-body">
+                  <b className="wpx-fb-title">{result.ok ? 'Chính xác!' : 'Chưa đúng'}</b>
+                  <span className="wpx-fb-explain">
+                    <Lightbulb size={16} aria-hidden="true" /> {item.explain}
+                  </span>
+                </div>
+              </div>
+              <div className="wpx-answer">
+                <span className="wpx-label">{result.ok ? 'Câu hoàn chỉnh' : 'Đáp án'}</span>
+                <div className="wpx-answer-row">
+                  <span className="wpx-answer-main jp" lang="ja">
+                    <Ruby text={p.full} />
+                  </span>
+                  <button
+                    type="button"
+                    className="wpx-play"
+                    onClick={() => speakSentence(rubySpeech(p.full), 0.85)}
+                    aria-label="Nghe câu"
+                    title="Nghe câu"
+                  >
+                    <Volume2 size={18} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+              <div className="wpx-actions">
+                <span className="wpx-grow" />
+                <button type="button" ref={nextRef} className="wpx-btn red" onClick={next}>
+                  {pos + 1 >= queue.length ? (
+                    'Xem kết quả'
+                  ) : (
+                    <>
+                      Câu tiếp <span className="wpx-kbd">Enter</span>
+                    </>
+                  )}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+        {side}
       </div>
-      <p className="reading-help">Phím tắt: số 1–4 chọn trợ từ, Backspace bỏ chỗ vừa điền, Enter sang câu tiếp.</p>
     </div>
   )
 }

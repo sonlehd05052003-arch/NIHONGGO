@@ -6,6 +6,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { initCourse } from '@/services/course'
+import { registerServiceWorker } from '@/services/swUpdate'
 
 // Nạp từ vựng + bài học của khoá đang học trước, rồi mới tải app (các service đọc dữ liệu lúc khởi tạo)
 initCourse()
@@ -18,8 +19,6 @@ initCourse()
     )
   })
 
-// PWA: service worker (dist/sw.js) lưu app để mở được khi mất mạng. Chỉ bản build, không chạy lúc dev.
-if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {})
-  })
+// PWA: service worker (dist/sw.js) lưu app để mở được khi mất mạng, tự kiểm tra và cập nhật bản mới.
+// Chỉ bản build, không chạy lúc dev.
+registerServiceWorker()

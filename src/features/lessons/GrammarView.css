@@ -1074,32 +1074,26 @@
     box-shadow: 0 1px 0 var(--color-primary-shadow);
   }
 
-  /* GrammarChips: một hàng cuộn ngang, bảng mở ra rộng hết bên dưới */
+  /* GrammarChips: nhãn một dòng, các mẫu câu tự xuống dòng (không cuộn ngang), bảng mở ra rộng hết bên dưới */
   .gv-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding: 2px;
-    margin: -2px;
-  }
-  .gv-chips::-webkit-scrollbar {
-    display: none;
+    gap: 8px 6px;
   }
   .gv-chips-lb {
-    flex: none;
+    flex-basis: 100%;
     margin-right: 0;
   }
-  .gv-chips-lb-x {
-    display: none;
-  }
   .gv-chip {
-    flex: none;
-    max-width: none;
-    padding: 6px 10px 6px 12px;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 5px 10px 5px 12px;
+    gap: 6px;
+  }
+  .gv-chip b {
+    font-size: 15px;
   }
   .gv-chip-m {
-    max-width: 12ch;
+    max-width: 14ch;
+    font-size: 13px;
   }
   .gv-pop {
     width: 100%;

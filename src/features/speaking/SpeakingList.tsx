@@ -1,10 +1,19 @@
 import React, { useMemo, useState } from 'react'
-import { Mic, Search, Play } from 'lucide-react'
+import { Mic, Search, Play, Coffee, Briefcase, Factory, Handshake, Store, GraduationCap } from 'lucide-react'
 import type { SpeakingLevel, SpeakingTopic, SpeakingVideoMeta } from '@/types'
 import { TOPICS, VIDEOS, readProgress, readToday, scoreTone, type SpeakingProgress } from './data'
 import { fmtDur, ytThumb } from './youtube'
 
 const LEVELS: SpeakingLevel[] = ['N5', 'N4', 'N3', 'N2']
+
+const TOPIC_ICON: Record<SpeakingTopic, React.ReactNode> = {
+  'hang-ngay': <Coffee size={16} aria-hidden="true" />,
+  'cong-so': <Briefcase size={16} aria-hidden="true" />,
+  'nha-xuong': <Factory size={16} aria-hidden="true" />,
+  'phong-van': <Handshake size={16} aria-hidden="true" />,
+  'combini-nha-hang': <Store size={16} aria-hidden="true" />,
+  'truong-hoc': <GraduationCap size={16} aria-hidden="true" />,
+}
 
 const norm = (s: string) =>
   s
@@ -31,7 +40,8 @@ const Thumb: React.FC<{ v: SpeakingVideoMeta; pct?: number; className?: string }
   </div>
 )
 
-export const SpeakingList: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => {
+/** head: đầu trang + thanh tab Tự luyện (trang danh sách nằm trong Tự luyện) */
+export const SpeakingList: React.FC<{ onOpen: (id: string) => void; head: React.ReactNode }> = ({ onOpen, head }) => {
   const [level, setLevel] = useState<SpeakingLevel | null>(null)
   const [topic, setTopic] = useState<SpeakingTopic | null>(null)
   const [q, setQ] = useState('')
@@ -58,20 +68,12 @@ export const SpeakingList: React.FC<{ onOpen: (id: string) => void }> = ({ onOpe
   const lastAvg = lastScores.length ? Math.round(lastScores.reduce((a, b) => a + b, 0) / lastScores.length) : 0
 
   return (
-    <div className="spk-page spk-list">
-      <header className="spk-top">
-        <div className="spk-grow">
-          <div className="spk-crumb">Tự luyện</div>
-          <h1 className="spk-h1">
-            Luyện nói <span>· shadowing</span>
-          </h1>
-          <p className="spk-sub">Nghe câu mẫu trong video, nói theo, Tama chấm từng chữ bạn nói đúng hay sai.</p>
-        </div>
-        <label className="spk-search">
-          <Search size={18} aria-hidden="true" />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm hội thoại…" aria-label="Tìm hội thoại" />
-        </label>
-      </header>
+    <div className="spk-page spk-list spk-embed">
+      {head}
+      <label className="spk-search spk-search-full">
+        <Search size={18} aria-hidden="true" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm hội thoại…" aria-label="Tìm hội thoại" />
+      </label>
 
       {lastVideo && last && (
         <section className="spk-resume">
@@ -110,21 +112,38 @@ export const SpeakingList: React.FC<{ onOpen: (id: string) => void }> = ({ onOpe
         </section>
       )}
 
-      <div className="spk-filters" role="group" aria-label="Lọc video">
-        <button type="button" className={`spk-chip ${!level && !topic ? 'on' : ''}`} onClick={() => (setLevel(null), setTopic(null))}>
-          Tất cả
-        </button>
-        {levels.map((l) => (
-          <button key={l} type="button" className={`spk-chip ${level === l ? 'on' : ''}`} aria-pressed={level === l} onClick={() => setLevel(level === l ? null : l)}>
-            {l}
+      <div className="spk-filters">
+        <div className="spk-lvls" role="group" aria-label="Cấp độ">
+          <button type="button" className={`spk-chip ${!level ? 'on' : ''}`} aria-pressed={!level} onClick={() => setLevel(null)}>
+            Tất cả
           </button>
-        ))}
-        <span className="spk-sep" aria-hidden="true" />
-        {topics.map((t) => (
-          <button key={t.id} type="button" className={`spk-chip ${topic === t.id ? 'on' : ''}`} aria-pressed={topic === t.id} onClick={() => setTopic(topic === t.id ? null : t.id)}>
-            {t.label}
-          </button>
-        ))}
+          {levels.map((l) => (
+            <button
+              key={l}
+              type="button"
+              className={`spk-chip lv-${l.toLowerCase()} ${level === l ? 'on' : ''}`}
+              aria-pressed={level === l}
+              onClick={() => setLevel(level === l ? null : l)}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+        <div className="spk-topics" role="group" aria-label="Chủ đề">
+          {topics.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`spk-chip spk-topic ${topic === t.id ? 'on' : ''}`}
+              aria-pressed={topic === t.id}
+              onClick={() => setTopic(topic === t.id ? null : t.id)}
+            >
+              {TOPIC_ICON[t.id]}
+              <span className={t.short ? 'spk-long' : undefined}>{t.label}</span>
+              {t.short && <span className="spk-short">{t.short}</span>}
+            </button>
+          ))}
+        </div>
       </div>
 
       {groups.length === 0 && <p className="spk-empty">Không có video nào khớp. Thử bỏ bớt bộ lọc nhé.</p>}

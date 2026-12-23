@@ -4,7 +4,6 @@ import { Footer } from '@/components/layout/Footer'
 import { ScrollTopButton } from '@/components/layout/ScrollTopButton'
 import { HomePage } from '@/features/home/HomePage'
 import { StudyPage } from '@/features/study/StudyPage'
-import { SpeakingPage } from '@/features/speaking/SpeakingPage'
 import { LessonsPage } from '@/features/lessons/LessonsPage'
 import { CoursesPage } from '@/features/courses/CoursesPage'
 import { LookupPage, type LookupTab } from '@/features/lookup/LookupPage'
@@ -232,8 +231,13 @@ const AppShell: React.FC = () => {
             ))}
           {currentTab === 'review' && <ReviewPage onExit={() => selectTab('home')} />}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}
-          {currentTab === 'study' && <StudyPage onOpenSpeaking={() => selectTab('speaking')} />}
-          {currentTab === 'speaking' && <SpeakingPage />}
+          {(currentTab === 'study' || currentTab === 'speaking') && (
+            <StudyPage
+              speaking={currentTab === 'speaking'}
+              onOpenSpeaking={() => selectTab('speaking')}
+              onLeaveSpeaking={() => selectTab('study')}
+            />
+          )}
           {currentTab === 'achievements' && <AchievementsPage onBack={() => selectTab('home')} />}
         </main>
 

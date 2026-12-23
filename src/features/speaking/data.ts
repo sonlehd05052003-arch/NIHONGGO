@@ -3,12 +3,13 @@ import type { SpeakingTopic, SpeakingVideo, SpeakingVideoMeta } from '@/types'
 
 export const VIDEOS = INDEX as SpeakingVideoMeta[]
 
-export const TOPICS: { id: SpeakingTopic; label: string }[] = [
+/** short: tên gọn cho ô chủ đề trên điện thoại */
+export const TOPICS: { id: SpeakingTopic; label: string; short?: string }[] = [
   { id: 'hang-ngay', label: 'Hằng ngày' },
   { id: 'cong-so', label: 'Công sở' },
   { id: 'nha-xuong', label: 'Nhà xưởng' },
   { id: 'phong-van', label: 'Phỏng vấn' },
-  { id: 'combini-nha-hang', label: 'Combini & nhà hàng' },
+  { id: 'combini-nha-hang', label: 'Combini & nhà hàng', short: 'Combini' },
   { id: 'truong-hoc', label: 'Trường học' },
 ]
 

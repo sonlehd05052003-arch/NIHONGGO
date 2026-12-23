@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones, Mic } from 'lucide-react'
+import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones, Mic, Dumbbell, Gamepad2 } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
 import { wordById } from '@/services/lessons'
 import { Button } from '@/components/ui/Button'
@@ -13,6 +13,7 @@ import './StudyPage.css'
 import { LEVEL } from '@/services/course'
 import { useBackLayer } from '@/hooks/useBackLayer'
 import { GamesView } from '@/features/games/GamesView'
+import { SpeakingPage } from '@/features/speaking/SpeakingPage'
 
 const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode; tone: string }[] = [
   { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={24} />, tone: 'red' },
@@ -55,7 +56,16 @@ const DEFAULT_SETTINGS: StudySettings = { categories: [], filter: 'all', count: 
 const FILTER_CHOSEN_KEY = 'nihongo_study_filter_chosen'
 const MIN_LEARNED_DEFAULT = 10
 
-export const StudyPage: React.FC<{ onOpenSpeaking?: () => void }> = ({ onOpenSpeaking }) => {
+/**
+ * Tự luyện: 3 tab Theo cách · Trò chơi · Luyện nói.
+ * Luyện nói là tab riêng của app ('speaking', có mục ở thanh bên máy tính): App dựng trang này với
+ * speaking = true; bấm tab khác thì onLeaveSpeaking (về tab 'study'), bấm Luyện nói thì onOpenSpeaking.
+ */
+export const StudyPage: React.FC<{ speaking?: boolean; onOpenSpeaking?: () => void; onLeaveSpeaking?: () => void }> = ({
+  speaking = false,
+  onOpenSpeaking,
+  onLeaveSpeaking,
+}) => {
   const { progress } = useProgress()
   const [settings, setSettings] = useLocalStorage<StudySettings>('nihongo_study_settings', DEFAULT_SETTINGS)
   const [mode, setMode] = useLocalStorage<StudyMode>('nihongo_study_mode', 'flashcard')
@@ -125,21 +135,47 @@ export const StudyPage: React.FC<{ onOpenSpeaking?: () => void }> = ({ onOpenSpe
     )
   }
 
+  const cur = speaking ? 'speak' : tab
+  const pick = (t: 'modes' | 'games') => {
+    setTab(t)
+    if (speaking) onLeaveSpeaking?.()
+  }
   const tabs = (
     <div className="ss-tabs" role="tablist" aria-label="Cách tự luyện">
-      <button role="tab" aria-selected={tab === 'modes'} className={`chip ${tab === 'modes' ? 'active' : ''}`} onClick={() => setTab('modes')}>
-        Luyện theo cách
+      <button type="button" role="tab" aria-selected={cur === 'modes'} className={`ss-tab ${cur === 'modes' ? 'on' : ''}`} onClick={() => pick('modes')}>
+        <Dumbbell size={16} aria-hidden="true" />
+        Theo cách
       </button>
-      <button role="tab" aria-selected={tab === 'games'} className={`chip ${tab === 'games' ? 'active' : ''}`} onClick={() => setTab('games')}>
+      <button type="button" role="tab" aria-selected={cur === 'games'} className={`ss-tab ${cur === 'games' ? 'on' : ''}`} onClick={() => pick('games')}>
+        <Gamepad2 size={16} aria-hidden="true" />
         Trò chơi
       </button>
-      {onOpenSpeaking && (
-        <button type="button" className="chip ss-speak" onClick={onOpenSpeaking}>
-          <Mic size={16} aria-hidden="true" /> Luyện nói <span className="ss-new">MỚI</span>
+      {(speaking || onOpenSpeaking) && (
+        <button type="button" role="tab" aria-selected={cur === 'speak'} className={`ss-tab speak ${cur === 'speak' ? 'on' : ''}`} onClick={() => !speaking && onOpenSpeaking?.()}>
+          <Mic size={16} aria-hidden="true" />
+          Luyện nói
+          {cur !== 'speak' && <span className="ss-new">MỚI</span>}
         </button>
       )}
     </div>
   )
+  if (speaking)
+    return (
+      <div className="study-container ss">
+        <SpeakingPage
+          head={
+            <>
+              <header className="ss-head">
+                <span>Tự luyện · Luyện nói</span>
+                <h1>Nói theo video</h1>
+                <p className="ss-sub">Nghe câu mẫu trong video, nói theo, Tama chấm từng chữ bạn nói đúng hay sai.</p>
+              </header>
+              {tabs}
+            </>
+          }
+        />
+      </div>
+    )
   if (tab === 'games')
     return (
       <div className="study-container ss">

@@ -96,6 +96,15 @@
   padding: 0 18px;
   color: var(--text-faint);
 }
+.spk-search-full {
+  width: 100%;
+  max-width: 520px;
+}
+/* Danh sách nằm trong trang Tự luyện (.study-container đã có lề) */
+.spk-page.spk-embed {
+  max-width: none;
+  padding: 0;
+}
 .spk-search:focus-within {
   border-color: var(--color-primary);
 }
@@ -361,15 +370,22 @@
 }
 .spk-filters {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.spk-lvls,
+.spk-topics {
+  display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
-.spk-sep {
-  width: 1.5px;
-  height: 28px;
-  background: var(--border-strong);
-  margin: 0 6px;
+.spk-topic svg {
+  flex: none;
+  color: var(--text-muted);
+}
+.spk-topic.on svg {
+  color: inherit;
 }
 .spk-sec {
   display: flex;
@@ -413,11 +429,13 @@
 }
 .spk-credit {
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   color: var(--text-muted);
   font-size: 0.85rem;
+  line-height: 1.5;
+}
+.spk-credit svg {
+  vertical-align: -2px;
+  margin-right: 4px;
 }
 
 /* ---------- Màn luyện ---------- */
@@ -482,6 +500,9 @@
 .spk-convs .spk-chip {
   min-height: 38px;
   font-size: 0.9rem;
+}
+.spk-convsel {
+  display: none;
 }
 .spk-video {
   position: relative;
@@ -1067,8 +1088,10 @@
     align-items: stretch;
     gap: 12px;
   }
-  .spk-search {
+  .spk-search,
+  .spk-search-full {
     width: 100%;
+    max-width: none;
   }
   .spk-sub {
     font-size: 0.9rem;
@@ -1078,7 +1101,27 @@
     gap: 12px;
   }
   .spk-resume-thumb {
-    width: 100%;
+    width: 128px;
+  }
+  .spk-resume-thumb .spk-thumb {
+    border-radius: 12px;
+  }
+  .spk-resume-thumb .spk-yt,
+  .spk-resume-thumb .spk-du {
+    display: none;
+  }
+  .spk-resume-body {
+    flex: 1 1 160px;
+    gap: 4px;
+  }
+  .spk-resume-body .spk-h2 {
+    font-size: 1.05rem;
+  }
+  .spk-resume-meta {
+    font-size: 0.8rem;
+  }
+  .spk-resume-body .spk-bar {
+    display: none;
   }
   .spk-resume-act {
     width: 100%;
@@ -1086,12 +1129,73 @@
   .spk-resume-act .spk-btn {
     flex: 1;
   }
+  /* Bộ lọc: cấp độ là thanh chọn chia đều, chủ đề là lưới 3 cột có biểu tượng */
   .spk-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 -16px;
-    padding: 0 16px 4px;
-    scrollbar-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .spk-lvls {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--bg-sunken);
+  }
+  .spk-lvls .spk-chip {
+    min-height: 40px;
+    padding: 0 6px;
+    justify-content: center;
+    border: 0;
+    border-radius: 11px;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .spk-lvls .spk-chip.on {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    box-shadow: 0 2px 0 var(--border-strong);
+  }
+  .spk-lvls .spk-chip.lv-n5.on {
+    color: var(--color-matcha-text);
+  }
+  .spk-lvls .spk-chip.lv-n4.on {
+    color: var(--color-accent);
+  }
+  .spk-lvls .spk-chip.lv-n3.on {
+    color: var(--color-gold-text);
+  }
+  .spk-lvls .spk-chip.lv-n2.on {
+    color: var(--color-primary-text);
+  }
+  .spk-topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .spk-topic {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+    padding: 8px 4px;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+  }
+  .spk-topic svg {
+    width: 20px;
+    height: 20px;
+  }
+  .spk-topic.on {
+    background: var(--color-sakura);
+    border-color: var(--color-primary);
+    color: var(--color-primary-text);
   }
   .spk-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1167,12 +1271,47 @@
     border-radius: 0;
   }
   .spk-convs {
-    margin: 0 -16px;
-    padding: 0 16px 4px;
-    scrollbar-width: none;
-  }
-  .spk-convs .spk-lab {
     display: none;
+  }
+  .spk-convsel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-strong);
+    color: var(--text-main);
+  }
+  .spk-convsel .spk-lab {
+    flex: none;
+  }
+  .spk-convsel select {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    background: none;
+    appearance: none;
+    font: 800 0.95rem var(--font-primary);
+    color: inherit;
+    padding-right: 24px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .spk-convsel select:focus-visible {
+    outline: none;
+  }
+  .spk-convsel:focus-within {
+    border-color: var(--color-primary);
+  }
+  .spk-convsel svg {
+    position: absolute;
+    right: 14px;
+    pointer-events: none;
+    color: var(--text-muted);
   }
   .spk-practice,
   .spk-watch {
@@ -1242,6 +1381,10 @@
   }
   .spk-keys {
     display: none;
+  }
+  .spk-credit {
+    text-align: center;
+    font-size: 0.8rem;
   }
   .spk-side {
     padding: 14px;

@@ -1990,28 +1990,78 @@ section > .ss-step {
   }
 }
 
-/* Lối vào Luyện nói (cạnh 2 tab Tự luyện; trên điện thoại đây là đường vào chính) */
-.ss-tabs .ss-speak {
-  display: inline-flex;
+/* Thanh 3 tab Tự luyện: Theo cách · Trò chơi · Luyện nói (cùng kiểu nút gạt Xem / Luyện nói) */
+.ss .ss-tabs {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(150px, auto);
+  gap: 4px;
+  padding: 4px;
+  margin-top: -6px;
+  border-radius: 16px;
+  background: var(--bg-sunken);
+  align-self: flex-start;
+}
+.ss-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  border-color: var(--color-primary);
-  color: var(--color-primary-text, var(--color-primary));
+  justify-content: center;
+  gap: 7px;
+  font: 800 0.95rem var(--font-primary);
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.ss-tab:hover:not(.on) {
+  color: var(--text-main);
+}
+.ss-tab.on {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: 0 2px 0 var(--border-strong);
+}
+.ss-tab.speak.on {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--color-primary-shadow);
 }
 .ss-new {
-  padding: 1px 7px;
+  position: absolute;
+  top: -8px;
+  right: -2px;
+  padding: 1px 6px;
   border-radius: var(--radius-full);
   background: var(--color-matcha, #2e9e6a);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+.ss-sub {
+  margin: 4px 0 0;
+  color: var(--text-muted);
 }
 @media (max-width: 600px) {
-  .ss-tabs {
-    flex-wrap: wrap;
+  .ss .ss-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-self: stretch;
   }
-  .ss-tabs .ss-speak {
-    margin-left: 0;
+  .ss-tab {
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 0.86rem;
+  }
+  .ss-sub {
+    font-size: 0.9rem;
   }
 }

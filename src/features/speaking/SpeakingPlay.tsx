@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Mic, Play, Square, Volume2, RotateCcw, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Mic, Play, Square, Volume2, RotateCcw, ExternalLink } from 'lucide-react'
 import type { SpeakingLine, SpeakingVideo } from '@/types'
 import { Ruby } from '@/components/ui/Ruby'
 import { Mascot } from '@/components/mascot/Mascot'
@@ -399,7 +399,6 @@ export const SpeakingPlay: React.FC<{ videoId: string; onBack: () => void }> = (
         <div className="spk-grow">
           <div className="spk-crumb">
             Luyện nói / Hội thoại {video.level}
-            <span className="spk-short"> · {conv.n}. {conv.title}</span>
           </div>
           <h1 className="spk-h1 spk-title">{video.title}</h1>
         </div>
@@ -430,6 +429,20 @@ export const SpeakingPlay: React.FC<{ videoId: string; onBack: () => void }> = (
               </button>
             ))}
           </div>
+
+          {/* Điện thoại: chọn hội thoại bằng ô thả xuống thay cho dải chip cuộn ngang */}
+          <label className="spk-convsel">
+            <span className="spk-lab">Hội thoại</span>
+            <select value={ci} onChange={(e) => selectConv(Number(e.target.value))}>
+              {video.conversations.map((c, i) => (
+                <option key={c.n} value={i}>
+                  {convDone[i] ? '✓ ' : ''}
+                  {c.n}. {c.title}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={18} aria-hidden="true" />
+          </label>
 
           <div className="spk-video">
             <div ref={hostRef} className="spk-video-host" />

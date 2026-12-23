@@ -32,7 +32,7 @@ const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').ma
 const normalizeTab = (t: string): TabId =>
   t === 'kanji' || t === 'vocab'
     ? 'lookup'
-    : (['about', 'home', 'lessons', 'review', 'lookup', 'study', 'achievements'] as const).find((x) => x === t) ?? 'home'
+    : (['about', 'home', 'lessons', 'review', 'lookup', 'study', 'speaking', 'achievements'] as const).find((x) => x === t) ?? 'home'
 
 /** Đã đăng nhập ở lần mở trước (Firebase chưa trả lời thì tạm coi như vậy) */
 const SIGNED_IN_HINT = 'nihongo_signed_in'
@@ -231,7 +231,13 @@ const AppShell: React.FC = () => {
             ))}
           {currentTab === 'review' && <ReviewPage onExit={() => selectTab('home')} />}
           {currentTab === 'lookup' && <LookupPage tab={lookupTab} onTabChange={setLookupTab} />}
-          {currentTab === 'study' && <StudyPage />}
+          {(currentTab === 'study' || currentTab === 'speaking') && (
+            <StudyPage
+              speaking={currentTab === 'speaking'}
+              onOpenSpeaking={() => selectTab('speaking')}
+              onLeaveSpeaking={() => selectTab('study')}
+            />
+          )}
           {currentTab === 'achievements' && <AchievementsPage onBack={() => selectTab('home')} />}
         </main>
 

@@ -125,6 +125,10 @@
 }
 
 /* ---------- Thanh 7 bước ---------- */
+/* Tên ngắn chỉ dùng trên điện thoại */
+.ld-step-short {
+  display: none;
+}
 /* Khung ngoài giữ vị trí ghim + vệt mờ báo còn bước khuất (thanh bên trong cuộn ngang được) */
 .ld-steps-wrap {
   position: sticky;
@@ -1070,85 +1074,112 @@
     display: none;
   }
 
-  /* ---------- Thanh bước: các viên vuốt ngang, tràn sát hai mép màn hình ---------- */
-  /* Trình phát Bài đọc / Nghe dính ngay dưới thanh bước (thanh trên 61px + thanh bước 54px) */
+  /* ---------- Thanh bước: thanh tiến trình chia đều cả bề ngang, không cuộn ---------- */
+  /* Mỗi bước: vòng tròn (số / ✓) + tên nhỏ bên dưới; các vòng nối nhau bằng một vạch */
+  /* Trình phát Bài đọc / Nghe dính ngay dưới thanh bước (thanh trên 61px + thanh bước 62px) */
   .lesson-detail {
-    --ld-sticky-h: 115px;
+    --ld-sticky-h: 123px;
   }
 
   .ld-steps-wrap {
     top: 61px;
     margin: -4px -14px -6px;
     background: var(--bg-page);
+    border-bottom: 1.5px solid var(--border-subtle);
   }
 
   .ld-steps-wrap::before,
   .ld-steps-wrap::after {
-    top: 0;
-    bottom: 0;
-    width: 28px;
-    border-radius: 0;
-  }
-
-  .ld-steps-wrap::before {
-    left: 0;
-    background: linear-gradient(to right, var(--bg-page) 15%, transparent);
-  }
-
-  .ld-steps-wrap::after {
-    right: 0;
-    background: linear-gradient(to left, var(--bg-page) 15%, transparent);
+    display: none;
   }
 
   .ld-steps {
-    display: flex;
-    gap: 6px;
-    padding: 6px 14px 8px;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 6px 4px 6px;
+    overflow: visible;
+    scroll-snap-type: none;
     border: 0;
     border-radius: 0;
     background: none;
-    scroll-padding-inline: 14px;
   }
 
   .ld-step {
     position: relative;
-    flex: none;
-    flex-direction: row;
-    gap: 6px;
-    min-height: 0;
-    height: 40px;
-    padding: 0 13px 0 7px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border-subtle);
-    background: var(--bg-surface);
-    font-size: 0.875rem;
-    color: var(--text-main);
+    flex-direction: column;
+    gap: 3px;
+    min-height: 50px;
+    padding: 2px 0 0;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-muted);
   }
 
-  /* Viên cao 40px, vùng bấm nới lên 44px */
-  .ld-step::after {
+  .ld-step-label,
+  .ld-step-short {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ld-step-short {
+    display: inline !important;
+  }
+  .ld-step-long {
+    display: none;
+  }
+
+  /* Vạch nối từ bước trước tới vòng tròn của bước này */
+  .ld-step + .ld-step::before {
     content: '';
     position: absolute;
-    inset: -3.5px -1.5px;
+    top: 15px;
+    right: 50%;
+    width: 100%;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--border-strong);
   }
 
-  .ld-step.done {
-    color: var(--color-matcha-text);
-    background: var(--color-matcha-soft);
-    border-color: color-mix(in srgb, var(--color-matcha) 30%, transparent);
-  }
-
-  .ld-step.active {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #fff;
-    box-shadow: 0 3px 0 var(--color-primary-shadow);
+  .ld-step.done + .ld-step::before {
+    background: var(--color-matcha);
   }
 
   .ld-step-num,
   .ld-step-ck {
-    width: 24px;
-    height: 24px;
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .ld-step-num {
+    background: var(--bg-surface);
+    box-shadow: inset 0 0 0 2px var(--border-strong);
+  }
+
+  .ld-step.done {
+    color: var(--color-matcha-text);
+    background: none;
+  }
+
+  .ld-step.active {
+    background: none;
+    box-shadow: none;
+    color: var(--color-primary-text);
+    font-weight: 800;
+  }
+
+  .ld-step.active .ld-step-num {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow:
+      0 0 0 3px var(--bg-page),
+      0 0 0 5px var(--color-sakura);
   }
 
   /* ---------- Thanh "tiếp theo": ghim ở đáy, ngay trên thanh điều hướng ---------- */

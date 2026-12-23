@@ -264,13 +264,13 @@ export const LessonDetail: React.FC<{
   const kanjiDone =
     hasKanji && lessonKanji.every((k) => kanjiStatus(getKanji(k.c)) !== 'new')
 
-  const allSteps: { id: Step; label: string; icon: React.ReactNode; done: boolean }[] = [
+  const allSteps: { id: Step; label: string; short?: string; icon: React.ReactNode; done: boolean }[] = [
     { id: 'learn', label: 'Học từ', icon: <BookOpen size={17} />, done: stats.learned > 0 },
     { id: 'kanji', label: 'Chữ Hán', icon: <span className="ld-step-kanji" lang="ja">字</span>, done: kanjiDone },
     { id: 'grammar', label: 'Ngữ pháp', icon: <GraduationCap size={17} />, done: !!grammarSeen[lesson.id] },
-    { id: 'practice', label: 'Luyện tập', icon: <Dumbbell size={17} />, done: stats.done },
-    { id: 'write', label: 'Viết câu', icon: <PenLine size={17} />, done: (progress.writing?.[lesson.id] ?? 0) > 0 },
-    { id: 'read', label: 'Bài đọc', icon: <FileText size={17} />, done: (progress.readings?.[lesson.id] ?? 0) > 0 },
+    { id: 'practice', label: 'Luyện tập', short: 'Luyện', icon: <Dumbbell size={17} />, done: stats.done },
+    { id: 'write', label: 'Viết câu', short: 'Viết', icon: <PenLine size={17} />, done: (progress.writing?.[lesson.id] ?? 0) > 0 },
+    { id: 'read', label: 'Bài đọc', short: 'Đọc', icon: <FileText size={17} />, done: (progress.readings?.[lesson.id] ?? 0) > 0 },
     { id: 'listen', label: 'Nghe', icon: <Headphones size={17} />, done: listenDone },
   ]
   const steps = allSteps.filter((s) => s.id !== 'kanji' || hasKanji)
@@ -373,7 +373,9 @@ export const LessonDetail: React.FC<{
                   <span className="ld-step-num">{s.done ? <Check size={13} strokeWidth={3.5} /> : i + 1}</span>
                 )}
                 {s.icon}
-                <span>{s.label}</span>
+                {/* Điện thoại: thanh tiến trình 7 vòng chia đều, dùng tên ngắn */}
+                <span className={s.short ? 'ld-step-long' : 'ld-step-label'}>{s.label}</span>
+                {s.short && <span className="ld-step-short">{s.short}</span>}
               </button>
             )
           })}

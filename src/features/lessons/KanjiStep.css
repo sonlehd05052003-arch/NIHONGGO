@@ -912,29 +912,21 @@
     order: -1;
   }
 
+  /* Lưới chia đều, tự xuống hàng (không cuộn ngang) */
   .ks-tiles {
     grid-column: 1 / -1;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
     gap: 8px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
     /* chừa chỗ cho nhãn N5 nhô ra góc trên phải */
-    padding: 7px 4px 4px 0;
-  }
-
-  .ks-tiles::-webkit-scrollbar {
-    display: none;
+    padding: 7px 0 0;
   }
 
   .ks-tile {
-    flex: none;
-    width: 58px;
+    min-width: 0;
     min-height: 0;
     height: 64px;
     padding: 4px 2px;
-    scroll-snap-align: center;
   }
 
   .ks-tile.cur {

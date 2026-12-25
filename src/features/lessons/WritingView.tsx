@@ -7,7 +7,7 @@ import { useKanjiReadings } from '@/hooks/useKanjiReadings'
 import { useProgress } from '@/hooks/useProgress'
 import { useFeedbackReveal } from '@/hooks/useFeedbackReveal'
 import { parseRuby, rubyKana, rubySpeech, rubyPlain } from '@/services/lessons'
-import { checkJapanese, checkVietnamese, romajiToHira } from '@/services/sentenceCheck'
+import { checkJapanese, checkVietnamese, romajiToHira, viSkipWord } from '@/services/sentenceCheck'
 import { sfx } from '@/services/sound'
 import { foldVi, speakSentence } from '@/services/vocabularyService'
 import type { WritingExercise } from '@/types'
@@ -251,13 +251,17 @@ function diffAnswer(input: string, ex: WritingExercise): DiffOp[] {
   }
   const noAccent = foldVi(input) === input.toLowerCase()
   const norm = (w: string) => (noAccent ? foldVi(w) : w)
-  const a = viWords(input).map(norm)
-  const targets = [ex.vi, ...(ex.acceptVi ?? [])].map((ans) =>
-    ans
-      .split(/\s+/)
-      .filter((w) => viWords(w).length)
-      .map((w) => ({ alts: [viWords(w).map(norm)], show: w.replace(/[.,!?;:"“”…]+$/g, '') })),
-  )
+  // Bỏ qua đại từ / từ đệm không bắt buộc ("Tôi", "có" trong "có được không"…) để không tô nhầm là thiếu
+  const skip = viSkipWord(ex.jp)
+  const keep = (ws: string[]) => ws.filter((w, k) => !skip(w, ws[k + 1], ws[k + 2]))
+  const a = keep(viWords(input)).map(norm)
+  const targets = [ex.vi, ...(ex.acceptVi ?? [])].map((ans) => {
+    const words = ans.split(/\s+/).filter((w) => viWords(w).length)
+    const lower = words.map((w) => viWords(w).join(' '))
+    return words
+      .filter((_, k) => !skip(lower[k], lower[k + 1], lower[k + 2]))
+      .map((w) => ({ alts: [viWords(w).map(norm)], show: w.replace(/^[“"'(]+|[.,!?;:"“”…)]+$/g, '') }))
+  })
   return targets.map((u) => diffTokens(a, u, ' ')).sort((x, y) => x.cost - y.cost)[0].ops
 }
 

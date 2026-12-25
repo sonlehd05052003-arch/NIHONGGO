@@ -237,6 +237,10 @@ const expandVi = (s: string) =>
     .replace(/(^|[^\p{L}])mon\s+an(?![\p{L}])/gu, '$1mon')
     // "cùng với" = "với"
     .replace(/(^|[^\p{L}])(?:cùng|cung)\s+(với|voi)(?![\p{L}])/gu, '$1$2')
+    // "… có được không?" = "… được không?" (xin phép, 〜てもいいですか)
+    .replace(/(^|[^\p{L}])(?:có|co)\s+(?=(?:được|duoc)\s+(?:không|khong)(?![\p{L}]))/gu, '$1')
+    // 玄関 / 入口: "lối đi vào" = "lối vào"
+    .replace(/(^|[^\p{L}])(lối|loi)\s+(?:đi|di)\s+(?=(?:vào|vao)(?![\p{L}]))/gu, '$1$2 ')
     // "mỗi buổi sáng" = "mỗi sáng"
     .replace(/(^|[^\p{L}])(mỗi|moi)\s+(?:buổi|buoi)\s+/gu, '$1$2 ')
     // Số viết bằng chữ số (≤ 99) → chữ: "thứ 2" = "thứ hai", "3 giờ" = "ba giờ"
@@ -347,16 +351,40 @@ export function checkVietnamese(input: string, ex: WritingExercise): ViResult {
   // Gõ không dấu → so thêm bản giữ nguyên mọi từ (vì "oi", "nhe" có thể là ơi, nhé hay từ khác)
   const noAccent = foldVi(input) === input.toLowerCase()
   const tAll = noAccent ? viTokensAll(input) : null
+  const close = (x: string[], a: string[]) => wordDistance(x, a) <= allowedEdits(a.length) || sameWords(x, a)
+  const inClauses = viClauses(input)
   for (const ans of [ex.vi, ...(ex.acceptVi ?? [])]) {
     const pairs: [string[], string[]][] = [[t, viTokens(ans, drop)]]
     if (tAll) pairs.push([tAll, viTokensAll(ans)])
     for (const [x, a] of pairs) {
       const d = wordDistance(x, a)
       best = Math.max(best, 1 - d / Math.max(x.length, a.length, 1))
-      if (d <= allowedEdits(a.length) || sameWords(x, a)) ok = true
+      if (close(x, a)) ok = true
     }
+    // Đoạn nhiều câu (hội thoại 「…」「…」): chấm từng câu, mỗi câu được đảo cụm từ riêng
+    // "Hành lý tôi để ở đây được không?" = "Tôi để hành lý ở đây được không?"
+    const ansClauses = viClauses(ans)
+    if (!ok && ansClauses.length > 1 && ansClauses.length === inClauses.length)
+      ok = ansClauses.every((c, k) => close(viTokens(inClauses[k], drop), viTokens(c, drop)))
   }
   return { ok, similarity: best }
+}
+
+/** Tách đoạn thành từng câu (theo dấu chấm, hỏi, than, gạch nối giữa hai lời thoại, ngoặc kép) */
+const viClauses = (s: string) =>
+  s
+    .split(/[.?!;…"“”]+|\s[–—-]\s/)
+    .map((c) => c.trim())
+    .filter((c) => viTokens(c).length > 0)
+
+/** Từ không cần so khi tô chỗ khác (đại từ / từ đệm có hay không cũng đúng) — dùng cho phần hiển thị */
+export function viSkipWord(jp: string): (w: string, next?: string, next2?: string) => boolean {
+  const drop = optionalWords(jp)
+  return (w, next, next2) => {
+    const x = VI_SAME[w] ?? w
+    if (drop.has(x) || FILLER.has(x)) return true
+    return (x === 'có' || x === 'co') && /^(được|duoc)$/.test(next ?? '') && /^(không|khong)$/.test(next2 ?? '')
+  }
 }
 
 /* =========================================================================

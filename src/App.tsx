@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Navbar, type TabId } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollTopButton } from '@/components/layout/ScrollTopButton'
+import { UpdateToast } from '@/components/layout/UpdateToast'
 import { HomePage } from '@/features/home/HomePage'
 import { StudyPage } from '@/features/study/StudyPage'
 import { LessonsPage } from '@/features/lessons/LessonsPage'
@@ -244,6 +245,7 @@ const AppShell: React.FC = () => {
         <Footer onOpenAbout={currentTab === 'about' ? undefined : () => selectTab('about')} />
       </div>
       <ScrollTopButton />
+      <UpdateToast />
     </>
   )
 }

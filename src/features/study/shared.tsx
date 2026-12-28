@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react'
-import { X, RotateCcw, Repeat, ArrowLeft, Volume2, VolumeX, Flame, Zap, Star, Trophy } from 'lucide-react'
+import React, { useContext, useEffect, useState } from 'react'
+import { X, RotateCcw, Repeat, ArrowLeft, Volume2, VolumeX, Flame, Zap, Star, Trophy, MoreVertical } from 'lucide-react'
+import { SessionSettingsContext } from './SessionSettings'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Confetti } from '@/components/ui/Confetti'
@@ -31,8 +32,14 @@ export const SessionHeader: React.FC<{
   onExit: () => void
   game?: SessionGame
   right?: React.ReactNode
-}> = ({ title, current, total, onExit, game, right }) => {
+  /** Số từ đầu bộ đã làm xong, để đổi cách luyện thì học tiếp từ đây (mặc định = current) */
+  resumeAt?: number
+}> = ({ title, current, total, onExit, game, right, resumeAt = current }) => {
   const [sound, setSound] = useState(isSoundOn)
+  const settings = useContext(SessionSettingsContext)
+  useEffect(() => {
+    settings?.report(resumeAt)
+  }, [settings, resumeAt])
   return (
     <div className="session-header">
       <div className="session-top">
@@ -61,6 +68,11 @@ export const SessionHeader: React.FC<{
         >
           {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </button>
+        {settings && (
+          <button className="icon-btn" onClick={settings.open} title="Cài đặt lượt học" aria-label="Cài đặt lượt học" aria-haspopup="dialog">
+            <MoreVertical size={18} />
+          </button>
+        )}
       </div>
       <div className="progress-track">
         <div className="progress-fill" style={{ width: `${total ? (current / total) * 100 : 0}%` }} />

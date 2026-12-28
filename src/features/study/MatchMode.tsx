@@ -161,6 +161,7 @@ export const MatchMode: React.FC<ModeProps> = ({ deck, fullDeck, onExit, onResta
       <SessionHeader
         title={`Ghép thẻ · Vòng ${round + 1}/${rounds.length}`}
         current={doneBefore + pairsDone}
+        resumeAt={doneBefore}
         total={deck.length}
         onExit={onExit}
         game={game}

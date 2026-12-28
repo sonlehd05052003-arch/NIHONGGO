@@ -24,12 +24,21 @@ export const TypingMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
 }) => {
   const { recordAnswer } = useProgress()
   const game = useSessionGame()
-  const [dirs] = useState<Dir[]>(() =>
-    deck.map(() => (direction === 'mixed' ? (Math.random() < 0.5 ? 'jp-vi' : 'vi-jp') : direction)),
-  )
+  /** Chiều Trộn lẫn: tung đồng xu một lần cho mỗi từ */
+  const [coin] = useState(() => deck.map(() => Math.random() < 0.5))
+  const dirOf = (i: number, d: QuizDirection): Dir => (d === 'mixed' ? (coin[i] ? 'jp-vi' : 'vi-jp') : d)
+  const [dirs, setDirs] = useState<Dir[]>(() => deck.map((_, i) => dirOf(i, direction)))
   const [idx, setIdx] = useState(0)
   const [input, setInput] = useState('')
   const [status, setStatus] = useState<Status>('idle')
+  // Đổi chiều hỏi giữa lượt (nút ⋮): học tiếp, đổi từ câu chưa trả lời trở đi
+  const [dirFor, setDirFor] = useState(direction)
+  if (dirFor !== direction) {
+    setDirFor(direction)
+    const from = status === 'idle' ? idx : idx + 1
+    setDirs((ds) => ds.map((x, i) => (i < from ? x : dirOf(i, direction))))
+    if (status === 'idle') setInput('')
+  }
   const [hint, setHint] = useState(0)
   /** Gõ đúng từ nhưng ở dạng đã chia (vd. 歩いて thay vì 歩く) */
   const [form, setForm] = useState<Form | null>(null)

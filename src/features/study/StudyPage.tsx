@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Layers, ListChecks, Keyboard, Puzzle, Play, Headphones, Mic, Dumbbell, Gamepad2 } from 'lucide-react'
+import { Play, Mic, Dumbbell, Gamepad2 } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
 import { wordById } from '@/services/lessons'
 import { Button } from '@/components/ui/Button'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { useProgress } from '@/hooks/useProgress'
 import { CATEGORIES, buildDeck, shuffle, speak } from '@/services/vocabularyService'
-import type { DeckFilter, QuizDirection, StudyMode, StudySettings, VocabularyItem } from '@/types'
+import type { DeckFilter, StudyMode, StudySettings, VocabularyItem } from '@/types'
+import { COUNTS, DIRECTIONS, FILTERS, FILTER_CHOSEN_KEY, LISTEN_MAX, MODES, cols } from './studyOptions'
+import { continueDeck, deckChanged, type SessionChoice } from './SessionSettings'
 import { StudySession, type Session } from './StudySession'
 import { DEFAULT_LISTEN, type ListenSettings } from './listenSettings'
 import './StudyPage.css'
@@ -15,35 +17,6 @@ import { useBackLayer } from '@/hooks/useBackLayer'
 import { GamesView } from '@/features/games/GamesView'
 import { SpeakingPage } from '@/features/speaking/SpeakingPage'
 
-const MODES: { id: StudyMode; label: string; desc: string; icon: React.ReactNode; tone: string }[] = [
-  { id: 'flashcard', label: 'Thẻ ghi nhớ', desc: 'Lật thẻ, tự kiểm tra nhớ / chưa nhớ', icon: <Layers size={24} />, tone: 'red' },
-  { id: 'quiz', label: 'Trắc nghiệm', desc: 'Chọn 1 trong 4 đáp án', icon: <ListChecks size={24} />, tone: 'indigo' },
-  { id: 'typing', label: 'Gõ đáp án', desc: 'Gõ nghĩa tiếng Việt hoặc gõ kana / romaji', icon: <Keyboard size={24} />, tone: 'green' },
-  { id: 'match', label: 'Ghép thẻ', desc: 'Ghép từ với nghĩa nhanh nhất có thể', icon: <Puzzle size={24} />, tone: 'gold' },
-  { id: 'listen', label: 'Ôn bằng tai', desc: 'Nhắm mắt nghe, tự nhớ nghĩa trong khoảng dừng', icon: <Headphones size={24} />, tone: 'purple' },
-]
-
-const FILTERS: { id: DeckFilter; label: string }[] = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'learned', label: 'Đã học' },
-  { id: 'unknown', label: 'Chưa thuộc' },
-  { id: 'starred', label: 'Đã gắn sao' },
-  { id: 'hard', label: 'Hay sai' },
-]
-
-const COUNTS = [10, 20, 50, 0]
-
-/** Số cột khi xếp nút thành lưới trên điện thoại (xem .chip-grid trong StudyPage.css) */
-const cols = (n: number) => ({ '--cols': n }) as React.CSSProperties
-
-const DIRECTIONS: { id: QuizDirection; label: string }[] = [
-  { id: 'jp-vi', label: 'Nhật → Việt' },
-  { id: 'vi-jp', label: 'Việt → Nhật' },
-  { id: 'mixed', label: 'Trộn lẫn' },
-]
-
-/** Ôn bằng tai: tối đa số từ mỗi lượt (~15 phút) để file âm thanh ghép trên máy không quá nặng */
-const LISTEN_MAX = 50
 const PAUSES = [2, 3, 5, 8]
 const RATES: { v: number; label: string }[] = [
   { v: 0.7, label: 'Chậm' },
@@ -52,8 +25,6 @@ const RATES: { v: number; label: string }[] = [
 ]
 
 const DEFAULT_SETTINGS: StudySettings = { categories: [], filter: 'all', count: 20, direction: 'jp-vi' }
-/** Đã bấm chọn bộ lọc lần nào chưa (chưa thì app được tự chọn "Đã học" khi đủ từ) */
-const FILTER_CHOSEN_KEY = 'nihongo_study_filter_chosen'
 const MIN_LEARNED_DEFAULT = 10
 
 /**
@@ -116,11 +87,29 @@ export const StudyPage: React.FC<{ speaking?: boolean; onOpenSpeaking?: () => vo
     patch({ categories: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] })
   }
 
-  const start = (deck?: VocabularyItem[], fullDeck?: VocabularyItem[]) => {
-    const cap = mode === 'listen' ? Math.min(settings.count || LISTEN_MAX, LISTEN_MAX) : settings.count || undefined
-    const d = deck ?? shuffle(pool).slice(0, cap)
+  const start = (deck?: VocabularyItem[], fullDeck?: VocabularyItem[], m: StudyMode = mode, s: StudySettings = settings) => {
+    const cap = m === 'listen' ? Math.min(s.count || LISTEN_MAX, LISTEN_MAX) : s.count || undefined
+    const d = deck ?? shuffle(s === settings ? pool : buildDeck(s.categories, s.filter, progress)).slice(0, cap)
     if (d.length === 0) return
-    setSession({ mode, deck: d, fullDeck, key: Date.now() })
+    setSession({ mode: m, deck: d, fullDeck, key: Date.now() })
+  }
+
+  /**
+   * Đổi cài đặt ngay trong lượt học (nút ⋮), lưu lại cho lần sau:
+   * - đổi bộ từ → bắt đầu bộ mới
+   * - đổi cách luyện → học tiếp các từ còn lại bằng cách mới
+   * - chỉ đổi chiều hỏi → lượt đang chạy tự đổi tại chỗ (direction lấy từ settings)
+   */
+  const applyInSession = ({ mode: m, deck: s }: SessionChoice, remaining: VocabularyItem[]) => {
+    if (!s || !session) return
+    if (s.filter !== settings.filter) localStorage.setItem(FILTER_CHOSEN_KEY, '1')
+    setMode(m)
+    setSettings(s)
+    if (deckChanged(settings, s)) start(undefined, undefined, m, s)
+    else if (m !== session.mode) {
+      const full = session.fullDeck ?? session.deck
+      setSession({ mode: m, deck: continueDeck(remaining, full, m), fullDeck: full, key: Date.now() })
+    }
   }
 
   if (session) {
@@ -131,6 +120,8 @@ export const StudyPage: React.FC<{ speaking?: boolean; onOpenSpeaking?: () => vo
         onExit={() => setSession(null)}
         onRestart={(deck, fullDeck) => start(shuffle(deck), fullDeck)}
         onQuiz={(deck) => setSession({ mode: 'quiz', deck: shuffle(deck), key: Date.now() })}
+        onChangeSettings={applyInSession}
+        deckSettings={settings}
       />
     )
   }

@@ -2065,3 +2065,69 @@ section > .ss-step {
     font-size: 0.9rem;
   }
 }
+
+/* ---------- Hộp Cài đặt trong lượt học (nút ⋮) ---------- */
+.sset {
+  width: min(520px, calc(100vw - 32px));
+}
+.sset {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sset-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sset-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.sset .chip-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+.sset .chip-grid .chip {
+  padding: 9px 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sset-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.sset-note.warn {
+  color: var(--color-primary);
+}
+.sset-actions {
+  /* Ghim ở đáy hộp: danh sách dài vẫn thấy nút Áp dụng */
+  position: sticky;
+  bottom: -20px;
+  margin: 0 -20px -20px;
+  padding: 12px 20px 20px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .sset {
+    width: 100%;
+  }
+  .sset-actions {
+    bottom: calc(-18px - env(safe-area-inset-bottom));
+    margin: 0 -18px calc(-18px - env(safe-area-inset-bottom));
+    padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
+  }
+  .sset-actions > * {
+    flex: 1;
+  }
+}

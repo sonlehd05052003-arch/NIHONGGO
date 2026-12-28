@@ -9,6 +9,7 @@ import { wordById } from '@/services/lessons'
 import { shuffle } from '@/services/vocabularyService'
 import type { QuizDirection, StudyMode, VocabularyItem } from '@/types'
 import { StudySession, type Session } from '@/features/study/StudySession'
+import { continueDeck } from '@/features/study/SessionSettings'
 import { KanjiQuiz } from '@/features/kanji/KanjiQuiz'
 import { ReviewList } from './ReviewList'
 import './LessonsPage.css'
@@ -30,9 +31,9 @@ export const ReviewPage: React.FC<{ onExit: () => void }> = ({ onExit }) => {
     return kanjiDue.map((c) => byChar.get(c)).filter((k): k is KanjiItem => !!k)
   }, [allKanji, kanjiDue])
 
-  const start = (m: StudyMode, deck: VocabularyItem[], fullDeck?: VocabularyItem[]) => {
+  const start = (m: StudyMode, deck: VocabularyItem[], fullDeck?: VocabularyItem[], direction: QuizDirection = 'mixed') => {
     if (deck.length < (m === 'match' ? 2 : 1)) return
-    setSession({ mode: m, deck, fullDeck, direction: 'mixed', key: Date.now() })
+    setSession({ mode: m, deck, fullDeck, direction, key: Date.now() })
     window.scrollTo({ top: 0 })
   }
 
@@ -51,7 +52,13 @@ export const ReviewPage: React.FC<{ onExit: () => void }> = ({ onExit }) => {
         session={session}
         direction={session.direction}
         onExit={() => setSession(null)}
-        onRestart={(deck, fullDeck) => start(session.mode, shuffle(deck), fullDeck)}
+        onRestart={(deck, fullDeck) => start(session.mode, shuffle(deck), fullDeck, session.direction)}
+        onChangeSettings={(v, remaining) => {
+          const full = session.fullDeck ?? session.deck
+          // Đổi cách luyện → học tiếp các từ còn lại; chỉ đổi chiều hỏi → lượt đang chạy tự đổi tại chỗ
+          if (v.mode !== session.mode) start(v.mode, continueDeck(remaining, full, v.mode), full, v.direction)
+          else setSession({ ...session, direction: v.direction })
+        }}
       />
     )
 

@@ -45,9 +45,16 @@ export const QuizMode: React.FC<ModeProps & { direction: QuizDirection }> = ({
 }) => {
   const { recordAnswer } = useProgress()
   const game = useSessionGame()
-  const [questions] = useState(() => makeQuestions(deck, direction))
+  const [questions, setQuestions] = useState(() => makeQuestions(deck, direction))
   const [idx, setIdx] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
+  // Đổi chiều hỏi giữa lượt (nút ⋮): học tiếp, làm lại các câu chưa trả lời theo chiều mới
+  const [dirFor, setDirFor] = useState(direction)
+  if (dirFor !== direction) {
+    setDirFor(direction)
+    const from = selected === null ? idx : idx + 1
+    setQuestions((qs) => [...qs.slice(0, from), ...makeQuestions(deck.slice(from), direction)])
+  }
   const [wrong, setWrong] = useState<VocabularyItem[]>([])
   const timer = useRef<number | undefined>(undefined)
 

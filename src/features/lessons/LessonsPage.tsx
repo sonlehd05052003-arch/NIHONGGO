@@ -13,6 +13,7 @@ import { addDays, dayKey } from '@/services/srs'
 import { shuffle } from '@/services/vocabularyService'
 import type { QuizDirection, StudyMode, VocabularyItem } from '@/types'
 import { StudySession, type Session } from '@/features/study/StudySession'
+import { continueDeck } from '@/features/study/SessionSettings'
 import { LessonDetail } from './LessonDetail'
 import { ReviewList } from './ReviewList'
 import { ExamView } from '@/features/exam/ExamView'
@@ -149,6 +150,12 @@ export const LessonsPage: React.FC<Props> = ({ onOpenCatalog, onOpenKana }) => {
       direction={session.direction}
       onExit={() => setSession(null)}
       onRestart={(deck, fullDeck) => start(session.mode, shuffle(deck), session.direction, fullDeck)}
+      onChangeSettings={(v, remaining) => {
+        const full = session.fullDeck ?? session.deck
+        // Đổi cách luyện → học tiếp các từ còn lại; chỉ đổi chiều hỏi → lượt đang chạy tự đổi tại chỗ
+        if (v.mode !== session.mode) start(v.mode, continueDeck(remaining, full, v.mode), v.direction, full)
+        else setSession({ ...session, direction: v.direction })
+      }}
     />
   )
 

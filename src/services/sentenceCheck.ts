@@ -339,6 +339,8 @@ function optionalWords(jp: string): Set<string> {
   if (!/行|いき(?:ます|ましょう|たい)|いく|いって|いった|いかない|いこう|いけ/.test(jp)) drop.add('đi')
   // Câu không đếm "một" (一つ, 一人…) → "muốn có một cái giá sách" = "muốn có giá sách"
   if (!/[一１1]|ひと|いち/.test(jp)) drop.add('một')
+  // Câu quá khứ (〜ました, 〜でした, 〜かった, 〜た): "đã" có hay không cũng đúng ("Tôi (đã) vào lớp rồi hỏi thầy")
+  if (/ました|でした|かった|(?:[っいしきぎち]た|[んい]だ)(?=[。、」！？!?\s]|$)/.test(jp)) drop.add('đã')
   return drop
 }
 

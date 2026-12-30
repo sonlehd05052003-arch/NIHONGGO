@@ -1,10 +1,12 @@
 import React, { useEffect, useId, useRef } from 'react'
 import './Mascot.css'
+import { GlossEye, JP_FONT, V, VinylDefs, vinylIds } from './vinyl'
 
 /**
  * Tama (たま) — linh vật của NihonGo: mèo Maneki trắng đốm đỏ, vòng cổ chuông vàng,
  * một chân vẫy chào, chân kia ôm đồng koban chữ 学 (học).
  * Vẽ bằng SVG để nhân vật luôn giống nhau ở mọi biểu cảm và mọi cỡ.
+ * Phong cách "vinyl 3D bóng mịn" (xem ./vinyl): không viền, khối tròn, mắt long lanh.
  *
  *   hello  chào (mắt tròn, vẫy tay)        happy  vui (mắt cười, nhún nhảy, lấp lánh)
  *   oops   sai rồi, động viên (lo lắng)    sleep  ngủ (chưa có gì để làm)
@@ -14,10 +16,7 @@ export type MascotMood = 'hello' | 'happy' | 'oops' | 'sleep' | 'think'
 
 export const MASCOT_NAME = 'Tama'
 
-const INK = '#2b2d42'
-const RED = '#e63946'
-const PINK = '#ff9eaa'
-const GOLD = '#f5b700'
+const INK = V.ink
 
 interface MascotProps {
   mood?: MascotMood
@@ -66,75 +65,81 @@ function useLookAt(ref: React.RefObject<SVGSVGElement | null>, on: boolean) {
   }, [ref, on])
 }
 
-function Eyes({ mood }: { mood: MascotMood }) {
+function Eyes({ mood, eye }: { mood: MascotMood; eye: string }) {
   const common = { stroke: INK, strokeWidth: 4, strokeLinecap: 'round' as const, fill: 'none' }
   switch (mood) {
     case 'happy':
       // ^ ^
       return (
         <g {...common}>
-          <path d="M66 84 q10 -12 20 0" />
-          <path d="M114 84 q10 -12 20 0" />
+          <path d="M66 85 q10 -12 20 0" />
+          <path d="M114 85 q10 -12 20 0" />
         </g>
       )
     case 'sleep':
       // ‿ ‿
       return (
         <g {...common}>
-          <path d="M66 82 q10 9 20 0" />
-          <path d="M114 82 q10 9 20 0" />
+          <path d="M66 83 q10 9 20 0" />
+          <path d="M114 83 q10 9 20 0" />
         </g>
       )
     case 'oops':
       return (
         <g>
           {/* lông mày chau */}
-          <g {...common} strokeWidth={3}>
-            <path d="M64 72 l18 -6" />
-            <path d="M136 72 l-18 -6" />
+          <g {...common} strokeWidth={3} stroke={V.mouth}>
+            <path d="M64 71 l18 -6" />
+            <path d="M136 71 l-18 -6" />
           </g>
-          <ellipse cx="76" cy="84" rx="6" ry="7.5" fill={INK} />
-          <ellipse cx="124" cy="84" rx="6" ry="7.5" fill={INK} />
-          <circle cx="78" cy="81" r="2.2" fill="#fff" />
-          <circle cx="126" cy="81" r="2.2" fill="#fff" />
+          <GlossEye cx={76} cy={85} rx={7} ry={8.5} fill={eye} />
+          <GlossEye cx={124} cy={85} rx={7} ry={8.5} fill={eye} />
         </g>
       )
     case 'think':
       // nhìn lên trên, sang phải
       return (
         <g>
-          <ellipse cx="76" cy="82" rx="7" ry="8.5" fill={INK} />
-          <ellipse cx="124" cy="82" rx="7" ry="8.5" fill={INK} />
-          <circle cx="79" cy="78" r="2.6" fill="#fff" />
-          <circle cx="127" cy="78" r="2.6" fill="#fff" />
+          <GlossEye cx={77} cy={82} rx={8.5} ry={10.5} fill={eye} />
+          <GlossEye cx={125} cy={82} rx={8.5} ry={10.5} fill={eye} />
         </g>
       )
     default:
       return (
         <g>
-          <ellipse cx="76" cy="84" rx="7.5" ry="9" fill={INK} />
-          <ellipse cx="124" cy="84" rx="7.5" ry="9" fill={INK} />
-          <circle cx="78.5" cy="80.5" r="2.8" fill="#fff" />
-          <circle cx="126.5" cy="80.5" r="2.8" fill="#fff" />
+          <GlossEye cx={76} cy={85} rx={9} ry={11} fill={eye} />
+          <GlossEye cx={124} cy={85} rx={9} ry={11} fill={eye} />
         </g>
       )
   }
 }
 
 function Mouth({ mood }: { mood: MascotMood }) {
-  const line = { stroke: INK, strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' }
+  const line = { stroke: V.mouth, strokeWidth: 2.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' }
   if (mood === 'happy')
     return (
       <g>
-        <path d="M91 99 q9 14 18 0 z" fill="#c1121f" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-        <path d="M95 105 q5 4 10 0" fill={PINK} />
+        <path d="M91 100 q9 14 18 0 z" fill="#b81f2d" />
+        <path d="M95 106 q5 4 10 0" fill={V.pink} />
       </g>
     )
-  if (mood === 'oops') return <path d="M93 104 q7 -5 14 0" {...line} />
-  if (mood === 'sleep') return <path d="M96 101 q4 3 8 0" {...line} />
+  if (mood === 'oops') return <path d="M93 105 q7 -5 14 0" {...line} />
+  if (mood === 'sleep') return <path d="M96 102 q4 3 8 0" {...line} />
   // ω
-  return <path d="M89 99 q5.5 6 11 0 q5.5 6 11 0" {...line} />
+  return <path d="M89 100.5 q5.5 6 11 0 q5.5 6 11 0" {...line} />
 }
+
+const BODY = 'M60 126 C46 150 50 182 70 184 L130 184 C150 182 154 150 140 126 Z'
+const EAR_L = 'M50 72 C48 54 49 38 53 28 C54 25 57 24 60 26 C70 32 80 39 88 46 Z'
+const EAR_R = 'M150 72 C152 54 151 38 147 28 C146 25 143 24 140 26 C130 32 120 39 112 46 Z'
+
+/** Khối trắng: màu nền + lớp khối (sáng trên-trái, tối ra mép) */
+const Fur: React.FC<React.SVGProps<SVGEllipseElement> & { vol: string }> = ({ vol, ...p }) => (
+  <>
+    <ellipse {...p} fill={V.fur} />
+    <ellipse {...p} fill={vol} />
+  </>
+)
 
 export const Mascot: React.FC<MascotProps> = ({
   mood = 'hello',
@@ -146,6 +151,7 @@ export const Mascot: React.FC<MascotProps> = ({
   crop,
 }) => {
   const id = useId().replace(/:/g, '')
+  const u = vinylIds(id)
   const ref = useRef<SVGSVGElement>(null)
   useLookAt(ref, lookAt && !still)
   const face = crop === 'face'
@@ -164,125 +170,139 @@ export const Mascot: React.FC<MascotProps> = ({
       aria-hidden={label ? undefined : true}
     >
       <defs>
+        <VinylDefs id={id} />
         <clipPath id={`${id}-head`}>
-          <ellipse cx="100" cy="86" rx="60" ry="50" />
+          <ellipse cx="100" cy="86" rx="62" ry="50" />
+        </clipPath>
+        <clipPath id={`${id}-body`}>
+          <path d={BODY} />
         </clipPath>
       </defs>
 
-      {/* bóng dưới chân */}
-      <ellipse className="mascot-shadow" cx="100" cy="188" rx="52" ry="7" fill={INK} opacity="0.12" />
+      {/* bóng mềm dưới chân */}
+      <ellipse className="mascot-shadow" cx="100" cy="187" rx="58" ry="8" fill={V.shadow} opacity="0.22" filter={u.soft} />
 
       <g className="mascot-figure">
         {/* đuôi (ve vẩy quanh gốc đuôi) */}
         <g className="mascot-tail">
-          <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke={INK} strokeWidth="13" strokeLinecap="round" />
-          <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-          <path d="M168 134 q-1 -7 -6 -9" fill="none" stroke={RED} strokeWidth="7" strokeLinecap="round" />
+          <path d="M146 168 q32 -4 28 -36 q-2 -10 -10 -8" fill="none" stroke={V.furShade} strokeWidth="13" strokeLinecap="round" />
+          <path d="M144.5 166.5 q32 -4 28 -36 q-2 -10 -10 -8" fill="none" stroke={V.fur} strokeWidth="8" strokeLinecap="round" />
+          <path d="M171 133 q-1 -7 -7 -9" fill="none" stroke="#c42a38" strokeWidth="13" strokeLinecap="round" />
+          <path d="M170 132 q-1 -6 -6 -8" fill="none" stroke="#f05a63" strokeWidth="7" strokeLinecap="round" />
         </g>
 
-        {/* thân */}
-        <path
-          d="M58 128 C50 150 52 176 64 182 L136 182 C148 176 150 150 142 128 Z"
-          fill="#fff"
-          stroke={INK}
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
-        {/* đốm đỏ trên lưng */}
-        <path d="M138 140 q8 14 4 30 q-10 -4 -12 -18 q2 -9 8 -12 z" fill={RED} />
-        {/* chân trước */}
-        <ellipse cx="80" cy="180" rx="13" ry="7" fill="#fff" stroke={INK} strokeWidth="3.5" />
-        <ellipse cx="120" cy="180" rx="13" ry="7" fill="#fff" stroke={INK} strokeWidth="3.5" />
+        {/* thân + đốm đỏ trên lưng + bóng đổ dưới cằm */}
+        <path d={BODY} fill={V.fur} />
+        <g clipPath={`url(#${id}-body)`}>
+          <path d="M141 138 q11 15 6 36 q-13 -4 -15 -21 q2 -10 9 -15 z" fill={u.red} />
+          <ellipse cx="100" cy="127" rx="52" ry="13" fill="#4a3a5e" opacity="0.3" filter={u.soft} />
+        </g>
+        <path d={BODY} fill={u.vol} />
+        <path d={BODY} fill={u.bounce} />
 
-        {/* đồng koban chữ 学 ôm trước bụng */}
+        {/* chân trước */}
+        <Fur vol={u.vol} cx="80" cy="181" rx="14.5" ry="8" />
+        <Fur vol={u.vol} cx="120" cy="181" rx="14.5" ry="8" />
+
+        {/* đồng koban chữ 学 ôm trước bụng: dày, có cạnh, chữ nổi */}
         <g className="mascot-koban">
-          <ellipse cx="100" cy="164" rx="15" ry="17" fill={GOLD} stroke={INK} strokeWidth="3.5" />
-          <ellipse cx="100" cy="164" rx="10" ry="12" fill="none" stroke="#c98f00" strokeWidth="2" />
-          <text x="100" y="170" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif">
+          <ellipse cx="102" cy="165" rx="16" ry="18" fill={V.coinEdge} />
+          <ellipse cx="100" cy="163" rx="16" ry="18" fill={u.gold} />
+          <ellipse cx="100" cy="163" rx="11" ry="13" fill="none" stroke={V.coinRing} strokeWidth="1.6" opacity="0.7" />
+          <text x="100.7" y="169.7" textAnchor="middle" fontSize="15" fontWeight="800" fill={V.coinTextHi} fontFamily={JP_FONT}>
             学
           </text>
+          <text x="100" y="169" textAnchor="middle" fontSize="15" fontWeight="800" fill={V.coinText} fontFamily={JP_FONT}>
+            学
+          </text>
+          <ellipse cx="93" cy="153" rx="4.5" ry="2.2" fill="#fff" opacity="0.8" transform="rotate(-35 93 153)" />
         </g>
         {/* chân trái ôm đồng xu */}
-        <ellipse cx="83" cy="165" rx="9.5" ry="11" fill="#fff" stroke={INK} strokeWidth="3.5" />
+        <Fur vol={u.vol} cx="83" cy="165" rx="10.5" ry="12" />
 
         {/* chân phải đặt xuống (khi không vẫy) */}
-        {!raised && <ellipse cx="117" cy="165" rx="9.5" ry="11" fill="#fff" stroke={INK} strokeWidth="3.5" />}
+        {!raised && <Fur vol={u.vol} cx="117" cy="165" rx="10.5" ry="12" />}
 
         {/* vòng cổ + chuông */}
-        <path d="M60 128 q40 18 80 0" fill="none" stroke={RED} strokeWidth="9" strokeLinecap="round" />
-        <path d="M60 128 q40 18 80 0" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" opacity="0.25" />
+        <path d="M60 127 q40 18 80 0" fill="none" stroke="#a81d2b" strokeWidth="10" strokeLinecap="round" />
+        <path d="M60 126 q40 18 80 0" fill="none" stroke="#e63946" strokeWidth="7" strokeLinecap="round" />
+        <path d="M64 125 q36 15 72 0" fill="none" stroke="#ff8f94" strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
         <g className="mascot-bell">
-          <circle cx="100" cy="139" r="7.5" fill={GOLD} stroke={INK} strokeWidth="3" />
-          <path d="M94.5 138 h11" stroke={INK} strokeWidth="2" />
-          <circle cx="100" cy="142" r="1.5" fill={INK} />
+          <circle cx="100" cy="139" r="8.5" fill={u.gold} />
+          <path d="M93.8 138.5 h12.4" stroke={V.bellSlit} strokeWidth="1.6" />
+          <circle cx="100" cy="142.6" r="1.7" fill={V.coinText} />
+          <ellipse cx="97" cy="135.4" rx="2.8" ry="1.7" fill="#fff" opacity="0.9" />
         </g>
 
         {/* đầu */}
         <g className="mascot-head">
           {/* tai */}
           <g className="mascot-ear-l">
-            <path d="M50 70 L54 26 L88 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
-            <path d="M58 58 L60 36 L78 47 Z" fill={PINK} />
+            <path d={EAR_L} fill={V.fur} />
+            <path d={EAR_L} fill={u.vol} />
+            <path d="M58 58 C57 50 58 42 61 37 C67 40 73 44 78 48 Z" fill={u.ear} />
           </g>
           <g className="mascot-ear-r">
-            <path d="M150 70 L146 26 L112 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
-            <path d="M142 58 L140 36 L122 47 Z" fill={RED} />
+            <path d={EAR_R} fill={V.fur} />
+            <path d={EAR_R} fill={u.vol} />
+            <path d="M142 58 C143 50 142 42 139 37 C133 40 127 44 122 48 Z" fill={u.red} />
           </g>
 
-          <ellipse cx="100" cy="86" rx="60" ry="50" fill="#fff" />
+          <ellipse cx="100" cy="86" rx="62" ry="50" fill={V.fur} />
           {/* đốm đỏ trên đầu (cắt theo khuôn mặt) */}
           <g clipPath={`url(#${id}-head)`}>
-            <path d="M118 30 q34 2 46 40 q-20 8 -36 -6 q-14 -12 -10 -34 z" fill={RED} />
-            <path d="M58 46 q12 -8 22 2 q-4 12 -18 12 q-8 -4 -4 -14 z" fill={RED} opacity="0.9" />
+            <path d="M118 30 q34 2 46 40 q-20 8 -36 -6 q-14 -12 -10 -34 z" fill={u.red} />
+            <path d="M58 46 q12 -8 22 2 q-4 12 -18 12 q-8 -4 -4 -14 z" fill={u.red} />
           </g>
-          <ellipse cx="100" cy="86" rx="60" ry="50" fill="none" stroke={INK} strokeWidth="4" />
+          <ellipse cx="100" cy="86" rx="62" ry="50" fill={u.vol} />
+          {/* ánh bóng trên trán */}
+          <ellipse cx="80" cy="55" rx="20" ry="9" fill="#fff" opacity="0.7" filter={u.soft2} transform="rotate(-18 80 55)" />
 
           {/* má hồng */}
-          <ellipse cx="62" cy="99" rx="10" ry="6" fill={PINK} opacity="0.6" />
-          <ellipse cx="138" cy="99" rx="10" ry="6" fill={PINK} opacity="0.6" />
+          <ellipse cx="63" cy="101" rx="11" ry="6.5" fill={V.blush} opacity="0.55" filter={u.soft2} />
+          <ellipse cx="137" cy="101" rx="11" ry="6.5" fill={V.blush} opacity="0.55" filter={u.soft2} />
 
           {/* ria */}
-          <g className="mascot-whiskers" stroke={INK} strokeWidth="2.2" strokeLinecap="round" opacity="0.7">
-            <path d="M44 90 l-16 -3" />
-            <path d="M44 97 l-17 2" />
-            <path d="M156 90 l16 -3" />
-            <path d="M156 97 l17 2" />
+          <g className="mascot-whiskers" stroke={V.whisker} strokeWidth="1.8" strokeLinecap="round">
+            <path d="M42 90 l-15 -3" />
+            <path d="M42 97 l-16 2" />
+            <path d="M158 90 l15 -3" />
+            <path d="M158 97 l16 2" />
           </g>
 
           <g className={blinks ? 'mascot-blink' : undefined}>
             <g className="mascot-eyes">
-              <Eyes mood={mood} />
+              <Eyes mood={mood} eye={u.eye} />
             </g>
           </g>
           {/* mũi */}
-          <path d="M96 93 h8 l-4 4.5 z" fill={PINK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M95.5 93 h9 q-1 4 -4.5 5 q-3.5 -1 -4.5 -5 z" fill={V.pink} />
+          <ellipse cx="98.4" cy="94.2" rx="1.6" ry="0.9" fill="#fff" opacity="0.8" />
           <Mouth mood={mood} />
         </g>
         {/* chân phải giơ lên vẫy (hello, happy): vẽ sau đầu để nằm phía trước */}
         {raised && (
           <g className="mascot-paw">
-            <path d="M138 140 C156 128 168 108 171 86" fill="none" stroke={INK} strokeWidth="25" strokeLinecap="round" />
-            <path d="M138 140 C156 128 168 108 171 86" fill="none" stroke="#fff" strokeWidth="18" strokeLinecap="round" />
-            <circle cx="172" cy="78" r="14" fill="#fff" stroke={INK} strokeWidth="3.5" />
-            <circle cx="172" cy="81" r="4.5" fill={PINK} />
-            <circle cx="165.5" cy="73" r="2.6" fill={PINK} />
-            <circle cx="172" cy="70.5" r="2.6" fill={PINK} />
-            <circle cx="178.5" cy="73" r="2.6" fill={PINK} />
+            <path d="M138 140 C156 128 168 108 171 88" fill="none" stroke={V.furShade} strokeWidth="21" strokeLinecap="round" />
+            <path d="M136.5 138.5 C154.5 126.5 166.5 106.5 169.5 86.5" fill="none" stroke={V.fur} strokeWidth="15" strokeLinecap="round" />
+            <Fur vol={u.vol} cx="172" cy="78" rx="15" ry="15" />
+            <circle cx="172" cy="82" r="5" fill={V.pink} />
+            <circle cx="165.4" cy="73.4" r="2.8" fill={V.pink} />
+            <circle cx="172" cy="70.6" r="2.8" fill={V.pink} />
+            <circle cx="178.6" cy="73.4" r="2.8" fill={V.pink} />
           </g>
         )}
       </g>
 
       {/* hiệu ứng theo biểu cảm */}
       {mood === 'happy' && (
-        <g className="mascot-sparkles" fill={GOLD}>
+        <g className="mascot-sparkles" fill={u.gold}>
           <path d="M28 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" />
           <path d="M176 30 l2.2 6 6 2.2 -6 2.2 -2.2 6 -2.2 -6 -6 -2.2 6 -2.2z" />
           <path d="M184 112 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" />
         </g>
       )}
-      {mood === 'oops' && (
-        <path className="mascot-drop" d="M150 58 q7 10 0 15 q-7 -5 0 -15 z" fill="#7cc6fe" stroke={INK} strokeWidth="2" />
-      )}
+      {mood === 'oops' && <path className="mascot-drop" d="M152 56 q8 11 0 16.5 q-8 -5.5 0 -16.5 z" fill="#7cc6fe" />}
       {mood === 'sleep' && (
         <g className="mascot-zzz" fill={INK} fontWeight="800" fontFamily="system-ui, sans-serif">
           <text x="150" y="44" fontSize="20">z</text>
@@ -291,7 +311,7 @@ export const Mascot: React.FC<MascotProps> = ({
         </g>
       )}
       {mood === 'think' && (
-        <text className="mascot-q" x="160" y="48" fontSize="30" fontWeight="800" fill={RED} fontFamily="system-ui, sans-serif">
+        <text className="mascot-q" x="160" y="48" fontSize="30" fontWeight="800" fill={u.red} fontFamily="system-ui, sans-serif">
           ?
         </text>
       )}

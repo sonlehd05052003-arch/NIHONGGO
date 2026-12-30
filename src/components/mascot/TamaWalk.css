@@ -1,0 +1,169 @@
+/* Tama bò bốn chân (chibi).
+ *
+ * Mọi nhịp bò theo một chu kỳ bước --gait (0.6s) để chân, thân, đầu, chuông khớp nhau:
+ * - chân đung đưa như con lắc (đổi chiều mềm, không khựng), cặp tw-a ngược nhịp cặp tw-b
+ * - bàn chân nhấc lên khi đưa ra trước, chạm đất khi đạp ra sau
+ * - thân nhún cao nhất lúc chân thẳng đứng, mông ngúng nguẩy theo bước
+ * Lớp bò và lớp đứng yên nằm ở hai thẻ g khác nhau: dừng / đi chỉ tạm dừng (paused) chuyển động bò,
+ * không đổi animation nên không bị giật tư thế.
+ *
+ * Toạ độ transform-origin: khung 240×176; tai / mắt / chuông nằm trong đầu thu nhỏ nên theo khung 200×200 của mặt.
+ */
+.tama-walk {
+  --gait: 0.6s;
+  display: block;
+  overflow: visible;
+}
+.tama-walk * {
+  transform-box: view-box;
+}
+
+/* Đường cong hình sin: đổi chiều êm như con lắc */
+.tama-walk {
+  --sine: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* ================= lớp bò (tạm dừng khi đứng yên) ================= */
+.tama-walk .tw-leg {
+  animation: tw-swing calc(var(--gait) / 2) var(--sine) infinite alternate;
+}
+.tama-walk .tw-lift {
+  animation: tw-lift var(--gait) linear infinite;
+}
+.tama-walk .tw-leg.tw-b,
+.tama-walk .tw-b .tw-lift {
+  animation-delay: calc(var(--gait) / -2);
+}
+/* xoay dương = bàn chân ra sau, âm = ra trước */
+@keyframes tw-swing {
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-24deg); }
+}
+/* nửa đầu chu kỳ chân đưa ra trước → nhấc lên; nửa sau chạm đất */
+@keyframes tw-lift {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  25% { transform: translateY(-7px); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 1); }
+  50%, 100% { transform: translateY(0); }
+}
+
+/* Thân: nhún (cao nhất lúc chân thẳng đứng, ở 25% và 75%) + ngúng nguẩy */
+.tama-walk .tw-body-walk {
+  transform-origin: 112px 150px;
+  animation: tw-bob var(--gait) linear infinite;
+}
+@keyframes tw-bob {
+  0% { transform: translateY(0) rotate(0); }
+  12.5% { transform: translateY(-2.5px) rotate(1.4deg); }
+  25% { transform: translateY(-3.5px) rotate(2deg); }
+  37.5% { transform: translateY(-2.5px) rotate(1.4deg); }
+  50% { transform: translateY(0) rotate(0); }
+  62.5% { transform: translateY(-2.5px) rotate(-1.4deg); }
+  75% { transform: translateY(-3.5px) rotate(-2deg); }
+  87.5% { transform: translateY(-2.5px) rotate(-1.4deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+/* Đầu: gật theo bước, trễ hơn thân một chút cho có độ nảy */
+.tama-walk .tw-head-walk {
+  transform-origin: 168px 132px;
+  animation: tw-nod var(--gait) linear calc(var(--gait) * -0.9) infinite;
+}
+@keyframes tw-nod {
+  0%, 50%, 100% { transform: translateY(0) rotate(0); }
+  12.5%, 62.5% { transform: translateY(-3px) rotate(-1deg); }
+  25%, 75% { transform: translateY(-4.5px) rotate(-1.6deg); }
+  37.5%, 87.5% { transform: translateY(-3px) rotate(-1deg); }
+}
+
+.tama-walk .tw-bell {
+  transform-origin: 100px 134px;
+  animation: tw-bell calc(var(--gait) / 2) var(--sine) infinite alternate;
+}
+@keyframes tw-bell {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+.tama-walk .tw-shadow {
+  transform-origin: 118px 163px;
+  animation: tw-shadow calc(var(--gait) / 4) var(--sine) infinite alternate;
+}
+@keyframes tw-shadow {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.93); }
+}
+
+/* đứng yên: tạm dừng lớp bò tại chỗ (không nhảy về tư thế đầu) */
+.tama-walk:not(.walking) :is(.tw-leg, .tw-lift, .tw-body-walk, .tw-head-walk, .tw-bell, .tw-shadow) {
+  animation-play-state: paused;
+}
+
+/* ================= lớp luôn chạy: thở, nghiêng đầu, chớp mắt, tai, đuôi ================= */
+.tama-walk .tw-body {
+  transform-origin: 112px 150px;
+  animation: tw-breathe 3s var(--sine) infinite alternate;
+}
+@keyframes tw-breathe {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.012, 1.03); }
+}
+
+.tama-walk .tw-head {
+  transform-origin: 168px 130px;
+  animation: tw-tilt 7s ease-in-out infinite;
+}
+@keyframes tw-tilt {
+  0%, 100% { transform: rotate(0); }
+  30%, 45% { transform: rotate(-4deg); }
+  65%, 80% { transform: rotate(2.5deg); }
+}
+
+/* Đuôi: vẫy liên tục một nhịp (không đổi khi đi / dừng nên không giật) */
+.tama-walk .tw-tail {
+  transform-origin: 52px 118px;
+  animation: tw-tail 0.9s var(--sine) infinite alternate;
+}
+@keyframes tw-tail {
+  from { transform: rotate(8deg); }
+  to { transform: rotate(-16deg); }
+}
+
+.tama-walk .tw-eyes {
+  transform-origin: 100px 84px;
+  animation: tw-blink 4.6s ease-in-out infinite;
+}
+@keyframes tw-blink {
+  0%, 88%, 92%, 95%, 100% { transform: scaleY(1); }
+  90%, 93.5% { transform: scaleY(0.08); }
+}
+
+.tama-walk .tw-ear-r {
+  transform-origin: 140px 62px;
+  animation: tw-ear 5.5s ease-in-out infinite;
+}
+.tama-walk .tw-ear-l {
+  transform-origin: 60px 62px;
+  animation: tw-ear-l 8.2s ease-in-out infinite;
+}
+@keyframes tw-ear {
+  0%, 84%, 100% { transform: rotate(0); }
+  88% { transform: rotate(14deg); }
+  92% { transform: rotate(-4deg); }
+  95% { transform: rotate(8deg); }
+}
+@keyframes tw-ear-l {
+  0%, 90%, 100% { transform: rotate(0); }
+  93% { transform: rotate(-12deg); }
+  96% { transform: rotate(3deg); }
+}
+
+[data-theme='dark'] .tama-walk .tw-shadow {
+  fill: #000;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tama-walk * {
+    animation: none !important;
+  }
+}

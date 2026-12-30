@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, History, ImageIcon, PenLine, Smartphone } from 'lucide-react'
 import { Mascot } from '@/components/mascot/Mascot'
+import { TamaWalk } from '@/components/mascot/TamaWalk'
+import { CountUp, HeroTama, Petals, ScrollBuddy } from './landingMotion'
 import { COURSES, isPlayable } from '@/courses/registry'
 import { loadCourseFile } from '@/services/course'
 import type { Lesson } from '@/types'
@@ -111,6 +113,93 @@ function useCourseStats() {
   return stats
 }
 
+/* ------------------------------------------------------------------ */
+/* Chuyển động                                                         */
+/* ------------------------------------------------------------------ */
+
+/** Các mục [data-reveal] hiện dần khi cuộn tới (thêm class is-in) */
+function useReveal(root: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const items = [...el.querySelectorAll<HTMLElement>('[data-reveal]')]
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((i) => i.classList.add('is-in'))
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.classList.add('is-in')
+          io.unobserve(e.target)
+        }),
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+    )
+    items.forEach((i) => io.observe(i))
+    return () => io.disconnect()
+  }, [root])
+}
+
+/** Chữ Nhật bay lơ lửng sau Tama; depth: lệch theo chuột nhiều hay ít (gần / xa) */
+const GLYPHS: { ch: string; x: number; y: number; size: number; depth: number; delay: number }[] = [
+  { ch: 'あ', x: 8, y: 14, size: 44, depth: 1.4, delay: 0 },
+  { ch: '学', x: 84, y: 8, size: 52, depth: 1.8, delay: 1.2 },
+  { ch: 'ね', x: 92, y: 58, size: 34, depth: 0.8, delay: 0.6 },
+  { ch: '日', x: 4, y: 64, size: 38, depth: 1, delay: 2 },
+  { ch: 'こ', x: 70, y: 86, size: 30, depth: 0.6, delay: 1.6 },
+  { ch: '本', x: 22, y: 90, size: 46, depth: 1.6, delay: 0.3 },
+  { ch: 'カ', x: 50, y: 2, size: 28, depth: 0.5, delay: 2.4 },
+]
+
+const Glyphs: React.FC = () => (
+  <div className="landing-glyphs" aria-hidden="true">
+    {GLYPHS.map((g) => (
+      <span key={g.ch} className="landing-glyph" style={{ left: `${g.x}%`, top: `${g.y}%`, '--depth': g.depth } as React.CSSProperties}>
+        <span className="jp" style={{ fontSize: g.size, animationDelay: `${g.delay}s` }}>
+          {g.ch}
+        </span>
+      </span>
+    ))}
+  </div>
+)
+
+/** Tiêu đề hiện từng chữ (mỗi chữ bật lên lệch nhịp) */
+const PopWords: React.FC<{ text: string; from?: number }> = ({ text, from = 0 }) => (
+  <>
+    {text.split(' ').map((w, i) => (
+      <React.Fragment key={i}>
+        {i > 0 && ' '}
+        <span className="landing-word" style={{ '--w': from + i } as React.CSSProperties}>
+          {w}
+        </span>
+      </React.Fragment>
+    ))}
+  </>
+)
+
+/** Hero: chữ nền lệch theo chuột (parallax) qua biến --px / --py */
+function useParallax(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const b = el.getBoundingClientRect()
+        el.style.setProperty('--px', (((e.clientX - b.left) / b.width) * 2 - 1).toFixed(3))
+        el.style.setProperty('--py', (((e.clientY - b.top) / b.height) * 2 - 1).toFixed(3))
+      })
+    }
+    el.addEventListener('pointermove', move, { passive: true })
+    return () => {
+      el.removeEventListener('pointermove', move)
+      cancelAnimationFrame(raf)
+    }
+  }, [ref])
+}
+
 const scrollToId = (id: string) => (e: React.MouseEvent) => {
   e.preventDefault()
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -127,23 +216,34 @@ interface LandingPageProps {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, returning }) => {
   const stats = useCourseStats()
-  const sum = (k: 'lessons' | 'words' | 'kanji') =>
-    stats ? Object.values(stats).reduce((n, s) => n + s[k], 0).toLocaleString('vi-VN') : '…'
+  const sum = (k: 'lessons' | 'words' | 'kanji') => (stats ? Object.values(stats).reduce((n, s) => n + s[k], 0) : null)
   const levels = PLAYABLE.map((c) => c.badge).join(', ')
   const first = stats?.n5?.first
+
+  const rootRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+  useReveal(rootRef)
+  useParallax(heroRef)
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [])
 
   return (
-    <div className="landing" id="gioi-thieu">
+    <div className="landing" id="gioi-thieu" ref={rootRef}>
 
-      <section className="landing-hero">
+      <ScrollBuddy root={rootRef} />
+      <section className="landing-hero" ref={heroRef}>
+        <Petals />
         <div className="landing-hero-text">
           <span className="landing-pill">Miễn phí · không cần đăng ký</span>
-          <h1>
-            Học tiếng Nhật {levels} <span>cùng Tama</span>
+          <h1 aria-label={`Học tiếng Nhật ${levels} cùng Tama`}>
+            <span aria-hidden="true">
+              <PopWords text={`Học tiếng Nhật ${levels}`} />{' '}
+              <span className="landing-h1-accent">
+                <PopWords text="cùng Tama" from={5} />
+              </span>
+            </span>
           </h1>
           <p>
             Mỗi ngày một bài nhỏ: từ vựng có ảnh và giọng đọc, chữ Hán, ngữ pháp, luyện viết câu được chấm ngay. Tama
@@ -158,44 +258,55 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, ret
             </a>
           </div>
         </div>
-        <div className="landing-hero-art" aria-hidden="true">
-          <div className="landing-hero-disc" />
-          <Mascot mood="hello" size={340} className="landing-hero-tama" />
-          <div className="landing-word-card">
+        <div className="landing-hero-art">
+          <Glyphs />
+          <div className="landing-hero-disc" aria-hidden="true" />
+          <HeroTama />
+          <div className="landing-word-card" aria-hidden="true">
             <span className="jp">本棚</span>
             <span className="landing-word-reading">ほんだな · hondana</span>
             <span className="landing-word-meaning">giá sách</span>
           </div>
-          <div className="landing-streak">🔥 12 ngày liên tiếp</div>
+          <div className="landing-streak" aria-hidden="true">
+            🔥 12 ngày liên tiếp
+          </div>
         </div>
       </section>
 
       <section className="landing-stats" aria-label="NihonGo có gì">
+        {/* Tama bò qua bò lại trên mép dải số liệu */}
+        <div className="landing-runner" aria-hidden="true">
+          <div className="landing-runner-move">
+            <div className="landing-runner-flip">
+              <TamaWalk walking size={120} />
+            </div>
+          </div>
+        </div>
         <div className="landing-stats-inner">
           <div>
-            <b>{sum('words')}</b>
+            <CountUp value={sum('words')} />
             <span>từ vựng {levels} có ảnh và giọng đọc</span>
           </div>
           <div>
-            <b>{sum('kanji')}</b>
+            <CountUp value={sum('kanji')} />
             <span>chữ Hán có thứ tự nét, âm Hán Việt</span>
           </div>
           <div>
-            <b>{sum('lessons')}</b>
+            <CountUp value={sum('lessons')} />
             <span>bài học theo chủ đề</span>
           </div>
           <div>
-            <b>180</b>
+            <CountUp value={180} />
             <span>điểm: đề thi thử JLPT đủ 3 phần</span>
           </div>
         </div>
       </section>
 
-      <section id="tinh-nang" className="landing-section">
-        <h2>Đủ mọi thứ để đỗ {levels}</h2>
+      <section id="tinh-nang" className="landing-section" data-buddy="Đủ cả từ, chữ Hán, ngữ pháp nè!">
+        <h2 data-reveal>Đủ mọi thứ để đỗ {levels}</h2>
         <div className="landing-features">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="landing-card">
+          {FEATURES.map((f, i) => (
+            <div key={f.title} className="landing-card" data-reveal style={{ '--i': i } as React.CSSProperties}>
               <span className={`landing-feature-icon landing-tone--${f.tone}`}>{f.icon}</span>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
@@ -204,14 +315,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, ret
         </div>
       </section>
 
-      <section id="lo-trinh" className="landing-section">
-        <h2>Chọn lộ trình của bạn</h2>
+      <section id="lo-trinh" className="landing-section" data-buddy="Mới bắt đầu thì chọn N5 nha!">
+        <h2 data-reveal>Chọn lộ trình của bạn</h2>
         <div className="landing-courses">
-          {PLAYABLE.map((c) => {
+          {PLAYABLE.map((c, i) => {
             const card = COURSE_CARDS[c.id]
             const s = stats?.[c.id]
             return (
-              <div key={c.id} className="landing-course">
+              <div key={c.id} className="landing-course" data-reveal style={{ '--i': i } as React.CSSProperties}>
                 <div className={`landing-course-head landing-course-head--${card?.tone ?? 'red'}`}>
                   <div>
                     <div className="landing-course-badge">{c.badge}</div>
@@ -243,9 +354,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, ret
         </button>
       </section>
 
-      <section className="landing-section">
-        <div className="landing-tama">
-          <Mascot mood="happy" size={200} />
+      <section className="landing-section" data-buddy="Ơ, mình đây mà! 😸">
+        <div className="landing-tama" data-reveal>
+          <Mascot mood="happy" size={200} lookAt />
           <div className="landing-tama-text">
             <h2>Tama học cùng bạn mỗi ngày</h2>
             <p>
@@ -264,18 +375,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onBrowse, ret
         </div>
       </section>
 
-      <section id="hoi-dap" className="landing-section landing-faq">
-        <h2>Hỏi đáp</h2>
-        {FAQ.map(([q, a]) => (
-          <div key={q} className="landing-faq-item">
+      <section id="hoi-dap" className="landing-section landing-faq" data-buddy="Thắc mắc gì đọc ở đây nhé">
+        <h2 data-reveal>Hỏi đáp</h2>
+        {FAQ.map(([q, a], i) => (
+          <div key={q} className="landing-faq-item" data-reveal style={{ '--i': i } as React.CSSProperties}>
             <h3>{q}</h3>
             <p>{a}</p>
           </div>
         ))}
       </section>
 
-      <section className="landing-section landing-section--last">
-        <div className="landing-cta">
+      <section className="landing-section landing-section--last" data-buddy="Sắp tới đích rồi! Học thôi! 🎉">
+        <div className="landing-cta" data-reveal>
+          {/* Tama ló đầu lên từ mép trên khung khi cuộn tới */}
+          <div className="landing-cta-peek" aria-hidden="true">
+            <Mascot mood="hello" size={130} />
+          </div>
           <div>
             <h2>Bắt đầu Bài 1 ngay hôm nay</h2>
             <p>{first ? `"${first.title}": ${first.words} từ đầu tiên, khoảng 10 phút.` : 'Khoảng 10 phút cho bài đầu tiên.'}</p>

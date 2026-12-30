@@ -1,4 +1,4 @@
-import React, { useId } from 'react'
+import React, { useEffect, useId, useRef } from 'react'
 import './Mascot.css'
 
 /**
@@ -28,6 +28,42 @@ interface MascotProps {
   className?: string
   /** Mô tả cho trình đọc màn hình; bỏ trống = ảnh trang trí */
   label?: string
+  /** Mắt nhìn theo con trỏ chuột / ngón tay */
+  lookAt?: boolean
+  /** Chỉ vẽ phần mặt (logo): khung cắt quanh đầu, không giơ tay */
+  crop?: 'face'
+}
+
+/** Mắt nhìn theo con trỏ: đặt --mx / --my (px trong khung 200×200) trên thẻ svg */
+function useLookAt(ref: React.RefObject<SVGSVGElement | null>, on: boolean) {
+  useEffect(() => {
+    const el = ref.current
+    if (!on || !el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    let idle = 0
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const b = el.getBoundingClientRect()
+        const dx = e.clientX - (b.left + b.width / 2)
+        const dy = e.clientY - (b.top + b.height * 0.42)
+        const d = Math.hypot(dx, dy) || 1
+        const k = Math.min(1, d / 260)
+        el.style.setProperty('--mx', `${((dx / d) * 5 * k).toFixed(2)}px`)
+        el.style.setProperty('--my', `${((dy / d) * 4 * k).toFixed(2)}px`)
+        el.classList.add('looking')
+      })
+      // Đứng yên một lúc thì Tama thôi nhìn, quay về nhìn thẳng
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => el.classList.remove('looking'), 2500)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', move)
+      cancelAnimationFrame(raf)
+      window.clearTimeout(idle)
+    }
+  }, [ref, on])
 }
 
 function Eyes({ mood }: { mood: MascotMood }) {
@@ -100,15 +136,29 @@ function Mouth({ mood }: { mood: MascotMood }) {
   return <path d="M89 99 q5.5 6 11 0 q5.5 6 11 0" {...line} />
 }
 
-export const Mascot: React.FC<MascotProps> = ({ mood = 'hello', size = 120, still = false, className = '', label }) => {
+export const Mascot: React.FC<MascotProps> = ({
+  mood = 'hello',
+  size = 120,
+  still = false,
+  className = '',
+  label,
+  lookAt = false,
+  crop,
+}) => {
   const id = useId().replace(/:/g, '')
-  const raised = mood === 'hello' || mood === 'happy'
+  const ref = useRef<SVGSVGElement>(null)
+  useLookAt(ref, lookAt && !still)
+  const face = crop === 'face'
+  const raised = !face && (mood === 'hello' || mood === 'happy')
+  /** Mắt tròn thì chớp được (mắt cười / mắt ngủ là nét cong) */
+  const blinks = mood !== 'happy' && mood !== 'sleep'
   return (
     <svg
-      className={`mascot mascot-${mood} ${still ? 'still' : ''} ${className}`}
+      ref={ref}
+      className={`mascot mascot-${mood} ${still ? 'still' : ''} ${face ? 'mascot-face' : ''} ${className}`}
       width={size}
-      height={size}
-      viewBox="0 0 200 200"
+      height={face ? Math.round((size * 128) / 156) : size}
+      viewBox={face ? '22 16 156 128' : '0 0 200 200'}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
@@ -123,10 +173,12 @@ export const Mascot: React.FC<MascotProps> = ({ mood = 'hello', size = 120, stil
       <ellipse className="mascot-shadow" cx="100" cy="188" rx="52" ry="7" fill={INK} opacity="0.12" />
 
       <g className="mascot-figure">
-        {/* đuôi */}
-        <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke={INK} strokeWidth="13" strokeLinecap="round" />
-        <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-        <path d="M168 134 q-1 -7 -6 -9" fill="none" stroke={RED} strokeWidth="7" strokeLinecap="round" />
+        {/* đuôi (ve vẩy quanh gốc đuôi) */}
+        <g className="mascot-tail">
+          <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke={INK} strokeWidth="13" strokeLinecap="round" />
+          <path d="M146 166 q30 -4 26 -34 q-2 -10 -10 -8" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+          <path d="M168 134 q-1 -7 -6 -9" fill="none" stroke={RED} strokeWidth="7" strokeLinecap="round" />
+        </g>
 
         {/* thân */}
         <path
@@ -168,10 +220,14 @@ export const Mascot: React.FC<MascotProps> = ({ mood = 'hello', size = 120, stil
         {/* đầu */}
         <g className="mascot-head">
           {/* tai */}
-          <path d="M50 70 L54 26 L88 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
-          <path d="M150 70 L146 26 L112 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
-          <path d="M58 58 L60 36 L78 47 Z" fill={PINK} />
-          <path d="M142 58 L140 36 L122 47 Z" fill={RED} />
+          <g className="mascot-ear-l">
+            <path d="M50 70 L54 26 L88 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <path d="M58 58 L60 36 L78 47 Z" fill={PINK} />
+          </g>
+          <g className="mascot-ear-r">
+            <path d="M150 70 L146 26 L112 46 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+            <path d="M142 58 L140 36 L122 47 Z" fill={RED} />
+          </g>
 
           <ellipse cx="100" cy="86" rx="60" ry="50" fill="#fff" />
           {/* đốm đỏ trên đầu (cắt theo khuôn mặt) */}
@@ -193,7 +249,11 @@ export const Mascot: React.FC<MascotProps> = ({ mood = 'hello', size = 120, stil
             <path d="M156 97 l17 2" />
           </g>
 
-          <Eyes mood={mood} />
+          <g className={blinks ? 'mascot-blink' : undefined}>
+            <g className="mascot-eyes">
+              <Eyes mood={mood} />
+            </g>
+          </g>
           {/* mũi */}
           <path d="M96 93 h8 l-4 4.5 z" fill={PINK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
           <Mouth mood={mood} />

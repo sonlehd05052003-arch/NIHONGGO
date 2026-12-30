@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { InstallButton } from '@/components/layout/InstallButton'
 import { useProgress } from '@/hooks/useProgress'
 import { levelInfo } from '@/services/level'
-import tamaFace from '@/assets/tama-face.svg'
+import { Mascot } from '@/components/mascot/Mascot'
 import './Navbar.css'
 
 export type TabId = 'about' | 'home' | 'lessons' | 'review' | 'study' | 'speaking' | 'lookup' | 'achievements'
@@ -31,7 +31,8 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode; desk?: boolean; b
 
 const Brand: React.FC<{ onClick: () => void; className?: string }> = ({ onClick, className = '' }) => (
   <button type="button" className={`navbar-brand ${className}`} onClick={onClick} aria-label="NihonGo · Trang chính">
-    <img src={tamaFace} alt="" className="brand-logo" width={44} height={36} />
+    {/* Mặt Tama sống động: chớp mắt, giật tai, rê chuột vào thì nghiêng đầu */}
+    <Mascot crop="face" size={44} className="brand-logo" />
     <span className="brand-title">
       Nihon<span className="brand-highlight">Go</span>
     </span>

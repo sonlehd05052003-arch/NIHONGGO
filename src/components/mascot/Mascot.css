@@ -99,6 +99,103 @@
   50% { transform: translateY(-5px) rotate(8deg); }
 }
 
+/* ---------- Sống động ở mọi biểu cảm: chớp mắt, đuôi ve vẩy, tai giật, mắt nhìn theo ---------- */
+
+/* Chớp mắt (mỗi ~5 giây, thỉnh thoảng chớp đôi) */
+.mascot-blink {
+  transform-origin: 100px 84px;
+  animation: mascot-blink 5.2s ease-in-out infinite;
+}
+@keyframes mascot-blink {
+  0%, 88%, 92%, 95%, 100% { transform: scaleY(1); }
+  90%, 93.5% { transform: scaleY(0.08); }
+}
+
+/* Mắt nhìn theo con trỏ (lookAt): --mx / --my do JS đặt; thôi nhìn thì trôi về giữa */
+.mascot-eyes {
+  transition: transform 0.35s ease-out;
+}
+.mascot.looking .mascot-eyes {
+  transform: translate(var(--mx, 0), var(--my, 0));
+  transition-duration: 0.12s;
+}
+
+/* Đuôi ve vẩy quanh gốc đuôi */
+.mascot-tail {
+  transform-origin: 146px 166px;
+  animation: mascot-tail 3.4s ease-in-out infinite;
+}
+.mascot-happy .mascot-tail {
+  animation-duration: 0.9s;
+}
+.mascot-sleep .mascot-tail {
+  animation-duration: 7s;
+}
+@keyframes mascot-tail {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-9deg); }
+  60% { transform: rotate(5deg); }
+}
+
+/* Tai phải giật nhẹ mỗi ~6 giây, tai trái lệch nhịp */
+.mascot-ear-r {
+  transform-origin: 140px 62px;
+  animation: mascot-ear 6.3s ease-in-out infinite;
+}
+.mascot-ear-l {
+  transform-origin: 60px 62px;
+  animation: mascot-ear-l 9.1s ease-in-out infinite;
+}
+@keyframes mascot-ear {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(14deg); }
+  90% { transform: rotate(-4deg); }
+  93% { transform: rotate(8deg); }
+}
+@keyframes mascot-ear-l {
+  0%, 90%, 100% { transform: rotate(0); }
+  93% { transform: rotate(-12deg); }
+  96% { transform: rotate(3deg); }
+}
+.mascot-sleep .mascot-ear-r,
+.mascot-sleep .mascot-ear-l {
+  animation: none;
+}
+
+/* Chào: đầu nghiêng nhẹ qua lại, như đang tò mò nhìn bạn */
+.mascot-hello .mascot-head {
+  transform-origin: 100px 130px;
+  animation: mascot-tilt 7s ease-in-out infinite;
+}
+@keyframes mascot-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  20%, 35% { transform: rotate(-4deg); }
+  55%, 70% { transform: rotate(3deg); }
+}
+
+/* Logo (chỉ mặt): rê chuột vào thì nghiêng đầu + giật tai */
+.mascot-face .mascot-head {
+  animation: mascot-tilt 9s ease-in-out infinite;
+}
+:hover > .mascot-face .mascot-head,
+.mascot-face:hover .mascot-head {
+  animation: mascot-nod 0.7s ease-in-out;
+}
+:hover > .mascot-face .mascot-ear-r,
+.mascot-face:hover .mascot-ear-r {
+  animation: mascot-ear-quick 0.5s ease-in-out;
+}
+@keyframes mascot-nod {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-10deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes mascot-ear-quick {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(16deg); }
+  70% { transform: rotate(-5deg); }
+}
+
 /* Nền tối: chữ z và phần ria thò ra ngoài mặt đổi sang màu sáng cho khỏi chìm */
 [data-theme='dark'] .mascot-zzz {
   fill: #e2e8f0;
@@ -115,6 +212,7 @@
   .mascot *,
   .mascot {
     animation: none !important;
+    transition: none !important;
   }
 }
 

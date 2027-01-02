@@ -2131,3 +2131,32 @@ section > .ss-step {
     flex: 1;
   }
 }
+
+/* Thanh tiêu đề lượt học: không để tiêu đề / số câu bị xuống dòng trên màn hẹp */
+.session-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.session-count,
+.combo-badge,
+.xp-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.session-top > .icon-btn {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .session-top {
+    gap: 8px;
+  }
+  .session-title {
+    font-size: 1rem;
+  }
+  .session-top > .icon-btn:not(:first-child) {
+    width: 32px;
+    height: 32px;
+  }
+}
